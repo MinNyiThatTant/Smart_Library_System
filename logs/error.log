@@ -1,0 +1,180 @@
+[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 25
+[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 25
+[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 25
+[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 26
+[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 26
+[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 26
+[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:19 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:21 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:26 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:38 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:47 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:23:49 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
+[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
+[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
+[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
+[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20

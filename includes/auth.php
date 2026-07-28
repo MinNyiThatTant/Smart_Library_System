@@ -1,0 +1,332 @@
+<?php
+/**
+ * Authentication System
+ */
+
+require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/session.php';
+require_once __DIR__ . '/functions.php';
+
+class Auth {
+    private $db;
+    private $session;
+    private $maxAttempts = 5;
+    private $blockDuration = 30; // minutes
+
+    public function __construct() {
+        $this->db = Database::getInstance()->getConnection();
+        $this->session = session_manager();
+    }
+
+    public function login($username, $password, $remember = false) {
+        // Validate input
+        if (empty($username) || empty($password)) {
+            return ['success' => false, 'message' => 'Username and password are required'];
+        }
+
+        // Check if account is locked
+        if ($this->isAccountLocked($username)) {
+            return ['success' => false, 'message' => 'Account is temporarily locked. Please try again later.'];
+        }
+
+        // Get user by username or email
+        $user = $this->getUserByUsername($username);
+        if (!$user) {
+            $this->logFailedAttempt($username);
+            return ['success' => false, 'message' => 'Invalid username or password'];
+        }
+
+        // Check if user is active
+        if (!$user['is_active']) {
+            return ['success' => false, 'message' => 'Account is deactivated. Please contact administrator.'];
+        }
+
+        // Verify password
+        if (!password_verify($password, $user['password_hash'])) {
+            $this->logFailedAttempt($username);
+            return ['success' => false, 'message' => 'Invalid username or password'];
+        }
+
+        // Check if password needs rehash
+        if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
+            $this->updatePasswordHash($user['id'], $password);
+        }
+
+        // Login successful
+        $this->clearFailedAttempts($username);
+        $this->createSession($user, $remember);
+        $this->updateLastLogin($user['id']);
+
+        // Log activity
+        log_activity($user['id'], 'login', 'User logged in successfully');
+
+        return [
+            'success' => true,
+            'message' => 'Login successful',
+            'user' => [
+                'id' => $user['id'],
+                'name' => $user['full_name'],
+                'role' => $user['role'],
+                'email' => $user['email']
+            ]
+        ];
+    }
+
+    public function logout() {
+        $userId = $this->session->getUserId();
+        if ($userId) {
+            log_activity($userId, 'logout', 'User logged out');
+        }
+        $this->session->destroy();
+        return ['success' => true, 'message' => 'Logged out successfully'];
+    }
+
+    private function getUserByUsername($username) {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE username = ? OR email = ?");
+        $stmt->execute([$username, $username]);
+        return $stmt->fetch();
+    }
+
+    private function isAccountLocked($username) {
+        $stmt = $this->db->prepare("
+            SELECT COUNT(*) as attempts, MAX(attempt_time) as last_attempt 
+            FROM login_attempts 
+            WHERE username = ? AND attempt_time > DATE_SUB(NOW(), INTERVAL ? MINUTE)
+        ");
+        $stmt->execute([$username, $this->blockDuration]);
+        $result = $stmt->fetch();
+
+        if ($result && $result['attempts'] >= $this->maxAttempts) {
+            return true;
+        }
+        return false;
+    }
+
+    private function logFailedAttempt($username) {
+        $stmt = $this->db->prepare("
+            INSERT INTO login_attempts (username, ip_address, attempt_time) 
+            VALUES (?, ?, NOW())
+        ");
+        $stmt->execute([$username, $_SERVER['REMOTE_ADDR']]);
+    }
+
+    private function clearFailedAttempts($username) {
+        $stmt = $this->db->prepare("DELETE FROM login_attempts WHERE username = ?");
+        $stmt->execute([$username]);
+    }
+
+    private function updatePasswordHash($userId, $password) {
+        $hash = password_hash($password, PASSWORD_DEFAULT);
+        $stmt = $this->db->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+        $stmt->execute([$hash, $userId]);
+    }
+
+    private function createSession($user, $remember) {
+        $this->session->regenerateId();
+        $this->session->set('user_id', $user['id']);
+        $this->session->set('user_name', $user['full_name']);
+        $this->session->set('user_email', $user['email']);
+        $this->session->set('user_role', $user['role']);
+        $this->session->set('logged_in', true);
+        $this->session->set('ip_address', $_SERVER['REMOTE_ADDR']);
+        $this->session->set('user_agent', $_SERVER['HTTP_USER_AGENT']);
+
+        if ($remember) {
+            $this->createRememberToken($user['id']);
+        }
+    }
+
+    private function createRememberToken($userId) {
+        $token = bin2hex(random_bytes(32));
+        $expires = date('Y-m-d H:i:s', strtotime('+30 days'));
+        
+        $stmt = $this->db->prepare("
+            INSERT INTO remember_tokens (user_id, token, expires_at) 
+            VALUES (?, ?, ?)
+            ON DUPLICATE KEY UPDATE token = ?, expires_at = ?
+        ");
+        $stmt->execute([$userId, $token, $expires, $token, $expires]);
+
+        setcookie('remember_token', $token, strtotime('+30 days'), '/', '', false, true);
+    }
+
+    private function updateLastLogin($userId) {
+        $stmt = $this->db->prepare("UPDATE users SET last_login = NOW() WHERE id = ?");
+        $stmt->execute([$userId]);
+    }
+
+    public function changePassword($userId, $oldPassword, $newPassword) {
+        $user = $this->getUserById($userId);
+        if (!$user) {
+            return ['success' => false, 'message' => 'User not found'];
+        }
+
+        if (!password_verify($oldPassword, $user['password_hash'])) {
+            return ['success' => false, 'message' => 'Current password is incorrect'];
+        }
+
+        if (strlen($newPassword) < 8) {
+            return ['success' => false, 'message' => 'New password must be at least 8 characters'];
+        }
+
+        $hash = password_hash($newPassword, PASSWORD_DEFAULT);
+        $stmt = $this->db->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+        $stmt->execute([$hash, $userId]);
+
+        log_activity($userId, 'change_password', 'Password changed successfully');
+
+        return ['success' => true, 'message' => 'Password changed successfully'];
+    }
+
+    public function resetPassword($email) {
+        $user = $this->getUserByEmail($email);
+        if (!$user) {
+            return ['success' => false, 'message' => 'Email not found'];
+        }
+
+        $token = bin2hex(random_bytes(32));
+        $expires = date('Y-m-d H:i:s', strtotime('+1 hour'));
+
+        $stmt = $this->db->prepare("
+            INSERT INTO password_resets (user_id, token, expires_at) 
+            VALUES (?, ?, ?)
+            ON DUPLICATE KEY UPDATE token = ?, expires_at = ?
+        ");
+        $stmt->execute([$user['id'], $token, $expires, $token, $expires]);
+
+        // Send reset email
+        $this->sendResetEmail($user['email'], $user['full_name'], $token);
+
+        log_activity($user['id'], 'reset_password', 'Password reset requested');
+
+        return ['success' => true, 'message' => 'Password reset link sent to your email'];
+    }
+
+    public function verifyResetToken($token) {
+        $stmt = $this->db->prepare("
+            SELECT * FROM password_resets 
+            WHERE token = ? AND expires_at > NOW() AND used = 0
+        ");
+        $stmt->execute([$token]);
+        return $stmt->fetch();
+    }
+
+    public function updatePasswordWithToken($token, $newPassword) {
+        $reset = $this->verifyResetToken($token);
+        if (!$reset) {
+            return ['success' => false, 'message' => 'Invalid or expired token'];
+        }
+
+        $hash = password_hash($newPassword, PASSWORD_DEFAULT);
+        
+        $this->db->beginTransaction();
+        try {
+            $stmt = $this->db->prepare("UPDATE users SET password_hash = ? WHERE id = ?");
+            $stmt->execute([$hash, $reset['user_id']]);
+
+            $stmt = $this->db->prepare("UPDATE password_resets SET used = 1 WHERE token = ?");
+            $stmt->execute([$token]);
+
+            $this->db->commit();
+
+            log_activity($reset['user_id'], 'reset_password', 'Password reset completed');
+
+            return ['success' => true, 'message' => 'Password updated successfully'];
+        } catch (Exception $e) {
+            $this->db->rollBack();
+            return ['success' => false, 'message' => 'Failed to update password'];
+        }
+    }
+
+    private function getUserById($userId) {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        return $stmt->fetch();
+    }
+
+    private function getUserByEmail($email) {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->execute([$email]);
+        return $stmt->fetch();
+    }
+
+    private function sendResetEmail($email, $name, $token) {
+        $resetLink = APP_URL . '/reset-password.php?token=' . $token;
+        $subject = 'Password Reset - ' . APP_NAME;
+        $message = "Hello $name,\n\n";
+        $message .= "You requested to reset your password. Click the link below to reset it:\n\n";
+        $message .= $resetLink . "\n\n";
+        $message .= "This link will expire in 1 hour.\n\n";
+        $message .= "If you didn't request this, please ignore this email.\n\n";
+        $message .= "Regards,\n" . APP_NAME;
+
+        // Send email using mail function or SMTP
+        mail($email, $subject, $message, "From: " . APP_NAME . " <noreply@" . $_SERVER['HTTP_HOST'] . ">");
+    }
+
+    public function getCurrentUser() {
+        if (!$this->session->isAuthenticated()) {
+            return null;
+        }
+        return $this->getUserById($this->session->getUserId());
+    }
+
+    public function hasPermission($permission) {
+        if (!$this->session->isAuthenticated()) {
+            return false;
+        }
+        $user = $this->getCurrentUser();
+        if (!$user) {
+            return false;
+        }
+
+        $role = $user['role'];
+        $permissionLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$role]) 
+            ? PERMISSION_LEVEL[$role] 
+            : 0;
+        
+        $requiredLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$permission]) 
+            ? PERMISSION_LEVEL[$permission] 
+            : 0;
+
+        return $permissionLevel >= $requiredLevel;
+    }
+}
+
+// Helper function
+function auth() {
+    static $instance = null;
+    if ($instance === null) {
+        $instance = new Auth();
+    }
+    return $instance;
+}
+
+// Middleware functions
+function require_login() {
+    if (!is_logged_in()) {
+        $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'];
+        header('Location: ' . APP_URL . '/login.php');
+        exit;
+    }
+}
+
+function require_role($role) {
+    require_login();
+    if (!has_role($role)) {
+        header('HTTP/1.1 403 Forbidden');
+        die('Access Denied. You do not have permission to access this page.');
+    }
+}
+
+function require_super_admin() {
+    require_role('super_admin');
+}
+
+function require_admin() {
+    require_role('admin');
+}
+
+function require_librarian() {
+    require_role('librarian');
+}

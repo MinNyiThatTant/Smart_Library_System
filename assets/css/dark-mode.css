@@ -1,0 +1,265 @@
+/* Dark Mode Styles */
+
+:root {
+    --dark-bg-primary: #1a1a2e;
+    --dark-bg-secondary: #16213e;
+    --dark-bg-card: #1e2a4a;
+    --dark-text-primary: #e4e6eb;
+    --dark-text-secondary: #b0b3b8;
+    --dark-border: #2d3a5a;
+    --dark-hover: #2a3a6a;
+}
+
+body.dark-mode {
+    background-color: var(--dark-bg-primary);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .card {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border);
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(0, 0, 0, 0.3);
+}
+
+.dark-mode .card-header {
+    background-color: var(--dark-bg-secondary);
+    border-bottom-color: var(--dark-border);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .card-body {
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .table {
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .table th {
+    color: var(--dark-text-secondary);
+    border-color: var(--dark-border);
+}
+
+.dark-mode .table td {
+    border-color: var(--dark-border);
+}
+
+.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode .table-hover tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark-mode .form-control,
+.dark-mode .form-select {
+    background-color: var(--dark-bg-secondary);
+    border-color: var(--dark-border);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .form-control:focus,
+.dark-mode .form-select:focus {
+    background-color: var(--dark-bg-secondary);
+    border-color: var(--primary-color);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .form-control::placeholder {
+    color: var(--dark-text-secondary);
+}
+
+.dark-mode .navbar {
+    background-color: var(--dark-bg-secondary) !important;
+    border-bottom: 1px solid var(--dark-border);
+}
+
+.dark-mode .navbar .nav-link {
+    color: var(--dark-text-secondary) !important;
+}
+
+.dark-mode .navbar .nav-link:hover {
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-mode .navbar .nav-link.active {
+    color: white !important;
+}
+
+.dark-mode .dropdown-menu {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border);
+}
+
+.dark-mode .dropdown-item {
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .dropdown-item:hover {
+    background-color: var(--dark-hover);
+    color: white;
+}
+
+.dark-mode .dropdown-header {
+    color: var(--dark-text-secondary);
+}
+
+.dark-mode .footer {
+    background-color: var(--dark-bg-secondary) !important;
+    border-top-color: var(--dark-border);
+    color: var(--dark-text-secondary);
+}
+
+.dark-mode .bg-light {
+    background-color: var(--dark-bg-primary) !important;
+}
+
+.dark-mode .text-gray-800 {
+    color: var(--dark-text-primary) !important;
+}
+
+.dark-mode .text-muted {
+    color: var(--dark-text-secondary) !important;
+}
+
+.dark-mode .border-left-primary {
+    border-left-color: var(--primary-color) !important;
+}
+
+.dark-mode .border-left-success {
+    border-left-color: var(--success-color) !important;
+}
+
+.dark-mode .border-left-info {
+    border-left-color: var(--info-color) !important;
+}
+
+.dark-mode .border-left-warning {
+    border-left-color: var(--warning-color) !important;
+}
+
+.dark-mode .border-left-danger {
+    border-left-color: var(--danger-color) !important;
+}
+
+.dark-mode .list-group-item {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .list-group-item:hover {
+    background-color: var(--dark-hover);
+}
+
+.dark-mode .modal-content {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .modal-header {
+    border-bottom-color: var(--dark-border);
+}
+
+.dark-mode .modal-footer {
+    border-top-color: var(--dark-border);
+}
+
+.dark-mode .close {
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .alert-info {
+    background-color: rgba(54, 185, 204, 0.2);
+    border-color: var(--info-color);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .alert-success {
+    background-color: rgba(28, 200, 138, 0.2);
+    border-color: var(--success-color);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .alert-warning {
+    background-color: rgba(246, 194, 62, 0.2);
+    border-color: var(--warning-color);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .alert-danger {
+    background-color: rgba(231, 74, 59, 0.2);
+    border-color: var(--danger-color);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .pagination .page-link {
+    background-color: var(--dark-bg-secondary);
+    border-color: var(--dark-border);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .pagination .page-link:hover {
+    background-color: var(--dark-hover);
+    color: white;
+}
+
+.dark-mode .pagination .page-item.active .page-link {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.dark-mode .pagination .page-item.disabled .page-link {
+    background-color: var(--dark-bg-secondary);
+    color: var(--dark-text-secondary);
+}
+
+.dark-mode .nav-tabs .nav-link {
+    color: var(--dark-text-secondary);
+    border-color: var(--dark-border);
+}
+
+.dark-mode .nav-tabs .nav-link.active {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border) var(--dark-border) var(--dark-bg-card);
+    color: var(--dark-text-primary);
+}
+
+.dark-mode .nav-tabs .nav-link:hover {
+    border-color: var(--dark-border);
+}
+
+.dark-mode .progress {
+    background-color: var(--dark-bg-secondary);
+}
+
+.dark-mode .bg-white {
+    background-color: var(--dark-bg-card) !important;
+}
+
+.dark-mode .shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark-mode .shadow {
+    box-shadow: 0 0.15rem 1.75rem 0 rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark-mode .shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Dark mode scrollbar */
+.dark-mode ::-webkit-scrollbar-track {
+    background: var(--dark-bg-primary);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb {
+    background: var(--dark-border);
+}
+
+.dark-mode ::-webkit-scrollbar-thumb:hover {
+    background: var(--dark-hover);
+}
