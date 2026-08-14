@@ -1,6 +1,6 @@
 <?php
 /**
- * Smart AI Library Management System
+ * Digital Library Management System
  * Main Entry Point
  */
 

@@ -22,15 +22,15 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 // Application Constants
-define('APP_NAME', 'Smart AI Library Management System');
+define('APP_NAME', 'Digital Library Management System');
 define('APP_VERSION', '1.0.0');
-define('APP_URL', 'http://localhost/smart-library-system');
+define('APP_URL', 'http://localhost/digital-library-system');
 define('BASE_PATH', dirname(__DIR__));
 define('UPLOAD_PATH', BASE_PATH . '/uploads/');
 define('LOG_PATH', BASE_PATH . '/logs/');
 
 // Security Constants
-define('SALT', 'your-secret-salt-here-change-in-production');
+define('SALT', 'secret-salt-here-change-in-production');
 
 // Load constants
 if (file_exists(__DIR__ . '/constants.php')) {

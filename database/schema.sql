@@ -499,7 +499,7 @@ INSERT INTO settings (setting_key, setting_value, setting_type, category, descri
 -- ============================================
 -- DEFAULT SUPER ADMIN
 -- ============================================
--- Password: SuperAdmin@2024
+-- Password: SuperAdmin@2026
 -- Hash: $2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi
 INSERT INTO users (username, email, password_hash, full_name, role, is_active) VALUES
 ('superadmin', 'admin@smartlibrary.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'System Administrator', 'super_admin', TRUE);

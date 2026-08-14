@@ -63,11 +63,11 @@
                                 <i class="fas fa-undo me-1"></i>Returns
                             </a>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link <?= $active_page === 'ai' ? 'active' : '' ?>" href="<?= APP_URL ?>/ai/">
                                 <i class="fas fa-robot me-1"></i>AI
                             </a>
-                        </li>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link <?= $active_page === 'reports' ? 'active' : '' ?>" href="<?= APP_URL ?>/reports/">
                                 <i class="fas fa-file-alt me-1"></i>Reports
