@@ -125,7 +125,7 @@ class SessionManager {
     }
 }
 
-// Helper functions
+// Helper functions (add these at the end of session.php)
 function session_manager() {
     return SessionManager::getInstance();
 }
@@ -144,4 +144,8 @@ function get_user_id() {
 
 function get_user_role() {
     return session_manager()->getUserRole();
+}
+
+function get_user_name() {
+    return session_manager()->getUserName();
 }

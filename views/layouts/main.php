@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?= csrf_token() ?>">
     <title><?= APP_NAME ?> - <?= $page_title ?? 'Dashboard' ?></title>
-    
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome 6 -->
@@ -16,13 +17,14 @@
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
+
     <!-- Custom CSS -->
     <link href="<?= APP_URL ?>/assets/css/style.css" rel="stylesheet">
     <?php if (isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled'): ?>
-    <link href="<?= APP_URL ?>/assets/css/dark-mode.css" rel="stylesheet">
+        <link href="<?= APP_URL ?>/assets/css/dark-mode.css" rel="stylesheet">
     <?php endif; ?>
 </head>
+
 <body>
     <?php if (is_logged_in()): ?>
         <!-- Navbar -->
@@ -72,11 +74,11 @@
                             </a>
                         </li>
                         <?php if (has_role('admin') || has_role('super_admin')): ?>
-                        <li class="nav-item">
-                            <a class="nav-link <?= $active_page === 'settings' ? 'active' : '' ?>" href="<?= APP_URL ?>/settings/">
-                                <i class="fas fa-cog me-1"></i>Settings
-                            </a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link <?= $active_page === 'settings' ? 'active' : '' ?>" href="<?= APP_URL ?>/settings/">
+                                    <i class="fas fa-cog me-1"></i>Settings
+                                </a>
+                            </li>
                         <?php endif; ?>
                     </ul>
                     <ul class="navbar-nav">
@@ -106,8 +108,14 @@
                             <ul class="dropdown-menu dropdown-menu-end">
                                 <li><a class="dropdown-item" href="<?= APP_URL ?>/profile/"><i class="fas fa-user me-2"></i>Profile</a></li>
                                 <li><a class="dropdown-item" href="<?= APP_URL ?>/auth/change-password.php"><i class="fas fa-key me-2"></i>Change Password</a></li>
-                                <li><hr class="dropdown-divider"></li>
-                                <li><a class="dropdown-item text-danger" href="<?= APP_URL ?>/auth/logout.php"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-danger" href="<?= APP_URL ?>/views/auth/logout.php">
+                                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                     </ul>
@@ -129,7 +137,7 @@
             <?php if (hasFlash('info')): ?>
                 <?php displayFlash('info', 'info') ?>
             <?php endif; ?>
-            
+
             <?= $content ?? '' ?>
         </div>
 
@@ -154,23 +162,24 @@
     <!-- DataTables JS -->
     <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    
+
     <!-- Custom JS -->
     <script src="<?= APP_URL ?>/assets/js/main.js"></script>
     <script src="<?= APP_URL ?>/assets/js/dashboard.js"></script>
-    
+
     <script>
-    // Global CSRF token for AJAX
-    const CSRF_TOKEN = '<?= csrf_token() ?>';
-    const APP_URL = '<?= APP_URL ?>';
-    
-    // Initialize notification polling
-    $(document).ready(function() {
-        if (typeof loadNotifications === 'function') {
-            loadNotifications();
-            setInterval(loadNotifications, 30000); // Poll every 30 seconds
-        }
-    });
+        // Global CSRF token for AJAX
+        const CSRF_TOKEN = '<?= csrf_token() ?>';
+        const APP_URL = '<?= APP_URL ?>';
+
+        // Initialize notification polling
+        $(document).ready(function() {
+            if (typeof loadNotifications === 'function') {
+                loadNotifications();
+                setInterval(loadNotifications, 30000); // Poll every 30 seconds
+            }
+        });
     </script>
 </body>
+
 </html>

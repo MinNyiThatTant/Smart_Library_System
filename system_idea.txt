@@ -1,0 +1,53 @@
+Smart Library Management System with RFID and Barcode Technology
+
+
+- user management module
+student registration
+library card
+user profile management
+user authentication
+
+- book management module
+book registration
+barcode registration
+book category management
+book search
+book status management
+
+- borrow & return module
+book borrow
+return book 
+renew book 
+reserve book 
+
+- due date and fine management module
+due date calculation
+overdue check
+fine calculation
+fine payment status
+
+- report and analytics module
+borrow history
+popular books report
+user activity report
+due/overdue report
+fine collection report
+
+- admin management module
+user role management
+settings
+
+- notification module
+due date reminder
+overdue notification
+book available notification
+
+database schema
+students
+books
+borrow_records
+categories
+fines
+reservations
+users
+

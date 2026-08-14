@@ -305,8 +305,8 @@ function auth() {
 // Middleware functions
 function require_login() {
     if (!is_logged_in()) {
-        $_SESSION['redirect_after_login'] = $_SERVER['REQUEST_URI'];
-        header('Location: ' . APP_URL . '/login.php');
+        $_SESSION['flash_error'] = 'Please login to access this page';
+        header('Location: ' . APP_URL . '/views/auth/login.php');
         exit;
     }
 }

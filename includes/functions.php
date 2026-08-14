@@ -2,7 +2,7 @@
 /**
  * Helper Functions
  */
-
+require_once __DIR__ . '/session.php';
 // Database connection helper
 function db() {
     return Database::getInstance()->getConnection();
@@ -290,24 +290,30 @@ function validateCSRFToken($token) {
 
 // Flash message functions
 function setFlash($key, $message) {
-    session_manager()->setFlash($key, $message);
+    $_SESSION['_flash'][$key] = $message;
 }
 
 function getFlash($key) {
-    return session_manager()->getFlash($key);
+    if (isset($_SESSION['_flash'][$key])) {
+        $value = $_SESSION['_flash'][$key];
+        unset($_SESSION['_flash'][$key]);
+        return $value;
+    }
+    return null;
 }
 
 function hasFlash($key) {
-    return session_manager()->hasFlash($key);
+    return isset($_SESSION['_flash'][$key]);
 }
 
 function displayFlash($key, $type = 'info') {
-    if (hasFlash($key)) {
-        $message = getFlash($key);
-        echo "<div class='alert alert-$type alert-dismissible fade show' role='alert'>
-            $message
-            <button type='button' class='btn-close' data-bs-dismiss='alert' aria-label='Close'></button>
-        </div>";
+    $message = getFlash($key);
+    if ($message) {
+        $typeClass = $type === 'danger' ? 'danger' : $type;
+        echo '<div class="alert alert-' . $typeClass . ' alert-dismissible fade show" role="alert">
+                ' . htmlspecialchars($message) . '
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>';
     }
 }
 

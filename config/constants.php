@@ -3,6 +3,10 @@
  * Application Constants
  */
 
+// CSRF Settings
+define('CSRF_TOKEN_NAME', 'csrf_token');
+define('CSRF_TOKEN_LENGTH', 32);
+
 // User Roles
 define('ROLE_SUPER_ADMIN', 'super_admin');
 define('ROLE_ADMIN', 'admin');
@@ -48,17 +52,9 @@ define('NOTIFICATION_TYPE_WARNING', 'warning');
 define('NOTIFICATION_TYPE_SUCCESS', 'success');
 define('NOTIFICATION_TYPE_ERROR', 'error');
 
-// AI Recommendation Types
-define('AI_RECOMMENDATION_COLLABORATIVE', 'collaborative');
-define('AI_RECOMMENDATION_CONTENT_BASED', 'content_based');
-define('AI_RECOMMENDATION_POPULAR', 'popular');
-define('AI_RECOMMENDATION_RECENT', 'recent');
-define('AI_RECOMMENDATION_FREQUENTLY_TOGETHER', 'frequently_together');
-define('AI_RECOMMENDATION_COLD_START', 'cold_start');
+// Upload Settings
+define('MAX_FILE_SIZE', 5242880); // 5MB
+define('ALLOWED_EXTENSIONS', ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'csv']);
 
-// AI Prediction Types
-define('AI_PREDICTION_OVERDUE_RISK', 'overdue_risk');
-define('AI_PREDICTION_INACTIVE_RISK', 'inactive_risk');
-define('AI_PREDICTION_DAMAGED_TREND', 'damaged_trend');
-define('AI_PREDICTION_PURCHASE_RECOMMENDATION', 'purchase_recommendation');
-define('AI_PREDICTION_INVENTORY_SHORTAGE', 'inventory_shortage');
+// Pagination
+define('ITEMS_PER_PAGE', 20);
