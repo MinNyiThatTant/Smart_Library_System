@@ -54,7 +54,6 @@ class CSRFProtection {
         if ($_SERVER['REQUEST_METHOD'] === 'POST' || $_SERVER['REQUEST_METHOD'] === 'PUT' || $_SERVER['REQUEST_METHOD'] === 'DELETE') {
             $token = '';
             
-            // Check headers first (for AJAX requests)
             $headers = getallheaders();
             if (isset($headers['X-CSRF-TOKEN'])) {
                 $token = $headers['X-CSRF-TOKEN'];
@@ -79,7 +78,7 @@ class CSRFProtection {
     }
 }
 
-// Helper functions
+// Helper functions - ONLY HERE, not in functions.php
 function csrf_token() {
     return CSRFProtection::getInstance()->getToken();
 }
@@ -95,3 +94,4 @@ function csrf_meta() {
 function verify_csrf() {
     return CSRFProtection::getInstance()->verifyRequest();
 }
+?>

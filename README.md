@@ -38,7 +38,7 @@ USE smart_library;
 ```bash
 Super Admin: 
   Username: superadmin
-  Password: SuperAdmin@2024
+  Password: SuperAdmin@2026
 
 Admin:
   Username: admin
@@ -98,7 +98,7 @@ A complete production-ready library management system with AI features.
 
 ### Default Admin Credentials
 
-- **Super Admin**: superadmin / SuperAdmin@2024
+- **Super Admin**: superadmin / SuperAdmin@2026
 - **Admin**: admin / Password123
 - **Librarian**: librarian / Password123
 - **Student**: student1 / Password123
@@ -299,4 +299,13 @@ SELECT COUNT(*) as total FROM books;
 
 SELECT 'Book Copies:' as '';
 SELECT COUNT(*) as total FROM book_copies;
+```
+
+
+
+
+```bash
+mysql -u root -p < database/schema.sql
+mysql -u root -p < database/sample_data.sql
+mysql -u root -p < database/schema1.sql
 ```

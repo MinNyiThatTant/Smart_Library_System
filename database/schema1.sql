@@ -89,3 +89,46 @@ SELECT 'Librarian: librarian / admin123' AS 'Login Credential';
 SELECT 'Teachers: teacher1, teacher2, teacher3 / admin123' AS 'Login Credential';
 SELECT 'Students: student1 - student5 / admin123' AS 'Login Credential';
 SELECT '========================================' AS '';
+
+
+
+-- Add borrow_number column if missing
+ALTER TABLE borrowings ADD COLUMN IF NOT EXISTS borrow_number VARCHAR(20) UNIQUE;
+
+-- Add condition_rating to book_copies if missing
+ALTER TABLE book_copies ADD COLUMN IF NOT EXISTS condition_rating INT DEFAULT 5;
+
+-- Add emergency contact fields to members
+ALTER TABLE members ADD COLUMN IF NOT EXISTS emergency_contact VARCHAR(100);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS emergency_phone VARCHAR(20);
+
+-- Add academic_year, class_year, roll_number to users for students
+ALTER TABLE users ADD COLUMN IF NOT EXISTS academic_year VARCHAR(20);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS class_year VARCHAR(50);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS roll_number VARCHAR(50);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS position VARCHAR(50);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS staff_id VARCHAR(20);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS started_date DATE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS gender VARCHAR(10);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS dob DATE;
+
+
+-- Add missing columns to users table
+ALTER TABLE users ADD COLUMN IF NOT EXISTS academic_year VARCHAR(20);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS class_year VARCHAR(50);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS roll_number VARCHAR(50);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS position VARCHAR(50);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS staff_id VARCHAR(20);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS started_date DATE;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS gender VARCHAR(10);
+ALTER TABLE users ADD COLUMN IF NOT EXISTS dob DATE;
+
+-- Add borrow_number to borrowings
+ALTER TABLE borrowings ADD COLUMN IF NOT EXISTS borrow_number VARCHAR(20) UNIQUE;
+
+-- Add emergency contact to members
+ALTER TABLE members ADD COLUMN IF NOT EXISTS emergency_contact VARCHAR(100);
+ALTER TABLE members ADD COLUMN IF NOT EXISTS emergency_phone VARCHAR(20);
+
+-- Add condition_rating to book_copies
+ALTER TABLE book_copies ADD COLUMN IF NOT EXISTS condition_rating INT DEFAULT 5;

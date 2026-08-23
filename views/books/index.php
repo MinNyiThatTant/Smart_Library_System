@@ -1,150 +1,167 @@
 <?php
-$page_title = 'Book Management';
+/**
+ * Books List View
+ */
+$page_title = 'Books';
 $active_page = 'books';
-require_once __DIR__ . '/../includes/auth.php';
-require_login();
+$breadcrumb = [
+    ['label' => 'Books']
+];
+
 ob_start();
 ?>
 
-<div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Book Management</h1>
-    <div>
-        <?php if (has_role('librarian')): ?>
-            <a href="<?= APP_URL ?>/books/add.php" class="btn btn-primary">
-                <i class="fas fa-plus me-2"></i>Add Book
-            </a>
-            <a href="<?= APP_URL ?>/books/import.php" class="btn btn-success">
-                <i class="fas fa-file-import me-2"></i>Import
-            </a>
-            <a href="<?= APP_URL ?>/books/export.php" class="btn btn-info">
-                <i class="fas fa-file-export me-2"></i>Export
-            </a>
-        <?php endif; ?>
-    </div>
-</div>
-
-<!-- Filters -->
-<div class="card shadow mb-4">
-    <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary">Filter Books</h6>
+<div class="card shadow">
+    <div class="card-header py-3 d-flex justify-content-between align-items-center">
+        <h6 class="m-0 font-weight-bold text-primary">Book Management</h6>
+        <div>
+            <?php if (has_role('librarian')): ?>
+                <a href="<?php echo APP_URL; ?>/views/books/add.php" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus me-1"></i> Add Book
+                </a>
+            <?php endif; ?>
+            <button class="btn btn-success btn-sm" onclick="window.location.href='<?php echo APP_URL; ?>/views/books/import.php'">
+                <i class="fas fa-file-import me-1"></i> Import
+            </button>
+            <button class="btn btn-info btn-sm" onclick="window.location.href='<?php echo APP_URL; ?>/views/books/export.php'">
+                <i class="fas fa-file-export me-1"></i> Export
+            </button>
+        </div>
     </div>
     <div class="card-body">
-        <form method="GET" class="row g-3">
+        <!-- Filters -->
+        <form method="GET" class="row g-3 mb-3">
             <div class="col-md-3">
-                <input type="text" class="form-control" name="search" placeholder="Search books..." value="<?= escape($filters['search'] ?? '') ?>">
+                <input type="text" name="search" class="form-control" placeholder="Search books..." 
+                       value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
             </div>
             <div class="col-md-2">
-                <select class="form-select" name="category_id">
+                <select name="category_id" class="form-select">
                     <option value="">All Categories</option>
                     <?php foreach ($categories as $category): ?>
-                        <option value="<?= $category['id'] ?>" <?= ($filters['category_id'] ?? '') == $category['id'] ? 'selected' : '' ?>>
-                            <?= escape($category['name']) ?>
+                        <option value="<?php echo $category['id']; ?>" 
+                            <?php echo ($filters['category_id'] ?? '') == $category['id'] ? 'selected' : ''; ?>>
+                            <?php echo htmlspecialchars($category['name']); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>
             </div>
             <div class="col-md-2">
-                <select class="form-select" name="status">
+                <select name="status" class="form-select">
                     <option value="">All Status</option>
-                    <option value="available" <?= ($filters['status'] ?? '') == 'available' ? 'selected' : '' ?>>Available</option>
-                    <option value="borrowed" <?= ($filters['status'] ?? '') == 'borrowed' ? 'selected' : '' ?>>Borrowed</option>
-                    <option value="reserved" <?= ($filters['status'] ?? '') == 'reserved' ? 'selected' : '' ?>>Reserved</option>
-                    <option value="maintenance" <?= ($filters['status'] ?? '') == 'maintenance' ? 'selected' : '' ?>>Maintenance</option>
+                    <option value="available" <?php echo ($filters['status'] ?? '') == 'available' ? 'selected' : ''; ?>>Available</option>
+                    <option value="borrowed" <?php echo ($filters['status'] ?? '') == 'borrowed' ? 'selected' : ''; ?>>Borrowed</option>
+                    <option value="reserved" <?php echo ($filters['status'] ?? '') == 'reserved' ? 'selected' : ''; ?>>Reserved</option>
+                    <option value="maintenance" <?php echo ($filters['status'] ?? '') == 'maintenance' ? 'selected' : ''; ?>>Maintenance</option>
                 </select>
             </div>
             <div class="col-md-2">
                 <button type="submit" class="btn btn-primary w-100">
-                    <i class="fas fa-filter me-2"></i>Filter
+                    <i class="fas fa-search me-1"></i> Filter
                 </button>
             </div>
-            <div class="col-md-1">
-                <a href="<?= APP_URL ?>/books/" class="btn btn-secondary w-100">
-                    <i class="fas fa-undo"></i>
+            <div class="col-md-3">
+                <a href="<?php echo APP_URL; ?>/views/books/index.php" class="btn btn-secondary w-100">
+                    <i class="fas fa-undo me-1"></i> Reset
                 </a>
             </div>
         </form>
-    </div>
-</div>
 
-<!-- Books Table -->
-<div class="card shadow mb-4">
-    <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary">Books List (<?= number_format($pagination['total_items']) ?>)</h6>
-    </div>
-    <div class="card-body">
+        <!-- Books Table -->
         <div class="table-responsive">
-            <table class="table table-bordered table-hover" id="booksTable" width="100%" cellspacing="0">
+            <table class="table table-hover datatable" id="booksTable">
                 <thead>
                     <tr>
-                        <th>ID</th>
+                        <th>#</th>
                         <th>Cover</th>
                         <th>Title</th>
-                        <th>ISBN</th>
                         <th>Author</th>
                         <th>Category</th>
+                        <th>ISBN</th>
                         <th>Copies</th>
-                        <th>Available</th>
                         <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($books as $book): ?>
-                        <tr>
-                            <td><?= $book['id'] ?></td>
-                            <td>
-                                <?php if ($book['cover_image']): ?>
-                                    <img src="<?= APP_URL ?>/<?= $book['cover_image'] ?>" alt="Cover" style="width: 50px; height: 70px; object-fit: cover;">
-                                <?php else: ?>
-                                    <div class="bg-secondary text-white text-center" style="width: 50px; height: 70px; display: flex; align-items: center; justify-content: center; font-size: 12px;">
-                                        No Image
+                    <?php if (!empty($books)): ?>
+                        <?php foreach ($books as $index => $book): ?>
+                            <tr>
+                                <td><?php echo $index + 1; ?></td>
+                                <td>
+                                    <?php if ($book['cover_image']): ?>
+                                        <img src="<?php echo APP_URL; ?>/<?php echo $book['cover_image']; ?>" 
+                                             alt="Cover" style="width:50px;height:70px;object-fit:cover;border-radius:4px;">
+                                    <?php else: ?>
+                                        <div style="width:50px;height:70px;background:#f0f0f0;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#999;font-size:12px;">
+                                            No Cover
+                                        </div>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <strong><?php echo htmlspecialchars($book['title']); ?></strong>
+                                    <?php if ($book['subtitle']): ?>
+                                        <br><small class="text-muted"><?php echo htmlspecialchars($book['subtitle']); ?></small>
+                                    <?php endif; ?>
+                                </td>
+                                <td><?php echo htmlspecialchars($book['author_name'] ?? 'Unknown'); ?></td>
+                                <td><?php echo htmlspecialchars($book['category_name'] ?? 'Uncategorized'); ?></td>
+                                <td><?php echo htmlspecialchars($book['isbn'] ?? '-'); ?></td>
+                                <td>
+                                    <span class="badge bg-info"><?php echo $book['available_count'] ?? 0; ?> / <?php echo $book['total_copies'] ?? 0; ?></span>
+                                </td>
+                                <td>
+                                    <?php echo getStatusBadge($book['status'] ?? 'unknown'); ?>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="<?php echo APP_URL; ?>/views/books/view.php?id=<?php echo $book['id']; ?>" 
+                                           class="btn btn-outline-info" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <?php if (has_role('librarian')): ?>
+                                            <a href="<?php echo APP_URL; ?>/views/books/edit.php?id=<?php echo $book['id']; ?>" 
+                                               class="btn btn-outline-primary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button class="btn btn-outline-danger" title="Delete"
+                                                    onclick="deleteBook(<?php echo $book['id']; ?>, '<?php echo htmlspecialchars($book['title']); ?>')">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        <?php endif; ?>
                                     </div>
-                                <?php endif; ?>
-                            </td>
-                            <td><?= escape($book['title']) ?></td>
-                            <td><?= escape($book['isbn']) ?></td>
-                            <td><?= escape($book['author_name'] ?? 'N/A') ?></td>
-                            <td><?= escape($book['category_name'] ?? 'N/A') ?></td>
-                            <td><?= $book['total_copies'] ?></td>
-                            <td><?= $book['available_copies'] ?></td>
-                            <td><?= getStatusBadge($book['status']) ?></td>
-                            <td>
-                                <a href="<?= APP_URL ?>/books/view.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-info" title="View">
-                                    <i class="fas fa-eye"></i>
-                                </a>
-                                <?php if (has_role('librarian')): ?>
-                                    <a href="<?= APP_URL ?>/books/edit.php?id=<?= $book['id'] ?>" class="btn btn-sm btn-warning" title="Edit">
-                                        <i class="fas fa-edit"></i>
-                                    </a>
-                                    <button class="btn btn-sm btn-danger delete-book" data-id="<?= $book['id'] ?>" title="Delete">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                <?php endif; ?>
-                            </td>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="9" class="text-center text-muted">No books found</td>
                         </tr>
-                    <?php endforeach; ?>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>
-        
+
         <!-- Pagination -->
-        <?php if ($pagination['total_pages'] > 1): ?>
+        <?php if (isset($pagination) && $pagination['total_pages'] > 1): ?>
             <nav aria-label="Page navigation">
                 <ul class="pagination justify-content-center">
-                    <li class="page-item <?= !$pagination['has_previous'] ? 'disabled' : '' ?>">
-                        <a class="page-link" href="?page=<?= $pagination['first_page'] ?>&<?= http_build_query(array_filter($filters)) ?>">First</a>
+                    <li class="page-item <?php echo !$pagination['has_previous'] ? 'disabled' : ''; ?>">
+                        <a class="page-link" href="?page=<?php echo $pagination['previous_page']; ?>&<?php echo http_build_query($filters); ?>">
+                            Previous
+                        </a>
                     </li>
-                    <li class="page-item <?= !$pagination['has_previous'] ? 'disabled' : '' ?>">
-                        <a class="page-link" href="?page=<?= $pagination['previous_page'] ?>&<?= http_build_query(array_filter($filters)) ?>">Previous</a>
-                    </li>
-                    <li class="page-item active">
-                        <span class="page-link"><?= $pagination['current_page'] ?> of <?= $pagination['total_pages'] ?></span>
-                    </li>
-                    <li class="page-item <?= !$pagination['has_next'] ? 'disabled' : '' ?>">
-                        <a class="page-link" href="?page=<?= $pagination['next_page'] ?>&<?= http_build_query(array_filter($filters)) ?>">Next</a>
-                    </li>
-                    <li class="page-item <?= !$pagination['has_next'] ? 'disabled' : '' ?>">
-                        <a class="page-link" href="?page=<?= $pagination['last_page'] ?>&<?= http_build_query(array_filter($filters)) ?>">Last</a>
+                    <?php for ($i = 1; $i <= $pagination['total_pages']; $i++): ?>
+                        <li class="page-item <?php echo $i == $pagination['current_page'] ? 'active' : ''; ?>">
+                            <a class="page-link" href="?page=<?php echo $i; ?>&<?php echo http_build_query($filters); ?>">
+                                <?php echo $i; ?>
+                            </a>
+                        </li>
+                    <?php endfor; ?>
+                    <li class="page-item <?php echo !$pagination['has_next'] ? 'disabled' : ''; ?>">
+                        <a class="page-link" href="?page=<?php echo $pagination['next_page']; ?>&<?php echo http_build_query($filters); ?>">
+                            Next
+                        </a>
                     </li>
                 </ul>
             </nav>
@@ -153,53 +170,44 @@ ob_start();
 </div>
 
 <script>
-$(document).ready(function() {
-    // Delete book with confirmation
-    $('.delete-book').click(function() {
-        const bookId = $(this).data('id');
-        Swal.fire({
-            title: 'Are you sure?',
-            text: "You won't be able to revert this!",
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: '<?= APP_URL ?>/api/books/' + bookId,
-                    method: 'DELETE',
-                    headers: {
-                        'X-CSRF-TOKEN': CSRF_TOKEN
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            Swal.fire(
-                                'Deleted!',
-                                response.message,
-                                'success'
-                            ).then(() => {
-                                location.reload();
-                            });
-                        } else {
-                            Swal.fire(
-                                'Error!',
-                                response.message,
-                                'error'
-                            );
-                        }
-                    },
-                    error: function() {
-                        Swal.fire(
-                            'Error!',
-                            'Failed to delete book',
-                            'error'
-                        );
+function deleteBook(id, title) {
+    Swal.fire({
+        title: 'Are you sure?',
+        text: `Delete book "${title}"? This action cannot be undone.`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: APP_URL + '/api/books/' + id,
+                method: 'DELETE',
+                data: { _csrf: CSRF_TOKEN },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire('Deleted!', 'Book has been deleted.', 'success');
+                        window.location.reload();
+                    } else {
+                        Swal.fire('Error!', response.message || 'Delete failed', 'error');
                     }
-                });
-            }
-        });
+                },
+                error: function() {
+                    Swal.fire('Error!', 'Failed to delete book.', 'error');
+                }
+            });
+        }
+    });
+}
+
+$(document).ready(function() {
+    $('#booksTable').DataTable({
+        pageLength: 25,
+        order: [[2, 'asc']],
+        columnDefs: [
+            { orderable: false, targets: [0, 1, 8] }
+        ]
     });
 });
 </script>

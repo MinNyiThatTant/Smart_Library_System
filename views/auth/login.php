@@ -4,13 +4,25 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Fix the include paths
+// Include required files
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
+
+// ----- FALLBACK CONSTANTS (if not defined) -----
+if (!defined('APP_NAME')) {
+    define('APP_NAME', 'Digital Library Management System');
+}
+if (!defined('APP_URL')) {
+    define('APP_URL', 'http://localhost/smart-library-system');
+}
+if (!defined('APP_VERSION')) {
+    define('APP_VERSION', '1.0.0');
+}
+// ------------------------------------------------
 
 $page_title = 'Login';
 $active_page = 'login';
@@ -37,25 +49,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($username) || empty($password)) {
             $error = 'Username and password are required';
         } else {
-            // Try to login
             $auth = auth();
             $result = $auth->login($username, $password, $remember);
             
             if ($result['success']) {
-                // Regenerate session ID for security
                 session_regenerate_id(true);
-                
-                // Set session variables
                 $_SESSION['user_id'] = $result['user']['id'];
                 $_SESSION['user_name'] = $result['user']['name'];
                 $_SESSION['user_role'] = $result['user']['role'];
                 $_SESSION['user_email'] = $result['user']['email'];
                 $_SESSION['logged_in'] = true;
                 
-                // Log activity
                 log_activity($result['user']['id'], 'login', 'User logged in successfully');
-                
-                // Redirect to dashboard
                 header('Location: ' . APP_URL . '/views/dashboard/index.php');
                 exit;
             } else {
@@ -65,7 +70,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Generate CSRF token
 $csrfToken = generateCSRFToken();
 ?>
 <!DOCTYPE html>
@@ -139,10 +143,9 @@ $csrfToken = generateCSRFToken();
                 <div class="login-card">
                     <div class="login-header">
                         <h3 class="mb-1"><i class="fas fa-book-open me-2"></i><?= APP_NAME ?></h3>
-                        <p class="mb-0 opacity-75">Smart AI Library Management System</p>
                     </div>
                     <div class="login-body">
-                        <h5 class="text-center mb-4">Welcome Back!</h5>
+                        <h5 class="text-center mb-4">Welcome!</h5>
                         
                         <?php if ($error): ?>
                             <div class="alert alert-danger alert-dismissible fade show" role="alert">
@@ -189,17 +192,13 @@ $csrfToken = generateCSRFToken();
                             </button>
                         </form>
                         
-                        <div class="text-center mt-3">
-                            <small>Don't have an account? <a href="<?= APP_URL ?>/views/auth/register.php" class="text-decoration-none">Create Account</a></small>
-                        </div>
-                        
                         <hr>
                         
                         <div class="demo-accounts">
                             <p class="text-center fw-bold mb-2">Demo Accounts</p>
                             <div class="row g-1 small">
                                 <div class="col-6"><strong>Super Admin:</strong></div>
-                                <div class="col-6">superadmin / SuperAdmin@2024</div>
+                                <div class="col-6">superadmin / SuperAdmin@2026</div>
                                 <div class="col-6"><strong>Admin:</strong></div>
                                 <div class="col-6">admin / admin123</div>
                                 <div class="col-6"><strong>Librarian:</strong></div>
@@ -224,7 +223,6 @@ $csrfToken = generateCSRFToken();
     
     <script>
     $(document).ready(function() {
-        // Toggle password visibility
         $('#togglePassword').click(function() {
             const password = $('#password');
             const icon = $(this).find('i');
@@ -237,7 +235,6 @@ $csrfToken = generateCSRFToken();
             }
         });
         
-        // Auto dismiss alerts after 5 seconds
         setTimeout(function() {
             $('.alert').fadeOut('slow');
         }, 5000);

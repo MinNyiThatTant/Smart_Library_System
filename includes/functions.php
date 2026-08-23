@@ -3,6 +3,7 @@
  * Helper Functions
  */
 require_once __DIR__ . '/session.php';
+
 // Database connection helper
 function db() {
     return Database::getInstance()->getConnection();
@@ -269,7 +270,9 @@ function errorResponse($message, $statusCode = 400, $errors = null) {
     ], $statusCode);
 }
 
-// CSRF functions
+// CSRF functions (these are also in csrf.php - but we'll keep them here for compatibility)
+// NOTE: If you get a "Cannot redeclare" error, comment out the lines below
+// and use the ones from csrf.php instead.
 function generateCSRFToken() {
     if (empty($_SESSION[CSRF_TOKEN_NAME])) {
         $_SESSION[CSRF_TOKEN_NAME] = bin2hex(random_bytes(CSRF_TOKEN_LENGTH));
@@ -329,7 +332,7 @@ function getCurrentUser() {
 
 // Format currency
 function formatCurrency($amount) {
-    return '₱' . number_format($amount, 2);
+    return '₱' . number_format((float)$amount, 2);
 }
 
 // Get status badge HTML
@@ -407,3 +410,93 @@ function paginate($totalItems, $currentPage, $itemsPerPage = ITEMS_PER_PAGE) {
         'last_page' => $totalPages
     ];
 }
+
+// ---------- HELPER FUNCTIONS ----------
+
+/**
+ * Time ago helper
+ */
+function timeAgo($datetime) {
+    if (empty($datetime)) return 'Never';
+    
+    $time = strtotime($datetime);
+    $now = time();
+    $diff = $now - $time;
+    
+    if ($diff < 60) return 'Just now';
+    if ($diff < 3600) return floor($diff / 60) . 'm ago';
+    if ($diff < 86400) return floor($diff / 3600) . 'h ago';
+    if ($diff < 2592000) return floor($diff / 86400) . 'd ago';
+    if ($diff < 31536000) return floor($diff / 2592000) . 'mo ago';
+    return floor($diff / 31536000) . 'y ago';
+}
+
+/**
+ * Convert array to options for select
+ */
+function arrayToOptions($array, $valueField = 'id', $labelField = 'name', $selected = null) {
+    $html = '';
+    foreach ($array as $item) {
+        $val = $item[$valueField] ?? '';
+        $label = $item[$labelField] ?? '';
+        $sel = ($selected == $val) ? 'selected' : '';
+        $html .= "<option value=\"$val\" $sel>" . htmlspecialchars($label) . "</option>";
+    }
+    return $html;
+}
+
+/**
+ * Get file size human readable
+ */
+function humanFileSize($bytes) {
+    if ($bytes >= 1073741824) {
+        return number_format($bytes / 1073741824, 2) . ' GB';
+    }
+    if ($bytes >= 1048576) {
+        return number_format($bytes / 1048576, 2) . ' MB';
+    }
+    if ($bytes >= 1024) {
+        return number_format($bytes / 1024, 2) . ' KB';
+    }
+    return $bytes . ' B';
+}
+
+/**
+ * Generate random password
+ */
+function generatePassword($length = 12) {
+    $chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()';
+    return substr(str_shuffle($chars), 0, $length);
+}
+
+/**
+ * Get user by ID helper
+ */
+function getUserById($userId) {
+    $db = db();
+    $stmt = $db->prepare("SELECT * FROM users WHERE id = ?");
+    $stmt->execute([$userId]);
+    return $stmt->fetch();
+}
+
+/**
+ * Get member by user ID
+ */
+function getMemberByUserId($userId) {
+    $db = db();
+    $stmt = $db->prepare("SELECT * FROM members WHERE user_id = ?");
+    $stmt->execute([$userId]);
+    return $stmt->fetch();
+}
+
+/**
+ * Check if user is logged in and has specific role
+ */
+function requireRole($role) {
+    require_login();
+    if (!has_role($role)) {
+        header('HTTP/1.1 403 Forbidden');
+        die('Access Denied. You do not have permission to access this page.');
+    }
+}
+?>

@@ -1,0 +1,249 @@
+<?php
+/**
+ * Members Management
+ */
+$page_title = 'Members';
+$active_page = 'members';
+
+require_once __DIR__ . '/../../includes/auth.php';
+require_login();
+
+$memberModel = new Member();
+
+$page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+$limit = ITEMS_PER_PAGE;
+$offset = ($page - 1) * $limit;
+
+$filters = [
+    'search' => $_GET['search'] ?? '',
+    'membership_type' => $_GET['membership_type'] ?? '',
+    'is_verified' => isset($_GET['is_verified']) ? (int)$_GET['is_verified'] : null,
+    'department' => $_GET['department'] ?? ''
+];
+
+$members = $memberModel->getAll($limit, $offset, $filters);
+$total = $memberModel->getCount($filters);
+$pagination = paginate($total, $page, $limit);
+
+ob_start();
+?>
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">Member Management</h1>
+    <div>
+        <?php if (has_role('librarian')): ?>
+            <a href="<?php echo APP_URL; ?>/views/auth/register.php" class="btn btn-primary">
+                <i class="fas fa-user-plus me-2"></i>Add Member
+            </a>
+            <button class="btn btn-success" onclick="window.location.href='<?php echo APP_URL; ?>/views/members/export.php'">
+                <i class="fas fa-file-export me-2"></i>Export
+            </button>
+        <?php endif; ?>
+    </div>
+</div>
+
+<!-- Filters -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Filter Members</h6>
+    </div>
+    <div class="card-body">
+        <form method="GET" class="row g-3">
+            <div class="col-md-3">
+                <input type="text" class="form-control" name="search" placeholder="Search members..." 
+                       value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
+            </div>
+            <div class="col-md-2">
+                <select class="form-select" name="membership_type">
+                    <option value="">All Types</option>
+                    <option value="student" <?php echo ($filters['membership_type'] ?? '') == 'student' ? 'selected' : ''; ?>>Student</option>
+                    <option value="teacher" <?php echo ($filters['membership_type'] ?? '') == 'teacher' ? 'selected' : ''; ?>>Teacher</option>
+                    <option value="staff" <?php echo ($filters['membership_type'] ?? '') == 'staff' ? 'selected' : ''; ?>>Staff</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select class="form-select" name="is_verified">
+                    <option value="">All Status</option>
+                    <option value="1" <?php echo ($filters['is_verified'] ?? '') === '1' ? 'selected' : ''; ?>>Verified</option>
+                    <option value="0" <?php echo ($filters['is_verified'] ?? '') === '0' ? 'selected' : ''; ?>>Pending</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="fas fa-filter me-2"></i>Filter
+                </button>
+            </div>
+            <div class="col-md-2">
+                <a href="<?php echo APP_URL; ?>/views/members/" class="btn btn-secondary w-100">
+                    <i class="fas fa-undo me-1"></i>Reset
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Members Table -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Members List (<?php echo number_format($total); ?>)</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover datatable" id="membersTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Photo</th>
+                        <th>Name</th>
+                        <th>Membership</th>
+                        <th>Type</th>
+                        <th>Department</th>
+                        <th>RFID</th>
+                        <th>Borrowed</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($members as $member): ?>
+                        <tr>
+                            <td><?php echo $member['id']; ?></td>
+                            <td>
+                                <?php if ($member['profile_image']): ?>
+                                    <img src="<?php echo APP_URL; ?>/<?php echo $member['profile_image']; ?>" 
+                                         alt="Profile" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                                <?php else: ?>
+                                    <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                         style="width:40px;height:40px;font-size:16px;">
+                                        <?php echo strtoupper(substr($member['full_name'], 0, 1)); ?>
+                                    </div>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <strong><?php echo htmlspecialchars($member['full_name']); ?></strong>
+                                <br>
+                                <small class="text-muted"><?php echo htmlspecialchars($member['email']); ?></small>
+                            </td>
+                            <td><code><?php echo htmlspecialchars($member['membership_number']); ?></code></td>
+                            <td><?php echo ucfirst($member['membership_type']); ?></td>
+                            <td><?php echo htmlspecialchars($member['department'] ?? 'N/A'); ?></td>
+                            <td>
+                                <?php if ($member['rfid_card_number']): ?>
+                                    <code><?php echo htmlspecialchars($member['rfid_card_number']); ?></code>
+                                <?php else: ?>
+                                    <span class="text-muted">Not assigned</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <span class="badge bg-info">
+                                    <?php echo $member['current_borrowed'] ?? 0; ?> / <?php echo $member['borrow_limit'] ?? 5; ?>
+                                </span>
+                            </td>
+                            <td>
+                                <?php if ($member['is_verified']): ?>
+                                    <span class="badge bg-success">Verified</span>
+                                <?php else: ?>
+                                    <span class="badge bg-warning">Pending</span>
+                                <?php endif; ?>
+                                <?php if ($member['is_active']): ?>
+                                    <span class="badge bg-secondary">Active</span>
+                                <?php else: ?>
+                                    <span class="badge bg-danger">Inactive</span>
+                                <?php endif; ?>
+                            </td>
+                            <td>
+                                <div class="btn-group btn-group-sm">
+                                    <a href="<?php echo APP_URL; ?>/views/members/view.php?id=<?php echo $member['id']; ?>" 
+                                       class="btn btn-outline-info" title="View">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <?php if (has_role('librarian')): ?>
+                                        <a href="<?php echo APP_URL; ?>/views/members/edit.php?id=<?php echo $member['id']; ?>" 
+                                           class="btn btn-outline-primary" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button class="btn btn-outline-danger delete-member" 
+                                                data-id="<?php echo $member['id']; ?>" 
+                                                data-name="<?php echo htmlspecialchars($member['full_name']); ?>"
+                                                title="Delete">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        <?php if ($pagination['total_pages'] > 1): ?>
+            <nav aria-label="Page navigation">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item <?php echo !$pagination['has_previous'] ? 'disabled' : ''; ?>">
+                        <a class="page-link" href="?page=1&<?php echo http_build_query(array_filter($filters)); ?>">First</a>
+                    </li>
+                    <li class="page-item <?php echo !$pagination['has_previous'] ? 'disabled' : ''; ?>">
+                        <a class="page-link" href="?page=<?php echo $pagination['previous_page']; ?>&<?php echo http_build_query(array_filter($filters)); ?>">Previous</a>
+                    </li>
+                    <li class="page-item active">
+                        <span class="page-link"><?php echo $pagination['current_page']; ?> of <?php echo $pagination['total_pages']; ?></span>
+                    </li>
+                    <li class="page-item <?php echo !$pagination['has_next'] ? 'disabled' : ''; ?>">
+                        <a class="page-link" href="?page=<?php echo $pagination['next_page']; ?>&<?php echo http_build_query(array_filter($filters)); ?>">Next</a>
+                    </li>
+                    <li class="page-item <?php echo !$pagination['has_next'] ? 'disabled' : ''; ?>">
+                        <a class="page-link" href="?page=<?php echo $pagination['last_page']; ?>&<?php echo http_build_query(array_filter($filters)); ?>">Last</a>
+                    </li>
+                </ul>
+            </nav>
+        <?php endif; ?>
+    </div>
+</div>
+
+<script>
+$(document).ready(function() {
+    // Delete member
+    $('.delete-member').click(function() {
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        
+        Swal.fire({
+            title: 'Are you sure?',
+            text: `Delete member "${name}"? This action cannot be undone.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: APP_URL + '/api/members/' + id,
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': CSRF_TOKEN
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            Swal.fire('Deleted!', response.message, 'success')
+                                .then(() => location.reload());
+                        } else {
+                            Swal.fire('Error!', response.message, 'error');
+                        }
+                    },
+                    error: function() {
+                        Swal.fire('Error!', 'Failed to delete member', 'error');
+                    }
+                });
+            }
+        });
+    });
+});
+</script>
+
+<?php
+$content = ob_get_clean();
+require_once __DIR__ . '/../layouts/main.php';
+?>

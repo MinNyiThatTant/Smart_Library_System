@@ -1,0 +1,41 @@
+//activity_logs
+id		int(11)		PRIMARY KEY
+user_id		int(11)
+action		varchar(255)
+description	text
+ip_address		varchar(45)
+user_agent		varchar(255)
+request_methods	varchar(10)
+request_url	varchar(255)
+status_code	int(11)
+severity		enum(info, warning, error, critical)
+created_at		timestamp
+
+//ai_predictions
+id		int(11)		PRIMARY KEY
+member_id	int(11)		FORERIGN
+
+
+ai_recommendations
+authors
+backup_logs
+books
+book_copies
+borrwoings
+categories
+fines
+login_attempts
+members
+notifications
+password_resets
+publishers
+remember_tokens
+reservations
+rfid_logs
+settings
+shelves
+users
+v_book_popularity
+v_current_borrowings
+v_dialy_activity
+v_member_summary

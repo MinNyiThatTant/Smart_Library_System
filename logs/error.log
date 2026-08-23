@@ -296,3 +296,18 @@ Stack trace:
 [30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
 [30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
 [30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
+[24-Aug-2026 01:01:26 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 469
+[24-Aug-2026 01:01:37 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 469
+[24-Aug-2026 01:02:30 Asia/Yangon] PHP Fatal error:  Cannot redeclare csrf_token() (previously declared in C:\xampp\htdocs\smart-library-system\includes\functions.php:418) in C:\xampp\htdocs\smart-library-system\includes\csrf.php on line 84
+[24-Aug-2026 01:03:48 Asia/Yangon] PHP Fatal error:  Cannot redeclare csrf_field() (previously declared in C:\xampp\htdocs\smart-library-system\includes\functions.php:416) in C:\xampp\htdocs\smart-library-system\includes\csrf.php on line 88
+[24-Aug-2026 01:03:52 Asia/Yangon] PHP Fatal error:  Cannot redeclare csrf_field() (previously declared in C:\xampp\htdocs\smart-library-system\includes\functions.php:416) in C:\xampp\htdocs\smart-library-system\includes\csrf.php on line 88
+[24-Aug-2026 01:08:44 Asia/Yangon] PHP Fatal error:  Uncaught Exception: Session user agent mismatch in C:\xampp\htdocs\smart-library-system\includes\session.php:37
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\includes\session.php(26): SessionManager->validateSession()
+#1 C:\xampp\htdocs\smart-library-system\includes\session.php(11): SessionManager->start()
+#2 C:\xampp\htdocs\smart-library-system\includes\session.php(16): SessionManager->__construct()
+#3 C:\xampp\htdocs\smart-library-system\includes\session.php(130): SessionManager::getInstance()
+#4 C:\xampp\htdocs\smart-library-system\includes\session.php(134): session_manager()
+#5 C:\xampp\htdocs\smart-library-system\test_dashboard.php(25): is_logged_in()
+#6 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\includes\session.php on line 37

@@ -24,7 +24,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // Application Constants
 define('APP_NAME', 'Digital Library Management System');
 define('APP_VERSION', '1.0.0');
-define('APP_URL', 'http://localhost/digital-library-system');
+define('APP_URL', 'http://localhost/smart-library-system');
 define('BASE_PATH', dirname(__DIR__));
 define('UPLOAD_PATH', BASE_PATH . '/uploads/');
 define('LOG_PATH', BASE_PATH . '/logs/');
