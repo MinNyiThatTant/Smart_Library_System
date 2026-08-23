@@ -132,3 +132,46 @@ ALTER TABLE members ADD COLUMN IF NOT EXISTS emergency_phone VARCHAR(20);
 
 -- Add condition_rating to book_copies
 ALTER TABLE book_copies ADD COLUMN IF NOT EXISTS condition_rating INT DEFAULT 5;
+
+
+
+
+-- Insert Teacher Accounts
+INSERT INTO users (username, email, password_hash, full_name, role, department, is_active) 
+VALUES 
+('teacher1', 'teacher1@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Dr. John Smith', 'teacher', 'Science', 1),
+('teacher2', 'teacher2@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Prof. Mary Johnson', 'teacher', 'Mathematics', 1),
+('teacher3', 'teacher3@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Dr. David Williams', 'teacher', 'English', 1);
+
+-- Insert Student Accounts
+INSERT INTO users (username, email, password_hash, full_name, role, department, major, student_id, is_active) 
+VALUES 
+('student1', 'student1@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Alice Wonderland', 'student', 'Science', 'Computer Science', 'STU001', 1),
+('student2', 'student2@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bob Builder', 'student', 'Science', 'Engineering', 'STU002', 1),
+('student3', 'student3@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Charlie Brown', 'student', 'Arts', 'Literature', 'STU003', 1);
+
+-- Insert Members for Teachers
+INSERT INTO members (user_id, membership_number, membership_type, join_date, expiry_date, borrow_limit, is_verified)
+SELECT 
+    u.id,
+    CONCAT('MEM', LPAD(ROW_NUMBER() OVER (ORDER BY u.id) + 100, 6, '0')) as membership_number,
+    'teacher' as membership_type,
+    CURDATE() as join_date,
+    DATE_ADD(CURDATE(), INTERVAL 1 YEAR) as expiry_date,
+    10 as borrow_limit,
+    1 as is_verified
+FROM users u
+WHERE u.role = 'teacher' AND NOT EXISTS (SELECT 1 FROM members m WHERE m.user_id = u.id);
+
+-- Insert Members for Students
+INSERT INTO members (user_id, membership_number, membership_type, join_date, expiry_date, borrow_limit, is_verified)
+SELECT 
+    u.id,
+    CONCAT('MEM', LPAD(ROW_NUMBER() OVER (ORDER BY u.id) + 200, 6, '0')) as membership_number,
+    'student' as membership_type,
+    CURDATE() as join_date,
+    DATE_ADD(CURDATE(), INTERVAL 1 YEAR) as expiry_date,
+    5 as borrow_limit,
+    1 as is_verified
+FROM users u
+WHERE u.role = 'student' AND NOT EXISTS (SELECT 1 FROM members m WHERE m.user_id = u.id);

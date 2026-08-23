@@ -2,11 +2,21 @@
 /**
  * Borrowing List View
  */
-$page_title = 'Borrowing';
+$page_title = 'Borrowing Management';
 $active_page = 'borrow';
-$breadcrumb = [
-    ['label' => 'Borrowing']
-];
+
+require_once __DIR__ . '/../../includes/auth.php';
+
+// $breadcrumb = [
+//     ['label' => 'Borrowing']
+// ];
+
+
+if (!is_admin()) {
+    $_SESSION['flash_error'] = 'Access Denied. Only librarians can access this page.';
+    header('Location: ' . APP_URL . '/views/dashboard/index.php');
+    exit;
+}
 
 ob_start();
 ?>

@@ -1,9 +1,29 @@
 <?php
 /**
- * Registration Page - Complete with Student and Staff fields
+ * Registration Page - Complete with Student and Teacher/Staff Fields
  */
-$page_title = 'Register';
+$page_title = 'Member Registration';
 $active_page = 'register';
+
+// Include required files
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../includes/csrf.php';
+
+// Only librarians and admins can register new members
+if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
+    $_SESSION['flash_error'] = 'You do not have permission to register new members.';
+    header('Location: ' . APP_URL . '/views/dashboard/index.php');
+    exit;
+}
+
+// Get departments for dropdown
+$db = Database::getInstance()->getConnection();
+$stmt = $db->query("SELECT DISTINCT department FROM users WHERE department IS NOT NULL AND department != '' ORDER BY department");
+$departments = $stmt->fetchAll();
 
 // Start output buffering
 ob_start();
@@ -15,7 +35,7 @@ ob_start();
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
                     <h4 class="mb-0"><i class="fas fa-user-plus me-2"></i>Member Registration</h4>
-                    <small>Please register at the library counter</small>
+                    <small>Register new student or teacher/staff member</small>
                 </div>
                 <div class="card-body">
                     <?php if (isset($_SESSION['flash_error'])): ?>
@@ -77,7 +97,15 @@ ob_start();
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label required">Department <span class="text-danger">*</span></label>
-                                <input type="text" name="department" class="form-control" placeholder="Enter department" required>
+                                <select name="department" class="form-select" required>
+                                    <option value="">Select Department</option>
+                                    <?php foreach ($departments as $dept): ?>
+                                        <option value="<?php echo htmlspecialchars($dept['department']); ?>">
+                                            <?php echo htmlspecialchars($dept['department']); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                    <option value="Other">Other (Please specify)</option>
+                                </select>
                             </div>
                         </div>
 
@@ -115,7 +143,7 @@ ob_start();
                         <!-- Staff/Teacher Specific Fields -->
                         <div id="staffFields" style="display:none;">
                             <hr>
-                            <h5 class="text-info mb-3"><i class="fas fa-chalkboard-teacher me-2"></i>Staff/Teacher Information</h5>
+                            <h5 class="text-info mb-3"><i class="fas fa-chalkboard-teacher me-2"></i>Teacher/Staff Information</h5>
                             <div class="row">
                                 <div class="col-md-6 mb-3">
                                     <label class="form-label required">Position/Rank <span class="text-danger">*</span></label>
@@ -126,8 +154,10 @@ ob_start();
                                         <option value="Associate Professor">Associate Professor</option>
                                         <option value="Professor">Professor</option>
                                         <option value="Instructor">Instructor</option>
+                                        <option value="Senior Staff">Senior Staff</option>
                                         <option value="Staff">Staff</option>
                                         <option value="Administrator">Administrator</option>
+                                        <option value="Manager">Manager</option>
                                     </select>
                                 </div>
                                 <div class="col-md-6 mb-3">
@@ -141,7 +171,7 @@ ob_start();
                             </div>
                         </div>
 
-                        <!-- RFID Card -->
+                        <!-- Library Card Information -->
                         <hr>
                         <h5 class="text-warning mb-3"><i class="fas fa-id-card me-2"></i>Library Card Information</h5>
                         
@@ -187,8 +217,8 @@ ob_start();
                                 <i class="fas fa-user-plus me-2"></i>Register Member
                             </button>
                             <div class="text-center">
-                                <a href="<?php echo APP_URL; ?>/views/auth/login.php" class="text-decoration-none">
-                                    Already have an account? <strong>Login</strong>
+                                <a href="<?php echo APP_URL; ?>/views/members/index.php" class="text-decoration-none">
+                                    <i class="fas fa-arrow-left me-1"></i> Back to Members List
                                 </a>
                             </div>
                         </div>
@@ -236,10 +266,8 @@ $(document).ready(function() {
         }
     });
 
-    // RFID Scan simulation (for USB reader)
+    // RFID Scan simulation
     $('#scanRfidBtn').on('click', function() {
-        // In production, this would trigger the USB RFID reader
-        // For now, generate a random RFID
         const rfid = 'RFID' + String(Math.floor(Math.random() * 9999999999)).padStart(10, '0');
         $('#rfidInput').val(rfid);
         Swal.fire({
@@ -251,7 +279,7 @@ $(document).ready(function() {
         });
     });
 
-    // Form submission with AJAX
+    // Form submission
     $('#registerForm').on('submit', function(e) {
         e.preventDefault();
         
@@ -270,7 +298,6 @@ $(document).ready(function() {
             return;
         }
 
-        // Show loading
         Swal.fire({
             title: 'Registering...',
             text: 'Please wait while we create the account.',
@@ -289,11 +316,11 @@ $(document).ready(function() {
                     Swal.fire({
                         icon: 'success',
                         title: 'Registration Successful!',
-                        text: response.message || 'Member registered successfully. RFID card has been assigned.',
+                        text: response.message || 'Member registered successfully.',
                         timer: 3000,
                         showConfirmButton: true
                     }).then(() => {
-                        window.location.href = APP_URL + '/views/auth/login.php';
+                        window.location.href = APP_URL + '/views/members/index.php';
                     });
                 } else {
                     Swal.fire({

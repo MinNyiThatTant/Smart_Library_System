@@ -53,6 +53,17 @@ require_once __DIR__ . '/../../includes/csrf.php';
             text-align: center;
             color: #858796;
         }
+        /* ✅ Role badge styles */
+        .role-badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .role-badge.super_admin { background: #dc3545; color: white; }
+        .role-badge.admin { background: #0d6efd; color: white; }
+        .role-badge.librarian { background: #0dcaf0; color: #000; }
+        .role-badge.teacher { background: #198754; color: white; }
+        .role-badge.student { background: #ffc107; color: #000; }
     </style>
 </head>
 <body>
@@ -67,39 +78,103 @@ require_once __DIR__ . '/../../includes/csrf.php';
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
+                    <!-- ✅ Dashboard - Everyone can see -->
                     <li class="nav-item">
                         <a class="nav-link <?php echo ($active_page ?? '') === 'dashboard' ? 'active' : ''; ?>" 
                            href="<?php echo APP_URL; ?>/views/dashboard/index.php">
                             <i class="fas fa-chart-pie me-1"></i>Dashboard
                         </a>
                     </li>
+
+                    <!-- ✅ Books - Everyone can see -->
                     <li class="nav-item">
-                        <a class="nav-link" href="<?php echo APP_URL; ?>/views/books/index.php">
+                        <a class="nav-link <?php echo ($active_page ?? '') === 'books' ? 'active' : ''; ?>" 
+                           href="<?php echo APP_URL; ?>/views/books/index.php">
                             <i class="fas fa-book me-1"></i>Books
                         </a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?php echo APP_URL; ?>/views/borrow/index.php">
-                            <i class="fas fa-hand-holding me-1"></i>Borrowing
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?php echo APP_URL; ?>/views/members/index.php">
-                            <i class="fas fa-users me-1"></i>Members
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="<?php echo APP_URL; ?>/views/reports/index.php">
-                            <i class="fas fa-chart-bar me-1"></i>Reports
-                        </a>
-                    </li>
+
+                    <!-- ✅ My Borrowings - Only for Teacher/Student -->
+                    <?php if (is_normal_user()): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo ($active_page ?? '') === 'my_borrowings' ? 'active' : ''; ?>" 
+                               href="<?php echo APP_URL; ?>/views/borrow/my_borrowings.php">
+                                <i class="fas fa-hand-holding me-1"></i>My Borrowings
+                            </a>
+                        </li>
+                    <?php endif; ?>
+
+                    <!-- ✅ Admin Only - Borrowing Management -->
+                    <?php if (is_admin()): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo ($active_page ?? '') === 'borrow' ? 'active' : ''; ?>" 
+                               href="<?php echo APP_URL; ?>/views/borrow/index.php">
+                                <i class="fas fa-hand-holding me-1"></i>Borrowing Management
+                            </a>
+                        </li>
+                    <?php endif; ?>
+
+                    <!-- ✅ Members - Only Admin/Librarian -->
+                    <?php if (has_permission('view_all_members')): ?>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle <?php echo ($active_page ?? '') === 'members' ? 'active' : ''; ?>" 
+                               href="#" id="membersDropdown" role="button" data-bs-toggle="dropdown">
+                                <i class="fas fa-users me-1"></i>Members
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/views/members/index.php">
+                                    <i class="fas fa-list me-2"></i>Member List
+                                </a></li>
+                                <?php if (has_permission('add_member')): ?>
+                                    <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/views/auth/register.php">
+                                        <i class="fas fa-user-plus me-2"></i>Register New Member
+                                    </a></li>
+                                <?php endif; ?>
+                            </ul>
+                        </li>
+                    <?php endif; ?>
+
+                    <!-- ✅ Reports - Only Admin/Librarian -->
+                    <?php if (has_permission('view_reports')): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo ($active_page ?? '') === 'reports' ? 'active' : ''; ?>" 
+                               href="<?php echo APP_URL; ?>/views/reports/index.php">
+                                <i class="fas fa-chart-bar me-1"></i>Reports
+                            </a>
+                        </li>
+                    <?php endif; ?>
+
+                    <!-- ✅ Settings - Only Admin/Super Admin -->
+                    <?php if (has_permission('manage_settings')): ?>
+                        <li class="nav-item">
+                            <a class="nav-link <?php echo ($active_page ?? '') === 'settings' ? 'active' : ''; ?>" 
+                               href="<?php echo APP_URL; ?>/views/settings/index.php">
+                                <i class="fas fa-cog me-1"></i>Settings
+                            </a>
+                        </li>
+                    <?php endif; ?>
                 </ul>
+
                 <ul class="navbar-nav">
+                    <!-- User Info -->
+                    <li class="nav-item me-2">
+                        <span class="navbar-text text-white-50">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>
+                            <span class="role-badge <?php echo $_SESSION['user_role'] ?? 'guest'; ?>">
+                                <?php echo ucfirst(str_replace('_', ' ', $_SESSION['user_role'] ?? 'Guest')); ?>
+                            </span>
+                        </span>
+                    </li>
+
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
-                            <i class="fas fa-user-circle me-1"></i><?php echo htmlspecialchars($_SESSION['user_name'] ?? 'User'); ?>
+                            <i class="fas fa-cog"></i>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/views/profile/index.php">
+                                <i class="fas fa-user me-2"></i>My Profile
+                            </a></li>
                             <li><a class="dropdown-item" href="<?php echo APP_URL; ?>/views/auth/change-password.php">
                                 <i class="fas fa-key me-2"></i>Change Password
                             </a></li>
@@ -116,7 +191,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
 
     <!-- Main Content -->
     <div class="container-fluid">
-        <!-- Flash Messages -->
         <?php if (isset($_SESSION['flash_success'])): ?>
             <div class="alert alert-success alert-dismissible fade show">
                 <?php echo htmlspecialchars($_SESSION['flash_success']); unset($_SESSION['flash_success']); ?>
@@ -140,9 +214,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
     <script>
         const APP_URL = '<?php echo APP_URL; ?>';
         const CSRF_TOKEN = '<?php echo csrf_token(); ?>';

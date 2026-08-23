@@ -16,13 +16,51 @@ define('ROLE_STUDENT', 'student');
 define('ROLE_GUEST', 'guest');
 
 // Permission Levels (higher number = more access)
+// ✅ Updated: Teacher and Student have limited access
 define('PERMISSION_LEVEL', [
-    ROLE_SUPER_ADMIN => 100,
-    ROLE_ADMIN => 80,
-    ROLE_LIBRARIAN => 60,
-    ROLE_TEACHER => 40,
-    ROLE_STUDENT => 20,
-    ROLE_GUEST => 10,
+    ROLE_SUPER_ADMIN => 100,  // Full access
+    ROLE_ADMIN => 80,         // Almost full access
+    ROLE_LIBRARIAN => 60,     // Library management access
+    ROLE_TEACHER => 30,       // ✅ Limited: Can view own borrowings only
+    ROLE_STUDENT => 20,       // ✅ Limited: Can view own borrowings only
+    ROLE_GUEST => 10,         // Very limited
+]);
+
+// ✅ Define what each role can access
+define('ROLE_PERMISSIONS', [
+    ROLE_SUPER_ADMIN => [
+        'view_all_books', 'add_book', 'edit_book', 'delete_book',
+        'view_all_members', 'add_member', 'edit_member', 'delete_member',
+        'view_all_borrowings', 'issue_book', 'return_book', 'renew_book',
+        'view_reports', 'manage_settings', 'manage_users'
+    ],
+    ROLE_ADMIN => [
+        'view_all_books', 'add_book', 'edit_book', 'delete_book',
+        'view_all_members', 'add_member', 'edit_member', 'delete_member',
+        'view_all_borrowings', 'issue_book', 'return_book', 'renew_book',
+        'view_reports', 'manage_settings'
+    ],
+    ROLE_LIBRARIAN => [
+        'view_all_books', 'add_book', 'edit_book',
+        'view_all_members', 'add_member', 'edit_member',
+        'view_all_borrowings', 'issue_book', 'return_book', 'renew_book',
+        'view_reports'
+    ],
+    ROLE_TEACHER => [
+        'view_books',                    // ✅ Can search/view books
+        'view_my_borrowings',            // ✅ Can view own borrowings only
+        'view_my_profile',               // ✅ Can view own profile
+        'edit_my_profile'                // ✅ Can edit own profile
+    ],
+    ROLE_STUDENT => [
+        'view_books',                    // ✅ Can search/view books
+        'view_my_borrowings',            // ✅ Can view own borrowings only
+        'view_my_profile',               // ✅ Can view own profile
+        'edit_my_profile'                // ✅ Can edit own profile
+    ],
+    ROLE_GUEST => [
+        'view_books'
+    ]
 ]);
 
 // Book Status

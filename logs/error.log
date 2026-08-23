@@ -311,3 +311,15 @@ Stack trace:
 #5 C:\xampp\htdocs\smart-library-system\test_dashboard.php(25): is_logged_in()
 #6 {main}
   thrown in C:\xampp\htdocs\smart-library-system\includes\session.php on line 37
+[24-Aug-2026 02:05:34 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function is_admin() in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php:23
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php on line 23
+[24-Aug-2026 02:05:56 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function is_admin() in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php:23
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php on line 23
+[24-Aug-2026 02:13:02 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\members\index.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\members\index.php on line 11

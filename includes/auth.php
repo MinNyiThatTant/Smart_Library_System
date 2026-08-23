@@ -3,6 +3,7 @@
  * Authentication System
  */
 
+require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/functions.php';
@@ -271,29 +272,75 @@ class Auth {
         return $this->getUserById($this->session->getUserId());
     }
 
+    // =============================================
+    // ✅ NEW PERMISSION METHODS
+    // =============================================
+
+    /**
+     * Check if user has a specific permission
+     */
     public function hasPermission($permission) {
         if (!$this->session->isAuthenticated()) {
             return false;
         }
+        
         $user = $this->getCurrentUser();
         if (!$user) {
             return false;
         }
 
         $role = $user['role'];
-        $permissionLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$role]) 
-            ? PERMISSION_LEVEL[$role] 
-            : 0;
         
-        $requiredLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$permission]) 
-            ? PERMISSION_LEVEL[$permission] 
-            : 0;
+        // Super Admin has all permissions
+        if ($role === ROLE_SUPER_ADMIN) {
+            return true;
+        }
 
-        return $permissionLevel >= $requiredLevel;
+        // Check if role has this permission
+        $permissions = defined('ROLE_PERMISSIONS') && isset(ROLE_PERMISSIONS[$role]) 
+            ? ROLE_PERMISSIONS[$role] 
+            : [];
+
+        return in_array($permission, $permissions);
+    }
+
+    /**
+     * Check if user can access admin panel
+     */
+    public function isAdmin() {
+        if (!$this->session->isAuthenticated()) {
+            return false;
+        }
+        $role = $this->session->getUserRole();
+        return in_array($role, [ROLE_SUPER_ADMIN, ROLE_ADMIN, ROLE_LIBRARIAN]);
+    }
+
+    /**
+     * Check if user is a normal user (teacher or student)
+     */
+    public function isNormalUser() {
+        if (!$this->session->isAuthenticated()) {
+            return false;
+        }
+        $role = $this->session->getUserRole();
+        return in_array($role, [ROLE_TEACHER, ROLE_STUDENT]);
+    }
+
+    /**
+     * Get user role
+     */
+    public function getRole() {
+        if (!$this->session->isAuthenticated()) {
+            return null;
+        }
+        return $this->session->getUserRole();
     }
 }
 
-// Helper function
+// =============================================
+// HELPER FUNCTIONS
+// =============================================
+
 function auth() {
     static $instance = null;
     if ($instance === null) {
@@ -302,7 +349,10 @@ function auth() {
     return $instance;
 }
 
-// Middleware functions
+// =============================================
+// MIDDLEWARE FUNCTIONS
+// =============================================
+
 function require_login() {
     if (!is_logged_in()) {
         $_SESSION['flash_error'] = 'Please login to access this page';
@@ -329,4 +379,52 @@ function require_admin() {
 
 function require_librarian() {
     require_role('librarian');
+}
+
+/**
+ * Require specific permission
+ */
+function require_permission($permission) {
+    require_login();
+    if (!auth()->hasPermission($permission)) {
+        if (isAjax()) {
+            jsonResponse(['success' => false, 'message' => 'Access Denied. You do not have permission to perform this action.'], 403);
+        } else {
+            $_SESSION['flash_error'] = 'Access Denied. You do not have permission to perform this action.';
+            header('Location: ' . APP_URL . '/views/dashboard/index.php');
+            exit;
+        }
+    }
+}
+
+// =============================================
+// PERMISSION CHECK FUNCTIONS (for views)
+// =============================================
+
+/**
+ * Check if user has permission (for views)
+ */
+function has_permission($permission) {
+    return auth()->hasPermission($permission);
+}
+
+/**
+ * Check if user is admin (for views)
+ */
+function is_admin() {
+    return auth()->isAdmin();
+}
+
+/**
+ * Check if user is normal user (teacher/student)
+ */
+function is_normal_user() {
+    return auth()->isNormalUser();
+}
+
+/**
+ * Get current user role
+ */
+function get_current_role() {
+    return auth()->getRole();
 }
