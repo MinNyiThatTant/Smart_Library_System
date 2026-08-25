@@ -1408,3 +1408,9 @@ Stack trace:
 [25-Aug-2026 13:43:01 Asia/Yangon] API Request - ID: stats
 [25-Aug-2026 13:43:01 Asia/Yangon] API Request - Method: GET
 [25-Aug-2026 13:43:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:44:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:44:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
