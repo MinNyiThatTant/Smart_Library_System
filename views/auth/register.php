@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
                         'rfid_card_number' => $rfidCardNumber
                     ];
 
-                    // Student specific fields
+                    // ✅ Student specific fields
                     if ($role === 'student') {
                         $memberData['academic_year'] = trim($_POST['academic_year'] ?? '');
                         $memberData['class_year'] = trim($_POST['class_year'] ?? '');
@@ -107,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
                         $memberData['year_level'] = trim($_POST['year_level'] ?? '');
                     }
 
-                    // Teacher specific fields
+                    // ✅ Teacher specific fields
                     if ($role === 'teacher') {
                         $memberData['position'] = trim($_POST['position'] ?? '');
                         $memberData['staff_id'] = trim($_POST['staff_id'] ?? '');
@@ -119,11 +119,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
                     try {
                         $result = $memberModel->create($memberData);
                         
-                        if ($result) {
-                            log_activity($db->lastInsertId(), 'register', 'New member registered');
+                        // ✅ Check if creation was successful (returns array or false)
+                        if ($result !== false && is_array($result)) {
+                            $memberId = $result['member_id'];
+                            $userId = $result['user_id'];
+                            
+                            // ✅ Log activity with valid user_id
+                            if ($userId) {
+                                log_activity($userId, 'register', 'New member registered');
+                            }
+                            
                             $success = 'Member registered successfully!';
                         } else {
-                            $error = 'Failed to create member record.';
+                            $error = 'Failed to create member record. Please check logs.';
                         }
                     } catch (Exception $e) {
                         $error = 'Error: ' . $e->getMessage();
@@ -371,7 +379,6 @@ function togglePassword() {
 }
 
 $(document).ready(function() {
-    // Show/hide fields based on role
     const roleSelect = $('#roleSelect');
     const studentFields = $('#studentFields');
     const staffFields = $('#staffFields');
@@ -381,7 +388,6 @@ $(document).ready(function() {
         studentFields.hide();
         staffFields.hide();
         
-        // Remove required attributes
         studentFields.find('input, select').prop('required', false);
         staffFields.find('input, select').prop('required', false);
 
@@ -394,7 +400,6 @@ $(document).ready(function() {
         }
     });
 
-    // RFID Scan simulation
     $('#scanRfidBtn').on('click', function() {
         const rfid = 'RFID' + String(Math.floor(Math.random() * 9999999999)).padStart(10, '0');
         $('#rfidInput').val(rfid);
@@ -407,7 +412,6 @@ $(document).ready(function() {
         });
     });
 
-    // Form validation before submit
     $('#registerForm').on('submit', function(e) {
         const password = $('#password').val();
         const confirm = $('input[name="confirm_password"]').val();

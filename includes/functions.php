@@ -214,7 +214,33 @@ function arrayExcept($array, $keys) {
 }
 
 // Logging functions
+/**
+ * Log activity - FIXED for foreign key constraint
+ */
+/**
+ * Log activity - FIXED for foreign key constraint
+ */
 function log_activity($userId, $action, $description = '', $severity = 'info') {
+    // ✅ If userId is 0 or null or invalid, use NULL instead
+    if (empty($userId) || $userId == 0) {
+        $userId = null;
+    }
+    
+    // ✅ If userId is not null, verify it exists in users table
+    if ($userId !== null) {
+        try {
+            $db = db();
+            $stmt = $db->prepare("SELECT id FROM users WHERE id = ?");
+            $stmt->execute([$userId]);
+            $exists = $stmt->fetch();
+            if (!$exists) {
+                $userId = null; // User doesn't exist, use NULL
+            }
+        } catch (Exception $e) {
+            $userId = null; // On error, use NULL
+        }
+    }
+    
     $db = db();
     $stmt = $db->prepare("
         INSERT INTO activity_logs (user_id, action, description, ip_address, user_agent, request_method, request_url, severity)
@@ -226,16 +252,21 @@ function log_activity($userId, $action, $description = '', $severity = 'info') {
     $method = $_SERVER['REQUEST_METHOD'] ?? '';
     $url = $_SERVER['REQUEST_URI'] ?? '';
     
-    $stmt->execute([
-        $userId,
-        $action,
-        $description,
-        $ip,
-        $userAgent,
-        $method,
-        $url,
-        $severity
-    ]);
+    try {
+        $stmt->execute([
+            $userId,  // This can be NULL
+            $action,
+            $description,
+            $ip,
+            $userAgent,
+            $method,
+            $url,
+            $severity
+        ]);
+    } catch (Exception $e) {
+        // Log error but don't crash the application
+        error_log("Failed to log activity: " . $e->getMessage());
+    }
 }
 
 function log_error($message, $context = []) {

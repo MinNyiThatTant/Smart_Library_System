@@ -1,1446 +1,418 @@
-[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 25
-[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 25
-[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 25
-[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 26
-[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 26
-[28-Jul-2026 19:37:38 Asia/Manila] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\config\database.php on line 26
-[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:19:34 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:19:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:19:41 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:20:11 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:21:50 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:19 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:21 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:25 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:26 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:38 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:47 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:23:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:23:49 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\layouts\main.php:6
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\dashboard\index.php(208): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\layouts\main.php on line 6
-[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:24:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:25:02 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:26:55 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:07 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:10 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:18 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:19 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:20 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:21 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:22 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:24 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[28-Jul-2026 21:27:31 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:01:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:01:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:01:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:01:17 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:01:30 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:01:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:01:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:01:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:01:36 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:01:39 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:01:39 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:01:39 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:01:39 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:03:06 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:03:06 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:03:06 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:03:06 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:03:43 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:03:43 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:03:43 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:03:43 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:03:45 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:03:45 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:03:45 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:03:45 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:03:48 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:03:48 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:03:48 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:03:48 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:03:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:03:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:03:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:03:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:03:54 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:03:54 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:03:54 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:03:54 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:04:51 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:04:51 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:04:51 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:04:51 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:04:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:04:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:04:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:04:53 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:04:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:04:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:04:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:04:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:06:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:06:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:06:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:06:38 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:07:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:07:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:07:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:07:46 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:07:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:07:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:07:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:07:49 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:07:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:07:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:07:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:07:52 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:07:57 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:07:57 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:07:57 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:07:57 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:07:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:07:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:07:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:07:58 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:08:00 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:08:00 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:08:00 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:08:00 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:08:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:08:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:08:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:08:01 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:08:03 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:08:03 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:08:03 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:08:03 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 02:08:05 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 02:08:05 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 02:08:05 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 02:08:05 Asia/Manila] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 00:43:06 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\includes): Failed to open stream: Permission denied in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 5
-[30-Jul-2026 00:43:06 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\includes' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\includes\functions.php:5
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\includes\auth.php(8): require_once()
-#1 C:\xampp\htdocs\smart-library-system\api\index.php(20): require_once('C:\\xampp\\htdocs...')
-#2 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 5
-[30-Jul-2026 00:43:06 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\includes): Failed to open stream: Permission denied in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 5
-[30-Jul-2026 00:43:06 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\includes' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\includes\functions.php:5
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\includes\auth.php(8): require_once()
-#1 C:\xampp\htdocs\smart-library-system\api\index.php(20): require_once('C:\\xampp\\htdocs...')
-#2 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 5
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 17
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 18
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 19
-[30-Jul-2026 00:45:57 Asia/Yangon] PHP Warning:  ini_set(): Session ini settings cannot be changed when a session is active in C:\xampp\htdocs\smart-library-system\config\config.php on line 20
-[24-Aug-2026 01:01:26 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 469
-[24-Aug-2026 01:01:37 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 469
-[24-Aug-2026 01:02:30 Asia/Yangon] PHP Fatal error:  Cannot redeclare csrf_token() (previously declared in C:\xampp\htdocs\smart-library-system\includes\functions.php:418) in C:\xampp\htdocs\smart-library-system\includes\csrf.php on line 84
-[24-Aug-2026 01:03:48 Asia/Yangon] PHP Fatal error:  Cannot redeclare csrf_field() (previously declared in C:\xampp\htdocs\smart-library-system\includes\functions.php:416) in C:\xampp\htdocs\smart-library-system\includes\csrf.php on line 88
-[24-Aug-2026 01:03:52 Asia/Yangon] PHP Fatal error:  Cannot redeclare csrf_field() (previously declared in C:\xampp\htdocs\smart-library-system\includes\functions.php:416) in C:\xampp\htdocs\smart-library-system\includes\csrf.php on line 88
-[24-Aug-2026 01:08:44 Asia/Yangon] PHP Fatal error:  Uncaught Exception: Session user agent mismatch in C:\xampp\htdocs\smart-library-system\includes\session.php:37
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\includes\session.php(26): SessionManager->validateSession()
-#1 C:\xampp\htdocs\smart-library-system\includes\session.php(11): SessionManager->start()
-#2 C:\xampp\htdocs\smart-library-system\includes\session.php(16): SessionManager->__construct()
-#3 C:\xampp\htdocs\smart-library-system\includes\session.php(130): SessionManager::getInstance()
-#4 C:\xampp\htdocs\smart-library-system\includes\session.php(134): session_manager()
-#5 C:\xampp\htdocs\smart-library-system\test_dashboard.php(25): is_logged_in()
-#6 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\includes\session.php on line 37
-[24-Aug-2026 02:05:34 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function is_admin() in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php:23
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php on line 23
-[24-Aug-2026 02:05:56 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function is_admin() in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php:23
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php on line 23
-[24-Aug-2026 02:13:02 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\members\index.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\index.php on line 11
-[24-Aug-2026 10:06:32 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Setting" not found in C:\xampp\htdocs\smart-library-system\views\settings\index.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\settings\index.php on line 11
-[24-Aug-2026 10:06:42 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\members\index.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\index.php on line 11
-[24-Aug-2026 10:08:19 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Borrow" not found in C:\xampp\htdocs\smart-library-system\views\borrow\return.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\return.php on line 11
-[24-Aug-2026 10:10:16 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\members\index.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\index.php on line 11
-[24-Aug-2026 13:20:25 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\members\index.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\index.php on line 11
-[24-Aug-2026 13:31:35 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Book" not found in C:\xampp\htdocs\smart-library-system\views\books\index.php:25
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\books\index.php on line 25
-[24-Aug-2026 13:31:36 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Book" not found in C:\xampp\htdocs\smart-library-system\views\books\index.php:25
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\books\index.php on line 25
-[24-Aug-2026 13:33:00 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Setting" not found in C:\xampp\htdocs\smart-library-system\views\settings\index.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\settings\index.php on line 11
-[24-Aug-2026 13:35:58 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\views\books/../../models/Shelf.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 17
-[24-Aug-2026 13:35:58 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\views\books/../../models/Shelf.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\views\books\add.php:17
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 17
-[24-Aug-2026 13:36:39 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Setting" not found in C:\xampp\htdocs\smart-library-system\views\settings\index.php:11
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\settings\index.php on line 11
-[24-Aug-2026 14:24:13 Asia/Yangon] PHP Fatal error:  Cannot redeclare jsonResponse() (previously declared in C:\xampp\htdocs\smart-library-system\api\index.php:18) in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 254
-[24-Aug-2026 14:24:24 Asia/Yangon] PHP Fatal error:  Cannot redeclare jsonResponse() (previously declared in C:\xampp\htdocs\smart-library-system\api\index.php:18) in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 254
-[24-Aug-2026 14:25:50 Asia/Yangon] PHP Fatal error:  Cannot redeclare jsonResponse() (previously declared in C:\xampp\htdocs\smart-library-system\api\index.php:18) in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 254
-[24-Aug-2026 14:29:48 Asia/Yangon] Endpoint not found: smart-library-systemprofile
-[24-Aug-2026 14:30:52 Asia/Yangon] Endpoint not found: smart-library-systemprofile
-[24-Aug-2026 14:30:54 Asia/Yangon] Endpoint not found: smart-library-systemprofile
-[24-Aug-2026 14:33:06 Asia/Yangon] API Request - URI: /smart-library-system/api/profile/update
-[24-Aug-2026 14:33:06 Asia/Yangon] API Request - Endpoint: smart-library-systemprofile
-[24-Aug-2026 14:33:06 Asia/Yangon] API Request - ID: update
-[24-Aug-2026 14:33:06 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:33:06 Asia/Yangon] Endpoint not found: smart-library-systemprofile
-[24-Aug-2026 14:33:08 Asia/Yangon] API Request - URI: /smart-library-system/api/profile/update
-[24-Aug-2026 14:33:08 Asia/Yangon] API Request - Endpoint: smart-library-systemprofile
-[24-Aug-2026 14:33:08 Asia/Yangon] API Request - ID: update
-[24-Aug-2026 14:33:08 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:33:08 Asia/Yangon] Endpoint not found: smart-library-systemprofile
-[24-Aug-2026 14:33:34 Asia/Yangon] API Request - URI: /smart-library-system/api/auth/change-password
-[24-Aug-2026 14:33:34 Asia/Yangon] API Request - Endpoint: smart-library-systemauth
-[24-Aug-2026 14:33:34 Asia/Yangon] API Request - ID: change-password
-[24-Aug-2026 14:33:34 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:33:34 Asia/Yangon] Endpoint not found: smart-library-systemauth
-[24-Aug-2026 14:36:05 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/change-password
-[24-Aug-2026 14:36:05 Asia/Yangon] API Request - Path: auth/change-password
-[24-Aug-2026 14:36:05 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:36:05 Asia/Yangon] API Request - ID: change-password
-[24-Aug-2026 14:36:05 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:36:37 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[24-Aug-2026 14:36:37 Asia/Yangon] API Request - Path: profile/update
-[24-Aug-2026 14:36:37 Asia/Yangon] API Request - Endpoint: profile
-[24-Aug-2026 14:36:37 Asia/Yangon] API Request - ID: update
-[24-Aug-2026 14:36:37 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:39:32 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[24-Aug-2026 14:39:32 Asia/Yangon] API Request - Path: profile/update
-[24-Aug-2026 14:39:32 Asia/Yangon] API Request - Endpoint: profile
-[24-Aug-2026 14:39:32 Asia/Yangon] API Request - ID: update
-[24-Aug-2026 14:39:32 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:39:32 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
+[25-Aug-2026 22:00:06 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:01:06 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:01:06 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:01:06 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:01:06 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:01:06 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:01:06 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:02:06 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:02:06 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:02:06 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:02:06 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:02:06 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:02:06 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:02:30 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:02:30 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:02:30 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:02:30 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:02:30 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:02:30 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:02:36 Asia/Yangon] Member::create - Starting with data: Array
 (
-    [csrf_token] => e623ffd7f675c6765b618bdbb96c4d28a8e61af54f78b1637e59d2bbe831dabc
-    [full_name] => Dr. John Smith
+    [username] => teacherone
+    [email] => teacherone@gmail.com
+    [password] => teacherone123
+    [full_name] => teacherone
+    [membership_type] => teacher
+    [department] => English
     [phone] => 097777777777
-    [gender] => 
-    [dob] => 
-    [department] => Science
-    [address] => street 
-    [position] => 
-    [staff_id] => 
-    [started_date] => 
-)
-
-[24-Aug-2026 14:46:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 14:46:02 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 14:46:02 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:46:02 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 14:46:02 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:46:02 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 134
-[24-Aug-2026 14:46:02 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 135
-[24-Aug-2026 14:46:02 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 136
-[24-Aug-2026 14:46:02 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 137
-[24-Aug-2026 14:46:02 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 54
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 73
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 85
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 86
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 151
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 151
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 258
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 267
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 267
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 471
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 471
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 477
-[24-Aug-2026 14:46:26 Asia/Yangon] PHP Deprecated:  strtotime(): Passing null to parameter #1 ($datetime) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 477
-[24-Aug-2026 14:51:49 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 134
-[24-Aug-2026 14:51:49 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 135
-[24-Aug-2026 14:51:49 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 136
-[24-Aug-2026 14:51:49 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 137
-[24-Aug-2026 14:51:49 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 14:51:49 Asia/Yangon] Error creating member: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'username' cannot be null
-[24-Aug-2026 14:51:57 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 134
-[24-Aug-2026 14:51:57 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 135
-[24-Aug-2026 14:51:57 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 136
-[24-Aug-2026 14:51:57 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 137
-[24-Aug-2026 14:51:57 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 14:51:57 Asia/Yangon] Error creating member: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'username' cannot be null
-[24-Aug-2026 14:51:59 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 134
-[24-Aug-2026 14:51:59 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 135
-[24-Aug-2026 14:51:59 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 136
-[24-Aug-2026 14:51:59 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 137
-[24-Aug-2026 14:51:59 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 14:51:59 Asia/Yangon] Error creating member: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'username' cannot be null
-[24-Aug-2026 14:52:12 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 134
-[24-Aug-2026 14:52:12 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 135
-[24-Aug-2026 14:52:12 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 136
-[24-Aug-2026 14:52:12 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 137
-[24-Aug-2026 14:52:12 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 14:52:12 Asia/Yangon] Error creating member: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'username' cannot be null
-[24-Aug-2026 14:52:22 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 14:52:22 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 14:52:22 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:52:22 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 14:52:22 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:52:31 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 14:52:31 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 14:52:31 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:52:31 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 14:52:31 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:52:50 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 14:52:50 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 14:52:50 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:52:50 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 14:52:50 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:52:50 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 134
-[24-Aug-2026 14:52:50 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 135
-[24-Aug-2026 14:52:50 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 136
-[24-Aug-2026 14:52:50 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 137
-[24-Aug-2026 14:52:50 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 14:54:42 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 14:54:42 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 14:54:42 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:54:42 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 14:54:42 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:54:48 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 14:54:48 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 14:54:48 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:54:48 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 14:54:48 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:54:53 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 14:54:53 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 14:54:53 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 14:54:53 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 14:54:53 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 14:54:54 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 134
-[24-Aug-2026 14:54:54 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 135
-[24-Aug-2026 14:54:54 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 136
-[24-Aug-2026 14:54:54 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 137
-[24-Aug-2026 14:54:54 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 16:05:50 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\views\books/../../models/Shelf.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\views\books\edit.php on line 16
-[24-Aug-2026 16:05:50 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\views\books/../../models/Shelf.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\views\books\edit.php:16
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\books\edit.php on line 16
-[24-Aug-2026 16:08:10 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\books\edit.php on line 88
-[24-Aug-2026 16:08:10 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\books\edit.php on line 107
-[24-Aug-2026 16:08:10 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\books\edit.php on line 165
-[24-Aug-2026 16:08:10 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\books\edit.php on line 187
-[24-Aug-2026 16:08:10 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\views\books\edit.php on line 240
-[24-Aug-2026 16:14:45 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Member::getByIdWithUser() in C:\xampp\htdocs\smart-library-system\views\members\view.php:40
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\view.php on line 40
-[24-Aug-2026 16:15:24 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Member::getByIdWithUser() in C:\xampp\htdocs\smart-library-system\views\members\view.php:40
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\view.php on line 40
-[24-Aug-2026 16:15:24 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Member::getByIdWithUser() in C:\xampp\htdocs\smart-library-system\views\members\view.php:40
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\view.php on line 40
-[24-Aug-2026 16:15:25 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Member::getByIdWithUser() in C:\xampp\htdocs\smart-library-system\views\members\view.php:40
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\view.php on line 40
-[24-Aug-2026 16:15:25 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Member::getByIdWithUser() in C:\xampp\htdocs\smart-library-system\views\members\view.php:40
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\members\view.php on line 40
-[24-Aug-2026 21:19:57 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/register
-[24-Aug-2026 21:19:57 Asia/Yangon] API Request - Path: auth/register
-[24-Aug-2026 21:19:57 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 21:19:57 Asia/Yangon] API Request - ID: register
-[24-Aug-2026 21:19:57 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 21:19:57 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 162
-[24-Aug-2026 21:19:57 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 163
-[24-Aug-2026 21:19:57 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 164
-[24-Aug-2026 21:19:57 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 165
-[24-Aug-2026 21:19:57 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 100
-[24-Aug-2026 21:25:18 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\models/../../config/config.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:25:18 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\models/../../config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\models\Member.php:9
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\members\index.php(16): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:32 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\models/../../config/config.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:32 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\models/../../config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\models\Member.php:9
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\members\index.php(16): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\models/../../config/config.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\models/../../config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\models\Member.php:9
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\members\index.php(16): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\models/../../config/config.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\models/../../config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\models\Member.php:9
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\members\index.php(16): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\models/../../config/config.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\models/../../config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\models\Member.php:9
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\members\index.php(16): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Warning:  require_once(C:\xampp\htdocs\smart-library-system\models/../../config/config.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:26:34 Asia/Yangon] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\smart-library-system\models/../../config/config.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\smart-library-system\models\Member.php:9
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\views\members\index.php(16): require_once()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\models\Member.php on line 9
-[24-Aug-2026 21:29:42 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/change-password
-[24-Aug-2026 21:29:42 Asia/Yangon] API Request - Path: auth/change-password
-[24-Aug-2026 21:29:42 Asia/Yangon] API Request - Endpoint: auth
-[24-Aug-2026 21:29:42 Asia/Yangon] API Request - ID: change-password
-[24-Aug-2026 21:29:42 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 21:30:15 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[24-Aug-2026 21:30:15 Asia/Yangon] API Request - Path: profile/update
-[24-Aug-2026 21:30:15 Asia/Yangon] API Request - Endpoint: profile
-[24-Aug-2026 21:30:15 Asia/Yangon] API Request - ID: update
-[24-Aug-2026 21:30:15 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 21:30:15 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => cb5740b5a5b7bab6389c4faa08e9b3d310ad84bb2b5c1a79a826308e46d0cfd0
-    [full_name] => Dr. David Williams
-    [phone] => 093333333333
-    [gender] => 
-    [dob] => 
-    [department] => English
-    [address] => 
-    [position] => Instructor
-    [staff_id] => 123879
-    [started_date] => 2026-06-24
-)
-
-[24-Aug-2026 21:30:32 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[24-Aug-2026 21:30:32 Asia/Yangon] API Request - Path: profile/update
-[24-Aug-2026 21:30:32 Asia/Yangon] API Request - Endpoint: profile
-[24-Aug-2026 21:30:32 Asia/Yangon] API Request - ID: update
-[24-Aug-2026 21:30:32 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 21:30:32 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => cb5740b5a5b7bab6389c4faa08e9b3d310ad84bb2b5c1a79a826308e46d0cfd0
-    [full_name] => Dr. David Williams
-    [phone] => 093333333333
+    [address] => chcvbdfv
     [gender] => Male
-    [dob] => 
-    [department] => English
-    [address] => ssdfdsf
-    [position] => 
-    [staff_id] => 
-    [started_date] => 
-)
-
-[24-Aug-2026 21:30:48 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[24-Aug-2026 21:30:48 Asia/Yangon] API Request - Path: profile/update
-[24-Aug-2026 21:30:48 Asia/Yangon] API Request - Endpoint: profile
-[24-Aug-2026 21:30:48 Asia/Yangon] API Request - ID: update
-[24-Aug-2026 21:30:48 Asia/Yangon] API Request - Method: POST
-[24-Aug-2026 21:30:48 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => cb5740b5a5b7bab6389c4faa08e9b3d310ad84bb2b5c1a79a826308e46d0cfd0
-    [full_name] => Dr. David Williams
-    [phone] => 093333333333
-    [gender] => 
-    [dob] => 2017-02-24
-    [department] => English
-    [address] => ssdfdsf
-    [position] => 
-    [staff_id] => 
-    [started_date] => 
-)
-
-[25-Aug-2026 10:33:53 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_EMAIL" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:115
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 115
-[25-Aug-2026 10:35:26 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_EMAIL" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:371
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 371
-[25-Aug-2026 10:35:42 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_EMAIL" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:371
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 371
-[25-Aug-2026 10:36:07 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_EMAIL" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:440
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 440
-[25-Aug-2026 10:41:45 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:46
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 46
-[25-Aug-2026 10:41:45 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:46
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 46
-[25-Aug-2026 10:41:46 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:46
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 46
-[25-Aug-2026 10:41:46 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function csrf_token() in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:46
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 46
-[25-Aug-2026 10:42:01 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:447
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 447
-[25-Aug-2026 10:42:36 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:446
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 446
-[25-Aug-2026 10:42:51 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:43:01 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:43:02 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:43:02 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:43:03 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:43:11 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:44:04 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:44:23 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:445
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 445
-[25-Aug-2026 10:46:00 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:453
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 453
-[25-Aug-2026 10:46:12 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:46:40 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:47:23 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:47:33 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:47:34 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:47:39 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:47:47 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:47:51 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:47:56 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:48:00 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:48:00 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:48:00 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:48:00 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:48:07 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:48:21 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "APP_PHONE" in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php:452
-Stack trace:
-#0 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 452
-[25-Aug-2026 10:52:16 Asia/Yangon] PHP Warning:  Undefined variable $content in C:\xampp\htdocs\smart-library-system\views\auth\forgot-password.php on line 455
-[25-Aug-2026 11:49:10 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 11:49:10 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 11:49:10 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 11:49:10 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 11:49:10 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 11:49:10 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => 38fd0bfd58a8fa09143e601ee289a50c80d2a06cf31c110dc8dec5df081dbb0d
-    [full_name] => ဆရာ ဦးဦး
-    [phone] => 093333333333
-    [gender] => Male
-    [dob] => 
-    [department] => English
-    [address] => ssdfdsf
-    [position] => 
-    [staff_id] => 
-    [started_date] => 
-)
-
-[25-Aug-2026 11:49:24 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 11:49:24 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 11:49:24 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 11:49:24 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 11:49:24 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 11:49:24 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => 38fd0bfd58a8fa09143e601ee289a50c80d2a06cf31c110dc8dec5df081dbb0d
-    [full_name] => ဆရာ ဦးဦး
-    [phone] => 093333333333
-    [gender] => Male
-    [dob] => 
-    [department] => English
-    [address] => ssdfdsf
-    [position] => 
-    [staff_id] => 
-    [started_date] => 
-)
-
-[25-Aug-2026 11:51:10 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 11:51:10 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 11:51:10 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 11:51:10 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 11:51:10 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 11:51:10 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => 38fd0bfd58a8fa09143e601ee289a50c80d2a06cf31c110dc8dec5df081dbb0d
-    [full_name] => ဆရာ ဦးဦး
-    [phone] => 093333333333
-    [gender] => Male
-    [dob] => 
-    [department] => English
-    [address] => ssdfdsf
+    [dob] => 2002-02-05
+    [membership_number] => MEM845531
+    [join_date] => 2026-08-25
+    [expiry_date] => 2027-08-25
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID6347203293
     [position] => Associate Professor
-    [staff_id] => 123879
-    [started_date] => 
+    [staff_id] => 01222445
+    [started_date] => 2014-02-04
 )
 
-[25-Aug-2026 11:53:41 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 11:53:41 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 11:53:41 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 11:53:41 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 11:53:41 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 11:53:41 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
+[25-Aug-2026 22:02:36 Asia/Yangon] Member::create - User created: true
+[25-Aug-2026 22:02:36 Asia/Yangon] Member::create - User ID: 38
+[25-Aug-2026 22:02:36 Asia/Yangon] Member::create - Member insert result: true
+[25-Aug-2026 22:02:36 Asia/Yangon] Member::create - Member ID created: 0
+[25-Aug-2026 22:03:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:03:28 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:03:28 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:03:28 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:03:28 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:03:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:03:57 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:03:57 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:03:57 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:03:57 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:03:57 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:03:57 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:04:00 Asia/Yangon] Member::create - Starting with data: Array
 (
-    [csrf_token] => 38fd0bfd58a8fa09143e601ee289a50c80d2a06cf31c110dc8dec5df081dbb0d
-    [full_name] => ဆရာ ဦးဦး
-    [phone] => 093333333333
-    [gender] => Male
-    [dob] => 
+    [username] => teacherone
+    [email] => teacherone@gmail.com
+    [password] => teacherone123
+    [full_name] => teacherone
+    [membership_type] => teacher
     [department] => English
-    [address] => ssdfdsf
-    [position] => Associate Professor
-    [staff_id] => 123879
-    [started_date] => 
-)
-
-[25-Aug-2026 11:56:07 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 11:56:07 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 11:56:07 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 11:56:07 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 11:56:07 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 11:56:07 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => 38fd0bfd58a8fa09143e601ee289a50c80d2a06cf31c110dc8dec5df081dbb0d
-    [full_name] => ဆရာ ဦးဦး
-    [phone] => 093333333333
-    [gender] => Male
-    [dob] => 
-    [department] => English
-    [address] => ssdfdsf
-    [position] => Associate Professor
-    [staff_id] => 123879
-    [started_date] => 
-)
-
-[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 11:59:19 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 11:59:19 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => 2757c0f7cf9c090b38e253ba5c732a15b693b574af5613876c95a5f29aca85e2
-    [full_name] => ဆရာမ မမ
     [phone] => 097777777777
+    [address] => djlj;k
     [gender] => Female
-    [dob] => 2002-02-21
-    [department] => Science
-    [address] => street
-    [position] => Associate Professor
-    [staff_id] => 0122225
-    [started_date] => 2007-06-12
+    [dob] => 2004-02-03
+    [membership_number] => MEM960187
+    [join_date] => 2026-08-25
+    [expiry_date] => 2027-08-25
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID6346379917
+    [position] => Manager
+    [staff_id] => 0122333
+    [started_date] => 2023-02-07
 )
 
-[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/change-password
-[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Path: auth/change-password
-[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Endpoint: auth
-[25-Aug-2026 11:59:56 Asia/Yangon] API Request - ID: change-password
-[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 12:00:58 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 12:00:58 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
+[25-Aug-2026 22:04:00 Asia/Yangon] Member::create - User created: true
+[25-Aug-2026 22:04:00 Asia/Yangon] Member::create - User ID: 39
+[25-Aug-2026 22:04:00 Asia/Yangon] Member::create - Member insert result: true
+[25-Aug-2026 22:04:00 Asia/Yangon] Member::create - Member ID created: 0
+[25-Aug-2026 22:04:29 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:04:29 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:04:29 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:04:29 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:04:29 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:04:29 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:05:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:05:01 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:05:01 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:05:01 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:05:01 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:05:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:05:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:05:28 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:05:28 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:05:28 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:05:28 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:05:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:06:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:06:01 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:06:01 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:06:01 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:06:01 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:06:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:06:29 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:06:29 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:06:29 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:06:29 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:06:29 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:06:29 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:07:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:07:01 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:07:01 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:07:01 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:07:01 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:07:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:07:30 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:07:30 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:07:30 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:07:30 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:07:30 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:07:30 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:08:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:08:01 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:08:01 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:08:01 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:08:01 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:08:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:08:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:08:28 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:08:28 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:08:28 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:08:28 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:08:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:09:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:09:01 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:09:01 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:09:01 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:09:01 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:09:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:09:29 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:09:29 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:09:29 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:09:29 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:09:29 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:09:29 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:10:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:10:01 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:10:01 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:10:01 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:10:01 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:10:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:10:30 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:10:30 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:10:30 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:10:30 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:10:30 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:10:30 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:11:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:11:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:11:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:11:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:11:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:11:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:11:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:11:28 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:11:28 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:11:28 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:11:28 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:11:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:12:03 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:12:03 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:12:03 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:12:03 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:12:03 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:12:03 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:12:29 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:12:29 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:12:29 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:12:29 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:12:29 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:12:29 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:13:04 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:13:04 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:13:04 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:13:04 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:13:04 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:13:04 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:13:30 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:13:30 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:13:30 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:13:30 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:13:30 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:13:30 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:14:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:14:00 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:14:00 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:14:00 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:14:00 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:14:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:14:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:14:56 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:14:56 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:14:56 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:14:56 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:14:56 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:15:31 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:15:31 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:15:31 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:15:31 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:15:31 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:15:31 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:15:54 Asia/Yangon] === MEMBER CREATE START ===
+[25-Aug-2026 22:15:54 Asia/Yangon] Data: Array
 (
-    [csrf_token] => 4d33123610a91739a506c98f18006a9a1530babfd62dffb14a87a3be8e5a4e0a
-    [full_name] => Alice Wonderland
-    [phone] => 095555555555
-    [gender] => Male
-    [dob] => 2014-06-25
-    [department] => Science
-    [address] => sdfdsfdsfdsfhjlkjlkjljkilj
-    [academic_year] => 2026-2027
-    [class_year] => V-Mech
-    [roll_number] => V-Mech-10
-    [student_id] => STU010
-)
-
-[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:03:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:03:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:04:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:04:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:05:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:05:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:06:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:06:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:07:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:07:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:08:03 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:08:03 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:09:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:09:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:10:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:10:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:11:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:11:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:12:26 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:12:26 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:12:26 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:12:26 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:12:26 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:12:26 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:12:51 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:12:51 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:12:51 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:12:51 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:12:51 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:12:51 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:13:20 Asia/Yangon] API Request - Full URI: /smart-library-system/api/books/9
-[25-Aug-2026 13:13:20 Asia/Yangon] API Request - Path: books/9
-[25-Aug-2026 13:13:20 Asia/Yangon] API Request - Endpoint: books
-[25-Aug-2026 13:13:20 Asia/Yangon] API Request - ID: 9
-[25-Aug-2026 13:13:20 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 13:13:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/books/9
-[25-Aug-2026 13:13:38 Asia/Yangon] API Request - Path: books/9
-[25-Aug-2026 13:13:38 Asia/Yangon] API Request - Endpoint: books
-[25-Aug-2026 13:13:38 Asia/Yangon] API Request - ID: 9
-[25-Aug-2026 13:13:38 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 13:13:38 Asia/Yangon] PHP Warning:  Undefined property: BookAPI::$db in C:\xampp\htdocs\smart-library-system\controllers\API\BookAPI.php on line 144
-[25-Aug-2026 13:13:38 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to a member function lastInsertId() on null in C:\xampp\htdocs\smart-library-system\controllers\API\BookAPI.php:144
-Stack trace:
-#0 C:\xampp\htdocs\smart-library-system\api\index.php(153): BookAPI->createBook()
-#1 {main}
-  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BookAPI.php on line 144
-[25-Aug-2026 13:13:51 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:13:51 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:13:51 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:13:51 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:13:51 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:13:51 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:14:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:14:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:14:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:14:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:14:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:14:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:14:51 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:14:51 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:14:51 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:14:51 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:14:51 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:14:51 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:15:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:15:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:15:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:15:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:15:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:15:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:16:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:16:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:16:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:16:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:16:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:16:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:16:27 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:16:27 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:16:27 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:16:27 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:16:27 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:16:27 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:16:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:16:38 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:16:38 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:16:38 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:16:38 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:16:38 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:17:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:17:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:17:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:17:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:17:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:17:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:17:27 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:17:27 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:17:27 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:17:27 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:17:27 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:17:27 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:17:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:17:38 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:17:38 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:17:38 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:17:38 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:17:38 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:18:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:18:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:18:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:18:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:18:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:18:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:18:27 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:18:27 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:18:27 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:18:27 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:18:27 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:18:27 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:18:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:18:38 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:18:38 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:18:38 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:18:38 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:18:38 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:19:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:19:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:19:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:19:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:19:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:19:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:19:27 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:19:27 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:19:27 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:19:27 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:19:27 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:19:27 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:20:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:20:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:20:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:20:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:20:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:20:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:20:27 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:20:27 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:20:27 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:20:27 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:20:27 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:20:27 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:20:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:20:28 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:20:28 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:20:28 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:20:28 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:20:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:21:27 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:21:27 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:21:27 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:21:27 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:21:27 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:21:27 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:21:58 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:21:58 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:21:58 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:21:58 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:21:58 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:21:58 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:22:18 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:22:18 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:22:18 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:22:18 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:22:18 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:22:18 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:22:58 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:22:58 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:22:58 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:22:58 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:22:58 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:22:58 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:23:48 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 13:23:48 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 13:23:48 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 13:23:48 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 13:23:48 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 13:23:48 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => 4d33123610a91739a506c98f18006a9a1530babfd62dffb14a87a3be8e5a4e0a
-    [full_name] => ကျောင်းသားအသစ်
-    [phone] => 095555555555
-    [gender] => Male
-    [dob] => 2014-06-25
-    [department] => Science
-    [address] => sdfdsfdsfdsfhjlkjlkjljkilj
-    [academic_year] => 2026-2027
-    [class_year] => V-Mech
-    [roll_number] => V-Mech-10
-    [student_id] => STU010
-)
-
-[25-Aug-2026 13:24:08 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:24:08 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:24:08 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:24:08 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:24:08 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:24:08 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:25:17 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:25:17 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:25:17 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:25:17 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:25:17 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:25:17 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:25:47 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:25:47 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:25:47 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:25:47 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:25:47 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:25:47 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:26:17 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:26:17 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:26:17 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:26:17 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:26:17 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:26:17 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:26:47 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:26:47 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:26:47 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:26:47 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:26:47 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:26:47 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:27:17 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:27:17 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:27:17 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:27:17 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:27:17 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:27:17 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:27:47 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:27:47 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:27:47 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:27:47 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:27:47 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:27:47 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:28:17 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:28:17 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:28:17 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:28:17 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:28:17 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:28:17 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:29:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:29:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:29:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:29:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:29:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:29:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:29:17 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:29:17 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:29:17 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:29:17 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:29:17 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:29:17 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:30:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:30:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:30:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:30:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:30:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:30:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:30:17 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:30:17 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:30:17 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:30:17 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:30:17 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:30:17 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:31:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:31:00 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:31:00 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:31:00 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:31:00 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:31:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:31:18 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:31:18 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:31:18 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:31:18 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:31:18 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:31:18 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:32:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:32:01 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:32:01 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:32:01 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:32:01 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:32:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:32:18 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:32:18 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:32:18 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:32:18 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:32:18 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:32:18 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:32:34 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:32:34 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:32:34 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:32:34 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:32:34 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:32:34 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:32:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
-[25-Aug-2026 13:32:38 Asia/Yangon] API Request - Path: profile/update
-[25-Aug-2026 13:32:38 Asia/Yangon] API Request - Endpoint: profile
-[25-Aug-2026 13:32:38 Asia/Yangon] API Request - ID: update
-[25-Aug-2026 13:32:38 Asia/Yangon] API Request - Method: POST
-[25-Aug-2026 13:32:38 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
-(
-    [csrf_token] => 21076eabcdac0159a86c049cc68dba07b047e532bafafcfb5429a92701cf66a4
-    [full_name] => ဆရာမ နှစ်
-    [phone] => 099999999999
-    [gender] => Female
-    [dob] => 2001-02-16
+    [username] => teacherone
+    [email] => teacherone@gmail.com
+    [password] => teacherone123
+    [full_name] => teacherone
+    [membership_type] => teacher
     [department] => CEIT
-    [address] => gfdgdfgdfgfdgfdg
-    [position] => Instructor
-    [staff_id] => 123810
-    [started_date] => 2017-03-09
+    [phone] => 097777777777
+    [address] => 
+    [gender] => Male
+    [dob] => 2011-02-09
+    [membership_number] => MEM247777
+    [join_date] => 2026-08-25
+    [expiry_date] => 2027-08-25
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID9264710284
+    [position] => Associate Professor
+    [staff_id] => 0122227
+    [started_date] => 2024-02-07
 )
 
-[25-Aug-2026 13:33:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:33:01 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:33:01 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:33:01 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:33:01 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:33:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:33:18 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:33:18 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:33:18 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:33:18 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:33:18 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:33:18 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:34:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:34:01 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:34:01 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:34:01 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:34:01 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:34:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:34:10 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:34:10 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:34:10 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:34:10 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:34:10 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:34:10 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:34:18 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:34:18 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:34:18 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:34:18 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:34:18 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:34:18 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:35:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:35:01 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:35:01 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:35:01 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:35:01 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:35:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:35:18 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:35:18 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:35:18 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:35:18 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:35:18 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:35:18 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:36:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:36:01 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:36:01 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:36:01 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:36:01 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:36:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:36:15 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:36:15 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:36:15 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:36:15 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:36:15 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:36:15 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:36:18 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:36:18 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:36:18 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:36:18 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:36:18 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:36:18 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:37:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:37:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:37:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:37:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:37:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:37:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:37:15 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:37:15 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:37:15 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:37:15 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:37:15 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:37:15 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:38:03 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:38:03 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:38:03 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:38:03 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:38:03 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:38:03 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:38:15 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:38:15 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:38:15 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:38:15 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:38:15 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:38:15 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:39:04 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:39:04 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:39:04 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:39:04 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:39:04 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:39:04 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:39:15 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:39:15 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:39:15 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:39:15 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:39:15 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:39:15 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:40:05 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:40:05 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:40:05 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:40:05 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:40:05 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:40:05 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:40:15 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:40:15 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:40:15 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:40:15 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:40:15 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:40:15 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:41:06 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:41:06 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:41:06 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:41:06 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:41:06 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:41:06 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:41:15 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:41:15 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:41:15 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:41:15 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:41:15 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:41:15 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:42:07 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:42:07 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:42:07 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:42:07 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:42:07 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:42:07 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:42:16 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:42:16 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:42:16 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:42:16 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:42:16 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:42:16 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:43:01 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:43:01 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:43:01 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:43:01 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:43:01 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:43:01 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:44:02 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:44:02 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:44:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:45:03 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:45:03 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:45:03 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:45:03 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:45:03 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:45:03 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:46:04 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:46:04 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:46:04 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:46:04 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:46:04 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:46:04 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:47:05 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:47:05 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:47:05 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:47:05 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:47:05 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:47:05 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:48:06 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:48:06 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:48:06 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:48:06 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:48:06 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:48:06 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:49:07 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
-[25-Aug-2026 13:49:07 Asia/Yangon] API Request - Path: dashboard/stats
-[25-Aug-2026 13:49:07 Asia/Yangon] API Request - Endpoint: dashboard
-[25-Aug-2026 13:49:07 Asia/Yangon] API Request - ID: stats
-[25-Aug-2026 13:49:07 Asia/Yangon] API Request - Method: GET
-[25-Aug-2026 13:49:07 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:15:54 Asia/Yangon] User ID: 40
+[25-Aug-2026 22:15:54 Asia/Yangon] Member ID (lastInsertId): 0
+[25-Aug-2026 22:15:54 Asia/Yangon] Member ID (from query): 27
+[25-Aug-2026 22:15:54 Asia/Yangon] === MEMBER CREATE SUCCESS, ID: 27
+[25-Aug-2026 22:15:54 Asia/Yangon] Member registration error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`smart_library`.`activity_logs`, CONSTRAINT `activity_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL)
+[25-Aug-2026 22:15:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:15:56 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:15:56 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:15:56 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:15:56 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:15:56 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:16:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:16:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:16:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:16:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:16:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:16:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:16:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:16:56 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:16:56 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:16:56 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:16:56 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:16:56 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:17:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:17:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:17:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:17:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:17:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:17:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:17:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:17:56 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:17:56 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:17:56 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:17:56 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:17:56 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:18:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:18:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:18:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:18:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:18:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:18:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:18:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:18:56 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:18:56 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:18:56 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:18:56 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:18:56 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:19:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:19:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:19:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:19:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:19:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:19:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:19:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:19:56 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:19:56 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:19:56 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:19:56 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:19:56 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:20:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:20:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:20:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:20:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:20:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:20:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:20:57 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:20:57 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:20:57 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:20:57 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:20:57 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:20:57 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:21:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:21:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:21:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:21:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:21:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:21:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:21:58 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:21:58 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:21:58 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:21:58 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:21:58 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:21:58 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:22:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:22:56 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:22:56 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:22:56 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:22:56 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:22:56 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:23:57 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:23:57 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:23:57 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:23:57 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:23:57 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:23:57 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:24:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:24:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:24:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:24:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:24:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:24:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:25:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:25:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:25:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:25:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:25:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:25:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:26:54 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:26:54 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:26:54 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:26:54 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:26:54 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:26:54 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:27:55 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:27:55 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:27:55 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:27:55 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:27:55 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:27:55 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:28:54 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:28:54 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:28:54 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:28:54 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:28:54 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:28:54 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:29:53 Asia/Yangon] PHP Warning:  Undefined variable $memberId in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 141
+[25-Aug-2026 22:29:53 Asia/Yangon] PHP Warning:  Undefined variable $memberId in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 141
+[25-Aug-2026 22:30:54 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:30:54 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:30:54 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:30:54 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:30:54 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:30:54 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:31:54 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:31:54 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:31:54 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:31:54 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:31:54 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:31:54 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:34:19 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:34:19 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:34:19 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:34:19 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:34:19 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:34:19 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:34:31 Asia/Yangon] === MEMBER CREATE START ===
+[25-Aug-2026 22:34:31 Asia/Yangon] Data: Array
+(
+    [username] => teacherone
+    [email] => teacherone@gmail.com
+    [password] => teacherone123
+    [full_name] => teacherone
+    [membership_type] => teacher
+    [department] => English
+    [phone] => 097777777777
+    [address] => sdfsdf
+    [gender] => Female
+    [dob] => 1998-06-08
+    [membership_number] => MEM695664
+    [join_date] => 2026-08-25
+    [expiry_date] => 2027-08-25
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID4502907238
+    [position] => Associate Professor
+    [staff_id] => 0122555
+    [started_date] => 2021-02-02
+)
+
+[25-Aug-2026 22:34:31 Asia/Yangon] User ID: 41
+[25-Aug-2026 22:34:31 Asia/Yangon] Member ID: 28, User ID: 41
+[25-Aug-2026 22:35:58 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:35:58 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:35:58 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:35:58 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:35:58 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:35:58 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats

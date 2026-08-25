@@ -86,6 +86,9 @@ class User {
         return $stmt->fetch();
     }
 
+    /**
+     * ✅ Create new user - Supports all fields
+     */
     public function create($data) {
         $sql = "INSERT INTO {$this->table} 
                 (username, email, password_hash, full_name, role, department, major, 

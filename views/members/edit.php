@@ -229,9 +229,6 @@ ob_start();
         <i class="fas fa-user-edit me-2"></i>Edit Member
     </h1>
     <div>
-        <a href="<?php echo APP_URL; ?>/views/members/view.php?id=<?php echo $member['id']; ?>" class="btn btn-info">
-            <i class="fas fa-eye me-2"></i>View
-        </a>
         <a href="<?php echo APP_URL; ?>/views/members/index.php" class="btn btn-secondary">
             <i class="fas fa-arrow-left me-2"></i>Back to Members
         </a>
@@ -508,12 +505,9 @@ ob_start();
             <hr>
             
             <div class="text-end">
-                <a href="<?php echo APP_URL; ?>/views/members/view.php?id=<?php echo $member['id']; ?>" class="btn btn-info me-2">
-                    <i class="fas fa-eye me-2"></i>View
-                </a>
-                <button type="reset" class="btn btn-secondary me-2">
+                <!-- <button type="reset" class="btn btn-secondary me-2">
                     <i class="fas fa-undo me-2"></i>Reset
-                </button>
+                </button> -->
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save me-2"></i>Update Member
                 </button>

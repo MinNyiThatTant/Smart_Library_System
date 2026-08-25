@@ -1,4 +1,5 @@
 <?php
+
 /**
  * API Entry Point
  */
@@ -248,6 +249,55 @@ try {
                         $controller->deleteNotification($id);
                     } else {
                         errorResponse('Notification ID required', 400);
+                    }
+                    break;
+                // In api/index.php, add this case before the default case:
+
+                case 'dashboard':
+                    // Handle dashboard API requests
+                    switch ($requestMethod) {
+                        case 'GET':
+                            if ($id === 'stats') {
+                                // Return dashboard statistics
+                                require_login();
+
+                                $db = Database::getInstance()->getConnection();
+                                $stats = [];
+
+                                // Total books
+                                $stmt = $db->query("SELECT COUNT(*) as total FROM books");
+                                $stats['total_books'] = $stmt->fetch()['total'] ?? 0;
+
+                                // Available books
+                                $stmt = $db->query("SELECT COUNT(*) as total FROM books WHERE status = 'available' AND available_copies > 0");
+                                $stats['available_books'] = $stmt->fetch()['total'] ?? 0;
+
+                                // Total members
+                                $stmt = $db->query("SELECT COUNT(*) as total FROM members WHERE is_verified = 1");
+                                $stats['total_members'] = $stmt->fetch()['total'] ?? 0;
+
+                                // Active borrowings
+                                $stmt = $db->query("SELECT COUNT(*) as total FROM borrowings WHERE status IN ('borrowed', 'overdue')");
+                                $stats['active_borrowings'] = $stmt->fetch()['total'] ?? 0;
+
+                                // Overdue borrowings
+                                $stmt = $db->query("SELECT COUNT(*) as total FROM borrowings WHERE due_date < CURDATE() AND status IN ('borrowed', 'overdue')");
+                                $stats['overdue_borrowings'] = $stmt->fetch()['total'] ?? 0;
+
+                                // Pending fines
+                                $stmt = $db->query("SELECT SUM(amount) as total FROM fines WHERE status = 'pending'");
+                                $stats['pending_fines'] = $stmt->fetch()['total'] ?? 0;
+
+                                jsonResponse([
+                                    'success' => true,
+                                    'data' => $stats
+                                ]);
+                            } else {
+                                errorResponse('Invalid dashboard action', 404);
+                            }
+                            break;
+                        default:
+                            errorResponse('Method not allowed', 405);
                     }
                     break;
                 default:

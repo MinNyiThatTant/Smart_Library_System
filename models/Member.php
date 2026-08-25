@@ -151,76 +151,132 @@ class Member {
     }
 
     /**
-     * Create new member with user account
+     * ✅ Create new member with user account
+     * Returns: member_id on success, false on failure
      */
-    public function create($data) {
-        $this->db->beginTransaction();
-        try {
-            // Create user first
-            $userModel = new User();
-            $userData = [
-                'username' => $data['username'],
-                'email' => $data['email'],
-                'password' => $data['password'],
-                'full_name' => $data['full_name'],
-                'role' => $data['membership_type'] === 'teacher' ? 'teacher' : 'student',
-                'department' => $data['department'] ?? null,
-                'major' => $data['major'] ?? null,
-                'course' => $data['course'] ?? null,
-                'year_level' => $data['year_level'] ?? null,
-                'student_id' => $data['student_id'] ?? null,
-                'phone' => $data['phone'] ?? null,
-                'address' => $data['address'] ?? null,
-                'gender' => $data['gender'] ?? null,
-                'dob' => $data['dob'] ?? null,
-                'rfid_uid' => $data['rfid_card_number'] ?? null,
-                'is_active' => 1
-            ];
-            
-            if (!$userModel->create($userData)) {
-                throw new Exception('Failed to create user');
-            }
-            
-            $userId = $this->db->lastInsertId();
-
-            // Create member
-            $sql = "INSERT INTO {$this->table} 
-                    (user_id, membership_number, membership_type, join_date, expiry_date, 
-                     borrow_limit, current_borrowed, total_borrowed, total_fines, 
-                     outstanding_fines, is_verified, rfid_card_number, 
-                     emergency_contact, emergency_phone, notes) 
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-            
-            $stmt = $this->db->prepare($sql);
-            $result = $stmt->execute([
-                $userId,
-                $data['membership_number'] ?? generateMembershipNumber(),
-                $data['membership_type'],
-                $data['join_date'] ?? date('Y-m-d'),
-                $data['expiry_date'] ?? date('Y-m-d', strtotime('+1 year')),
-                $data['borrow_limit'] ?? 5,
-                0,
-                0,
-                0,
-                0,
-                $data['is_verified'] ?? 1,
-                $data['rfid_card_number'] ?? null,
-                $data['emergency_contact'] ?? null,
-                $data['emergency_phone'] ?? null,
-                $data['notes'] ?? null
-            ]);
-
-            if (!$result) {
-                throw new Exception('Failed to create member');
-            }
-
-            $this->db->commit();
-            return $this->db->lastInsertId();
-        } catch (Exception $e) {
-            $this->db->rollBack();
-            throw $e;
+    /**
+ * Create new member with user account
+ * Returns: member_id on success, false on failure
+ */
+/**
+ * Create new member with user account
+ * Returns: array with member_id and user_id on success, false on failure
+ */
+/**
+ * Create new member with user account
+ * Returns: array with member_id and user_id on success, false on failure
+ */
+public function create($data) {
+    error_log("=== MEMBER CREATE START ===");
+    error_log("Data: " . print_r($data, true));
+    
+    $this->db->beginTransaction();
+    try {
+        // Create user first
+        $userModel = new User();
+        $userData = [
+            'username' => $data['username'],
+            'email' => $data['email'],
+            'password' => $data['password'],
+            'full_name' => $data['full_name'],
+            'role' => $data['membership_type'] === 'teacher' ? 'teacher' : 'student',
+            'department' => $data['department'] ?? null,
+            'major' => $data['major'] ?? null,
+            'course' => $data['course'] ?? null,
+            'year_level' => $data['year_level'] ?? null,
+            'student_id' => $data['student_id'] ?? null,
+            'phone' => $data['phone'] ?? null,
+            'address' => $data['address'] ?? null,
+            'gender' => $data['gender'] ?? null,
+            'dob' => $data['dob'] ?? null,
+            'rfid_uid' => $data['rfid_card_number'] ?? null,
+            'is_active' => 1
+        ];
+        
+        // Add student specific fields
+        if (($data['membership_type'] ?? '') === 'student') {
+            $userData['academic_year'] = $data['academic_year'] ?? null;
+            $userData['class_year'] = $data['class_year'] ?? null;
+            $userData['roll_number'] = $data['roll_number'] ?? null;
         }
+        
+        // Add teacher specific fields
+        if (($data['membership_type'] ?? '') === 'teacher') {
+            $userData['position'] = $data['position'] ?? null;
+            $userData['staff_id'] = $data['staff_id'] ?? null;
+            $userData['started_date'] = $data['started_date'] ?? null;
+        }
+        
+        $userCreated = $userModel->create($userData);
+        if (!$userCreated) {
+            throw new Exception('Failed to create user');
+        }
+        
+        $userId = $this->db->lastInsertId();
+        error_log("User ID: " . $userId);
+
+        // Create member
+        $sql = "INSERT INTO {$this->table} 
+                (user_id, membership_number, membership_type, join_date, expiry_date, 
+                 borrow_limit, current_borrowed, total_borrowed, total_fines, 
+                 outstanding_fines, is_verified, rfid_card_number, 
+                 emergency_contact, emergency_phone, notes) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        
+        $stmt = $this->db->prepare($sql);
+        $result = $stmt->execute([
+            $userId,
+            $data['membership_number'] ?? generateMembershipNumber(),
+            $data['membership_type'],
+            $data['join_date'] ?? date('Y-m-d'),
+            $data['expiry_date'] ?? date('Y-m-d', strtotime('+1 year')),
+            $data['borrow_limit'] ?? 5,
+            0,
+            0,
+            0,
+            0,
+            $data['is_verified'] ?? 1,
+            $data['rfid_card_number'] ?? null,
+            $data['emergency_contact'] ?? null,
+            $data['emergency_phone'] ?? null,
+            $data['notes'] ?? null
+        ]);
+
+        if (!$result) {
+            $errorInfo = $stmt->errorInfo();
+            error_log("SQL Error: " . print_r($errorInfo, true));
+            throw new Exception('Failed to create member: ' . $errorInfo[2]);
+        }
+
+        $this->db->commit();
+        
+        // Get the member ID
+        $memberId = $this->db->lastInsertId();
+        if ($memberId == 0) {
+            $stmt = $this->db->prepare("SELECT id FROM {$this->table} WHERE user_id = ? ORDER BY id DESC LIMIT 1");
+            $stmt->execute([$userId]);
+            $row = $stmt->fetch();
+            $memberId = $row['id'] ?? 0;
+        }
+        
+        if ($memberId == 0) {
+            throw new Exception('Failed to get member ID');
+        }
+        
+        error_log("Member ID: " . $memberId . ", User ID: " . $userId);
+        
+        // ✅ Return both IDs
+        return [
+            'member_id' => $memberId,
+            'user_id' => $userId
+        ];
+    } catch (Exception $e) {
+        $this->db->rollBack();
+        error_log("=== MEMBER CREATE FAILED ===");
+        error_log("Error: " . $e->getMessage());
+        return false;
     }
+}
 
     /**
      * Update member
@@ -293,22 +349,13 @@ class Member {
         $member = $this->getById($memberId);
         if (!$member) return false;
 
-        // Check if member is active
         if (!$member['is_active']) return false;
-
-        // Check if member is verified
         if (!$member['is_verified']) return false;
-
-        // Check if member has reached borrow limit
         if (($member['current_borrowed'] ?? 0) >= ($member['borrow_limit'] ?? 5)) return false;
-
-        // Check if member has outstanding fines
         if (($member['outstanding_fines'] ?? 0) > 0) {
             $fineLimit = $this->getFineLimit();
             if (($member['outstanding_fines'] ?? 0) > $fineLimit) return false;
         }
-
-        // Check if member has expired membership
         if (!empty($member['expiry_date']) && strtotime($member['expiry_date']) < time()) {
             return false;
         }
