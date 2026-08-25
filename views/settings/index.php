@@ -5,30 +5,52 @@
 $page_title = 'Settings';
 $active_page = 'settings';
 
+// ✅ Add required includes
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
-require_role('admin');
+require_once __DIR__ . '/../../includes/csrf.php';
 
-$settingModel = new Setting();
+// ✅ Include models
+require_once __DIR__ . '/../../models/Setting.php';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (!verify_csrf()) {
-        $_SESSION['flash_error'] = 'CSRF token validation failed';
-        header('Location: ' . APP_URL . '/views/settings/');
-        exit;
-    }
-    
-    foreach ($_POST as $key => $value) {
-        if (strpos($key, 'setting_') === 0) {
-            $settingKey = substr($key, 8);
-            $settingModel->set($settingKey, $value);
-        }
-    }
-    
-    $_SESSION['flash_success'] = 'Settings updated successfully!';
-    header('Location: ' . APP_URL . '/views/settings/');
+// ✅ Check permission - Only admin and super_admin can access settings
+require_login();
+if (!has_role('admin') && !has_role('super_admin')) {
+    $_SESSION['flash_error'] = 'You do not have permission to access settings.';
+    header('Location: ' . APP_URL . '/views/dashboard/index.php');
     exit;
 }
 
+$settingModel = new Setting();
+
+// Handle form submission
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!verify_csrf()) {
+        $_SESSION['flash_error'] = 'CSRF token validation failed';
+        header('Location: ' . APP_URL . '/views/settings/index.php');
+        exit;
+    }
+    
+    try {
+        foreach ($_POST as $key => $value) {
+            if (strpos($key, 'setting_') === 0) {
+                $settingKey = substr($key, 8);
+                $settingModel->set($settingKey, $value);
+            }
+        }
+        $_SESSION['flash_success'] = 'Settings updated successfully!';
+    } catch (Exception $e) {
+        $_SESSION['flash_error'] = 'Failed to update settings: ' . $e->getMessage();
+    }
+    
+    header('Location: ' . APP_URL . '/views/settings/index.php');
+    exit;
+}
+
+// Get all settings
 $settings = $settingModel->getAll();
 $categories = $settingModel->getCategories();
 
@@ -36,10 +58,27 @@ ob_start();
 ?>
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">System Settings</h1>
+    <h1 class="h3 mb-0 text-gray-800">
+        <i class="fas fa-cog me-2"></i>System Settings
+    </h1>
 </div>
 
+<?php if (isset($_SESSION['flash_success'])): ?>
+    <div class="alert alert-success alert-dismissible fade show">
+        <?php echo htmlspecialchars($_SESSION['flash_success']); unset($_SESSION['flash_success']); ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
+<?php if (isset($_SESSION['flash_error'])): ?>
+    <div class="alert alert-danger alert-dismissible fade show">
+        <?php echo htmlspecialchars($_SESSION['flash_error']); unset($_SESSION['flash_error']); ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+<?php endif; ?>
+
 <div class="row">
+    <!-- Sidebar Categories -->
     <div class="col-md-3">
         <div class="card shadow mb-4">
             <div class="card-header py-3">
@@ -49,14 +88,29 @@ ob_start();
                 <div class="list-group list-group-flush">
                     <?php foreach ($categories as $category): ?>
                         <a href="#section-<?php echo $category; ?>" class="list-group-item list-group-item-action">
-                            <i class="fas fa-folder me-2"></i><?php echo ucfirst($category); ?>
+                            <i class="fas fa-folder me-2"></i><?php echo ucfirst(str_replace('_', ' ', $category)); ?>
                         </a>
                     <?php endforeach; ?>
                 </div>
             </div>
         </div>
+        
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
+                    <i class="fas fa-trash me-2"></i>Clear Cache
+                </button>
+                <button class="btn btn-warning w-100" onclick="backupDatabase()">
+                    <i class="fas fa-database me-2"></i>Backup Database
+                </button>
+            </div>
+        </div>
     </div>
     
+    <!-- Settings Form -->
     <div class="col-md-9">
         <form method="POST" action="">
             <?php echo csrf_field(); ?>
@@ -64,37 +118,59 @@ ob_start();
             <?php foreach ($categories as $category): ?>
                 <div class="card shadow mb-4" id="section-<?php echo $category; ?>">
                     <div class="card-header py-3">
-                        <h6 class="m-0 font-weight-bold text-primary"><?php echo ucfirst($category); ?> Settings</h6>
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <?php echo ucfirst(str_replace('_', ' ', $category)); ?> Settings
+                        </h6>
                     </div>
                     <div class="card-body">
-                        <?php foreach ($settings as $setting): ?>
-                            <?php if ($setting['category'] === $category): ?>
-                                <div class="mb-3">
-                                    <label class="form-label">
-                                        <?php echo ucfirst(str_replace('_', ' ', $setting['setting_key'])); ?>
-                                    </label>
-                                    <?php if ($setting['setting_type'] === 'boolean'): ?>
-                                        <select name="setting_<?php echo $setting['setting_key']; ?>" class="form-select">
-                                            <option value="true" <?php echo $setting['setting_value'] === 'true' ? 'selected' : ''; ?>>Yes</option>
-                                            <option value="false" <?php echo $setting['setting_value'] === 'false' ? 'selected' : ''; ?>>No</option>
-                                        </select>
-                                    <?php elseif ($setting['setting_type'] === 'text'): ?>
-                                        <textarea name="setting_<?php echo $setting['setting_key']; ?>" class="form-control" rows="3"><?php echo htmlspecialchars($setting['setting_value']); ?></textarea>
-                                    <?php else: ?>
-                                        <input type="text" name="setting_<?php echo $setting['setting_key']; ?>" 
-                                               class="form-control" value="<?php echo htmlspecialchars($setting['setting_value']); ?>">
-                                    <?php endif; ?>
-                                    <?php if ($setting['description']): ?>
-                                        <small class="text-muted"><?php echo htmlspecialchars($setting['description']); ?></small>
-                                    <?php endif; ?>
-                                </div>
-                            <?php endif; ?>
+                        <?php 
+                        $categorySettings = array_filter($settings, function($s) use ($category) {
+                            return $s['category'] === $category;
+                        });
+                        ?>
+                        <?php foreach ($categorySettings as $setting): ?>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">
+                                    <?php echo ucfirst(str_replace('_', ' ', $setting['setting_key'])); ?>
+                                </label>
+                                
+                                <?php if ($setting['setting_type'] === 'boolean'): ?>
+                                    <select name="setting_<?php echo $setting['setting_key']; ?>" class="form-select">
+                                        <option value="true" <?php echo $setting['setting_value'] === 'true' ? 'selected' : ''; ?>>Yes</option>
+                                        <option value="false" <?php echo $setting['setting_value'] === 'false' ? 'selected' : ''; ?>>No</option>
+                                    </select>
+                                    
+                                <?php elseif ($setting['setting_type'] === 'text'): ?>
+                                    <textarea name="setting_<?php echo $setting['setting_key']; ?>" 
+                                              class="form-control" rows="3"><?php echo htmlspecialchars($setting['setting_value']); ?></textarea>
+                                    
+                                <?php elseif ($setting['setting_type'] === 'integer'): ?>
+                                    <input type="number" name="setting_<?php echo $setting['setting_key']; ?>" 
+                                           class="form-control" value="<?php echo htmlspecialchars($setting['setting_value']); ?>">
+                                    
+                                <?php elseif ($setting['setting_type'] === 'json'): ?>
+                                    <textarea name="setting_<?php echo $setting['setting_key']; ?>" 
+                                              class="form-control" rows="3"><?php echo htmlspecialchars($setting['setting_value']); ?></textarea>
+                                    <small class="text-muted">JSON format</small>
+                                    
+                                <?php else: ?>
+                                    <input type="text" name="setting_<?php echo $setting['setting_key']; ?>" 
+                                           class="form-control" value="<?php echo htmlspecialchars($setting['setting_value']); ?>">
+                                <?php endif; ?>
+                                
+                                <?php if ($setting['description']): ?>
+                                    <small class="text-muted"><?php echo htmlspecialchars($setting['description']); ?></small>
+                                <?php endif; ?>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                 </div>
             <?php endforeach; ?>
             
             <div class="text-end">
+                <button type="reset" class="btn btn-secondary me-2">
+                    <i class="fas fa-undo me-2"></i>Reset
+                </button>
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save me-2"></i>Save Settings
                 </button>
@@ -102,6 +178,106 @@ ob_start();
         </form>
     </div>
 </div>
+
+<script>
+function clearCache() {
+    Swal.fire({
+        title: 'Clear Cache?',
+        text: 'This will clear all cached data. Are you sure?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#d33',
+        cancelButtonColor: '#3085d6',
+        confirmButtonText: 'Yes, clear it!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            $.ajax({
+                url: APP_URL + '/api/settings/clear-cache',
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': CSRF_TOKEN
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Cache Cleared!',
+                            text: response.message,
+                            timer: 2000,
+                            showConfirmButton: false
+                        });
+                    } else {
+                        Swal.fire('Error!', response.message || 'Failed to clear cache', 'error');
+                    }
+                },
+                error: function() {
+                    Swal.fire('Error!', 'Failed to clear cache', 'error');
+                }
+            });
+        }
+    });
+}
+
+function backupDatabase() {
+    Swal.fire({
+        title: 'Backup Database?',
+        text: 'This will create a backup of the database. Continue?',
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonColor: '#3085d6',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Yes, backup now!'
+    }).then((result) => {
+        if (result.isConfirmed) {
+            Swal.fire({
+                title: 'Creating Backup...',
+                text: 'Please wait while we create the backup.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+            
+            $.ajax({
+                url: APP_URL + '/api/settings/backup',
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': CSRF_TOKEN
+                },
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Backup Created!',
+                            text: response.message,
+                            timer: 3000,
+                            showConfirmButton: true
+                        });
+                    } else {
+                        Swal.fire('Error!', response.message || 'Failed to create backup', 'error');
+                    }
+                },
+                error: function() {
+                    Swal.fire('Error!', 'Failed to create backup', 'error');
+                }
+            });
+        }
+    });
+}
+
+// Smooth scrolling for category links
+$(document).ready(function() {
+    $('.list-group-item').on('click', function(e) {
+        e.preventDefault();
+        const target = $(this).attr('href');
+        if (target) {
+            $('html, body').animate({
+                scrollTop: $(target).offset().top - 80
+            }, 600);
+        }
+    });
+});
+</script>
 
 <?php
 $content = ob_get_clean();

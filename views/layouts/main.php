@@ -1,5 +1,5 @@
 <?php
-// ✅ Make sure required files are loaded
+// Make sure required files are loaded
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -21,6 +21,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <style>
         body {
@@ -210,7 +211,8 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <span>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?> v<?php echo APP_VERSION; ?></span>
+            <span>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?></span>
+            <!-- <span>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?> v<?php echo APP_VERSION; ?></span>-->
         </div>
     </footer>
 

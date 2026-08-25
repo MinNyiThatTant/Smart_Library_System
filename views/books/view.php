@@ -1,13 +1,24 @@
 <?php
 $page_title = 'View Book';
 $active_page = 'books';
-require_once __DIR__ . '/../includes/auth.php';
+
+// require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../includes/csrf.php';
+
+
+require_once __DIR__ . '/../../models/Book.php';
+
 require_login();
 
 // Get book data
 $bookId = $_GET['id'] ?? 0;
 if (!$bookId) {
-    header('Location: ' . APP_URL . '/books/');
+    header('Location: ' . APP_URL . '/views/books/index.php');
     exit;
 }
 
@@ -15,7 +26,7 @@ $bookModel = new Book();
 $book = $bookModel->getById($bookId);
 if (!$book) {
     $_SESSION['flash_error'] = 'Book not found';
-    header('Location: ' . APP_URL . '/books/');
+    header('Location: ' . APP_URL . '/views/books/index.php');
     exit;
 }
 
@@ -38,6 +49,9 @@ $stmt = $db->prepare("
 ");
 $stmt->execute([$bookId]);
 $history = $stmt->fetchAll();
+
+
+isLibrarian = has_role('librarian') || has_role('admin') || has_role('super_admin');
 
 ob_start();
 ?>

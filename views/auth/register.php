@@ -12,6 +12,8 @@ require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
+require_once __DIR__ . '/../../models/User.php';
+require_once __DIR__ . '/../../models/Member.php';
 
 // Only librarians and admins can register new members
 if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
@@ -25,7 +27,114 @@ $db = Database::getInstance()->getConnection();
 $stmt = $db->query("SELECT DISTINCT department FROM users WHERE department IS NOT NULL AND department != '' ORDER BY department");
 $departments = $stmt->fetchAll();
 
-// Start output buffering
+// Handle form submission
+$error = '';
+$success = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
+    // Verify CSRF
+    if (!verify_csrf()) {
+        $error = 'CSRF token validation failed';
+    } else {
+        // Get form data
+        $username = trim($_POST['username'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+        $confirmPassword = $_POST['confirm_password'] ?? '';
+        $fullName = trim($_POST['full_name'] ?? '');
+        $role = $_POST['role'] ?? 'student';
+        $membershipType = $role === 'teacher' ? 'teacher' : 'student';
+        $rfidCardNumber = trim($_POST['rfid_card_number'] ?? '');
+        $phone = trim($_POST['phone'] ?? '');
+        $department = trim($_POST['department'] ?? '');
+        $address = trim($_POST['address'] ?? '');
+        $gender = trim($_POST['gender'] ?? '');
+        $dob = trim($_POST['dob'] ?? '');
+
+        // Validation
+        if (empty($username) || empty($email) || empty($password) || empty($fullName)) {
+            $error = 'All required fields must be filled.';
+        } elseif ($password !== $confirmPassword) {
+            $error = 'Passwords do not match.';
+        } elseif (strlen($password) < 8) {
+            $error = 'Password must be at least 8 characters.';
+        } elseif (!validateEmail($email)) {
+            $error = 'Invalid email address.';
+        } else {
+            // Check if username exists
+            $stmt = $db->prepare("SELECT id FROM users WHERE username = ?");
+            $stmt->execute([$username]);
+            if ($stmt->fetch()) {
+                $error = 'Username already taken.';
+            } else {
+                // Check if email exists
+                $stmt = $db->prepare("SELECT id FROM users WHERE email = ?");
+                $stmt->execute([$email]);
+                if ($stmt->fetch()) {
+                    $error = 'Email already registered.';
+                } else {
+                    // ✅ Prepare ALL data for Member::create()
+                    $memberData = [
+                        // User data (required for user creation)
+                        'username' => $username,
+                        'email' => $email,
+                        'password' => $password,
+                        'full_name' => $fullName,
+                        'membership_type' => $membershipType,
+                        'department' => $department,
+                        'phone' => $phone,
+                        'address' => $address,
+                        'gender' => $gender,
+                        'dob' => $dob,
+                        
+                        // Member data
+                        'membership_number' => generateMembershipNumber(),
+                        'join_date' => date('Y-m-d'),
+                        'expiry_date' => date('Y-m-d', strtotime('+1 year')),
+                        'borrow_limit' => $role === 'teacher' ? 10 : 5,
+                        'is_verified' => 1,
+                        'rfid_card_number' => $rfidCardNumber
+                    ];
+
+                    // Student specific fields
+                    if ($role === 'student') {
+                        $memberData['academic_year'] = trim($_POST['academic_year'] ?? '');
+                        $memberData['class_year'] = trim($_POST['class_year'] ?? '');
+                        $memberData['roll_number'] = trim($_POST['roll_number'] ?? '');
+                        $memberData['student_id'] = trim($_POST['student_id'] ?? '');
+                        $memberData['major'] = trim($_POST['major'] ?? '');
+                        $memberData['course'] = trim($_POST['course'] ?? '');
+                        $memberData['year_level'] = trim($_POST['year_level'] ?? '');
+                    }
+
+                    // Teacher specific fields
+                    if ($role === 'teacher') {
+                        $memberData['position'] = trim($_POST['position'] ?? '');
+                        $memberData['staff_id'] = trim($_POST['staff_id'] ?? '');
+                        $memberData['started_date'] = trim($_POST['started_date'] ?? '');
+                    }
+
+                    // ✅ Create member using Member model
+                    $memberModel = new Member();
+                    try {
+                        $result = $memberModel->create($memberData);
+                        
+                        if ($result) {
+                            log_activity($db->lastInsertId(), 'register', 'New member registered');
+                            $success = 'Member registered successfully!';
+                        } else {
+                            $error = 'Failed to create member record.';
+                        }
+                    } catch (Exception $e) {
+                        $error = 'Error: ' . $e->getMessage();
+                        error_log("Member registration error: " . $e->getMessage());
+                    }
+                }
+            }
+        }
+    }
+}
+
 ob_start();
 ?>
 
@@ -38,15 +147,28 @@ ob_start();
                     <small>Register new student or teacher/staff member</small>
                 </div>
                 <div class="card-body">
-                    <?php if (isset($_SESSION['flash_error'])): ?>
+                    <?php if ($error): ?>
                         <div class="alert alert-danger alert-dismissible fade show">
-                            <?php echo htmlspecialchars($_SESSION['flash_error']); unset($_SESSION['flash_error']); ?>
+                            <i class="fas fa-exclamation-circle me-2"></i><?php echo htmlspecialchars($error); ?>
                             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
                         </div>
                     <?php endif; ?>
                     
-                    <form method="POST" action="<?php echo APP_URL; ?>/api/auth/register" id="registerForm">
+                    <?php if ($success): ?>
+                        <div class="alert alert-success alert-dismissible fade show">
+                            <i class="fas fa-check-circle me-2"></i><?php echo htmlspecialchars($success); ?>
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                            <div class="mt-2">
+                                <a href="<?php echo APP_URL; ?>/views/members/index.php" class="btn btn-sm btn-success">
+                                    <i class="fas fa-arrow-left me-1"></i>Back to Members
+                                </a>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                    
+                    <form method="POST" action="" id="registerForm">
                         <?php echo csrf_field(); ?>
+                        <input type="hidden" name="direct_submit" value="1">
                         
                         <!-- Role Selection -->
                         <div class="mb-3">
@@ -134,9 +256,15 @@ ob_start();
                                     <input type="text" name="class_year" class="form-control" placeholder="e.g., V-CEIT">
                                 </div>
                             </div>
-                            <div class="mb-3">
-                                <label class="form-label required">Roll Number <span class="text-danger">*</span></label>
-                                <input type="text" name="roll_number" class="form-control" placeholder="e.g., V-CEIT-1">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label required">Roll Number <span class="text-danger">*</span></label>
+                                    <input type="text" name="roll_number" class="form-control" placeholder="e.g., V-CEIT-1">
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Student ID</label>
+                                    <input type="text" name="student_id" class="form-control" placeholder="Enter student ID">
+                                </div>
                             </div>
                         </div>
 
@@ -279,70 +407,32 @@ $(document).ready(function() {
         });
     });
 
-    // Form submission
+    // Form validation before submit
     $('#registerForm').on('submit', function(e) {
-        e.preventDefault();
+        const password = $('#password').val();
+        const confirm = $('input[name="confirm_password"]').val();
         
-        const formData = new FormData(this);
-        const data = {};
-        formData.forEach((value, key) => data[key] = value);
+        if (password !== confirm) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Passwords do not match!'
+            });
+            return false;
+        }
         
-        // Validation
-        if (data.password !== data.confirm_password) {
-            Swal.fire('Error', 'Passwords do not match!', 'error');
-            return;
+        if (password.length < 8) {
+            e.preventDefault();
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: 'Password must be at least 8 characters!'
+            });
+            return false;
         }
-
-        if (data.password.length < 8) {
-            Swal.fire('Error', 'Password must be at least 8 characters!', 'error');
-            return;
-        }
-
-        Swal.fire({
-            title: 'Registering...',
-            text: 'Please wait while we create the account.',
-            allowOutsideClick: false,
-            didOpen: () => {
-                Swal.showLoading();
-            }
-        });
-
-        $.ajax({
-            url: $(this).attr('action'),
-            method: 'POST',
-            data: data,
-            success: function(response) {
-                if (response.success) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Registration Successful!',
-                        text: response.message || 'Member registered successfully.',
-                        timer: 3000,
-                        showConfirmButton: true
-                    }).then(() => {
-                        window.location.href = APP_URL + '/views/members/index.php';
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Registration Failed',
-                        text: response.message || 'An error occurred'
-                    });
-                }
-            },
-            error: function(xhr) {
-                const response = xhr.responseJSON;
-                let message = 'An error occurred. Please try again.';
-                if (response && response.message) {
-                    message = response.message;
-                }
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    text: message
-                });
-            }
-        });
+        
+        return true;
     });
 });
 </script>

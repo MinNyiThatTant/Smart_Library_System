@@ -2,7 +2,7 @@
     RewriteEngine On
     RewriteBase /smart-library-system/api/
     
-    # Handle routing
+    # Handle routing - send all requests to index.php
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(.*)$ index.php [QSA,L]

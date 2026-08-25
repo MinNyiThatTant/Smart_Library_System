@@ -5,10 +5,31 @@
 $page_title = 'Members';
 $active_page = 'members';
 
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../includes/csrf.php';
+
+// ✅ Include models
+require_once __DIR__ . '/../../models/Member.php';
+require_once __DIR__ . '/../../models/User.php';
+
+// ✅ Check login and permission
+require_login();
+
+// ✅ Only admins and librarians can access members
+if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
+    $_SESSION['flash_error'] = 'You do not have permission to access members management.';
+    header('Location: ' . APP_URL . '/views/dashboard/index.php');
+    exit;
+}
+
 require_login();
 
 $memberModel = new Member();
+$userModel = new User();
 
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $limit = ITEMS_PER_PAGE;
@@ -25,20 +46,23 @@ $members = $memberModel->getAll($limit, $offset, $filters);
 $total = $memberModel->getCount($filters);
 $pagination = paginate($total, $page, $limit);
 
+$isAdmin = has_role('admin') || has_role('super_admin');
+$isLibrarian = has_role('librarian');
+
 ob_start();
 ?>
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">Member Management</h1>
     <div>
-        <?php if (has_role('librarian')): ?>
+        <?php if ($isLibrarian || $isAdmin): ?>
             <a href="<?php echo APP_URL; ?>/views/auth/register.php" class="btn btn-primary">
-                <i class="fas fa-user-plus me-2"></i>Add Member
+                <i class="fas fa-user-plus me-2"></i>Register New Member
             </a>
-            <button class="btn btn-success" onclick="window.location.href='<?php echo APP_URL; ?>/views/members/export.php'">
-                <i class="fas fa-file-export me-2"></i>Export
-            </button>
         <?php endif; ?>
+        <button class="btn btn-success" onclick="window.location.href='<?php echo APP_URL; ?>/views/members/export.php'">
+            <i class="fas fa-file-export me-2"></i>Export
+        </button>
     </div>
 </div>
 
@@ -242,6 +266,63 @@ $(document).ready(function() {
     });
 });
 </script>
+
+<script>
+$(document).ready(function() {
+    // Delete member
+    $('.delete-member').click(function() {
+        const id = $(this).data('id');
+        const name = $(this).data('name');
+        
+        Swal.fire({
+            title: 'Are you sure?',
+            text: `Delete member "${name}"? This action cannot be undone.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $.ajax({
+                    url: APP_URL + '/api/members/' + id,
+                    method: 'DELETE',
+                    headers: {
+                        'X-CSRF-TOKEN': CSRF_TOKEN
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: response.message,
+                                timer: 1500,
+                                showConfirmButton: false
+                            }).then(() => {
+                                location.reload();
+                            });
+                        } else {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error!',
+                                text: response.message || 'Delete failed'
+                            });
+                        }
+                    },
+                    error: function() {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error!',
+                            text: 'Failed to delete member'
+                        });
+                    }
+                });
+            }
+        });
+    });
+});
+</script>
+
 
 <?php
 $content = ob_get_clean();

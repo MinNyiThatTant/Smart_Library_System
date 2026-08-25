@@ -1,7 +1,30 @@
 <?php
 $page_title = 'Add New Book';
 $active_page = 'books';
-require_once __DIR__ . '/../includes/auth.php';
+
+
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../includes/csrf.php';
+
+require_once __DIR__ . '/../../models/Book.php';
+require_once __DIR__ . '/../../models/Category.php';
+require_once __DIR__ . '/../../models/Author.php';
+require_once __DIR__ . '/../../models/Publisher.php';
+require_once __DIR__ . '/../../models/Shelf.php';
+
+
+// ✅ Only librarians and admins can add books
+if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
+    $_SESSION['flash_error'] = 'You do not have permission to add books.';
+    header('Location: ' . APP_URL . '/views/books/index.php');
+    exit;
+}
+
+
 require_role('librarian');
 ob_start();
 ?>

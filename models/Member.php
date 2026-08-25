@@ -11,10 +11,15 @@ class Member {
         $this->db = Database::getInstance()->getConnection();
     }
 
+    /**
+     * Get all members with filters
+     */
     public function getAll($limit = null, $offset = null, $filters = []) {
         $sql = "SELECT m.*, u.full_name, u.email, u.phone, u.address, u.department, 
                        u.major, u.course, u.year_level, u.student_id, u.profile_image,
-                       u.last_login, u.is_active
+                       u.last_login, u.is_active, u.role, u.gender, u.dob,
+                       u.academic_year, u.class_year, u.roll_number,
+                       u.position, u.staff_id, u.started_date
                 FROM {$this->table} m
                 INNER JOIN users u ON m.user_id = u.id
                 WHERE 1=1";
@@ -34,9 +39,9 @@ class Member {
             $params[] = $filters['membership_type'];
         }
 
-        if (!empty($filters['is_verified'])) {
+        if (isset($filters['is_verified']) && $filters['is_verified'] !== '') {
             $sql .= " AND m.is_verified = ?";
-            $params[] = $filters['is_verified'];
+            $params[] = (int)$filters['is_verified'];
         }
 
         if (!empty($filters['department'])) {
@@ -48,8 +53,8 @@ class Member {
 
         if ($limit !== null) {
             $sql .= " LIMIT ? OFFSET ?";
-            $params[] = $limit;
-            $params[] = $offset;
+            $params[] = (int)$limit;
+            $params[] = (int)$offset;
         }
 
         $stmt = $this->db->prepare($sql);
@@ -57,6 +62,9 @@ class Member {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Get member count with filters
+     */
     public function getCount($filters = []) {
         $sql = "SELECT COUNT(*) as total FROM {$this->table} m
                 INNER JOIN users u ON m.user_id = u.id
@@ -76,11 +84,19 @@ class Member {
             $params[] = $filters['membership_type'];
         }
 
+        if (isset($filters['is_verified']) && $filters['is_verified'] !== '') {
+            $sql .= " AND m.is_verified = ?";
+            $params[] = (int)$filters['is_verified'];
+        }
+
         $stmt = $this->db->prepare($sql);
         $stmt->execute($params);
-        return $stmt->fetch()['total'];
+        return $stmt->fetch()['total'] ?? 0;
     }
 
+    /**
+     * Get member by ID with user data
+     */
     public function getById($id) {
         $stmt = $this->db->prepare("
             SELECT m.*, u.* 
@@ -92,6 +108,9 @@ class Member {
         return $stmt->fetch();
     }
 
+    /**
+     * Get member by user ID
+     */
     public function getByUserId($userId) {
         $stmt = $this->db->prepare("
             SELECT m.*, u.* 
@@ -103,6 +122,9 @@ class Member {
         return $stmt->fetch();
     }
 
+    /**
+     * Get member by membership number
+     */
     public function getByMembershipNumber($number) {
         $stmt = $this->db->prepare("
             SELECT m.*, u.* 
@@ -114,6 +136,9 @@ class Member {
         return $stmt->fetch();
     }
 
+    /**
+     * Get member by RFID card
+     */
     public function getByRFID($rfid) {
         $stmt = $this->db->prepare("
             SELECT m.*, u.* 
@@ -125,6 +150,9 @@ class Member {
         return $stmt->fetch();
     }
 
+    /**
+     * Create new member with user account
+     */
     public function create($data) {
         $this->db->beginTransaction();
         try {
@@ -143,6 +171,8 @@ class Member {
                 'student_id' => $data['student_id'] ?? null,
                 'phone' => $data['phone'] ?? null,
                 'address' => $data['address'] ?? null,
+                'gender' => $data['gender'] ?? null,
+                'dob' => $data['dob'] ?? null,
                 'rfid_uid' => $data['rfid_card_number'] ?? null,
                 'is_active' => 1
             ];
@@ -173,7 +203,7 @@ class Member {
                 0,
                 0,
                 0,
-                $data['is_verified'] ?? 0,
+                $data['is_verified'] ?? 1,
                 $data['rfid_card_number'] ?? null,
                 $data['emergency_contact'] ?? null,
                 $data['emergency_phone'] ?? null,
@@ -192,6 +222,9 @@ class Member {
         }
     }
 
+    /**
+     * Update member
+     */
     public function update($id, $data) {
         $fields = [];
         $params = [];
@@ -208,6 +241,10 @@ class Member {
             }
         }
 
+        if (empty($fields)) {
+            return true; // Nothing to update
+        }
+
         $params[] = $id;
         $sql = "UPDATE {$this->table} SET " . implode(', ', $fields) . " WHERE id = ?";
         
@@ -215,6 +252,9 @@ class Member {
         return $stmt->execute($params);
     }
 
+    /**
+     * Update user data for a member
+     */
     public function updateUserData($memberId, $userData) {
         $member = $this->getById($memberId);
         if (!$member) return false;
@@ -223,6 +263,9 @@ class Member {
         return $userModel->update($member['user_id'], $userData);
     }
 
+    /**
+     * Delete member and associated user
+     */
     public function delete($id) {
         $member = $this->getById($id);
         if (!$member) return false;
@@ -243,6 +286,9 @@ class Member {
         }
     }
 
+    /**
+     * Check if member can borrow
+     */
     public function canBorrow($memberId) {
         $member = $this->getById($memberId);
         if (!$member) return false;
@@ -254,12 +300,12 @@ class Member {
         if (!$member['is_verified']) return false;
 
         // Check if member has reached borrow limit
-        if ($member['current_borrowed'] >= $member['borrow_limit']) return false;
+        if (($member['current_borrowed'] ?? 0) >= ($member['borrow_limit'] ?? 5)) return false;
 
         // Check if member has outstanding fines
-        if ($member['outstanding_fines'] > 0) {
+        if (($member['outstanding_fines'] ?? 0) > 0) {
             $fineLimit = $this->getFineLimit();
-            if ($member['outstanding_fines'] > $fineLimit) return false;
+            if (($member['outstanding_fines'] ?? 0) > $fineLimit) return false;
         }
 
         // Check if member has expired membership
@@ -270,12 +316,22 @@ class Member {
         return true;
     }
 
+    /**
+     * Get fine limit from settings
+     */
     public function getFineLimit() {
-        $settings = new Setting();
-        $limit = $settings->get('max_fine_limit', '10.00');
-        return floatval($limit);
+        try {
+            $settings = new Setting();
+            $limit = $settings->get('max_fine_limit', '10.00');
+            return floatval($limit);
+        } catch (Exception $e) {
+            return 10.00;
+        }
     }
 
+    /**
+     * Update borrow count
+     */
     public function updateBorrowCount($memberId, $increment = true) {
         $sql = "UPDATE {$this->table} SET 
                 current_borrowed = current_borrowed + ?,
@@ -285,6 +341,9 @@ class Member {
         return $stmt->execute([$increment ? 1 : -1, $memberId]);
     }
 
+    /**
+     * Update fines
+     */
     public function updateFines($memberId, $amount, $operation = 'add') {
         $sign = $operation === 'add' ? 1 : -1;
         $sql = "UPDATE {$this->table} SET 
@@ -295,6 +354,9 @@ class Member {
         return $stmt->execute([$amount, $sign, $amount, $sign, $memberId]);
     }
 
+    /**
+     * Get active members count
+     */
     public function getActiveMembers() {
         $stmt = $this->db->prepare("
             SELECT COUNT(*) as total 
@@ -303,9 +365,12 @@ class Member {
             WHERE u.is_active = 1 AND m.is_verified = 1
         ");
         $stmt->execute();
-        return $stmt->fetch()['total'];
+        return $stmt->fetch()['total'] ?? 0;
     }
 
+    /**
+     * Get membership type counts
+     */
     public function getMembershipTypeCounts() {
         $stmt = $this->db->prepare("
             SELECT membership_type, COUNT(*) as count 
@@ -316,6 +381,9 @@ class Member {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Get expiring memberships
+     */
     public function getExpiringMemberships($days = 30) {
         $stmt = $this->db->prepare("
             SELECT m.*, u.full_name, u.email 
@@ -328,6 +396,9 @@ class Member {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Get top readers
+     */
     public function getTopReaders($limit = 10) {
         $stmt = $this->db->prepare("
             SELECT u.full_name, m.membership_number, m.total_borrowed, 
@@ -341,6 +412,9 @@ class Member {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Get borrowing history for a member
+     */
     public function getBorrowingHistory($memberId, $limit = 20) {
         $stmt = $this->db->prepare("
             SELECT b.*, bk.title, bk.isbn, bk.barcode,
@@ -356,6 +430,9 @@ class Member {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Get current borrowings for a member
+     */
     public function getCurrentBorrowings($memberId) {
         $stmt = $this->db->prepare("
             SELECT b.*, bk.title, bk.isbn, bk.barcode,
@@ -371,6 +448,9 @@ class Member {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Validate RFID card
+     */
     public function validateRFID($rfid) {
         $stmt = $this->db->prepare("
             SELECT COUNT(*) as count 
@@ -379,9 +459,12 @@ class Member {
         ");
         $stmt->execute([$rfid]);
         $result = $stmt->fetch();
-        return $result['count'] > 0;
+        return ($result['count'] ?? 0) > 0;
     }
 
+    /**
+     * Get student statistics
+     */
     public function getStudentStatistics($department = null) {
         $sql = "SELECT 
                     COUNT(*) as total_students,
@@ -393,15 +476,14 @@ class Member {
                 INNER JOIN users u ON m.user_id = u.id
                 WHERE m.membership_type = 'student'";
         
+        $params = [];
         if ($department) {
             $sql .= " AND u.department = ?";
-            $stmt = $this->db->prepare($sql);
-            $stmt->execute([$department]);
-        } else {
-            $stmt = $this->db->prepare($sql);
-            $stmt->execute();
+            $params[] = $department;
         }
         
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
         return $stmt->fetch();
     }
 }

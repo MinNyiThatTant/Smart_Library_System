@@ -246,7 +246,10 @@ function log_error($message, $context = []) {
     error_log($logMessage . "\n", 3, LOG_PATH . '/error.log');
 }
 
-// Response helpers
+// =============================================
+// ✅ Response helpers - Define ONCE only!
+// =============================================
+
 function jsonResponse($data, $statusCode = 200) {
     http_response_code($statusCode);
     header('Content-Type: application/json');
@@ -254,25 +257,23 @@ function jsonResponse($data, $statusCode = 200) {
     exit;
 }
 
+function errorResponse($message, $statusCode = 400, $errors = null) {
+    $response = ['success' => false, 'message' => $message];
+    if ($errors !== null) {
+        $response['errors'] = $errors;
+    }
+    jsonResponse($response, $statusCode);
+}
+
 function successResponse($data = null, $message = 'Success') {
-    return jsonResponse([
+    jsonResponse([
         'success' => true,
         'message' => $message,
         'data' => $data
     ]);
 }
 
-function errorResponse($message, $statusCode = 400, $errors = null) {
-    return jsonResponse([
-        'success' => false,
-        'message' => $message,
-        'errors' => $errors
-    ], $statusCode);
-}
-
-// CSRF functions (these are also in csrf.php - but we'll keep them here for compatibility)
-// NOTE: If you get a "Cannot redeclare" error, comment out the lines below
-// and use the ones from csrf.php instead.
+// CSRF functions
 function generateCSRFToken() {
     if (empty($_SESSION[CSRF_TOKEN_NAME])) {
         $_SESSION[CSRF_TOKEN_NAME] = bin2hex(random_bytes(CSRF_TOKEN_LENGTH));

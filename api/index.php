@@ -3,11 +3,6 @@
  * API Entry Point
  */
 
-<?php
-/**
- * API Entry Point
- */
-
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
@@ -19,27 +14,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     exit;
 }
 
-// Helper functions for API
-function jsonResponse($data, $statusCode = 200) {
-    http_response_code($statusCode);
-    header('Content-Type: application/json');
-    echo json_encode($data);
-    exit;
-}
-
-function errorResponse($message, $statusCode = 400) {
-    jsonResponse(['success' => false, 'message' => $message], $statusCode);
-}
-
-function successResponse($data = null, $message = 'Success') {
-    jsonResponse([
-        'success' => true,
-        'message' => $message,
-        'data' => $data
-    ]);
-}
-
-
 require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/session.php';
@@ -47,12 +21,46 @@ require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/csrf.php';
 
-// Parse request
-$requestUri = str_replace('/api/', '', $_SERVER['REQUEST_URI']);
-$requestMethod = $_SERVER['REQUEST_METHOD'];
-$pathParts = explode('/', trim($requestUri, '/'));
+// Load models
+require_once __DIR__ . '/../models/User.php';
+require_once __DIR__ . '/../models/Member.php';
+
+// =============================================
+// ✅ FIXED: Parse request properly
+// =============================================
+
+// Get the full request URI
+$requestUri = $_SERVER['REQUEST_URI'];
+
+// Remove query string if any
+if (($pos = strpos($requestUri, '?')) !== false) {
+    $requestUri = substr($requestUri, 0, $pos);
+}
+
+// Get the base path
+$basePath = '/smart-library-system/api/';
+
+// Remove the base path from the URI
+if (strpos($requestUri, $basePath) === 0) {
+    $requestUri = substr($requestUri, strlen($basePath));
+}
+
+// Remove any leading/trailing slashes
+$requestUri = trim($requestUri, '/');
+
+// Split into parts
+$pathParts = empty($requestUri) ? [] : explode('/', $requestUri);
 $endpoint = $pathParts[0] ?? '';
 $id = $pathParts[1] ?? null;
+
+// ✅ Debug log
+error_log("API Request - Full URI: " . $_SERVER['REQUEST_URI']);
+error_log("API Request - Path: " . $requestUri);
+error_log("API Request - Endpoint: " . $endpoint);
+error_log("API Request - ID: " . ($id ?? 'null'));
+error_log("API Request - Method: " . $_SERVER['REQUEST_METHOD']);
+
+$requestMethod = $_SERVER['REQUEST_METHOD'];
 
 // Load API controllers
 require_once __DIR__ . '/../controllers/API/BookAPI.php';
@@ -61,10 +69,21 @@ require_once __DIR__ . '/../controllers/API/AuthAPI.php';
 require_once __DIR__ . '/../controllers/API/RecommendationAPI.php';
 require_once __DIR__ . '/../controllers/API/NotificationAPI.php';
 
+// Load ProfileAPI
+$profileAPIFile = __DIR__ . '/../controllers/API/ProfileAPI.php';
+if (file_exists($profileAPIFile)) {
+    require_once $profileAPIFile;
+} else {
+    error_log("ProfileAPI.php not found at: " . $profileAPIFile);
+}
+
 // Route requests
 try {
     switch ($endpoint) {
         case 'auth':
+            if (!class_exists('AuthAPI')) {
+                errorResponse('Auth API not available', 500);
+            }
             $controller = new AuthAPI();
             switch ($requestMethod) {
                 case 'POST':
@@ -85,16 +104,42 @@ try {
                         case 'reset-password':
                             $controller->resetPassword();
                             break;
+                        case 'change-password':
+                            $controller->changePassword();
+                            break;
                         default:
-                            jsonResponse(['error' => 'Invalid action'], 404);
+                            errorResponse('Invalid action: ' . $action, 404);
                     }
                     break;
                 default:
-                    jsonResponse(['error' => 'Method not allowed'], 405);
+                    errorResponse('Method not allowed: ' . $requestMethod, 405);
+            }
+            break;
+
+        // ✅ Profile endpoint
+        case 'profile':
+            if (!class_exists('ProfileAPI')) {
+                error_log("ProfileAPI class not found!");
+                errorResponse('Profile API not available', 500);
+            }
+            $controller = new ProfileAPI();
+            switch ($requestMethod) {
+                case 'GET':
+                    $controller->getProfile();
+                    break;
+                case 'POST':
+                case 'PUT':
+                    $controller->updateProfile();
+                    break;
+                default:
+                    errorResponse('Method not allowed: ' . $requestMethod, 405);
             }
             break;
 
         case 'books':
+            if (!class_exists('BookAPI')) {
+                errorResponse('Book API not available', 500);
+            }
             $controller = new BookAPI();
             switch ($requestMethod) {
                 case 'GET':
@@ -111,22 +156,25 @@ try {
                     if ($id) {
                         $controller->updateBook($id);
                     } else {
-                        jsonResponse(['error' => 'Book ID required'], 400);
+                        errorResponse('Book ID required', 400);
                     }
                     break;
                 case 'DELETE':
                     if ($id) {
                         $controller->deleteBook($id);
                     } else {
-                        jsonResponse(['error' => 'Book ID required'], 400);
+                        errorResponse('Book ID required', 400);
                     }
                     break;
                 default:
-                    jsonResponse(['error' => 'Method not allowed'], 405);
+                    errorResponse('Method not allowed: ' . $requestMethod, 405);
             }
             break;
 
         case 'borrow':
+            if (!class_exists('BorrowAPI')) {
+                errorResponse('Borrow API not available', 500);
+            }
             $controller = new BorrowAPI();
             switch ($requestMethod) {
                 case 'GET':
@@ -143,15 +191,18 @@ try {
                     if ($id) {
                         $controller->returnBook($id);
                     } else {
-                        jsonResponse(['error' => 'Borrow ID required'], 400);
+                        errorResponse('Borrow ID required', 400);
                     }
                     break;
                 default:
-                    jsonResponse(['error' => 'Method not allowed'], 405);
+                    errorResponse('Method not allowed: ' . $requestMethod, 405);
             }
             break;
 
         case 'recommendations':
+            if (!class_exists('RecommendationAPI')) {
+                errorResponse('Recommendation API not available', 500);
+            }
             $controller = new RecommendationAPI();
             switch ($requestMethod) {
                 case 'GET':
@@ -165,11 +216,14 @@ try {
                     $controller->generateRecommendations();
                     break;
                 default:
-                    jsonResponse(['error' => 'Method not allowed'], 405);
+                    errorResponse('Method not allowed: ' . $requestMethod, 405);
             }
             break;
 
         case 'notifications':
+            if (!class_exists('NotificationAPI')) {
+                errorResponse('Notification API not available', 500);
+            }
             $controller = new NotificationAPI();
             switch ($requestMethod) {
                 case 'GET':
@@ -186,24 +240,26 @@ try {
                     if ($id) {
                         $controller->markAsRead($id);
                     } else {
-                        jsonResponse(['error' => 'Notification ID required'], 400);
+                        errorResponse('Notification ID required', 400);
                     }
                     break;
                 case 'DELETE':
                     if ($id) {
                         $controller->deleteNotification($id);
                     } else {
-                        jsonResponse(['error' => 'Notification ID required'], 400);
+                        errorResponse('Notification ID required', 400);
                     }
                     break;
                 default:
-                    jsonResponse(['error' => 'Method not allowed'], 405);
+                    errorResponse('Method not allowed: ' . $requestMethod, 405);
             }
             break;
 
         default:
-            jsonResponse(['error' => 'Endpoint not found'], 404);
+            error_log("Endpoint not found: " . $endpoint . " - Full URI: " . $_SERVER['REQUEST_URI']);
+            errorResponse('Endpoint not found: ' . $endpoint, 404);
     }
 } catch (Exception $e) {
-    jsonResponse(['error' => $e->getMessage()], 500);
+    error_log("API Error: " . $e->getMessage() . "\n" . $e->getTraceAsString());
+    errorResponse($e->getMessage(), 500);
 }

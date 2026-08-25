@@ -105,7 +105,9 @@ class AuthAPI {
             ];
             
             if ($this->userModel->create($userData)) {
-                $userId = $this->db->lastInsertId();
+                // Get the database connection and last insert ID
+                $db = Database::getInstance()->getConnection();
+                $userId = $db->lastInsertId();
                 
                 // Create member record
                 $memberData = [
@@ -174,6 +176,70 @@ class AuthAPI {
         
         $result = $this->auth->updatePasswordWithToken($token, $password);
         jsonResponse($result);
+    }
+
+    // =============================================
+    // ✅ ADD THIS METHOD - Change Password
+    // =============================================
+
+    /**
+     * Change password for logged in user
+     */
+    public function changePassword() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            errorResponse('Method not allowed', 405);
+        }
+
+        // Verify CSRF token
+        if (!verify_csrf()) {
+            errorResponse('CSRF token validation failed', 403);
+        }
+
+        // Require login
+        require_login();
+
+        $currentPassword = $_POST['current_password'] ?? '';
+        $newPassword = $_POST['new_password'] ?? '';
+        $confirmPassword = $_POST['confirm_password'] ?? '';
+
+        // Validate input
+        if (empty($currentPassword) || empty($newPassword) || empty($confirmPassword)) {
+            errorResponse('All fields are required', 400);
+        }
+
+        if ($newPassword !== $confirmPassword) {
+            errorResponse('New passwords do not match', 400);
+        }
+
+        if (strlen($newPassword) < 8) {
+            errorResponse('New password must be at least 8 characters', 400);
+        }
+
+        $userId = get_user_id();
+        
+        // Verify current password
+        $user = $this->userModel->getById($userId);
+        if (!$user) {
+            errorResponse('User not found', 404);
+        }
+
+        if (!password_verify($currentPassword, $user['password_hash'])) {
+            errorResponse('Current password is incorrect', 400);
+        }
+
+        // Update password
+        $hash = password_hash($newPassword, PASSWORD_DEFAULT);
+        $result = $this->userModel->update($userId, ['password' => $newPassword]);
+
+        if ($result) {
+            log_activity($userId, 'change_password', 'Password changed successfully');
+            jsonResponse([
+                'success' => true,
+                'message' => 'Password changed successfully'
+            ]);
+        } else {
+            errorResponse('Failed to change password', 500);
+        }
     }
     
     /**

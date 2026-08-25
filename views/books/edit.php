@@ -1,13 +1,32 @@
 <?php
 $page_title = 'Edit Book';
 $active_page = 'books';
-require_once __DIR__ . '/../includes/auth.php';
-require_role('librarian');
 
-// Get book data
+// ✅ Add required includes
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../includes/csrf.php';
+
+// ✅ Include models
+require_once __DIR__ . '/../../models/Book.php';
+require_once __DIR__ . '/../../models/Category.php';
+require_once __DIR__ . '/../../models/Author.php';
+require_once __DIR__ . '/../../models/Publisher.php';
+
+// ✅ Check permission
+require_login();
+if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
+    $_SESSION['flash_error'] = 'You do not have permission to edit books.';
+    header('Location: ' . APP_URL . '/views/books/index.php');
+    exit;
+}
+
 $bookId = $_GET['id'] ?? 0;
 if (!$bookId) {
-    header('Location: ' . APP_URL . '/books/');
+    header('Location: ' . APP_URL . '/views/books/index.php');
     exit;
 }
 
@@ -15,26 +34,24 @@ $bookModel = new Book();
 $book = $bookModel->getById($bookId);
 if (!$book) {
     $_SESSION['flash_error'] = 'Book not found';
-    header('Location: ' . APP_URL . '/books/');
+    header('Location: ' . APP_URL . '/views/books/index.php');
     exit;
 }
 
 $categoryModel = new Category();
 $authorModel = new Author();
 $publisherModel = new Publisher();
-$shelfModel = new Shelf();
 
 $categories = $categoryModel->getAll();
 $authors = $authorModel->getAll();
 $publishers = $publisherModel->getAll();
-$shelves = $shelfModel->getAll();
 
 ob_start();
 ?>
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Edit Book: <?= escape($book['title']) ?></h1>
-    <a href="<?= APP_URL ?>/books/" class="btn btn-secondary">
+    <h1 class="h3 mb-0 text-gray-800">Edit Book: <?php echo htmlspecialchars($book['title'] ?? ''); ?></h1>
+    <a href="<?php echo APP_URL; ?>/views/books/index.php" class="btn btn-secondary">
         <i class="fas fa-arrow-left me-2"></i>Back to Books
     </a>
 </div>
@@ -45,8 +62,8 @@ ob_start();
     </div>
     <div class="card-body">
         <form id="bookForm" enctype="multipart/form-data">
-            <?= csrf_field() ?>
-            <input type="hidden" name="id" value="<?= $book['id'] ?>">
+            <?php echo csrf_field(); ?>
+            <input type="hidden" name="id" value="<?php echo $book['id']; ?>">
             
             <div class="row">
                 <div class="col-md-8">
@@ -54,48 +71,48 @@ ob_start();
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <label class="form-label required">Title *</label>
-                            <input type="text" class="form-control" name="title" value="<?= escape($book['title']) ?>" required>
+                            <input type="text" class="form-control" name="title" value="<?php echo htmlspecialchars($book['title'] ?? ''); ?>" required>
                         </div>
                     </div>
                     
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label">Subtitle</label>
-                            <input type="text" class="form-control" name="subtitle" value="<?= escape($book['subtitle']) ?>">
+                            <input type="text" class="form-control" name="subtitle" value="<?php echo htmlspecialchars($book['subtitle'] ?? ''); ?>">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">ISBN</label>
-                            <input type="text" class="form-control" name="isbn" value="<?= escape($book['isbn']) ?>">
+                            <input type="text" class="form-control" name="isbn" value="<?php echo htmlspecialchars($book['isbn'] ?? ''); ?>">
                         </div>
                     </div>
                     
                     <div class="row mb-3">
                         <div class="col-md-4">
                             <label class="form-label">Call Number</label>
-                            <input type="text" class="form-control" name="call_number" value="<?= escape($book['call_number']) ?>">
+                            <input type="text" class="form-control" name="call_number" value="<?php echo htmlspecialchars($book['call_number'] ?? ''); ?>">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">Edition</label>
-                            <input type="text" class="form-control" name="edition" value="<?= escape($book['edition']) ?>">
+                            <input type="text" class="form-control" name="edition" value="<?php echo htmlspecialchars($book['edition'] ?? ''); ?>">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">Volume</label>
-                            <input type="text" class="form-control" name="volume" value="<?= escape($book['volume']) ?>">
+                            <input type="text" class="form-control" name="volume" value="<?php echo htmlspecialchars($book['volume'] ?? ''); ?>">
                         </div>
                     </div>
                     
                     <div class="row mb-3">
                         <div class="col-md-4">
                             <label class="form-label">Language</label>
-                            <input type="text" class="form-control" name="language" value="<?= escape($book['language']) ?>">
+                            <input type="text" class="form-control" name="language" value="<?php echo htmlspecialchars($book['language'] ?? 'English'); ?>">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">Pages</label>
-                            <input type="number" class="form-control" name="pages" value="<?= $book['pages'] ?>">
+                            <input type="number" class="form-control" name="pages" value="<?php echo $book['pages'] ?? ''; ?>">
                         </div>
                         <div class="col-md-4">
                             <label class="form-label">Publication Year</label>
-                            <input type="number" class="form-control" name="publication_year" value="<?= $book['publication_year'] ?>" min="1900" max="<?= date('Y') ?>">
+                            <input type="number" class="form-control" name="publication_year" value="<?php echo $book['publication_year'] ?? ''; ?>" min="1900" max="<?php echo date('Y'); ?>">
                         </div>
                     </div>
                     
@@ -105,8 +122,8 @@ ob_start();
                             <select class="form-select" name="category_id">
                                 <option value="">Select Category</option>
                                 <?php foreach ($categories as $category): ?>
-                                    <option value="<?= $category['id'] ?>" <?= $category['id'] == $book['category_id'] ? 'selected' : '' ?>>
-                                        <?= escape($category['name']) ?>
+                                    <option value="<?php echo $category['id']; ?>" <?php echo ($category['id'] == ($book['category_id'] ?? '')) ? 'selected' : ''; ?>>
+                                        <?php echo htmlspecialchars($category['name']); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -116,8 +133,8 @@ ob_start();
                             <select class="form-select" name="author_id">
                                 <option value="">Select Author</option>
                                 <?php foreach ($authors as $author): ?>
-                                    <option value="<?= $author['id'] ?>" <?= $author['id'] == $book['author_id'] ? 'selected' : '' ?>>
-                                        <?= escape($author['name']) ?>
+                                    <option value="<?php echo $author['id']; ?>" <?php echo ($author['id'] == ($book['author_id'] ?? '')) ? 'selected' : ''; ?>>
+                                        <?php echo htmlspecialchars($author['name']); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -127,8 +144,8 @@ ob_start();
                             <select class="form-select" name="publisher_id">
                                 <option value="">Select Publisher</option>
                                 <?php foreach ($publishers as $publisher): ?>
-                                    <option value="<?= $publisher['id'] ?>" <?= $publisher['id'] == $book['publisher_id'] ? 'selected' : '' ?>>
-                                        <?= escape($publisher['name']) ?>
+                                    <option value="<?php echo $publisher['id']; ?>" <?php echo ($publisher['id'] == ($book['publisher_id'] ?? '')) ? 'selected' : ''; ?>>
+                                        <?php echo htmlspecialchars($publisher['name']); ?>
                                     </option>
                                 <?php endforeach; ?>
                             </select>
@@ -136,69 +153,44 @@ ob_start();
                     </div>
                     
                     <div class="row mb-3">
-                        <div class="col-md-6">
-                            <label class="form-label">Shelf</label>
-                            <select class="form-select" name="shelf_id">
-                                <option value="">Select Shelf</option>
-                                <?php foreach ($shelves as $shelf): ?>
-                                    <option value="<?= $shelf['id'] ?>" <?= $shelf['id'] == $book['shelf_id'] ? 'selected' : '' ?>>
-                                        <?= escape($shelf['name']) ?> (<?= escape($shelf['location']) ?>)
-                                    </option>
-                                <?php endforeach; ?>
-                            </select>
-                        </div>
                         <div class="col-md-6">
                             <label class="form-label">Rack Number</label>
-                            <input type="text" class="form-control" name="rack_number" value="<?= escape($book['rack_number']) ?>">
+                            <input type="text" class="form-control" name="rack_number" value="<?php echo htmlspecialchars($book['rack_number'] ?? ''); ?>">
                         </div>
-                    </div>
-                    
-                    <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label">Total Copies</label>
-                            <input type="number" class="form-control" name="total_copies" value="<?= $book['total_copies'] ?>" min="1">
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label">Status</label>
-                            <select class="form-select" name="status">
-                                <option value="available" <?= $book['status'] == 'available' ? 'selected' : '' ?>>Available</option>
-                                <option value="borrowed" <?= $book['status'] == 'borrowed' ? 'selected' : '' ?>>Borrowed</option>
-                                <option value="reserved" <?= $book['status'] == 'reserved' ? 'selected' : '' ?>>Reserved</option>
-                                <option value="maintenance" <?= $book['status'] == 'maintenance' ? 'selected' : '' ?>>Maintenance</option>
-                                <option value="lost" <?= $book['status'] == 'lost' ? 'selected' : '' ?>>Lost</option>
-                                <option value="damaged" <?= $book['status'] == 'damaged' ? 'selected' : '' ?>>Damaged</option>
-                            </select>
+                            <input type="number" class="form-control" name="total_copies" value="<?php echo $book['total_copies'] ?? 1; ?>" min="1">
                         </div>
                     </div>
                     
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label">Price</label>
-                            <input type="number" class="form-control" name="price" step="0.01" value="<?= $book['price'] ?>">
+                            <input type="number" class="form-control" name="price" step="0.01" value="<?php echo $book['price'] ?? ''; ?>">
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Purchase Date</label>
-                            <input type="date" class="form-control" name="purchase_date" value="<?= $book['purchase_date'] ?>">
+                            <input type="date" class="form-control" name="purchase_date" value="<?php echo $book['purchase_date'] ?? ''; ?>">
                         </div>
                     </div>
                     
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <label class="form-label">Keywords</label>
-                            <input type="text" class="form-control" name="keywords" value="<?= escape($book['keywords']) ?>" placeholder="Comma separated keywords">
+                            <input type="text" class="form-control" name="keywords" value="<?php echo htmlspecialchars($book['keywords'] ?? ''); ?>" placeholder="Comma separated keywords">
                         </div>
                     </div>
                     
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="is_reference" id="isReference" <?= $book['is_reference'] ? 'checked' : '' ?>>
+                                <input class="form-check-input" type="checkbox" name="is_reference" id="isReference" <?php echo ($book['is_reference'] ?? 0) ? 'checked' : ''; ?>>
                                 <label class="form-check-label" for="isReference">Reference Book</label>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="is_rare" id="isRare" <?= $book['is_rare'] ? 'checked' : '' ?>>
+                                <input class="form-check-input" type="checkbox" name="is_rare" id="isRare" <?php echo ($book['is_rare'] ?? 0) ? 'checked' : ''; ?>>
                                 <label class="form-check-label" for="isRare">Rare Book</label>
                             </div>
                         </div>
@@ -207,7 +199,7 @@ ob_start();
                     <div class="row mb-3">
                         <div class="col-md-12">
                             <label class="form-label">Description</label>
-                            <textarea class="form-control" name="description" rows="4"><?= escape($book['description']) ?></textarea>
+                            <textarea class="form-control" name="description" rows="4"><?php echo htmlspecialchars($book['description'] ?? ''); ?></textarea>
                         </div>
                     </div>
                 </div>
@@ -220,10 +212,10 @@ ob_start();
                         </div>
                         <div class="card-body text-center">
                             <div id="coverPreview" class="mb-3">
-                                <?php if ($book['cover_image']): ?>
-                                    <img src="<?= APP_URL ?>/<?= $book['cover_image'] ?>" alt="Cover" class="img-fluid" style="max-height: 300px;">
+                                <?php if (!empty($book['cover_image'])): ?>
+                                    <img src="<?php echo APP_URL; ?>/<?php echo $book['cover_image']; ?>" alt="Cover" class="img-fluid" style="max-height: 300px;">
                                 <?php else: ?>
-                                    <img src="<?= APP_URL ?>/assets/images/no-cover.png" alt="No Cover" class="img-fluid" style="max-height: 300px;">
+                                    <img src="<?php echo APP_URL; ?>/assets/images/no-cover.png" alt="No Cover" class="img-fluid" style="max-height: 300px;">
                                 <?php endif; ?>
                             </div>
                             <input type="file" class="form-control" name="cover_image" accept="image/*" id="coverImage">
@@ -237,13 +229,13 @@ ob_start();
                             <h6 class="m-0 font-weight-bold text-primary">Book Information</h6>
                         </div>
                         <div class="card-body">
-                            <p><strong>Barcode:</strong> <?= escape($book['barcode']) ?></p>
-                            <p><strong>Accession Number:</strong> <?= escape($book['accession_number']) ?></p>
-                            <p><strong>Created:</strong> <?= formatDateTime($book['created_at']) ?></p>
-                            <p><strong>Last Updated:</strong> <?= formatDateTime($book['updated_at']) ?></p>
-                            <p><strong>Views:</strong> <?= number_format($book['views_count']) ?></p>
-                            <p><strong>Borrow Count:</strong> <?= number_format($book['borrow_count']) ?></p>
-                            <p><strong>Rating:</strong> <?= number_format($book['rating_avg'], 2) ?> / 5</p>
+                            <p><strong>Barcode:</strong> <?php echo htmlspecialchars($book['barcode'] ?? ''); ?></p>
+                            <p><strong>Accession Number:</strong> <?php echo htmlspecialchars($book['accession_number'] ?? 'N/A'); ?></p>
+                            <p><strong>Created:</strong> <?php echo !empty($book['created_at']) ? formatDateTime($book['created_at']) : 'N/A'; ?></p>
+                            <p><strong>Last Updated:</strong> <?php echo !empty($book['updated_at']) ? formatDateTime($book['updated_at']) : 'N/A'; ?></p>
+                            <p><strong>Views:</strong> <?php echo number_format($book['views_count'] ?? 0); ?></p>
+                            <p><strong>Borrow Count:</strong> <?php echo number_format($book['borrow_count'] ?? 0); ?></p>
+                            <p><strong>Rating:</strong> <?php echo number_format($book['rating_avg'] ?? 0, 2); ?> / 5</p>
                         </div>
                     </div>
                 </div>
@@ -290,34 +282,36 @@ $(document).ready(function() {
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
-                    url: '<?= APP_URL ?>/api/books/<?= $book['id'] ?>',
+                    url: APP_URL + '/api/books/<?php echo $book['id']; ?>',
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': CSRF_TOKEN
                     },
                     success: function(response) {
                         if (response.success) {
-                            Swal.fire(
-                                'Deleted!',
-                                response.message,
-                                'success'
-                            ).then(() => {
-                                window.location.href = '<?= APP_URL ?>/books/';
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: response.message,
+                                timer: 2000,
+                                showConfirmButton: false
+                            }).then(() => {
+                                window.location.href = APP_URL + '/views/books/index.php';
                             });
                         } else {
-                            Swal.fire(
-                                'Error!',
-                                response.message,
-                                'error'
-                            );
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Error!',
+                                text: response.message || 'Delete failed'
+                            });
                         }
                     },
                     error: function() {
-                        Swal.fire(
-                            'Error!',
-                            'Failed to delete book',
-                            'error'
-                        );
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error!',
+                            text: 'Failed to delete book'
+                        });
                     }
                 });
             }
@@ -340,8 +334,8 @@ $(document).ready(function() {
         });
         
         $.ajax({
-            url: '<?= APP_URL ?>/api/books/<?= $book['id'] ?>',
-            method: 'PUT',
+            url: APP_URL + '/api/books/<?php echo $book['id']; ?>',
+            method: 'POST',
             data: formData,
             processData: false,
             contentType: false,
@@ -357,13 +351,13 @@ $(document).ready(function() {
                         timer: 2000,
                         showConfirmButton: false
                     }).then(() => {
-                        window.location.href = '<?= APP_URL ?>/books/';
+                        window.location.href = APP_URL + '/views/books/index.php';
                     });
                 } else {
                     Swal.fire({
                         icon: 'error',
                         title: 'Error',
-                        text: response.message
+                        text: response.message || 'Failed to update book'
                     });
                 }
             },

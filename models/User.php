@@ -90,8 +90,9 @@ class User {
         $sql = "INSERT INTO {$this->table} 
                 (username, email, password_hash, full_name, role, department, major, 
                  course, year_level, student_id, phone, address, profile_image, 
-                 rfid_uid, is_active) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                 rfid_uid, is_active, gender, dob, academic_year, class_year, 
+                 roll_number, position, staff_id, started_date) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
@@ -109,17 +110,33 @@ class User {
             $data['address'] ?? null,
             $data['profile_image'] ?? null,
             $data['rfid_uid'] ?? null,
-            $data['is_active'] ?? 1
+            $data['is_active'] ?? 1,
+            $data['gender'] ?? null,
+            $data['dob'] ?? null,
+            $data['academic_year'] ?? null,
+            $data['class_year'] ?? null,
+            $data['roll_number'] ?? null,
+            $data['position'] ?? null,
+            $data['staff_id'] ?? null,
+            $data['started_date'] ?? null
         ]);
     }
 
+    /**
+     * ✅ Update user - Complete with ALL fields
+     */
     public function update($id, $data) {
         $fields = [];
         $params = [];
 
-        $allowedFields = ['username', 'email', 'full_name', 'role', 'department', 
-                          'major', 'course', 'year_level', 'student_id', 'phone', 
-                          'address', 'profile_image', 'rfid_uid', 'is_active'];
+        // ✅ Include ALL fields that can be updated
+        $allowedFields = [
+            'username', 'email', 'full_name', 'role', 'department', 
+            'major', 'course', 'year_level', 'student_id', 'phone', 
+            'address', 'profile_image', 'rfid_uid', 'is_active',
+            'gender', 'dob', 'academic_year', 'class_year', 
+            'roll_number', 'position', 'staff_id', 'started_date'
+        ];
 
         foreach ($allowedFields as $field) {
             if (isset($data[$field])) {
@@ -131,6 +148,10 @@ class User {
         if (isset($data['password']) && !empty($data['password'])) {
             $fields[] = "password_hash = ?";
             $params[] = password_hash($data['password'], PASSWORD_DEFAULT);
+        }
+
+        if (empty($fields)) {
+            return true; // Nothing to update
         }
 
         $params[] = $id;

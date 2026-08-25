@@ -181,10 +181,11 @@ $csrfToken = generateCSRFToken();
                             
                             <div class="mb-3 d-flex justify-content-between align-items-center">
                                 <div class="form-check">
-                                    <input type="checkbox" class="form-check-input" id="remember" name="remember">
-                                    <label class="form-check-label" for="remember">Remember Me</label>
+                                    <!-- <input type="checkbox" class="form-check-input" id="remember" name="remember"> -->
+                                    <!-- <label class="form-check-label" for="remember">Remember Me</label> -->
                                 </div>
-                                <a href="<?= APP_URL ?>/views/auth/forgot-password.php" class="text-decoration-none small">Forgot Password?</a>
+                                <a href="<?= APP_URL ?>/views/auth/forgot-password.php" class="text-decoration-none small"><strong>Forgot Password?</strong></a>
+                                <!-- <a href="/views/auth/forgot-password.php" class="text-decoration-none small">Forgot Password?</a> -->
                             </div>
                             
                             <button type="submit" class="btn-login">
@@ -194,7 +195,7 @@ $csrfToken = generateCSRFToken();
                         
                         <hr>
                         
-                        <div class="demo-accounts">
+                        <!-- <div class="demo-accounts">
                             <p class="text-center fw-bold mb-2">Demo Accounts</p>
                             <div class="row g-1 small">
                                 <div class="col-6"><strong>Super Admin:</strong></div>
@@ -208,7 +209,7 @@ $csrfToken = generateCSRFToken();
                                 <div class="col-6"><strong>Student:</strong></div>
                                 <div class="col-6">student1 / admin123</div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
                 <div class="text-center mt-3 text-white-50 small">
