@@ -1,6 +1,6 @@
 <?php
 /**
- * Profile API Controller - Full Version with Photo Upload
+ * Profile API Controller - Full Version with Session Update
  * 
  * NOTE: RFID Card Number can ONLY be updated by Librarian/Admin
  * This API does NOT allow users to update their own RFID
@@ -129,6 +129,14 @@ class ProfileAPI {
                 }
             }
 
+            // ✅ Remove photo if requested
+            if (isset($input['remove_photo']) && $input['remove_photo'] == '1') {
+                if (!empty($user['profile_image']) && file_exists(BASE_PATH . '/' . $user['profile_image'])) {
+                    @unlink(BASE_PATH . '/' . $user['profile_image']);
+                }
+                $userData['profile_image'] = null;
+            }
+
             // Validate required fields
             if (empty($userData['full_name'])) {
                 errorResponse('Full name is required', 400);
@@ -148,8 +156,10 @@ class ProfileAPI {
             $result = $this->userModel->update($userId, $userData);
 
             if ($result) {
-                // Update session name if changed
-                $_SESSION['user_name'] = $userData['full_name'];
+                // ✅ IMPORTANT: Update session name if changed
+                if (isset($userData['full_name']) && !empty($userData['full_name'])) {
+                    $_SESSION['user_name'] = $userData['full_name'];
+                }
 
                 // Log activity
                 log_activity($userId, 'update_profile', 'User updated profile');
