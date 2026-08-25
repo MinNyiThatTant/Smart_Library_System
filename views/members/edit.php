@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf()) {
         $error = 'CSRF token validation failed';
     } else {
-        // ✅ Get RFID from form - MAKE SURE IT'S CAPTURED
+        // Get RFID from form
         $rfidValue = trim($_POST['rfid_card_number'] ?? '');
         
         // Update user data
@@ -92,12 +92,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $userData['started_date'] = trim($_POST['started_date'] ?? $member['started_date']);
         }
 
-        // ✅ Update member data - WITH RFID
+        // ✅ Handle Profile Image Upload
+        if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
+            $uploadResult = uploadProfileImage($_FILES['profile_image']);
+            if ($uploadResult['success']) {
+                // Delete old profile image if exists
+                if (!empty($member['profile_image']) && file_exists(BASE_PATH . '/' . $member['profile_image'])) {
+                    @unlink(BASE_PATH . '/' . $member['profile_image']);
+                }
+                $userData['profile_image'] = $uploadResult['path'];
+            } else {
+                $error = $uploadResult['message'];
+            }
+        }
+
+        // ✅ Remove photo if requested
+        if (isset($_POST['remove_photo']) && $_POST['remove_photo'] == '1') {
+            if (!empty($member['profile_image']) && file_exists(BASE_PATH . '/' . $member['profile_image'])) {
+                @unlink(BASE_PATH . '/' . $member['profile_image']);
+            }
+            $userData['profile_image'] = null;
+        }
+
+        // Update member data
         $memberData = [
             'membership_type' => trim($_POST['membership_type'] ?? $member['membership_type']),
             'borrow_limit' => (int)($_POST['borrow_limit'] ?? $member['borrow_limit']),
             'is_verified' => isset($_POST['is_verified']) ? 1 : 0,
-            'rfid_card_number' => $rfidValue,  // ✅ MAKE SURE THIS IS INCLUDED
+            'rfid_card_number' => $rfidValue,
             'expiry_date' => trim($_POST['expiry_date'] ?? $member['expiry_date']),
             'notes' => trim($_POST['notes'] ?? $member['notes'])
         ];
@@ -106,7 +128,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // ✅ Update user
             $userResult = $userModel->update($member['user_id'], $userData);
             
-            // ✅ Update member using direct SQL to ensure RFID is updated
+            // ✅ Update member using direct SQL
             $memberSql = "UPDATE members SET 
                 membership_type = ?,
                 borrow_limit = ?,
@@ -160,6 +182,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $stmt = $db->query("SELECT DISTINCT department FROM users WHERE department IS NOT NULL AND department != '' ORDER BY department");
 $departments = $stmt->fetchAll();
 
+// ✅ Helper function for photo upload
+function uploadProfileImage($file) {
+    // Check file size (max 2MB)
+    if ($file['size'] > 2097152) {
+        return ['success' => false, 'message' => 'Image size must be less than 2MB'];
+    }
+
+    // Check file type
+    $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+    $finfo = finfo_open(FILEINFO_MIME_TYPE);
+    $mimeType = finfo_file($finfo, $file['tmp_name']);
+    finfo_close($finfo);
+
+    if (!in_array($mimeType, $allowedTypes)) {
+        return ['success' => false, 'message' => 'Only JPG, PNG, GIF and WEBP images are allowed'];
+    }
+
+    // Generate unique filename
+    $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
+    $filename = 'profile_' . uniqid() . '.' . $extension;
+    $uploadPath = BASE_PATH . '/uploads/profiles/';
+
+    // Create directory if not exists
+    if (!is_dir($uploadPath)) {
+        mkdir($uploadPath, 0777, true);
+    }
+
+    // Move uploaded file
+    if (!move_uploaded_file($file['tmp_name'], $uploadPath . $filename)) {
+        return ['success' => false, 'message' => 'Failed to upload image'];
+    }
+
+    return [
+        'success' => true,
+        'path' => 'uploads/profiles/' . $filename,
+        'filename' => $filename
+    ];
+}
+
 ob_start();
 ?>
 
@@ -196,216 +257,253 @@ ob_start();
         <h6 class="m-0 font-weight-bold text-primary">Member Information</h6>
     </div>
     <div class="card-body">
-        <form method="POST" action="">
+        <form method="POST" action="" enctype="multipart/form-data">
             <?php echo csrf_field(); ?>
             
             <div class="row">
-                <div class="col-md-6">
-                    <h6 class="text-primary mb-3">Personal Information</h6>
-                    
-                    <div class="mb-3">
-                        <label class="form-label required">Full Name</label>
-                        <input type="text" name="full_name" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['full_name'] ?? ''); ?>" required>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label required">Email</label>
-                        <input type="email" name="email" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['email'] ?? ''); ?>" required>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Phone</label>
-                        <input type="tel" name="phone" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['phone'] ?? ''); ?>">
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Department</label>
-                        <select name="department" class="form-select">
-                            <option value="">Select Department</option>
-                            <?php foreach ($departments as $dept): ?>
-                                <option value="<?php echo htmlspecialchars($dept['department']); ?>" 
-                                    <?php echo ($dept['department'] == ($member['department'] ?? '')) ? 'selected' : ''; ?>>
-                                    <?php echo htmlspecialchars($dept['department']); ?>
-                                </option>
-                            <?php endforeach; ?>
-                            <option value="Other" <?php echo ($member['department'] ?? '') == 'Other' ? 'selected' : ''; ?>>Other</option>
-                        </select>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Gender</label>
-                        <select name="gender" class="form-select">
-                            <option value="">Select Gender</option>
-                            <option value="Male" <?php echo ($member['gender'] ?? '') == 'Male' ? 'selected' : ''; ?>>Male</option>
-                            <option value="Female" <?php echo ($member['gender'] ?? '') == 'Female' ? 'selected' : ''; ?>>Female</option>
-                            <option value="Other" <?php echo ($member['gender'] ?? '') == 'Other' ? 'selected' : ''; ?>>Other</option>
-                        </select>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Date of Birth</label>
-                        <input type="date" name="dob" class="form-control" 
-                               value="<?php echo $member['dob'] ?? ''; ?>">
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Address</label>
-                        <textarea name="address" class="form-control" rows="2"><?php echo htmlspecialchars($member['address'] ?? ''); ?></textarea>
+                <div class="col-md-4">
+                    <!-- ✅ Profile Photo Upload -->
+                    <div class="card mb-3">
+                        <div class="card-header">
+                            <h6 class="m-0 font-weight-bold text-primary">Profile Photo</h6>
+                        </div>
+                        <div class="card-body text-center">
+                            <?php if (!empty($member['profile_image'])): ?>
+                                <img id="photoPreview" src="<?php echo APP_URL; ?>/<?php echo $member['profile_image']; ?>" 
+                                     alt="Profile" class="rounded-circle mb-3"
+                                     style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #4e73df;">
+                            <?php else: ?>
+                                <div id="photoPreview" class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3"
+                                     style="width: 150px; height: 150px; font-size: 60px; border: 3px solid #4e73df;">
+                                    <?php echo strtoupper(substr($member['full_name'] ?? 'U', 0, 1)); ?>
+                                </div>
+                            <?php endif; ?>
+                            
+                            <input type="file" name="profile_image" id="profileImageInput" 
+                                   class="form-control mb-2" accept="image/*">
+                            <small class="text-muted">JPG, PNG, GIF, WEBP (Max 2MB)</small>
+                            
+                            <?php if (!empty($member['profile_image'])): ?>
+                                <div class="mt-2">
+                                    <button type="button" class="btn btn-sm btn-danger" onclick="removePhoto()">
+                                        <i class="fas fa-trash me-1"></i>Remove Photo
+                                    </button>
+                                </div>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="col-md-6">
-                    <h6 class="text-primary mb-3">Member Information</h6>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Membership Number</label>
-                        <input type="text" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['membership_number'] ?? ''); ?>" readonly disabled>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Membership Type</label>
-                        <select name="membership_type" class="form-select">
-                            <option value="student" <?php echo ($member['membership_type'] ?? '') == 'student' ? 'selected' : ''; ?>>Student</option>
-                            <option value="teacher" <?php echo ($member['membership_type'] ?? '') == 'teacher' ? 'selected' : ''; ?>>Teacher</option>
-                            <option value="staff" <?php echo ($member['membership_type'] ?? '') == 'staff' ? 'selected' : ''; ?>>Staff</option>
-                        </select>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Borrow Limit</label>
-                        <input type="number" name="borrow_limit" class="form-control" 
-                               value="<?php echo $member['borrow_limit'] ?? 5; ?>" min="1">
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Expiry Date</label>
-                        <input type="date" name="expiry_date" class="form-control" 
-                               value="<?php echo $member['expiry_date'] ?? date('Y-m-d', strtotime('+1 year')); ?>">
-                    </div>
-                    
-                    <!-- ✅ RFID Card Number - FIXED WITH CLEAR DEBUG -->
-                    <div class="mb-3">
-                        <label class="form-label">RFID Card Number</label>
-                        <div class="input-group">
-                            <input type="text" name="rfid_card_number" id="rfidCardInput" class="form-control" 
-                                   value="<?php echo htmlspecialchars($member['rfid_card_number'] ?? ''); ?>"
-                                   placeholder="Enter or scan RFID card number">
-                            <button class="btn btn-outline-primary" type="button" id="scanRfidBtn">
-                                <i class="fas fa-rfid"></i> Scan
-                            </button>
-                            <button class="btn btn-outline-danger" type="button" id="clearRfidBtn">
-                                <i class="fas fa-times"></i>
-                            </button>
+                <div class="col-md-8">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">Personal Information</h6>
+                            
+                            <div class="mb-3">
+                                <label class="form-label required">Full Name</label>
+                                <input type="text" name="full_name" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['full_name'] ?? ''); ?>" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label required">Email</label>
+                                <input type="email" name="email" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['email'] ?? ''); ?>" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" name="phone" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['phone'] ?? ''); ?>">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Department</label>
+                                <select name="department" class="form-select">
+                                    <option value="">Select Department</option>
+                                    <?php foreach ($departments as $dept): ?>
+                                        <option value="<?php echo htmlspecialchars($dept['department']); ?>" 
+                                            <?php echo ($dept['department'] == ($member['department'] ?? '')) ? 'selected' : ''; ?>>
+                                            <?php echo htmlspecialchars($dept['department']); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                    <option value="Other" <?php echo ($member['department'] ?? '') == 'Other' ? 'selected' : ''; ?>>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Gender</label>
+                                <select name="gender" class="form-select">
+                                    <option value="">Select Gender</option>
+                                    <option value="Male" <?php echo ($member['gender'] ?? '') == 'Male' ? 'selected' : ''; ?>>Male</option>
+                                    <option value="Female" <?php echo ($member['gender'] ?? '') == 'Female' ? 'selected' : ''; ?>>Female</option>
+                                    <option value="Other" <?php echo ($member['gender'] ?? '') == 'Other' ? 'selected' : ''; ?>>Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Date of Birth</label>
+                                <input type="date" name="dob" class="form-control" 
+                                       value="<?php echo $member['dob'] ?? ''; ?>">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Address</label>
+                                <textarea name="address" class="form-control" rows="2"><?php echo htmlspecialchars($member['address'] ?? ''); ?></textarea>
+                            </div>
                         </div>
-                        <small class="text-muted">Scan RFID card using USB reader or enter manually</small>
-                        <br>
-                        <?php if (!empty($member['rfid_card_number'])): ?>
-                            <small class="text-success">
-                                <i class="fas fa-check-circle me-1"></i>
-                                Current RFID: <strong><?php echo htmlspecialchars($member['rfid_card_number']); ?></strong>
-                            </small>
-                        <?php else: ?>
-                            <small class="text-warning">
-                                <i class="fas fa-exclamation-triangle me-1"></i>
-                                Current RFID: <strong>Not assigned</strong>
-                            </small>
-                        <?php endif; ?>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="is_verified" id="isVerified" 
-                                   <?php echo ($member['is_verified'] ?? 0) ? 'checked' : ''; ?>>
-                            <label class="form-check-label" for="isVerified">Verified</label>
+                        
+                        <div class="col-md-6">
+                            <h6 class="text-primary mb-3">Member Information</h6>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Membership Number</label>
+                                <input type="text" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['membership_number'] ?? ''); ?>" readonly disabled>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Membership Type</label>
+                                <select name="membership_type" class="form-select">
+                                    <option value="student" <?php echo ($member['membership_type'] ?? '') == 'student' ? 'selected' : ''; ?>>Student</option>
+                                    <option value="teacher" <?php echo ($member['membership_type'] ?? '') == 'teacher' ? 'selected' : ''; ?>>Teacher</option>
+                                    <option value="staff" <?php echo ($member['membership_type'] ?? '') == 'staff' ? 'selected' : ''; ?>>Staff</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Borrow Limit</label>
+                                <input type="number" name="borrow_limit" class="form-control" 
+                                       value="<?php echo $member['borrow_limit'] ?? 5; ?>" min="1">
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Expiry Date</label>
+                                <input type="date" name="expiry_date" class="form-control" 
+                                       value="<?php echo $member['expiry_date'] ?? date('Y-m-d', strtotime('+1 year')); ?>">
+                            </div>
+                            
+                            <!-- ✅ RFID Card Number -->
+                            <div class="mb-3">
+                                <label class="form-label">RFID Card Number</label>
+                                <div class="input-group">
+                                    <input type="text" name="rfid_card_number" id="rfidCardInput" class="form-control" 
+                                           value="<?php echo htmlspecialchars($member['rfid_card_number'] ?? ''); ?>"
+                                           placeholder="Enter or scan RFID card number">
+                                    <button class="btn btn-outline-primary" type="button" id="scanRfidBtn">
+                                        <i class="fas fa-rfid"></i> Scan
+                                    </button>
+                                    <button class="btn btn-outline-danger" type="button" id="clearRfidBtn">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <small class="text-muted">Scan RFID card using USB reader or enter manually</small>
+                                <br>
+                                <?php if (!empty($member['rfid_card_number'])): ?>
+                                    <small class="text-success">
+                                        <i class="fas fa-check-circle me-1"></i>
+                                        Current RFID: <strong><?php echo htmlspecialchars($member['rfid_card_number']); ?></strong>
+                                    </small>
+                                <?php else: ?>
+                                    <small class="text-warning">
+                                        <i class="fas fa-exclamation-triangle me-1"></i>
+                                        Current RFID: <strong>Not assigned</strong>
+                                    </small>
+                                <?php endif; ?>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="is_verified" id="isVerified" 
+                                           <?php echo ($member['is_verified'] ?? 0) ? 'checked' : ''; ?>>
+                                    <label class="form-check-label" for="isVerified">Verified</label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="is_active" id="isActive" 
+                                           <?php echo ($member['is_active'] ?? 1) ? 'checked' : ''; ?>>
+                                    <label class="form-check-label" for="isActive">Active</label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Notes</label>
+                                <textarea name="notes" class="form-control" rows="2"><?php echo htmlspecialchars($member['notes'] ?? ''); ?></textarea>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div class="mb-3">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="is_active" id="isActive" 
-                                   <?php echo ($member['is_active'] ?? 1) ? 'checked' : ''; ?>>
-                            <label class="form-check-label" for="isActive">Active</label>
+
+                    <!-- Student Specific Fields -->
+                    <?php if (($member['role'] ?? '') === 'student'): ?>
+                        <hr>
+                        <h6 class="text-success mb-3">Student Information</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Academic Year</label>
+                                <select name="academic_year" class="form-select">
+                                    <option value="">Select Academic Year</option>
+                                    <option value="2024-2025" <?php echo ($member['academic_year'] ?? '') == '2024-2025' ? 'selected' : ''; ?>>2024-2025</option>
+                                    <option value="2025-2026" <?php echo ($member['academic_year'] ?? '') == '2025-2026' ? 'selected' : ''; ?>>2025-2026</option>
+                                    <option value="2026-2027" <?php echo ($member['academic_year'] ?? '') == '2026-2027' ? 'selected' : ''; ?>>2026-2027</option>
+                                    <option value="2027-2028" <?php echo ($member['academic_year'] ?? '') == '2027-2028' ? 'selected' : ''; ?>>2027-2028</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Class Year</label>
+                                <input type="text" name="class_year" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['class_year'] ?? ''); ?>" placeholder="e.g., V-CEIT">
+                            </div>
                         </div>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Notes</label>
-                        <textarea name="notes" class="form-control" rows="2"><?php echo htmlspecialchars($member['notes'] ?? ''); ?></textarea>
-                    </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Roll Number</label>
+                                <input type="text" name="roll_number" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['roll_number'] ?? ''); ?>" placeholder="e.g., V-CEIT-1">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Student ID</label>
+                                <input type="text" name="student_id" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['student_id'] ?? ''); ?>">
+                            </div>
+                        </div>
+                    <?php endif; ?>
+
+                    <!-- Teacher Specific Fields -->
+                    <?php if (($member['role'] ?? '') === 'teacher'): ?>
+                        <hr>
+                        <h6 class="text-info mb-3">Teacher Information</h6>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Position/Rank</label>
+                                <select name="position" class="form-select">
+                                    <option value="">Select Position</option>
+                                    <option value="Lecturer" <?php echo ($member['position'] ?? '') == 'Lecturer' ? 'selected' : ''; ?>>Lecturer</option>
+                                    <option value="Assistant Professor" <?php echo ($member['position'] ?? '') == 'Assistant Professor' ? 'selected' : ''; ?>>Assistant Professor</option>
+                                    <option value="Associate Professor" <?php echo ($member['position'] ?? '') == 'Associate Professor' ? 'selected' : ''; ?>>Associate Professor</option>
+                                    <option value="Professor" <?php echo ($member['position'] ?? '') == 'Professor' ? 'selected' : ''; ?>>Professor</option>
+                                    <option value="Instructor" <?php echo ($member['position'] ?? '') == 'Instructor' ? 'selected' : ''; ?>>Instructor</option>
+                                    <option value="Senior Staff" <?php echo ($member['position'] ?? '') == 'Senior Staff' ? 'selected' : ''; ?>>Senior Staff</option>
+                                    <option value="Staff" <?php echo ($member['position'] ?? '') == 'Staff' ? 'selected' : ''; ?>>Staff</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Staff ID</label>
+                                <input type="text" name="staff_id" class="form-control" 
+                                       value="<?php echo htmlspecialchars($member['staff_id'] ?? ''); ?>">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Started Date</label>
+                                <input type="date" name="started_date" class="form-control" 
+                                       value="<?php echo $member['started_date'] ?? ''; ?>">
+                            </div>
+                        </div>
+                    <?php endif; ?>
                 </div>
             </div>
-
-            <!-- Student Specific Fields -->
-            <?php if (($member['role'] ?? '') === 'student'): ?>
-                <hr>
-                <h6 class="text-success mb-3">Student Information</h6>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Academic Year</label>
-                        <select name="academic_year" class="form-select">
-                            <option value="">Select Academic Year</option>
-                            <option value="2024-2025" <?php echo ($member['academic_year'] ?? '') == '2024-2025' ? 'selected' : ''; ?>>2024-2025</option>
-                            <option value="2025-2026" <?php echo ($member['academic_year'] ?? '') == '2025-2026' ? 'selected' : ''; ?>>2025-2026</option>
-                            <option value="2026-2027" <?php echo ($member['academic_year'] ?? '') == '2026-2027' ? 'selected' : ''; ?>>2026-2027</option>
-                            <option value="2027-2028" <?php echo ($member['academic_year'] ?? '') == '2027-2028' ? 'selected' : ''; ?>>2027-2028</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Class Year</label>
-                        <input type="text" name="class_year" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['class_year'] ?? ''); ?>" placeholder="e.g., V-CEIT">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Roll Number</label>
-                        <input type="text" name="roll_number" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['roll_number'] ?? ''); ?>" placeholder="e.g., V-CEIT-1">
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Student ID</label>
-                        <input type="text" name="student_id" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['student_id'] ?? ''); ?>">
-                    </div>
-                </div>
-            <?php endif; ?>
-
-            <!-- Teacher Specific Fields -->
-            <?php if (($member['role'] ?? '') === 'teacher'): ?>
-                <hr>
-                <h6 class="text-info mb-3">Teacher Information</h6>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Position/Rank</label>
-                        <select name="position" class="form-select">
-                            <option value="">Select Position</option>
-                            <option value="Lecturer" <?php echo ($member['position'] ?? '') == 'Lecturer' ? 'selected' : ''; ?>>Lecturer</option>
-                            <option value="Assistant Professor" <?php echo ($member['position'] ?? '') == 'Assistant Professor' ? 'selected' : ''; ?>>Assistant Professor</option>
-                            <option value="Associate Professor" <?php echo ($member['position'] ?? '') == 'Associate Professor' ? 'selected' : ''; ?>>Associate Professor</option>
-                            <option value="Professor" <?php echo ($member['position'] ?? '') == 'Professor' ? 'selected' : ''; ?>>Professor</option>
-                            <option value="Instructor" <?php echo ($member['position'] ?? '') == 'Instructor' ? 'selected' : ''; ?>>Instructor</option>
-                            <option value="Senior Staff" <?php echo ($member['position'] ?? '') == 'Senior Staff' ? 'selected' : ''; ?>>Senior Staff</option>
-                            <option value="Staff" <?php echo ($member['position'] ?? '') == 'Staff' ? 'selected' : ''; ?>>Staff</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Staff ID</label>
-                        <input type="text" name="staff_id" class="form-control" 
-                               value="<?php echo htmlspecialchars($member['staff_id'] ?? ''); ?>">
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Started Date</label>
-                        <input type="date" name="started_date" class="form-control" 
-                               value="<?php echo $member['started_date'] ?? ''; ?>">
-                    </div>
-                </div>
-            <?php endif; ?>
             
             <hr>
             
@@ -426,7 +524,58 @@ ob_start();
 
 <script>
 $(document).ready(function() {
-    // RFID Scan - Generate random RFID
+    // ✅ Preview image before upload
+    $('#profileImageInput').on('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const preview = $('#photoPreview');
+                if (preview.is('img')) {
+                    preview.attr('src', e.target.result);
+                } else {
+                    preview.html('<img src="' + e.target.result + '" class="rounded-circle" style="width: 150px; height: 150px; object-fit: cover; border: 3px solid #4e73df;">');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+
+    // ✅ Remove photo
+    window.removePhoto = function() {
+        Swal.fire({
+            title: 'Remove Photo?',
+            text: 'Are you sure you want to remove this member\'s profile photo?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, remove it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Add hidden field to indicate photo removal
+                $('<input>').attr({
+                    type: 'hidden',
+                    name: 'remove_photo',
+                    value: '1'
+                }).appendTo('form');
+                
+                // Update preview
+                const preview = $('#photoPreview');
+                const name = '<?php echo strtoupper(substr($member['full_name'] ?? 'U', 0, 1)); ?>';
+                preview.html('<div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 150px; height: 150px; font-size: 60px; border: 3px solid #4e73df;">' + name + '</div>');
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Photo will be removed on save',
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+            }
+        });
+    };
+
+    // RFID Scan
     $('#scanRfidBtn').on('click', function() {
         const rfid = 'RFID' + String(Math.floor(Math.random() * 9999999999)).padStart(10, '0');
         $('#rfidCardInput').val(rfid);

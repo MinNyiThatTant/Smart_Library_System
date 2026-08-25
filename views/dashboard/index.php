@@ -91,6 +91,9 @@ try {
     error_log("Dashboard stats error: " . $e->getMessage());
 }
 
+// ✅ Get base URL for dynamic links
+$baseUrl = APP_URL;
+
 ob_start();
 ?>
 

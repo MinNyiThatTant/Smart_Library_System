@@ -54,9 +54,9 @@ ob_start();
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">Member Details</h1>
     <div>
-        <a href="<?php echo APP_URL; ?>/views/members/edit.php?id=<?php echo $member['id']; ?>" class="btn btn-warning">
+        <!-- <a href="<?php echo APP_URL; ?>/views/members/edit.php?id=<?php echo $member['id']; ?>" class="btn btn-warning">
             <i class="fas fa-edit me-2"></i>Edit
-        </a>
+        </a> -->
         <a href="<?php echo APP_URL; ?>/views/members/index.php" class="btn btn-secondary">
             <i class="fas fa-arrow-left me-2"></i>Back
         </a>

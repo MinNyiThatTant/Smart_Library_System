@@ -21,7 +21,14 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- SweetAlert2 -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Custom CSS -->
+    <link href="<?php echo APP_URL; ?>/assets/css/style.css" rel="stylesheet">
+    <?php if (isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled'): ?>
+        <link href="<?php echo APP_URL; ?>/assets/css/dark-mode.css" rel="stylesheet">
+    <?php endif; ?>
     
     <style>
         body {
@@ -54,7 +61,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
             text-align: center;
             color: #858796;
         }
-        /* ✅ Role badge styles */
         .role-badge {
             font-size: 0.7rem;
             padding: 2px 8px;
@@ -79,7 +85,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
-                    <!-- ✅ Dashboard - Everyone can see -->
+                    <!-- Dashboard - Everyone can see -->
                     <li class="nav-item">
                         <a class="nav-link <?php echo ($active_page ?? '') === 'dashboard' ? 'active' : ''; ?>" 
                            href="<?php echo APP_URL; ?>/views/dashboard/index.php">
@@ -87,7 +93,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
                         </a>
                     </li>
 
-                    <!-- ✅ Books - Everyone can see -->
+                    <!-- Books - Everyone can see -->
                     <li class="nav-item">
                         <a class="nav-link <?php echo ($active_page ?? '') === 'books' ? 'active' : ''; ?>" 
                            href="<?php echo APP_URL; ?>/views/books/index.php">
@@ -95,7 +101,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
                         </a>
                     </li>
 
-                    <!-- ✅ My Borrowings - Only for Teacher/Student -->
+                    <!-- My Borrowings - Only for Teacher/Student -->
                     <?php if (is_normal_user()): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'my_borrowings' ? 'active' : ''; ?>" 
@@ -105,7 +111,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
                         </li>
                     <?php endif; ?>
 
-                    <!-- ✅ Admin Only - Borrowing Management -->
+                    <!-- Admin Only - Borrowing Management -->
                     <?php if (is_admin()): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'borrow' ? 'active' : ''; ?>" 
@@ -115,7 +121,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
                         </li>
                     <?php endif; ?>
 
-                    <!-- ✅ Members - Only Admin/Librarian -->
+                    <!-- Members - Only Admin/Librarian -->
                     <?php if (has_permission('view_all_members')): ?>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle <?php echo ($active_page ?? '') === 'members' ? 'active' : ''; ?>" 
@@ -135,7 +141,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
                         </li>
                     <?php endif; ?>
 
-                    <!-- ✅ Reports - Only Admin/Librarian -->
+                    <!-- Reports - Only Admin/Librarian -->
                     <?php if (has_permission('view_reports')): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'reports' ? 'active' : ''; ?>" 
@@ -145,7 +151,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
                         </li>
                     <?php endif; ?>
 
-                    <!-- ✅ Settings - Only Admin/Super Admin -->
+                    <!-- Settings - Only Admin/Super Admin -->
                     <?php if (has_permission('manage_settings')): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'settings' ? 'active' : ''; ?>" 
@@ -212,14 +218,35 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <footer class="footer">
         <div class="container">
             <span>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?></span>
-            <!-- <span>&copy; <?php echo date('Y'); ?> <?php echo APP_NAME; ?> v<?php echo APP_VERSION; ?></span>-->
         </div>
     </footer>
 
+    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- ✅ SIMPLIFIED: Use PHP APP_URL directly - NO JavaScript detection needed -->
     <script>
+        // Use the PHP-defined APP_URL (already dynamic from config)
         const APP_URL = '<?php echo APP_URL; ?>';
+        const BASE_URL = APP_URL;
         const CSRF_TOKEN = '<?php echo csrf_token(); ?>';
+        const API_URL = APP_URL + '/api';
+        const ASSETS_URL = APP_URL + '/assets';
+        
+        // Make available globally
+        window.APP_URL = APP_URL;
+        window.BASE_URL = BASE_URL;
+        window.API_URL = API_URL;
+        window.ASSETS_URL = ASSETS_URL;
+        window.CSRF_TOKEN = CSRF_TOKEN;
+        
+        console.log('✅ APP_URL:', APP_URL);
+        console.log('✅ API_URL:', API_URL);
+        console.log('✅ ASSETS_URL:', ASSETS_URL);
     </script>
+    
+    <!-- ✅ Load JS files with correct path -->
+    <script src="<?php echo APP_URL; ?>/assets/js/main.js"></script>
+    <script src="<?php echo APP_URL; ?>/assets/js/dashboard.js"></script>
 </body>
 </html>

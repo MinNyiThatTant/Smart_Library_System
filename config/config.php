@@ -21,10 +21,22 @@ if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.gc_maxlifetime', 3600);
 }
 
+// =============================================
+// ✅ SIMPLE DYNAMIC APP_URL
+// =============================================
+
+// Get the base URL from server
+$protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'];
+
+// ✅ Hardcode the project path
+$projectPath = '/smart-library-system';
+
+define('APP_URL', $protocol . '://' . $host . $projectPath);
+
 // Application Constants
 define('APP_NAME', 'Digital Library Management System');
 define('APP_VERSION', '1.0.0');
-define('APP_URL', 'http://localhost/smart-library-system');
 define('BASE_PATH', dirname(__DIR__));
 define('UPLOAD_PATH', BASE_PATH . '/uploads/');
 define('LOG_PATH', BASE_PATH . '/logs/');

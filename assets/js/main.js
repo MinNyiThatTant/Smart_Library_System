@@ -2,6 +2,7 @@
  * Smart AI Library Management System - Main JavaScript
  */
 
+// ✅ Use window.APP_URL (set in layout)
 $(document).ready(function() {
     // Initialize tooltips
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
@@ -64,12 +65,14 @@ $(document).ready(function() {
     }
 
     // Global AJAX setup
-    $.ajaxSetup({
-        headers: {
-            'X-CSRF-TOKEN': CSRF_TOKEN,
-            'X-Requested-With': 'XMLHttpRequest'
-        }
-    });
+    if (typeof window.CSRF_TOKEN !== 'undefined') {
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': window.CSRF_TOKEN,
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        });
+    }
 
     // Global error handling for AJAX
     $(document).ajaxError(function(event, jqXHR, settings, error) {
@@ -87,7 +90,8 @@ $(document).ready(function() {
                 timer: 3000,
                 showConfirmButton: false
             }).then(() => {
-                window.location.href = APP_URL + '/login.php';
+                const baseUrl = typeof window.APP_URL !== 'undefined' ? window.APP_URL : '';
+                window.location.href = baseUrl + '/views/auth/login.php';
             });
         } else {
             console.error('AJAX Error:', error);
@@ -95,14 +99,19 @@ $(document).ready(function() {
     });
 });
 
+// =============================================
+// ✅ ALL FUNCTIONS USE window.APP_URL
+// =============================================
+
 /**
  * Load notifications from API
  */
 function loadNotifications() {
-    if (typeof APP_URL === 'undefined' || !APP_URL) return;
+    const baseUrl = typeof window.APP_URL !== 'undefined' ? window.APP_URL : '';
+    if (!baseUrl) return;
     
     $.ajax({
-        url: APP_URL + '/api/notifications',
+        url: baseUrl + '/api/notifications',
         method: 'GET',
         data: { limit: 5 },
         success: function(response) {
@@ -110,11 +119,9 @@ function loadNotifications() {
                 const notifications = response.data;
                 const unreadCount = notifications.filter(n => !n.is_read).length;
                 
-                // Update badge
                 $('#notificationBadge').text(unreadCount);
                 $('#notificationBadge').toggle(unreadCount > 0);
                 
-                // Update dropdown
                 const items = $('#notificationItems');
                 if (notifications.length === 0) {
                     items.html('<div class="text-center text-muted py-3">No notifications</div>');
@@ -148,14 +155,12 @@ function loadNotifications() {
                     });
                     items.html(html);
                     
-                    // Mark as read on click
                     $('.mark-read').click(function(e) {
                         e.stopPropagation();
                         const id = $(this).data('id');
                         markNotificationRead(id);
                     });
                     
-                    // Click notification to view
                     $('.notification-item').click(function() {
                         const id = $(this).data('id');
                         if (!$(this).hasClass('unread')) {
@@ -175,8 +180,11 @@ function loadNotifications() {
  * Mark notification as read
  */
 function markNotificationRead(id) {
+    const baseUrl = typeof window.APP_URL !== 'undefined' ? window.APP_URL : '';
+    if (!baseUrl) return;
+    
     $.ajax({
-        url: APP_URL + '/api/notifications/' + id,
+        url: baseUrl + '/api/notifications/' + id,
         method: 'PUT',
         data: { is_read: true },
         success: function(response) {
@@ -295,11 +303,8 @@ function exportTableToCSV(tableId, filename = 'export.csv') {
         const rowData = [];
         for (const cell of cells) {
             let text = cell.textContent.trim();
-            // Remove multiple spaces and line breaks
             text = text.replace(/\s+/g, ' ');
-            // Escape quotes
             text = text.replace(/"/g, '""');
-            // Wrap in quotes if contains comma or quote
             if (text.includes(',') || text.includes('"')) {
                 text = `"${text}"`;
             }

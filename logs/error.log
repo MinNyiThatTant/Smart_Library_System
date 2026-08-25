@@ -871,3 +871,101 @@ Stack trace:
     [started_date] => 
 )
 
+[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
+[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Path: profile/update
+[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Endpoint: profile
+[25-Aug-2026 11:59:19 Asia/Yangon] API Request - ID: update
+[25-Aug-2026 11:59:19 Asia/Yangon] API Request - Method: POST
+[25-Aug-2026 11:59:19 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
+(
+    [csrf_token] => 2757c0f7cf9c090b38e253ba5c732a15b693b574af5613876c95a5f29aca85e2
+    [full_name] => ဆရာမ မမ
+    [phone] => 097777777777
+    [gender] => Female
+    [dob] => 2002-02-21
+    [department] => Science
+    [address] => street
+    [position] => Associate Professor
+    [staff_id] => 0122225
+    [started_date] => 2007-06-12
+)
+
+[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Full URI: /smart-library-system/api/auth/change-password
+[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Path: auth/change-password
+[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Endpoint: auth
+[25-Aug-2026 11:59:56 Asia/Yangon] API Request - ID: change-password
+[25-Aug-2026 11:59:56 Asia/Yangon] API Request - Method: POST
+[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Full URI: /smart-library-system/api/profile/update
+[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Path: profile/update
+[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Endpoint: profile
+[25-Aug-2026 12:00:58 Asia/Yangon] API Request - ID: update
+[25-Aug-2026 12:00:58 Asia/Yangon] API Request - Method: POST
+[25-Aug-2026 12:00:58 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
+(
+    [csrf_token] => 4d33123610a91739a506c98f18006a9a1530babfd62dffb14a87a3be8e5a4e0a
+    [full_name] => Alice Wonderland
+    [phone] => 095555555555
+    [gender] => Male
+    [dob] => 2014-06-25
+    [department] => Science
+    [address] => sdfdsfdsfdsfhjlkjlkjljkilj
+    [academic_year] => 2026-2027
+    [class_year] => V-Mech
+    [roll_number] => V-Mech-10
+    [student_id] => STU010
+)
+
+[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:03:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:03:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:03:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:04:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:04:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:04:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:05:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:05:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:05:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:06:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:06:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:06:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:07:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:07:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:07:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:08:03 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:08:03 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:08:03 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:09:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:09:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:09:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:10:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:10:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:10:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 13:11:02 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 13:11:02 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 13:11:02 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
