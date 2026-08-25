@@ -1,0 +1,309 @@
+# ============================================
+# SMART LIBRARY SYSTEM - .gitignore
+# ============================================
+
+# ------------------------------
+# SECURITY & CREDENTIALS
+# ------------------------------
+
+# Never commit files containing passwords!
+config/mail.php
+config/config.local.php
+.env
+.env.local
+.env.*.local
+
+# Sensitive files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.truststore
+
+# ------------------------------
+# LOGS
+# ------------------------------
+
+logs/
+*.log
+error.log
+access.log
+debug.log
+*.log.*
+
+# ------------------------------
+# UPLOADS (User Files)
+# ------------------------------
+
+uploads/
+uploads/books/
+uploads/profiles/
+uploads/temp/
+!uploads/.gitkeep
+
+# ------------------------------
+# DEPENDENCIES
+# ------------------------------
+
+# Composer
+vendor/
+composer.lock
+composer.phar
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# ------------------------------
+# 🗄️ DATABASE
+# ------------------------------
+
+*.sql
+*.sql.gz
+*.sql.bak
+*.db
+*.sqlite
+database/*.sql
+!database/schema.sql
+!database/sample_data.sql
+database/*.sqlite
+
+# ------------------------------
+# OS FILES
+# ------------------------------
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.exe
+*.dll
+*.bat
+*.cmd
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+*.swp
+*.swo
+*.swn
+*.bak
+*.tmp
+
+# ------------------------------
+# IDE / EDITOR FILES
+# ------------------------------
+
+# Visual Studio Code
+.vscode/
+.idea/
+*.code-workspace
+
+# PHPStorm
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# NetBeans
+nbproject/
+nb-configuration.xml
+
+# Eclipse
+.project
+.classpath
+.settings/
+.buildpath
+
+# ------------------------------
+# COMPRESSED FILES
+# ------------------------------
+
+*.zip
+*.tar.gz
+*.rar
+*.7z
+*.bz2
+
+# ------------------------------
+# TEST & DEBUG FILES
+# ------------------------------
+
+# Test files (keep for local, don't push)
+test_*.php
+debug_*.php
+*_test.php
+*_debug.php
+test.html
+test.php
+test_*.txt
+
+# But keep these if needed
+!test_api.php
+!test_db.php
+
+# ------------------------------
+# BACKUP FILES
+# ------------------------------
+
+*.backup
+*.old
+*.orig
+*.rej
+*-backup-*
+
+# ------------------------------
+# DOCUMENTATION (optional)
+# ------------------------------
+
+# If you have docs folder
+docs/_build/
+docs/api/
+*.pdf
+*.docx
+
+# ------------------------------
+# WEB SERVER
+# ------------------------------
+
+.htaccess.bak
+.htaccess.local
+.htpasswd
+
+# ------------------------------
+# PYTHON (if any)
+# ------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ------------------------------
+# ENVIRONMENT / CONFIG
+# ------------------------------
+
+.env
+.env.local
+.env.*.local
+config.local.php
+
+# ------------------------------
+# SCREENSHOTS / IMAGES
+# ------------------------------
+
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+!assets/images/
+assets/images/*.png
+!assets/images/logo.png
+!assets/images/favicon.ico
+!assets/images/no-cover.png
+
+# ------------------------------
+# TMP / CACHE
+# ------------------------------
+
+tmp/
+cache/
+temp/
+*.cache
+
+# ------------------------------
+# SSL / CERTIFICATES
+# ------------------------------
+
+*.crt
+*.csr
+*.key
+*.pem
+*.p12
+*.pfx
+ssl/
+
+# ------------------------------
+# MAIL (SMTP logs)
+# ------------------------------
+
+mail.log
+smtp.log
+*.eml
+
+# ------------------------------
+# SESSION FILES
+# ------------------------------
+
+sessions/
+session_*
+*.session
+
+# ------------------------------
+# CODE ANALYSIS
+# ------------------------------
+
+.phpunit.result.cache
+.phpcs-cache
+.php-cs-fixer.cache
+*.cache
+
+# ------------------------------
+# REPORTS
+# ------------------------------
+
+reports/
+coverage/
+*.coverage
+*.clover
+
+# ------------------------------
+# COMPOSER
+# ------------------------------
+
+composer.phar
+composer.lock
+
+# ============================================
+# FILES THAT SHOULD BE INCLUDED
+# ============================================
+
+# These are the important files to keep
+!.gitignore
+!README.md
+!INSTALL.md
+!LICENSE
+
+# Keep sample data
+!database/schema.sql
+!database/sample_data.sql
+
+# Keep config template
+!config/config.php
+!config/constants.php
+!config/database.php
+
+# Keep mail config template (without credentials)
+!config/mail.php.example
+
+# Keep .htaccess
+!.htaccess
+
+# Keep essential assets
+!assets/css/
+!assets/js/
+!assets/images/logo.png
+!assets/images/favicon.ico
