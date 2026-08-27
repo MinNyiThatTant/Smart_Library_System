@@ -15,14 +15,66 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <meta name="csrf-token" content="<?php echo csrf_token(); ?>">
     <title><?php echo APP_NAME; ?> - <?php echo $page_title ?? 'Dashboard'; ?></title>
     
-    <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome 6 -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <!-- jQuery -->
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
-    <!-- SweetAlert2 -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- ✅ STEP 1: Load jQuery FIRST (Local) -->
+    <script src="<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js"></script>
+    
+    
+    <!-- ------------------------------------------------ -->
+    <!-- ✅ Bootstrap 5 - CDN -->
+<!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+
+<!-- ✅ Font Awesome 6 - CDN -->
+<!-- <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"> -->
+
+<!-- ✅ jQuery - Google CDN (မြန်တယ်) -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+
+<!-- ✅ SweetAlert2 - CDN -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> -->
+
+<!-- ✅ Bootstrap JS - CDN -->
+<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+
+<!-- ✅ Try CDN first, fallback to local -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" 
+      onerror="this.href='<?php echo APP_URL; ?>/assets/css/bootstrap.min.css'">
+
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"
+        onerror="this.src='<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js'"></script>
+<!-- ------------------------------------------------ -->
+
+
+
+    <!-- ✅ STEP 2: Define APP_URL -->
+    <script>
+        // Use the PHP-defined APP_URL (already dynamic from config)
+        const APP_URL = '<?php echo APP_URL; ?>';
+        const BASE_URL = APP_URL;
+        const CSRF_TOKEN = '<?php echo csrf_token(); ?>';
+        const API_URL = APP_URL + '/api';
+        const ASSETS_URL = APP_URL + '/assets';
+        
+        // Make available globally
+        window.APP_URL = APP_URL;
+        window.BASE_URL = BASE_URL;
+        window.API_URL = API_URL;
+        window.ASSETS_URL = ASSETS_URL;
+        window.CSRF_TOKEN = CSRF_TOKEN;
+        
+        console.log('✅ APP_URL:', APP_URL);
+        console.log('✅ API_URL:', API_URL);
+        console.log('✅ ASSETS_URL:', ASSETS_URL);
+        console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
+    </script>
+    
+    <!-- ✅ STEP 3: Load CSS (Local - NO Internet Needed) -->
+    <link href="<?php echo APP_URL; ?>/assets/css/bootstrap.min.css" rel="stylesheet">
+    <link href="<?php echo APP_URL; ?>/assets/css/all.min.css" rel="stylesheet">
+    <!-- ✅ Font Awesome 6 Free (CDN) -->
+<!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> -->
+    
+    <!-- ✅ STEP 4: SweetAlert2 (Local) -->
+    <script src="<?php echo APP_URL; ?>/assets/js/sweetalert2.min.js"></script>
     
     <!-- Custom CSS -->
     <link href="<?php echo APP_URL; ?>/assets/css/style.css" rel="stylesheet">
@@ -221,31 +273,10 @@ require_once __DIR__ . '/../../includes/csrf.php';
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- ✅ STEP 5: Load Bootstrap JS (Local) -->
+    <script src="<?php echo APP_URL; ?>/assets/js/bootstrap.bundle.min.js"></script>
     
-    <!-- ✅ SIMPLIFIED: Use PHP APP_URL directly - NO JavaScript detection needed -->
-    <script>
-        // Use the PHP-defined APP_URL (already dynamic from config)
-        const APP_URL = '<?php echo APP_URL; ?>';
-        const BASE_URL = APP_URL;
-        const CSRF_TOKEN = '<?php echo csrf_token(); ?>';
-        const API_URL = APP_URL + '/api';
-        const ASSETS_URL = APP_URL + '/assets';
-        
-        // Make available globally
-        window.APP_URL = APP_URL;
-        window.BASE_URL = BASE_URL;
-        window.API_URL = API_URL;
-        window.ASSETS_URL = ASSETS_URL;
-        window.CSRF_TOKEN = CSRF_TOKEN;
-        
-        console.log('✅ APP_URL:', APP_URL);
-        console.log('✅ API_URL:', API_URL);
-        console.log('✅ ASSETS_URL:', ASSETS_URL);
-    </script>
-    
-    <!-- ✅ Load JS files with correct path -->
+    <!-- ✅ STEP 6: Load custom JS files -->
     <script src="<?php echo APP_URL; ?>/assets/js/main.js"></script>
     <script src="<?php echo APP_URL; ?>/assets/js/dashboard.js"></script>
 </body>

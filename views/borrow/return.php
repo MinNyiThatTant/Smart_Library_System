@@ -2,10 +2,22 @@
 /**
  * Return Book View
  */
+
+// ✅ Load required files FIRST
+require_once __DIR__ . '/../../config/config.php';
+require_once __DIR__ . '/../../config/database.php';
+require_once __DIR__ . '/../../includes/session.php';
+require_once __DIR__ . '/../../includes/functions.php';
+require_once __DIR__ . '/../../includes/auth.php';
+require_once __DIR__ . '/../../includes/csrf.php';
+require_once __DIR__ . '/../../models/Borrow.php';
+require_once __DIR__ . '/../../models/Book.php';
+require_once __DIR__ . '/../../models/Member.php';
+
 $page_title = 'Return Book';
 $active_page = 'borrow';
 
-require_once __DIR__ . '/../../includes/auth.php';
+require_login();
 require_role('librarian');
 
 $borrowModel = new Borrow();
@@ -25,15 +37,19 @@ ob_start();
 ?>
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Return Book</h1>
-    <a href="<?php echo APP_URL; ?>/views/borrow/" class="btn btn-secondary">
+    <h1 class="h3 mb-0 text-gray-800">
+        <i class="fas fa-undo-alt me-2"></i>Return Book
+    </h1>
+    <a href="<?php echo APP_URL; ?>/views/borrow/index.php" class="btn btn-secondary">
         <i class="fas fa-arrow-left me-2"></i>Back to Borrowings
     </a>
 </div>
 
 <div class="card shadow mb-4">
     <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary">Process Book Return</h6>
+        <h6 class="m-0 font-weight-bold text-primary">
+            <i class="fas fa-barcode me-2"></i>Process Book Return
+        </h6>
     </div>
     <div class="card-body">
         <!-- Barcode Scanner Section -->
@@ -43,7 +59,13 @@ ob_start();
                     <i class="fas fa-barcode me-2"></i>
                     <strong>Barcode Scanner:</strong> Scan the book barcode to auto-fill return information.
                     <div class="mt-2">
-                        <input type="text" class="form-control" id="barcodeScanner" placeholder="Scan book barcode here..." autofocus>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="barcodeScanner" 
+                                   placeholder="Scan book barcode here..." autofocus>
+                            <button class="btn btn-primary" type="button" onclick="searchByBarcode()">
+                                <i class="fas fa-search"></i> Search
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -55,15 +77,17 @@ ob_start();
 
             <div class="row">
                 <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h6 class="m-0 font-weight-bold text-primary">Borrowing Record</h6>
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="m-0 font-weight-bold text-primary">
+                                <i class="fas fa-book me-2"></i>Borrowing Record
+                            </h6>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
                                 <label class="form-label">Select Borrowing</label>
                                 <select class="form-select" name="borrow_id_select" id="borrowSelect">
-                                    <option value="">Select a borrowing record...</option>
+                                    <option value="">-- Select a borrowing record --</option>
                                     <?php foreach ($activeBorrowings as $record): ?>
                                         <option value="<?php echo $record['id']; ?>" 
                                                 <?php echo ($borrowing && $borrowing['id'] == $record['id']) ? 'selected' : ''; ?>>
@@ -80,31 +104,31 @@ ob_start();
                                 <div class="row">
                                     <div class="col-6">
                                         <strong>Book:</strong>
-                                        <p id="infoBook"><?php echo $borrowing ? htmlspecialchars($borrowing['book_title']) : '-'; ?></p>
+                                        <p id="infoBook" class="mb-1"><?php echo $borrowing ? htmlspecialchars($borrowing['book_title']) : '-'; ?></p>
                                     </div>
                                     <div class="col-6">
                                         <strong>Copy:</strong>
-                                        <p id="infoCopy"><?php echo $borrowing ? htmlspecialchars($borrowing['copy_number']) : '-'; ?></p>
+                                        <p id="infoCopy" class="mb-1"><?php echo $borrowing ? htmlspecialchars($borrowing['copy_number']) : '-'; ?></p>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-6">
                                         <strong>Member:</strong>
-                                        <p id="infoMember"><?php echo $borrowing ? htmlspecialchars($borrowing['member_name']) : '-'; ?></p>
+                                        <p id="infoMember" class="mb-1"><?php echo $borrowing ? htmlspecialchars($borrowing['member_name']) : '-'; ?></p>
                                     </div>
                                     <div class="col-6">
                                         <strong>Due Date:</strong>
-                                        <p id="infoDueDate"><?php echo $borrowing ? date('M d, Y', strtotime($borrowing['due_date'])) : '-'; ?></p>
+                                        <p id="infoDueDate" class="mb-1"><?php echo $borrowing ? date('M d, Y', strtotime($borrowing['due_date'])) : '-'; ?></p>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-12">
                                         <strong>Status:</strong>
-                                        <p id="infoStatus"><?php echo $borrowing ? getStatusBadge($borrowing['status']) : '-'; ?></p>
+                                        <p id="infoStatus" class="mb-1"><?php echo $borrowing ? getStatusBadge($borrowing['status']) : '-'; ?></p>
                                     </div>
                                 </div>
                                 <?php if ($borrowing && isOverdue($borrowing['due_date'])): ?>
-                                    <div class="alert alert-danger">
+                                    <div class="alert alert-danger mt-2">
                                         <i class="fas fa-exclamation-triangle me-2"></i>
                                         This book is <strong><?php echo daysOverdue($borrowing['due_date']); ?> days overdue</strong>.
                                         Fine will be calculated.
@@ -116,9 +140,11 @@ ob_start();
                 </div>
 
                 <div class="col-md-6">
-                    <div class="card">
-                        <div class="card-header">
-                            <h6 class="m-0 font-weight-bold text-primary">Return Details</h6>
+                    <div class="card mb-3">
+                        <div class="card-header bg-light">
+                            <h6 class="m-0 font-weight-bold text-primary">
+                                <i class="fas fa-clipboard-check me-2"></i>Return Details
+                            </h6>
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
@@ -141,7 +167,8 @@ ob_start();
 
                             <div class="mb-3">
                                 <label class="form-label">Notes</label>
-                                <textarea class="form-control" name="notes" rows="3" placeholder="Any notes about the return..."></textarea>
+                                <textarea class="form-control" name="notes" rows="3" 
+                                          placeholder="Any notes about the return..."></textarea>
                             </div>
 
                             <div id="fineInfo" style="display:none;">
@@ -158,12 +185,12 @@ ob_start();
                 </div>
             </div>
 
-            <div class="text-end mt-4">
+            <div class="text-end mt-3">
                 <button type="reset" class="btn btn-secondary me-2">
                     <i class="fas fa-undo me-2"></i>Reset
                 </button>
-                <button type="submit" class="btn btn-success">
-                    <i class="fas fa-undo me-2"></i>Return Book
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-undo-alt me-2"></i>Return Book
                 </button>
             </div>
         </form>
@@ -171,28 +198,56 @@ ob_start();
 </div>
 
 <script>
+// ============================================
+// ✅ APP_URL from main.php
+// ============================================
+console.log('✅ APP_URL:', APP_URL);
+console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
+
 $(document).ready(function() {
-    // Barcode scanner
-    $('#barcodeScanner').on('keydown', function(e) {
-        if (e.key === 'Enter') {
+    // ==========================================
+    // BARCODE SCANNER
+    // ==========================================
+    $('#barcodeScanner').on('keypress', function(e) {
+        if (e.which === 13) {
             e.preventDefault();
-            const barcode = $(this).val().trim();
-            if (barcode) {
-                searchBorrowingByBarcode(barcode);
-                $(this).val('');
-            }
+            searchByBarcode();
         }
     });
 
-    function searchBorrowingByBarcode(barcode) {
+    // ==========================================
+    // SEARCH BY BARCODE
+    // ==========================================
+    window.searchByBarcode = function() {
+        const barcode = $('#barcodeScanner').val().trim();
+        if (!barcode) {
+            Swal.fire('Error', 'Please scan or enter a barcode', 'error');
+            return;
+        }
+
+        Swal.fire({
+            title: 'Searching...',
+            text: 'Looking for borrowing record...',
+            allowOutsideClick: false,
+            didOpen: () => {
+                Swal.showLoading();
+            }
+        });
+
         $.ajax({
-            url: APP_URL + '/api/borrow/search',
+            url: APP_URL + '/api/borrow/search-by-barcode',
             method: 'GET',
             data: { barcode: barcode },
+            dataType: 'json',
             success: function(response) {
-                if (response.success) {
+                Swal.close();
+                console.log('✅ Barcode search response:', response);
+                
+                if (response.success && response.data) {
                     const record = response.data;
                     $('#borrowSelect').val(record.id).trigger('change');
+                    $('#barcodeScanner').val('');
+                    
                     Swal.fire({
                         icon: 'success',
                         title: 'Borrowing Found!',
@@ -204,11 +259,13 @@ $(document).ready(function() {
                     Swal.fire({
                         icon: 'error',
                         title: 'Not Found',
-                        text: 'No active borrowing found for this barcode'
+                        text: response.message || 'No active borrowing found for this barcode'
                     });
                 }
             },
-            error: function() {
+            error: function(xhr) {
+                Swal.close();
+                console.error('❌ Search error:', xhr);
                 Swal.fire({
                     icon: 'error',
                     title: 'Error',
@@ -216,47 +273,76 @@ $(document).ready(function() {
                 });
             }
         });
-    }
+    };
 
-    // Borrow selection
-    $('#borrowSelect').change(function() {
+    // ==========================================
+    // BORROW SELECTION
+    // ==========================================
+    $('#borrowSelect').on('change', function() {
         const id = $(this).val();
         if (id) {
             $('#borrowId').val(id);
-            $.ajax({
-                url: APP_URL + '/api/borrow/' + id,
-                method: 'GET',
-                success: function(response) {
-                    if (response.success) {
-                        const data = response.data;
-                        $('#infoBook').text(data.book_title);
-                        $('#infoCopy').text(data.copy_number || 'N/A');
-                        $('#infoMember').text(data.member_name);
-                        $('#infoDueDate').text(formatDate(data.due_date));
-                        $('#infoStatus').html(getStatusBadgeHtml(data.status));
-                        $('#borrowInfo').show();
-
-                        // Check for overdue
-                        if (data.due_date && new Date(data.due_date) < new Date()) {
-                            const days = daysOverdue(data.due_date);
-                            const fine = days * 1.00; // $1 per day
-                            $('#fineInfo').show();
-                            $('#fineAmount').text('$' + fine.toFixed(2));
-                        } else {
-                            $('#fineInfo').hide();
-                        }
-                    }
-                }
-            });
+            loadBorrowingInfo(id);
         } else {
             $('#borrowInfo').hide();
             $('#fineInfo').hide();
+            $('#borrowId').val('');
         }
     });
 
+    function loadBorrowingInfo(id) {
+        $.ajax({
+            url: APP_URL + '/api/borrow/' + id,
+            method: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                console.log('✅ Borrow info response:', response);
+                
+                if (response.success) {
+                    const data = response.data;
+                    $('#infoBook').text(data.book_title || '-');
+                    $('#infoCopy').text(data.copy_number || data.copy_barcode || '-');
+                    $('#infoMember').text(data.member_name || '-');
+                    $('#infoDueDate').text(formatDate(data.due_date));
+                    $('#infoStatus').html(getStatusBadgeHtml(data.status));
+                    $('#borrowInfo').show();
+
+                    // Check for overdue
+                    if (data.due_date && isOverdue(data.due_date)) {
+                        const days = daysOverdue(data.due_date);
+                        const finePerDay = 1.00; // Get from settings
+                        const fine = days * finePerDay;
+                        $('#fineInfo').show();
+                        $('#fineAmount').text('$' + fine.toFixed(2));
+                    } else {
+                        $('#fineInfo').hide();
+                    }
+                }
+            },
+            error: function(xhr) {
+                console.error('❌ Error loading borrow info:', xhr);
+                Swal.fire('Error', 'Failed to load borrowing information', 'error');
+            }
+        });
+    }
+
+    // ==========================================
+    // HELPER FUNCTIONS
+    // ==========================================
     function formatDate(dateStr) {
+        if (!dateStr) return '-';
         const date = new Date(dateStr);
-        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        return date.toLocaleDateString('en-US', { 
+            month: 'short', 
+            day: 'numeric', 
+            year: 'numeric' 
+        });
+    }
+
+    function isOverdue(dueDate) {
+        const due = new Date(dueDate);
+        const now = new Date();
+        return due < now;
     }
 
     function daysOverdue(dueDate) {
@@ -272,14 +358,18 @@ $(document).ready(function() {
             'returned': 'success',
             'overdue': 'danger',
             'lost': 'dark',
-            'damaged': 'danger'
+            'damaged': 'danger',
+            'renewed': 'info'
         };
         const color = colors[status] || 'secondary';
-        return `<span class="badge bg-${color}">${status.charAt(0).toUpperCase() + status.slice(1)}</span>`;
+        const label = status.charAt(0).toUpperCase() + status.slice(1);
+        return `<span class="badge bg-${color}">${label}</span>`;
     }
 
-    // Form submission
-    $('#returnForm').submit(function(e) {
+    // ==========================================
+    // FORM SUBMISSION
+    // ==========================================
+    $('#returnForm').on('submit', function(e) {
         e.preventDefault();
         
         const id = $('#borrowId').val();
@@ -293,6 +383,7 @@ $(document).ready(function() {
         }
 
         const formData = $(this).serialize();
+        console.log('📤 Form data:', formData);
 
         Swal.fire({
             title: 'Processing Return...',
@@ -304,48 +395,84 @@ $(document).ready(function() {
         });
 
         $.ajax({
-            url: APP_URL + '/api/borrow/' + id + '/return',
+            url: APP_URL + '/api/borrow/' + id,
             method: 'PUT',
             data: formData,
             headers: {
                 'X-CSRF-TOKEN': CSRF_TOKEN
             },
+            dataType: 'json',
             success: function(response) {
+                console.log('✅ Return success:', response);
+                Swal.close();
+                
                 if (response.success) {
-                    let message = response.message;
+                    let message = response.message || 'Book returned successfully';
                     if (response.data && response.data.fine_amount > 0) {
                         message += ' Fine: $' + response.data.fine_amount.toFixed(2);
                     }
                     Swal.fire({
                         icon: 'success',
-                        title: 'Returned!',
+                        title: '✅ Returned!',
                         text: message,
                         timer: 3000,
-                        showConfirmButton: true
+                        showConfirmButton: false
                     }).then(() => {
-                        window.location.href = APP_URL + '/views/borrow/';
+                        window.location.href = APP_URL + '/views/borrow/index.php';
                     });
                 } else {
                     Swal.fire({
                         icon: 'error',
                         title: 'Error',
-                        text: response.message
+                        text: response.message || 'Failed to return book'
                     });
                 }
             },
-            error: function(xhr) {
+            error: function(xhr, status, error) {
+                Swal.close();
+                console.error('❌ Return error:', xhr, status, error);
+                console.error('Response:', xhr.responseText);
+                
                 let message = 'Failed to return book';
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    message = xhr.responseJSON.message;
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response.message) {
+                        message = response.message;
+                    }
+                } catch(e) {
+                    console.error('Parse error:', e);
                 }
+                
                 Swal.fire({
                     icon: 'error',
-                    title: 'Error',
+                    title: 'Error (' + xhr.status + ')',
                     text: message
                 });
             }
         });
     });
+
+    // ==========================================
+    // RESET
+    // ==========================================
+    $('button[type="reset"]').on('click', function(e) {
+        e.preventDefault();
+        $('#barcodeScanner').val('');
+        $('#borrowSelect').val('');
+        $('#borrowId').val('');
+        $('#borrowInfo').hide();
+        $('#fineInfo').hide();
+        $('textarea[name="notes"]').val('');
+        $('input[name="return_date"]').val('<?php echo date("Y-m-d"); ?>');
+        $('#barcodeScanner').focus();
+    });
+
+    // ==========================================
+    // LOAD INITIAL BORROWING IF ID EXISTS
+    // ==========================================
+    <?php if ($borrowing): ?>
+        $('#borrowSelect').val(<?php echo $borrowing['id']; ?>).trigger('change');
+    <?php endif; ?>
 });
 </script>
 

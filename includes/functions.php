@@ -288,12 +288,15 @@ function jsonResponse($data, $statusCode = 200) {
     exit;
 }
 
-function errorResponse($message, $statusCode = 400, $errors = null) {
-    $response = ['success' => false, 'message' => $message];
-    if ($errors !== null) {
-        $response['errors'] = $errors;
-    }
-    jsonResponse($response, $statusCode);
+function errorResponse($message, $code = 400) {
+    http_response_code($code);
+    header('Content-Type: application/json');
+    echo json_encode([
+        'success' => false,
+        'message' => $message,
+        'error' => $message
+    ]);
+    exit;
 }
 
 function successResponse($data = null, $message = 'Success') {

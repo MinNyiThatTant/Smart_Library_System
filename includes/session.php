@@ -1,48 +1,62 @@
 <?php
+
 /**
  * Session Management - Complete Working Version
  */
 
-class SessionManager {
+class SessionManager
+{
     private static $instance = null;
     private $sessionStarted = false;
 
-    private function __construct() {
+    private function __construct()
+    {
         $this->start();
     }
 
-    public static function getInstance() {
+    public static function getInstance()
+    {
         if (self::$instance === null) {
             self::$instance = new self();
         }
         return self::$instance;
     }
 
-    private function start() {
+    private function start()
+    {
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
             $this->sessionStarted = true;
         }
-        // Don't validate for now - just set session variables
+        // Regenerate session ID for security
+        if (!isset($_SESSION['created'])) {
+            session_regenerate_id(true);
+            $_SESSION['created'] = time();
+        }
     }
 
-    public function set($key, $value) {
+    public function set($key, $value)
+    {
         $_SESSION[$key] = $value;
     }
 
-    public function get($key, $default = null) {
+    public function get($key, $default = null)
+    {
         return isset($_SESSION[$key]) ? $_SESSION[$key] : $default;
     }
 
-    public function has($key) {
+    public function has($key)
+    {
         return isset($_SESSION[$key]);
     }
 
-    public function remove($key) {
+    public function remove($key)
+    {
         unset($_SESSION[$key]);
     }
 
-    public function destroy() {
+    public function destroy()
+    {
         $_SESSION = [];
         if (ini_get('session.use_cookies')) {
             $params = session_get_cookie_params();
@@ -60,81 +74,97 @@ class SessionManager {
         $this->sessionStarted = false;
     }
 
-    public function regenerateId() {
+    public function regenerateId()
+    {
         session_regenerate_id(true);
     }
 
-    public function isStarted() {
+    public function isStarted()
+    {
         return $this->sessionStarted;
     }
 
-    public function setFlash($key, $value) {
+    public function setFlash($key, $value)
+    {
         $_SESSION['_flash'][$key] = $value;
     }
 
-    public function getFlash($key, $default = null) {
+    public function getFlash($key, $default = null)
+    {
         $value = isset($_SESSION['_flash'][$key]) ? $_SESSION['_flash'][$key] : $default;
         unset($_SESSION['_flash'][$key]);
         return $value;
     }
 
-    public function hasFlash($key) {
+    public function hasFlash($key)
+    {
         return isset($_SESSION['_flash'][$key]);
     }
 
-    public function getUserId() {
+    public function getUserId()
+    {
         return $this->get('user_id');
     }
 
-    public function getUserRole() {
+    public function getUserRole()
+    {
         return $this->get('user_role');
     }
 
-    public function getUserName() {
+    public function getUserName()
+    {
         return $this->get('user_name');
     }
 
-    public function isAuthenticated() {
+    public function isAuthenticated()
+    {
         // Check if user_id exists AND logged_in is true
         return $this->has('user_id') && $this->get('logged_in') === true;
     }
 
-    public function hasPermission($requiredRole) {
+    public function hasPermission($requiredRole)
+    {
         if (!$this->isAuthenticated()) {
             return false;
         }
         $userRole = $this->getUserRole();
-        $requiredLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$requiredRole]) 
-            ? PERMISSION_LEVEL[$requiredRole] 
+        $requiredLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$requiredRole])
+            ? PERMISSION_LEVEL[$requiredRole]
             : 0;
-        $userLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$userRole]) 
-            ? PERMISSION_LEVEL[$userRole] 
+        $userLevel = defined('PERMISSION_LEVEL') && isset(PERMISSION_LEVEL[$userRole])
+            ? PERMISSION_LEVEL[$userRole]
             : 0;
         return $userLevel >= $requiredLevel;
     }
 }
 
 // Helper functions
-function session_manager() {
+function session_manager()
+{
     return SessionManager::getInstance();
 }
 
-function is_logged_in() {
+function is_logged_in()
+{
     return session_manager()->isAuthenticated();
 }
 
-function has_role($role) {
+function has_role($role)
+{
     return session_manager()->hasPermission($role);
 }
 
-function get_user_id() {
+function get_user_id()
+{
     return session_manager()->getUserId();
 }
 
-function get_user_role() {
+function get_user_role()
+{
     return session_manager()->getUserRole();
 }
 
-function get_user_name() {
+function get_user_name()
+{
     return session_manager()->getUserName();
 }

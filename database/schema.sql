@@ -611,3 +611,100 @@ SELECT '========================================' AS '';
 SELECT 'Default admin credentials:' AS '';
 SELECT 'Super Admin: superadmin / SuperAdmin@2024' AS 'Login';
 SELECT '========================================' AS '';
+
+
+
+
+-- check member data to borrow books
+SELECT 
+    id, 
+    full_name, 
+    is_active, 
+    is_verified, 
+    current_borrowed, 
+    borrow_limit, 
+    outstanding_fines, 
+    expiry_date 
+FROM users u
+INNER JOIN members m ON u.id = m.user_id
+WHERE u.id = (SELECT user_id FROM members WHERE membership_number = 'MEM000103');
+
+
+
+SELECT * FROM book_copies WHERE book_id = 11 AND status = 'available';
+
+
+
+
+-- ဒီ query ကို run ပြီး borrowings ကိုစစ်ပါ
+SELECT 
+    b.id,
+    b.borrow_number,
+    b.member_id,
+    b.book_id,
+    b.book_copy_id,
+    b.status,
+    b.borrow_date,
+    b.due_date,
+    m.membership_number,
+    u.full_name as member_name,
+    bk.title as book_title
+FROM borrowings b
+LEFT JOIN members m ON b.member_id = m.id
+LEFT JOIN users u ON m.user_id = u.id
+LEFT JOIN books bk ON b.book_id = bk.id
+ORDER BY b.id DESC
+LIMIT 10;
+
+
+-- ဒီ query ကို run ပါ
+SELECT 
+    m.id as member_id,
+    m.membership_number,
+    m.user_id,
+    u.id as user_id,
+    u.full_name,
+    u.username,
+    u.email
+FROM members m
+INNER JOIN users u ON m.user_id = u.id
+WHERE u.full_name LIKE '%ဆရာမ%' OR u.full_name LIKE '%teacher%';
+
+
+-- ပထမဆုံး member_id 21 ရှိမရှိ စစ်ပါ
+SELECT * FROM members WHERE id = 21;
+
+-- မရှိရင် ဒီ query ကို run ပါ
+INSERT INTO members (
+    id, 
+    user_id, 
+    membership_number, 
+    membership_type, 
+    join_date, 
+    expiry_date, 
+    borrow_limit, 
+    current_borrowed, 
+    total_borrowed, 
+    total_fines, 
+    outstanding_fines, 
+    is_verified, 
+    rfid_card_number,
+    created_at,
+    updated_at
+) VALUES (
+    21,  -- member_id
+    21,  -- user_id (ဒါက sdfsdf ရဲ့ user_id ပါ)
+    'MEM000104',  -- membership_number (အသစ်ထုတ်ပါ)
+    'student',  -- membership_type
+    CURDATE(),  -- join_date
+    DATE_ADD(CURDATE(), INTERVAL 1 YEAR),  -- expiry_date
+    5,  -- borrow_limit
+    5,  -- current_borrowed (အခု borrow 5 အုပ်ရှိတယ်)
+    5,  -- total_borrowed
+    0,  -- total_fines
+    0,  -- outstanding_fines
+    1,  -- is_verified
+    NULL,  -- rfid_card_number
+    NOW(),  -- created_at
+    NOW()   -- updated_at
+);

@@ -26,11 +26,17 @@ require_once __DIR__ . '/../includes/csrf.php';
 require_once __DIR__ . '/../models/User.php';
 require_once __DIR__ . '/../models/Member.php';
 
-// =============================================
-// ✅ FIXED: Parse request properly
-// =============================================
+// Load API controllers
+require_once __DIR__ . '/../controllers/API/BookAPI.php';
+require_once __DIR__ . '/../controllers/API/BorrowAPI.php';
+require_once __DIR__ . '/../controllers/API/AuthAPI.php';
+require_once __DIR__ . '/../controllers/API/RecommendationAPI.php';
+require_once __DIR__ . '/../controllers/API/NotificationAPI.php';
+require_once __DIR__ . '/../controllers/API/ProfileAPI.php';
+require_once __DIR__ . '/../controllers/API/MemberAPI.php';
 
-// Get the full request URI
+
+// Parse request
 $requestUri = $_SERVER['REQUEST_URI'];
 
 // Remove query string if any
@@ -54,73 +60,52 @@ $pathParts = empty($requestUri) ? [] : explode('/', $requestUri);
 $endpoint = $pathParts[0] ?? '';
 $id = $pathParts[1] ?? null;
 
-// ✅ Debug log
-error_log("API Request - Full URI: " . $_SERVER['REQUEST_URI']);
-error_log("API Request - Path: " . $requestUri);
-error_log("API Request - Endpoint: " . $endpoint);
-error_log("API Request - ID: " . ($id ?? 'null'));
-error_log("API Request - Method: " . $_SERVER['REQUEST_METHOD']);
-
 $requestMethod = $_SERVER['REQUEST_METHOD'];
-
-// Load API controllers
-require_once __DIR__ . '/../controllers/API/BookAPI.php';
-require_once __DIR__ . '/../controllers/API/BorrowAPI.php';
-require_once __DIR__ . '/../controllers/API/AuthAPI.php';
-require_once __DIR__ . '/../controllers/API/RecommendationAPI.php';
-require_once __DIR__ . '/../controllers/API/NotificationAPI.php';
-
-// Load ProfileAPI
-$profileAPIFile = __DIR__ . '/../controllers/API/ProfileAPI.php';
-if (file_exists($profileAPIFile)) {
-    require_once $profileAPIFile;
-} else {
-    error_log("ProfileAPI.php not found at: " . $profileAPIFile);
-}
 
 // Route requests
 try {
     switch ($endpoint) {
+        // ============================================
+        // AUTH ENDPOINTS
+        // ============================================
         case 'auth':
             if (!class_exists('AuthAPI')) {
                 errorResponse('Auth API not available', 500);
             }
             $controller = new AuthAPI();
-            switch ($requestMethod) {
-                case 'POST':
-                    $action = $id ?? 'login';
-                    switch ($action) {
-                        case 'login':
-                            $controller->login();
-                            break;
-                        case 'logout':
-                            $controller->logout();
-                            break;
-                        case 'register':
-                            $controller->register();
-                            break;
-                        case 'forgot-password':
-                            $controller->forgotPassword();
-                            break;
-                        case 'reset-password':
-                            $controller->resetPassword();
-                            break;
-                        case 'change-password':
-                            $controller->changePassword();
-                            break;
-                        default:
-                            errorResponse('Invalid action: ' . $action, 404);
-                    }
+            if ($requestMethod !== 'POST') {
+                errorResponse('Method not allowed. Use POST', 405);
+            }
+            $action = $id ?? 'login';
+            switch ($action) {
+                case 'login':
+                    $controller->login();
+                    break;
+                case 'logout':
+                    $controller->logout();
+                    break;
+                case 'register':
+                    $controller->register();
+                    break;
+                case 'forgot-password':
+                    $controller->forgotPassword();
+                    break;
+                case 'reset-password':
+                    $controller->resetPassword();
+                    break;
+                case 'change-password':
+                    $controller->changePassword();
                     break;
                 default:
-                    errorResponse('Method not allowed: ' . $requestMethod, 405);
+                    errorResponse('Invalid action: ' . $action, 404);
             }
             break;
 
-        // ✅ Profile endpoint
+        // ============================================
+        // PROFILE ENDPOINTS
+        // ============================================
         case 'profile':
             if (!class_exists('ProfileAPI')) {
-                error_log("ProfileAPI class not found!");
                 errorResponse('Profile API not available', 500);
             }
             $controller = new ProfileAPI();
@@ -133,10 +118,13 @@ try {
                     $controller->updateProfile();
                     break;
                 default:
-                    errorResponse('Method not allowed: ' . $requestMethod, 405);
+                    errorResponse('Method not allowed', 405);
             }
             break;
 
+        // ============================================
+        // BOOKS ENDPOINTS
+        // ============================================
         case 'books':
             if (!class_exists('BookAPI')) {
                 errorResponse('Book API not available', 500);
@@ -144,7 +132,13 @@ try {
             $controller = new BookAPI();
             switch ($requestMethod) {
                 case 'GET':
-                    if ($id) {
+                    if ($id === 'barcode') {
+                        $controller->getBookByBarcode();
+                    } elseif ($id === 'isbn') {
+                        $controller->getBookByISBN();
+                    } elseif ($id === 'search') {
+                        $controller->searchBooks();
+                    } elseif ($id) {
                         $controller->getBook($id);
                     } else {
                         $controller->getBooks();
@@ -168,10 +162,13 @@ try {
                     }
                     break;
                 default:
-                    errorResponse('Method not allowed: ' . $requestMethod, 405);
+                    errorResponse('Method not allowed', 405);
             }
             break;
 
+        // ============================================
+        // BORROW ENDPOINTS
+        // ============================================
         case 'borrow':
             if (!class_exists('BorrowAPI')) {
                 errorResponse('Borrow API not available', 500);
@@ -180,7 +177,20 @@ try {
             switch ($requestMethod) {
                 case 'GET':
                     if ($id) {
-                        $controller->getBorrow($id);
+                        // Check for special actions
+                        if ($id === 'member-info') {
+                            $controller->getMemberInfo();
+                        } elseif ($id === 'available-copies') {
+                            $controller->getAvailableCopies();
+                        } elseif ($id === 'overdue') {
+                            $controller->getOverdue();
+                        } elseif ($id === 'due-soon') {
+                            $controller->getDueSoon();
+                        } elseif ($id === 'stats') {
+                            $controller->getStatistics();
+                        } else {
+                            $controller->getBorrow($id);
+                        }
                     } else {
                         $controller->getBorrowings();
                     }
@@ -190,16 +200,23 @@ try {
                     break;
                 case 'PUT':
                     if ($id) {
-                        $controller->returnBook($id);
+                        if (isset($pathParts[2]) && $pathParts[2] === 'renew') {
+                            $controller->renewBook($id);
+                        } else {
+                            $controller->returnBook($id);
+                        }
                     } else {
                         errorResponse('Borrow ID required', 400);
                     }
                     break;
                 default:
-                    errorResponse('Method not allowed: ' . $requestMethod, 405);
+                    errorResponse('Method not allowed', 405);
             }
             break;
 
+        // ============================================
+        // RECOMMENDATIONS ENDPOINTS
+        // ============================================
         case 'recommendations':
             if (!class_exists('RecommendationAPI')) {
                 errorResponse('Recommendation API not available', 500);
@@ -217,10 +234,13 @@ try {
                     $controller->generateRecommendations();
                     break;
                 default:
-                    errorResponse('Method not allowed: ' . $requestMethod, 405);
+                    errorResponse('Method not allowed', 405);
             }
             break;
 
+        // ============================================
+        // NOTIFICATIONS ENDPOINTS
+        // ============================================
         case 'notifications':
             if (!class_exists('NotificationAPI')) {
                 errorResponse('Notification API not available', 500);
@@ -251,62 +271,75 @@ try {
                         errorResponse('Notification ID required', 400);
                     }
                     break;
-                // In api/index.php, add this case before the default case:
-
-                case 'dashboard':
-                    // Handle dashboard API requests
-                    switch ($requestMethod) {
-                        case 'GET':
-                            if ($id === 'stats') {
-                                // Return dashboard statistics
-                                require_login();
-
-                                $db = Database::getInstance()->getConnection();
-                                $stats = [];
-
-                                // Total books
-                                $stmt = $db->query("SELECT COUNT(*) as total FROM books");
-                                $stats['total_books'] = $stmt->fetch()['total'] ?? 0;
-
-                                // Available books
-                                $stmt = $db->query("SELECT COUNT(*) as total FROM books WHERE status = 'available' AND available_copies > 0");
-                                $stats['available_books'] = $stmt->fetch()['total'] ?? 0;
-
-                                // Total members
-                                $stmt = $db->query("SELECT COUNT(*) as total FROM members WHERE is_verified = 1");
-                                $stats['total_members'] = $stmt->fetch()['total'] ?? 0;
-
-                                // Active borrowings
-                                $stmt = $db->query("SELECT COUNT(*) as total FROM borrowings WHERE status IN ('borrowed', 'overdue')");
-                                $stats['active_borrowings'] = $stmt->fetch()['total'] ?? 0;
-
-                                // Overdue borrowings
-                                $stmt = $db->query("SELECT COUNT(*) as total FROM borrowings WHERE due_date < CURDATE() AND status IN ('borrowed', 'overdue')");
-                                $stats['overdue_borrowings'] = $stmt->fetch()['total'] ?? 0;
-
-                                // Pending fines
-                                $stmt = $db->query("SELECT SUM(amount) as total FROM fines WHERE status = 'pending'");
-                                $stats['pending_fines'] = $stmt->fetch()['total'] ?? 0;
-
-                                jsonResponse([
-                                    'success' => true,
-                                    'data' => $stats
-                                ]);
-                            } else {
-                                errorResponse('Invalid dashboard action', 404);
-                            }
-                            break;
-                        default:
-                            errorResponse('Method not allowed', 405);
-                    }
-                    break;
                 default:
-                    errorResponse('Method not allowed: ' . $requestMethod, 405);
+                    errorResponse('Method not allowed', 405);
             }
             break;
 
+        // ============================================
+        // DASHBOARD ENDPOINTS
+        // ============================================
+        case 'dashboard':
+            if ($requestMethod !== 'GET') {
+                errorResponse('Method not allowed. Use GET', 405);
+            }
+            if ($id !== 'stats') {
+                errorResponse('Invalid dashboard action', 404);
+            }
+
+            require_login();
+
+            $db = Database::getInstance()->getConnection();
+            $stats = [];
+
+            $stmt = $db->query("SELECT COUNT(*) as total FROM books");
+            $stats['total_books'] = $stmt->fetch()['total'] ?? 0;
+
+            $stmt = $db->query("SELECT COUNT(*) as total FROM books WHERE status = 'available' AND available_copies > 0");
+            $stats['available_books'] = $stmt->fetch()['total'] ?? 0;
+
+            $stmt = $db->query("SELECT COUNT(*) as total FROM members WHERE is_verified = 1");
+            $stats['total_members'] = $stmt->fetch()['total'] ?? 0;
+
+            $stmt = $db->query("SELECT COUNT(*) as total FROM borrowings WHERE status IN ('borrowed', 'overdue')");
+            $stats['active_borrowings'] = $stmt->fetch()['total'] ?? 0;
+
+            $stmt = $db->query("SELECT COUNT(*) as total FROM borrowings WHERE due_date < CURDATE() AND status IN ('borrowed', 'overdue')");
+            $stats['overdue_borrowings'] = $stmt->fetch()['total'] ?? 0;
+
+            $stmt = $db->query("SELECT SUM(amount) as total FROM fines WHERE status = 'pending'");
+            $stats['pending_fines'] = $stmt->fetch()['total'] ?? 0;
+
+            jsonResponse([
+                'success' => true,
+                'data' => $stats
+            ]);
+            break;
+
+
+        case 'members':
+            if (!class_exists('MemberAPI')) {
+                errorResponse('Member API not available', 500);
+            }
+            $controller = new MemberAPI();
+            switch ($requestMethod) {
+                case 'GET':
+                    if ($id === 'search') {
+                        $controller->search();
+                    } else {
+                        $controller->getAll();
+                    }
+                    break;
+                default:
+                    errorResponse('Method not allowed', 405);
+            }
+            break;
+
+        // ============================================
+        // DEFAULT - Endpoint not found
+        // ============================================
         default:
-            error_log("Endpoint not found: " . $endpoint . " - Full URI: " . $_SERVER['REQUEST_URI']);
+            error_log("Endpoint not found: " . $endpoint);
             errorResponse('Endpoint not found: ' . $endpoint, 404);
     }
 } catch (Exception $e) {

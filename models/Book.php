@@ -1,17 +1,21 @@
 <?php
+
 /**
  * Book Model
  */
 
-class Book {
+class Book
+{
     private $db;
     private $table = 'books';
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->db = Database::getInstance()->getConnection();
     }
 
-    public function getAll($limit = null, $offset = null, $filters = []) {
+    public function getAll($limit = null, $offset = null, $filters = [])
+    {
         $sql = "SELECT b.*, c.name as category_name, a.name as author_name, 
                        p.name as publisher_name, s.name as shelf_name,
                        (SELECT COUNT(*) FROM book_copies WHERE book_id = b.id AND status = 'available') as available_count
@@ -80,7 +84,8 @@ class Book {
         return $stmt->fetchAll();
     }
 
-    public function getCount($filters = []) {
+    public function getCount($filters = [])
+    {
         $sql = "SELECT COUNT(*) as total FROM {$this->table} WHERE 1=1";
         $params = [];
 
@@ -107,7 +112,8 @@ class Book {
         return $stmt->fetch()['total'];
     }
 
-    public function getById($id) {
+    public function getById($id)
+    {
         $stmt = $this->db->prepare("
             SELECT b.*, c.name as category_name, a.name as author_name, 
                    p.name as publisher_name, s.name as shelf_name,
@@ -125,19 +131,22 @@ class Book {
         return $stmt->fetch();
     }
 
-    public function getByISBN($isbn) {
+    public function getByISBN($isbn)
+    {
         $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE isbn = ?");
         $stmt->execute([$isbn]);
         return $stmt->fetch();
     }
 
-    public function getByBarcode($barcode) {
+    public function getByBarcode($barcode)
+    {
         $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE barcode = ?");
         $stmt->execute([$barcode]);
         return $stmt->fetch();
     }
 
-    public function create($data) {
+    public function create($data)
+    {
         $sql = "INSERT INTO {$this->table} 
                 (title, subtitle, isbn, barcode, call_number, edition, volume, 
                  language, pages, publication_year, description, cover_image, 
@@ -146,7 +155,7 @@ class Book {
                  damaged_copies, lost_copies, status, accession_number, price, 
                  purchase_date, condition_rating, is_reference, is_rare, keywords) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        
+
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             $data['title'],
@@ -183,18 +192,44 @@ class Book {
         ]);
     }
 
-    public function update($id, $data) {
+    public function update($id, $data)
+    {
         $fields = [];
         $params = [];
 
-        $allowedFields = ['title', 'subtitle', 'isbn', 'barcode', 'call_number', 
-                          'edition', 'volume', 'language', 'pages', 'publication_year', 
-                          'description', 'cover_image', 'category_id', 'author_id', 
-                          'publisher_id', 'shelf_id', 'rack_number', 'total_copies', 
-                          'available_copies', 'borrowed_copies', 'reserved_copies', 
-                          'damaged_copies', 'lost_copies', 'status', 'accession_number', 
-                          'price', 'purchase_date', 'condition_rating', 'is_reference', 
-                          'is_rare', 'keywords'];
+        $allowedFields = [
+            'title',
+            'subtitle',
+            'isbn',
+            'barcode',
+            'call_number',
+            'edition',
+            'volume',
+            'language',
+            'pages',
+            'publication_year',
+            'description',
+            'cover_image',
+            'category_id',
+            'author_id',
+            'publisher_id',
+            'shelf_id',
+            'rack_number',
+            'total_copies',
+            'available_copies',
+            'borrowed_copies',
+            'reserved_copies',
+            'damaged_copies',
+            'lost_copies',
+            'status',
+            'accession_number',
+            'price',
+            'purchase_date',
+            'condition_rating',
+            'is_reference',
+            'is_rare',
+            'keywords'
+        ];
 
         foreach ($allowedFields as $field) {
             if (isset($data[$field])) {
@@ -205,26 +240,29 @@ class Book {
 
         $params[] = $id;
         $sql = "UPDATE {$this->table} SET " . implode(', ', $fields) . " WHERE id = ?";
-        
+
         $stmt = $this->db->prepare($sql);
         return $stmt->execute($params);
     }
 
-    public function delete($id) {
+    public function delete($id)
+    {
         // Delete copies first
         $stmt = $this->db->prepare("DELETE FROM book_copies WHERE book_id = ?");
         $stmt->execute([$id]);
-        
+
         $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE id = ?");
         return $stmt->execute([$id]);
     }
 
-    public function incrementViews($id) {
+    public function incrementViews($id)
+    {
         $stmt = $this->db->prepare("UPDATE {$this->table} SET views_count = views_count + 1 WHERE id = ?");
         return $stmt->execute([$id]);
     }
 
-    public function updateRating($id, $rating) {
+    public function updateRating($id, $rating)
+    {
         $stmt = $this->db->prepare("
             UPDATE {$this->table} 
             SET rating_avg = (rating_avg * 0.9) + (? * 0.1) 
@@ -233,7 +271,8 @@ class Book {
         return $stmt->execute([$rating, $id]);
     }
 
-    public function getPopularBooks($limit = 10) {
+    public function getPopularBooks($limit = 10)
+    {
         $stmt = $this->db->prepare("
             SELECT b.*, COUNT(br.id) as borrow_count 
             FROM {$this->table} b
@@ -247,7 +286,8 @@ class Book {
         return $stmt->fetchAll();
     }
 
-    public function getNewBooks($limit = 10) {
+    public function getNewBooks($limit = 10)
+    {
         $stmt = $this->db->prepare("
             SELECT * FROM {$this->table} 
             WHERE status = 'available' 
@@ -258,7 +298,8 @@ class Book {
         return $stmt->fetchAll();
     }
 
-    public function getBooksByCategory($categoryId, $limit = null) {
+    public function getBooksByCategory($categoryId, $limit = null)
+    {
         $sql = "SELECT * FROM {$this->table} WHERE category_id = ? AND status = 'available'";
         if ($limit) {
             $sql .= " LIMIT ?";
@@ -271,13 +312,15 @@ class Book {
         return $stmt->fetchAll();
     }
 
-    public function getBookCopies($bookId) {
+    public function getBookCopies($bookId)
+    {
         $stmt = $this->db->prepare("SELECT * FROM book_copies WHERE book_id = ?");
         $stmt->execute([$bookId]);
         return $stmt->fetchAll();
     }
 
-    public function getBookCopyByBarcode($barcode) {
+    public function getBookCopyByBarcode($barcode)
+    {
         $stmt = $this->db->prepare("
             SELECT bc.*, b.title as book_title, b.isbn, b.call_number
             FROM book_copies bc
@@ -288,7 +331,8 @@ class Book {
         return $stmt->fetch();
     }
 
-    public function getBookCopyByRFID($rfid) {
+    public function getBookCopyByRFID($rfid)
+    {
         $stmt = $this->db->prepare("
             SELECT bc.*, b.title as book_title, b.isbn, b.call_number
             FROM book_copies bc
@@ -299,10 +343,11 @@ class Book {
         return $stmt->fetch();
     }
 
-    public function addBookCopy($data) {
+    public function addBookCopy($data)
+    {
         $sql = "INSERT INTO book_copies (book_id, copy_number, barcode, rfid_tag, status, condition_rating, purchase_date, price, location, notes) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        
+
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([
             $data['book_id'],
@@ -318,12 +363,22 @@ class Book {
         ]);
     }
 
-    public function updateBookCopy($id, $data) {
+    public function updateBookCopy($id, $data)
+    {
         $fields = [];
         $params = [];
 
-        $allowedFields = ['copy_number', 'barcode', 'rfid_tag', 'status', 
-                          'condition_rating', 'purchase_date', 'price', 'location', 'notes'];
+        $allowedFields = [
+            'copy_number',
+            'barcode',
+            'rfid_tag',
+            'status',
+            'condition_rating',
+            'purchase_date',
+            'price',
+            'location',
+            'notes'
+        ];
 
         foreach ($allowedFields as $field) {
             if (isset($data[$field])) {
@@ -334,41 +389,47 @@ class Book {
 
         $params[] = $id;
         $sql = "UPDATE book_copies SET " . implode(', ', $fields) . " WHERE id = ?";
-        
+
         $stmt = $this->db->prepare($sql);
         return $stmt->execute($params);
     }
 
-    public function deleteBookCopy($id) {
+    public function deleteBookCopy($id)
+    {
         $stmt = $this->db->prepare("DELETE FROM book_copies WHERE id = ?");
         return $stmt->execute([$id]);
     }
 
-    public function getTotalBooks() {
+    public function getTotalBooks()
+    {
         $stmt = $this->db->prepare("SELECT COUNT(*) as total FROM {$this->table}");
         $stmt->execute();
         return $stmt->fetch()['total'];
     }
 
-    public function getAvailableBooks() {
+    public function getAvailableBooks()
+    {
         $stmt = $this->db->prepare("SELECT COUNT(*) as total FROM {$this->table} WHERE status = 'available' AND available_copies > 0");
         $stmt->execute();
         return $stmt->fetch()['total'];
     }
 
-    public function getTotalCopies() {
+    public function getTotalCopies()
+    {
         $stmt = $this->db->prepare("SELECT SUM(total_copies) as total FROM {$this->table}");
         $stmt->execute();
         return $stmt->fetch()['total'];
     }
 
-    public function getAvailableCopies() {
+    public function getAvailableCopies()
+    {
         $stmt = $this->db->prepare("SELECT SUM(available_copies) as total FROM {$this->table}");
         $stmt->execute();
         return $stmt->fetch()['total'];
     }
 
-    public function getCategoryCounts() {
+    public function getCategoryCounts()
+    {
         $stmt = $this->db->prepare("
             SELECT c.name, COUNT(b.id) as count 
             FROM categories c
@@ -380,7 +441,8 @@ class Book {
         return $stmt->fetchAll();
     }
 
-    public function searchBooks($query, $limit = 20) {
+    public function searchBooks($query, $limit = 20)
+    {
         $stmt = $this->db->prepare("
             SELECT b.*, c.name as category_name, a.name as author_name,
                    MATCH(b.title, b.subtitle, b.description, b.keywords) 
@@ -401,7 +463,8 @@ class Book {
         return $stmt->fetchAll();
     }
 
-    public function importBooks($books) {
+    public function importBooks($books)
+    {
         $this->db->beginTransaction();
         try {
             foreach ($books as $book) {
@@ -415,7 +478,24 @@ class Book {
         }
     }
 
-    public function exportBooks($filters = []) {
+    public function exportBooks($filters = [])
+    {
         return $this->getAll(null, null, $filters);
+    }
+
+
+    /**
+     * Get book copy by ID
+     */
+    public function getBookCopyById($copyId)
+    {
+        $stmt = $this->db->prepare("
+        SELECT bc.*, b.title, b.isbn, b.barcode as book_barcode
+        FROM book_copies bc
+        INNER JOIN books b ON bc.book_id = b.id
+        WHERE bc.id = ?
+    ");
+        $stmt->execute([$copyId]);
+        return $stmt->fetch();
     }
 }

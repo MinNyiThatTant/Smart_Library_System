@@ -26,8 +26,6 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
     exit;
 }
 
-require_login();
-
 $memberModel = new Member();
 $userModel = new User();
 
@@ -35,10 +33,11 @@ $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $limit = ITEMS_PER_PAGE;
 $offset = ($page - 1) * $limit;
 
+// ✅ Get search query from URL
 $filters = [
-    'search' => $_GET['search'] ?? '',
+    'search' => trim($_GET['search'] ?? ''),
     'membership_type' => $_GET['membership_type'] ?? '',
-    'is_verified' => isset($_GET['is_verified']) ? (int)$_GET['is_verified'] : null,
+    'is_verified' => isset($_GET['is_verified']) && $_GET['is_verified'] !== '' ? (int)$_GET['is_verified'] : null,
     'department' => $_GET['department'] ?? ''
 ];
 
@@ -94,7 +93,7 @@ ob_start();
             </div>
             <div class="col-md-3">
                 <button type="submit" class="btn btn-primary w-100">
-                    <i class="fas fa-filter me-2"></i>Filter
+                    <i class="fas fa-search me-2"></i>Search
                 </button>
             </div>
             <div class="col-md-2">
@@ -103,6 +102,15 @@ ob_start();
                 </a>
             </div>
         </form>
+        
+        <!-- ✅ Show search result count -->
+        <?php if (!empty($filters['search'])): ?>
+            <div class="mt-2 text-muted small">
+                <i class="fas fa-search me-1"></i> 
+                Showing results for: <strong>"<?php echo htmlspecialchars($filters['search']); ?>"</strong>
+                (<?php echo number_format($total); ?> found)
+            </div>
+        <?php endif; ?>
     </div>
 </div>
 
@@ -129,74 +137,87 @@ ob_start();
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($members as $member): ?>
-                        <tr>
-                            <td><?php echo $member['id']; ?></td>
-                            <td>
-                                <?php if ($member['profile_image']): ?>
-                                    <img src="<?php echo APP_URL; ?>/<?php echo $member['profile_image']; ?>" 
-                                         alt="Profile" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
-                                <?php else: ?>
-                                    <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" 
-                                         style="width:40px;height:40px;font-size:16px;">
-                                        <?php echo strtoupper(substr($member['full_name'], 0, 1)); ?>
-                                    </div>
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <strong><?php echo htmlspecialchars($member['full_name']); ?></strong>
-                                <br>
-                                <small class="text-muted"><?php echo htmlspecialchars($member['email']); ?></small>
-                            </td>
-                            <td><code><?php echo htmlspecialchars($member['membership_number']); ?></code></td>
-                            <td><?php echo ucfirst($member['membership_type']); ?></td>
-                            <td><?php echo htmlspecialchars($member['department'] ?? 'N/A'); ?></td>
-                            <td>
-                                <?php if ($member['rfid_card_number']): ?>
-                                    <code><?php echo htmlspecialchars($member['rfid_card_number']); ?></code>
-                                <?php else: ?>
-                                    <span class="text-muted">Not assigned</span>
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <span class="badge bg-info">
-                                    <?php echo $member['current_borrowed'] ?? 0; ?> / <?php echo $member['borrow_limit'] ?? 5; ?>
-                                </span>
-                            </td>
-                            <td>
-                                <?php if ($member['is_verified']): ?>
-                                    <span class="badge bg-success">Verified</span>
-                                <?php else: ?>
-                                    <span class="badge bg-warning">Pending</span>
-                                <?php endif; ?>
-                                <?php if ($member['is_active']): ?>
-                                    <span class="badge bg-secondary">Active</span>
-                                <?php else: ?>
-                                    <span class="badge bg-danger">Inactive</span>
-                                <?php endif; ?>
-                            </td>
-                            <td>
-                                <div class="btn-group btn-group-sm">
-                                    <a href="<?php echo APP_URL; ?>/views/members/view.php?id=<?php echo $member['id']; ?>" 
-                                       class="btn btn-outline-info" title="View">
-                                        <i class="fas fa-eye"></i>
-                                    </a>
-                                    <?php if (has_role('librarian')): ?>
-                                        <a href="<?php echo APP_URL; ?>/views/members/edit.php?id=<?php echo $member['id']; ?>" 
-                                           class="btn btn-outline-primary" title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </a>
-                                        <button class="btn btn-outline-danger delete-member" 
-                                                data-id="<?php echo $member['id']; ?>" 
-                                                data-name="<?php echo htmlspecialchars($member['full_name']); ?>"
-                                                title="Delete">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
+                    <?php if (!empty($members)): ?>
+                        <?php foreach ($members as $member): ?>
+                            <tr>
+                                <td><?php echo $member['id']; ?></td>
+                                <td>
+                                    <?php if ($member['profile_image']): ?>
+                                        <img src="<?php echo APP_URL; ?>/<?php echo $member['profile_image']; ?>" 
+                                             alt="Profile" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                                    <?php else: ?>
+                                        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" 
+                                             style="width:40px;height:40px;font-size:16px;">
+                                            <?php echo strtoupper(substr($member['full_name'] ?? 'U', 0, 1)); ?>
+                                        </div>
                                     <?php endif; ?>
-                                </div>
+                                </td>
+                                <td>
+                                    <strong><?php echo htmlspecialchars($member['full_name'] ?? 'Unknown'); ?></strong>
+                                    <br>
+                                    <small class="text-muted"><?php echo htmlspecialchars($member['email'] ?? ''); ?></small>
+                                </td>
+                                <td><code><?php echo htmlspecialchars($member['membership_number'] ?? ''); ?></code></td>
+                                <td><?php echo ucfirst($member['membership_type'] ?? 'N/A'); ?></td>
+                                <td><?php echo htmlspecialchars($member['department'] ?? 'N/A'); ?></td>
+                                <td>
+                                    <?php if ($member['rfid_card_number']): ?>
+                                        <code><?php echo htmlspecialchars($member['rfid_card_number']); ?></code>
+                                    <?php else: ?>
+                                        <span class="text-muted">Not assigned</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">
+                                        <?php echo $member['current_borrowed'] ?? 0; ?> / <?php echo $member['borrow_limit'] ?? 5; ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <?php if ($member['is_verified'] ?? 0): ?>
+                                        <span class="badge bg-success">Verified</span>
+                                    <?php else: ?>
+                                        <span class="badge bg-warning">Pending</span>
+                                    <?php endif; ?>
+                                    <?php if ($member['is_active'] ?? 1): ?>
+                                        <span class="badge bg-secondary">Active</span>
+                                    <?php else: ?>
+                                        <span class="badge bg-danger">Inactive</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="<?php echo APP_URL; ?>/views/members/view.php?id=<?php echo $member['id']; ?>" 
+                                           class="btn btn-outline-info" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <?php if (has_role('librarian') || has_role('admin') || has_role('super_admin')): ?>
+                                            <a href="<?php echo APP_URL; ?>/views/members/edit.php?id=<?php echo $member['id']; ?>" 
+                                               class="btn btn-outline-primary" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <button class="btn btn-outline-danger delete-member" 
+                                                    data-id="<?php echo $member['id']; ?>" 
+                                                    data-name="<?php echo htmlspecialchars($member['full_name'] ?? 'Unknown'); ?>"
+                                                    title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php else: ?>
+                        <tr>
+                            <td colspan="10" class="text-center text-muted py-4">
+                                <i class="fas fa-users fa-2x d-block mb-2"></i>
+                                No members found
+                                <?php if (!empty($filters['search'])): ?>
+                                    <br>
+                                    <small>Try a different search term</small>
+                                <?php endif; ?>
                             </td>
                         </tr>
-                    <?php endforeach; ?>
+                    <?php endif; ?>
                 </tbody>
             </table>
         </div>
@@ -228,48 +249,7 @@ ob_start();
 
 <script>
 $(document).ready(function() {
-    // Delete member
-    $('.delete-member').click(function() {
-        const id = $(this).data('id');
-        const name = $(this).data('name');
-        
-        Swal.fire({
-            title: 'Are you sure?',
-            text: `Delete member "${name}"? This action cannot be undone.`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: APP_URL + '/api/members/' + id,
-                    method: 'DELETE',
-                    headers: {
-                        'X-CSRF-TOKEN': CSRF_TOKEN
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            Swal.fire('Deleted!', response.message, 'success')
-                                .then(() => location.reload());
-                        } else {
-                            Swal.fire('Error!', response.message, 'error');
-                        }
-                    },
-                    error: function() {
-                        Swal.fire('Error!', 'Failed to delete member', 'error');
-                    }
-                });
-            }
-        });
-    });
-});
-</script>
-
-<script>
-$(document).ready(function() {
-    // Delete member
+    // ✅ Delete member - Single script only
     $('.delete-member').click(function() {
         const id = $(this).data('id');
         const name = $(this).data('name');
@@ -322,7 +302,6 @@ $(document).ready(function() {
     });
 });
 </script>
-
 
 <?php
 $content = ob_get_clean();

@@ -416,3 +416,1116 @@
 [25-Aug-2026 22:35:58 Asia/Yangon] API Request - ID: stats
 [25-Aug-2026 22:35:58 Asia/Yangon] API Request - Method: GET
 [25-Aug-2026 22:35:58 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:38:41 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:38:41 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:38:41 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:38:41 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:38:41 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:38:41 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  Undefined variable $categories in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  Undefined variable $authors in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  Undefined variable $publishers in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  Undefined variable $shelves in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[25-Aug-2026 22:39:11 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[25-Aug-2026 22:40:11 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:40:11 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:40:11 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:40:11 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:40:11 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:40:11 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:41:11 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:41:11 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:41:11 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:41:11 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:41:11 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:41:11 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:42:11 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:42:11 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:42:11 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:42:11 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:42:11 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:42:11 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:43:11 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:43:11 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:43:11 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:43:11 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:43:11 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:43:11 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:44:11 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:44:11 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:44:11 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:44:11 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:44:11 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:44:11 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:45:11 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[25-Aug-2026 22:45:11 Asia/Yangon] API Request - Path: dashboard/stats
+[25-Aug-2026 22:45:11 Asia/Yangon] API Request - Endpoint: dashboard
+[25-Aug-2026 22:45:11 Asia/Yangon] API Request - ID: stats
+[25-Aug-2026 22:45:11 Asia/Yangon] API Request - Method: GET
+[25-Aug-2026 22:45:11 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:16:19 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:16:19 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:16:19 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:16:19 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:16:19 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:16:19 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:17:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:17:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:17:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:17:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:17:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:17:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:18:05 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:18:05 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:18:05 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:18:05 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:18:05 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:18:05 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:18:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:18:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:18:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:18:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:18:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:18:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:19:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:19:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:19:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:19:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:19:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:19:31 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:20:22 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:20:22 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:20:22 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:20:22 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:20:22 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:20:22 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:20:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:20:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:20:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:20:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:20:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:20:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:21:22 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:21:22 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:21:22 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:21:22 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:21:22 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:21:22 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:21:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:21:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:21:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:21:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:21:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:21:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:22:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:22:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:22:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:22:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:22:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:22:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:23:04 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:23:04 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:23:04 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:23:04 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:23:04 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:23:04 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:23:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:23:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:23:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:23:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:23:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:23:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:24:03 Asia/Yangon] PHP Fatal error:  Cannot redeclare Member::getCount() in C:\xampp\htdocs\smart-library-system\models\Member.php on line 130
+[27-Aug-2026 02:24:28 Asia/Yangon] PHP Fatal error:  Cannot redeclare Member::getCount() in C:\xampp\htdocs\smart-library-system\models\Member.php on line 130
+[27-Aug-2026 02:25:03 Asia/Yangon] PHP Fatal error:  Cannot redeclare Member::getCount() in C:\xampp\htdocs\smart-library-system\models\Member.php on line 130
+[27-Aug-2026 02:25:28 Asia/Yangon] PHP Fatal error:  Cannot redeclare Member::getCount() in C:\xampp\htdocs\smart-library-system\models\Member.php on line 130
+[27-Aug-2026 02:25:29 Asia/Yangon] PHP Fatal error:  Cannot redeclare Member::getCount() in C:\xampp\htdocs\smart-library-system\models\Member.php on line 130
+[27-Aug-2026 02:26:27 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:26:27 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:26:27 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:26:27 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:26:27 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:26:27 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:27:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:27:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:27:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:27:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:27:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:27:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:28:28 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 02:28:28 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 02:28:28 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 02:28:28 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 02:28:28 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 02:28:28 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:47:59 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:47:59 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 14:47:59 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 14:47:59 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 14:47:59 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 14:47:59 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:49:00 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:49:00 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 14:49:00 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 14:49:00 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 14:49:00 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 14:49:00 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:50:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:50:38 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 14:50:38 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 14:50:38 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 14:50:38 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 14:50:38 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:51:39 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:51:39 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 14:51:39 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 14:51:39 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 14:51:39 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 14:51:39 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:52:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:52:38 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 14:52:38 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 14:52:38 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 14:52:38 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 14:52:38 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:53:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:53:38 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 14:53:38 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 14:53:38 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 14:53:38 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 14:53:38 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:54:38 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 14:54:38 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 14:54:38 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 14:54:38 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 14:54:38 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 14:54:38 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 15:02:33 Asia/Yangon] API Request - Full URI: /smart-library-system/api/borrow/member-info?member_id=14
+[27-Aug-2026 15:02:33 Asia/Yangon] API Request - Path: borrow/member-info
+[27-Aug-2026 15:02:33 Asia/Yangon] API Request - Endpoint: borrow
+[27-Aug-2026 15:02:33 Asia/Yangon] API Request - ID: member-info
+[27-Aug-2026 15:02:33 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Full URI: /smart-library-system/api/books/16
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Path: books/16
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Endpoint: books
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - ID: 16
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Full URI: /smart-library-system/api/borrow/available-copies?book_id=16
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Path: borrow/available-copies
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Endpoint: borrow
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - ID: available-copies
+[27-Aug-2026 15:02:39 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 16:47:31 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 16:47:31 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 16:47:31 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 16:47:31 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 16:47:31 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 16:47:31 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 16:48:11 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 16:48:11 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 16:48:11 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 16:48:11 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 16:48:11 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 16:48:11 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 17:01:36 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 17:01:36 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 17:01:36 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 17:01:36 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 17:01:36 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 17:01:36 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 17:02:36 Asia/Yangon] API Request - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 17:02:36 Asia/Yangon] API Request - Path: dashboard/stats
+[27-Aug-2026 17:02:36 Asia/Yangon] API Request - Endpoint: dashboard
+[27-Aug-2026 17:02:36 Asia/Yangon] API Request - ID: stats
+[27-Aug-2026 17:02:36 Asia/Yangon] API Request - Method: GET
+[27-Aug-2026 17:02:36 Asia/Yangon] Endpoint not found: dashboard - Full URI: /smart-library-system/api/dashboard/stats
+[27-Aug-2026 17:02:56 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:02:59 Asia/Yangon] API Request - Endpoint: books, ID: 11, Method: GET
+[27-Aug-2026 17:02:59 Asia/Yangon] API Request - Endpoint: borrow, ID: available-copies, Method: GET
+[27-Aug-2026 17:03:21 Asia/Yangon] API Request - Endpoint: borrow, ID: null, Method: POST
+[27-Aug-2026 17:03:21 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:113
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(205): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 113
+[27-Aug-2026 17:03:35 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:04:36 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:05:36 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:06:15 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:06:25 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:06:32 Asia/Yangon] API Request - Endpoint: books, ID: 11, Method: GET
+[27-Aug-2026 17:06:32 Asia/Yangon] API Request - Endpoint: borrow, ID: available-copies, Method: GET
+[27-Aug-2026 17:06:35 Asia/Yangon] API Request - Endpoint: borrow, ID: null, Method: POST
+[27-Aug-2026 17:06:35 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:113
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(205): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 113
+[27-Aug-2026 17:06:38 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:06:42 Asia/Yangon] API Request - Endpoint: borrow, ID: null, Method: POST
+[27-Aug-2026 17:06:42 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:113
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(205): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 113
+[27-Aug-2026 17:06:47 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:06:52 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:06:55 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:07:02 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:07:05 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:07:10 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:07:22 Asia/Yangon] API Request - Endpoint: borrow, ID: member-info, Method: GET
+[27-Aug-2026 17:08:20 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:09:21 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:10:21 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:11:21 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:12:21 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:13:21 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:14:22 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:15:23 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:16:24 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:17:25 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 17:18:26 Asia/Yangon] API Request - Endpoint: dashboard, ID: stats, Method: GET
+[27-Aug-2026 18:02:19 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 18:02:19 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 18:02:19 Asia/Yangon] Available copies: 3
+[27-Aug-2026 18:23:16 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 18:23:16 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 18:23:16 Asia/Yangon] Available copies: 3
+[27-Aug-2026 18:23:20 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 18:23:20 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:14 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 20:46:14 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 20:46:14 Asia/Yangon] Available copies: 3
+[27-Aug-2026 20:46:16 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:16 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:21 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:21 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:27 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:27 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:31 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:46:31 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:48:39 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:49:41 Asia/Yangon] getAvailableCopies - book_id: 16
+[27-Aug-2026 20:49:41 Asia/Yangon] Total copies found: 0
+[27-Aug-2026 20:49:41 Asia/Yangon] Available copies: 0
+[27-Aug-2026 20:49:45 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 20:49:45 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 20:49:45 Asia/Yangon] Available copies: 3
+[27-Aug-2026 20:49:47 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:49:47 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:126
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 126
+[27-Aug-2026 20:56:56 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 20:56:56 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 20:56:56 Asia/Yangon] Available copies: 3
+[27-Aug-2026 20:57:17 Asia/Yangon] getAvailableCopies - book_id: 16
+[27-Aug-2026 20:57:17 Asia/Yangon] Total copies found: 0
+[27-Aug-2026 20:57:17 Asia/Yangon] Available copies: 0
+[27-Aug-2026 20:57:25 Asia/Yangon] getAvailableCopies - book_id: 9
+[27-Aug-2026 20:57:25 Asia/Yangon] Total copies found: 5
+[27-Aug-2026 20:57:26 Asia/Yangon] Available copies: 5
+[27-Aug-2026 20:57:28 Asia/Yangon] === CREATE BORROW START ===
+[27-Aug-2026 20:57:28 Asia/Yangon] Method: POST
+[27-Aug-2026 20:57:28 Asia/Yangon] POST data: Array
+(
+    [member_id] => 2
+    [book_id] => 9
+    [copy_id] => 1
+    [notes] => 
+    [csrf_token] => bea529479de1eadbacc3e8633f7673b4f03fb304252809eeb22a78db6b74fb3f
+)
+
+[27-Aug-2026 20:57:28 Asia/Yangon] Headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 584
+    [sec-ch-ua-platform] => "Windows"
+    [X-CSRF-TOKEN] => bea529479de1eadbacc3e8633f7673b4f03fb304252809eeb22a78db6b74fb3f
+    [sec-ch-ua] => "Not=A?Brand";v="99", "Microsoft Edge";v="151", "Chromium";v="151"
+    [sec-ch-ua-mobile] => ?0
+    [X-Requested-With] => XMLHttpRequest
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0
+    [Accept] => application/json, text/javascript, */*; q=0.01
+    [Content-Type] => multipart/form-data; boundary=----WebKitFormBoundaryHOBmyDSLo733eylM
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/smart-library-system/views/borrow/issue.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-US,en;q=0.9
+    [Cookie] => PHPSESSID=2kj320ggfe0nh06hql43nerhac
+)
+
+[27-Aug-2026 20:57:28 Asia/Yangon] Member ID: 2, Book ID: 9, Copy ID: 1
+[27-Aug-2026 20:57:28 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:151
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 151
+[27-Aug-2026 20:57:28 Asia/Yangon] === CREATE BORROW START ===
+[27-Aug-2026 20:57:28 Asia/Yangon] Method: POST
+[27-Aug-2026 20:57:28 Asia/Yangon] POST data: Array
+(
+    [csrf_token] => bea529479de1eadbacc3e8633f7673b4f03fb304252809eeb22a78db6b74fb3f
+    [member_id] => 2
+    [book_id] => 9
+    [copy_id] => 1
+    [notes] => 
+)
+
+[27-Aug-2026 20:57:28 Asia/Yangon] Headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 114
+    [sec-ch-ua-platform] => "Windows"
+    [X-CSRF-TOKEN] => bea529479de1eadbacc3e8633f7673b4f03fb304252809eeb22a78db6b74fb3f
+    [sec-ch-ua] => "Not=A?Brand";v="99", "Microsoft Edge";v="151", "Chromium";v="151"
+    [sec-ch-ua-mobile] => ?0
+    [X-Requested-With] => XMLHttpRequest
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36 Edg/151.0.0.0
+    [Accept] => */*
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/smart-library-system/views/borrow/issue.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en-US,en;q=0.9
+    [Cookie] => PHPSESSID=2kj320ggfe0nh06hql43nerhac
+)
+
+[27-Aug-2026 20:57:28 Asia/Yangon] Member ID: 2, Book ID: 9, Copy ID: 1
+[27-Aug-2026 20:57:28 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:151
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 151
+[27-Aug-2026 20:59:31 Asia/Yangon] getAvailableCopies - book_id: 16
+[27-Aug-2026 20:59:31 Asia/Yangon] Total copies found: 0
+[27-Aug-2026 20:59:31 Asia/Yangon] Available copies: 0
+[27-Aug-2026 20:59:34 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 20:59:34 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 20:59:34 Asia/Yangon] Available copies: 3
+[27-Aug-2026 20:59:35 Asia/Yangon] === CREATE BORROW START ===
+[27-Aug-2026 20:59:35 Asia/Yangon] Method: POST
+[27-Aug-2026 20:59:35 Asia/Yangon] POST data: Array
+(
+    [member_id] => 15
+    [book_id] => 11
+    [copy_id] => 11
+    [notes] => 
+    [csrf_token] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+)
+
+[27-Aug-2026 20:59:35 Asia/Yangon] Headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 587
+    [sec-ch-ua-platform] => "Windows"
+    [X-CSRF-TOKEN] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+    [sec-ch-ua] => "Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"
+    [sec-ch-ua-mobile] => ?0
+    [X-Requested-With] => XMLHttpRequest
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36
+    [Accept] => application/json, text/javascript, */*; q=0.01
+    [Content-Type] => multipart/form-data; boundary=----WebKitFormBoundarygkpeEui9yOeptnq4
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/smart-library-system/views/borrow/issue.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en,en-US;q=0.9,ja;q=0.8
+    [Cookie] => PHPSESSID=k03ul2rvd32ib3popdmcn35gh1
+    [dnt] => 1
+)
+
+[27-Aug-2026 20:59:35 Asia/Yangon] Member ID: 15, Book ID: 11, Copy ID: 11
+[27-Aug-2026 20:59:35 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:151
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 151
+[27-Aug-2026 20:59:35 Asia/Yangon] === CREATE BORROW START ===
+[27-Aug-2026 20:59:35 Asia/Yangon] Method: POST
+[27-Aug-2026 20:59:35 Asia/Yangon] POST data: Array
+(
+    [csrf_token] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+    [member_id] => 15
+    [book_id] => 11
+    [copy_id] => 11
+    [notes] => 
+)
+
+[27-Aug-2026 20:59:35 Asia/Yangon] Headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 117
+    [sec-ch-ua-platform] => "Windows"
+    [X-CSRF-TOKEN] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+    [sec-ch-ua] => "Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"
+    [sec-ch-ua-mobile] => ?0
+    [X-Requested-With] => XMLHttpRequest
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36
+    [Accept] => */*
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/smart-library-system/views/borrow/issue.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en,en-US;q=0.9,ja;q=0.8
+    [Cookie] => PHPSESSID=k03ul2rvd32ib3popdmcn35gh1
+    [dnt] => 1
+)
+
+[27-Aug-2026 20:59:35 Asia/Yangon] Member ID: 15, Book ID: 11, Copy ID: 11
+[27-Aug-2026 20:59:35 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:151
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 151
+[27-Aug-2026 21:02:22 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 21:02:22 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 21:02:22 Asia/Yangon] Available copies: 3
+[27-Aug-2026 21:02:25 Asia/Yangon] === CREATE BORROW START ===
+[27-Aug-2026 21:02:25 Asia/Yangon] Method: POST
+[27-Aug-2026 21:02:25 Asia/Yangon] POST data: Array
+(
+    [member_id] => 13
+    [book_id] => 11
+    [copy_id] => 13
+    [notes] => 
+    [csrf_token] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+)
+
+[27-Aug-2026 21:02:25 Asia/Yangon] Headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 587
+    [sec-ch-ua-platform] => "Windows"
+    [X-CSRF-TOKEN] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+    [sec-ch-ua] => "Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"
+    [sec-ch-ua-mobile] => ?0
+    [X-Requested-With] => XMLHttpRequest
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36
+    [Accept] => application/json, text/javascript, */*; q=0.01
+    [Content-Type] => multipart/form-data; boundary=----WebKitFormBoundaryqYqctuI9C9kv5ktt
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/smart-library-system/views/borrow/issue.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en,en-US;q=0.9,ja;q=0.8
+    [Cookie] => PHPSESSID=k03ul2rvd32ib3popdmcn35gh1
+    [dnt] => 1
+)
+
+[27-Aug-2026 21:02:25 Asia/Yangon] Member ID: 13, Book ID: 11, Copy ID: 13
+[27-Aug-2026 21:02:25 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:151
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 151
+[27-Aug-2026 21:02:25 Asia/Yangon] === CREATE BORROW START ===
+[27-Aug-2026 21:02:25 Asia/Yangon] Method: POST
+[27-Aug-2026 21:02:25 Asia/Yangon] POST data: Array
+(
+    [csrf_token] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+    [member_id] => 13
+    [book_id] => 11
+    [copy_id] => 13
+    [notes] => 
+)
+
+[27-Aug-2026 21:02:25 Asia/Yangon] Headers: Array
+(
+    [Host] => localhost
+    [Connection] => keep-alive
+    [Content-Length] => 117
+    [sec-ch-ua-platform] => "Windows"
+    [X-CSRF-TOKEN] => 0604427509d1e552cb75ef03aa32b3539fe5f867bcefc16305f51d1dc0642b84
+    [sec-ch-ua] => "Not=A?Brand";v="99", "Google Chrome";v="151", "Chromium";v="151"
+    [sec-ch-ua-mobile] => ?0
+    [X-Requested-With] => XMLHttpRequest
+    [User-Agent] => Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36
+    [Accept] => */*
+    [Content-Type] => application/x-www-form-urlencoded; charset=UTF-8
+    [Origin] => http://localhost
+    [Sec-Fetch-Site] => same-origin
+    [Sec-Fetch-Mode] => cors
+    [Sec-Fetch-Dest] => empty
+    [Referer] => http://localhost/smart-library-system/views/borrow/issue.php
+    [Accept-Encoding] => gzip, deflate, br, zstd
+    [Accept-Language] => en,en-US;q=0.9,ja;q=0.8
+    [Cookie] => PHPSESSID=k03ul2rvd32ib3popdmcn35gh1
+    [dnt] => 1
+)
+
+[27-Aug-2026 21:02:25 Asia/Yangon] Member ID: 13, Book ID: 11, Copy ID: 13
+[27-Aug-2026 21:02:25 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:151
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 151
+[27-Aug-2026 22:05:45 Asia/Yangon] getAvailableCopies - book_id: 12
+[27-Aug-2026 22:05:45 Asia/Yangon] Total copies found: 4
+[27-Aug-2026 22:05:45 Asia/Yangon] Available copies: 4
+[27-Aug-2026 22:05:49 Asia/Yangon] === CREATE BORROW REQUEST ===
+[27-Aug-2026 22:05:49 Asia/Yangon] POST: Array
+(
+    [csrf_token] => af0229269b2530b72ed6f467444849d06d4d382b7e50a74c208605daa00dfccb
+    [member_id] => 17
+    [book_id] => 12
+    [copy_id] => 14
+    [notes] => 
+)
+
+[27-Aug-2026 22:05:49 Asia/Yangon] Data: member=17, book=12, copy=14
+[27-Aug-2026 22:05:49 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:146
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 146
+[27-Aug-2026 22:06:49 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 22:06:49 Asia/Yangon] Total copies found: 3
+[27-Aug-2026 22:06:49 Asia/Yangon] Available copies: 3
+[27-Aug-2026 22:06:53 Asia/Yangon] === CREATE BORROW REQUEST ===
+[27-Aug-2026 22:06:53 Asia/Yangon] POST: Array
+(
+    [csrf_token] => af0229269b2530b72ed6f467444849d06d4d382b7e50a74c208605daa00dfccb
+    [member_id] => 28
+    [book_id] => 11
+    [copy_id] => 13
+    [notes] => 
+)
+
+[27-Aug-2026 22:06:53 Asia/Yangon] Data: member=28, book=11, copy=13
+[27-Aug-2026 22:06:53 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:146
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 146
+[27-Aug-2026 22:08:27 Asia/Yangon] === CREATE BORROW REQUEST ===
+[27-Aug-2026 22:08:27 Asia/Yangon] POST: Array
+(
+    [csrf_token] => af0229269b2530b72ed6f467444849d06d4d382b7e50a74c208605daa00dfccb
+    [member_id] => 28
+    [book_id] => 11
+    [copy_id] => 13
+    [notes] => 
+)
+
+[27-Aug-2026 22:08:27 Asia/Yangon] Data: member=28, book=11, copy=13
+[27-Aug-2026 22:08:27 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:146
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 146
+[27-Aug-2026 22:09:21 Asia/Yangon] === CREATE BORROW REQUEST ===
+[27-Aug-2026 22:09:21 Asia/Yangon] POST: Array
+(
+    [member_id] => 12
+    [book_id] => 9
+    [copy_id] => 1
+    [notes] => test
+)
+
+[27-Aug-2026 22:09:21 Asia/Yangon] Data: member=12, book=9, copy=1
+[27-Aug-2026 22:09:21 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined method Book::getBookCopyById() in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php:146
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\index.php(196): BorrowAPI->createBorrow()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 146
+[27-Aug-2026 22:10:45 Asia/Yangon] PHP Fatal error:  Cannot redeclare Book::getBookCopies() in C:\xampp\htdocs\smart-library-system\models\Book.php on line 505
+[27-Aug-2026 22:11:45 Asia/Yangon] PHP Fatal error:  Cannot redeclare Book::getBookCopies() in C:\xampp\htdocs\smart-library-system\models\Book.php on line 505
+[27-Aug-2026 22:12:44 Asia/Yangon] PHP Fatal error:  Cannot redeclare Book::getBookCopies() in C:\xampp\htdocs\smart-library-system\models\Book.php on line 505
+[27-Aug-2026 22:13:07 Asia/Yangon] PHP Fatal error:  Cannot redeclare Book::getBookCopies() in C:\xampp\htdocs\smart-library-system\models\Book.php on line 505
+[27-Aug-2026 22:14:55 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 22:14:55 Asia/Yangon] Available copies found: 3
+[27-Aug-2026 22:14:58 Asia/Yangon] === CREATE BORROW REQUEST ===
+[27-Aug-2026 22:14:58 Asia/Yangon] POST: Array
+(
+    [csrf_token] => ff86f7bf558980933de8f157a6a339fd90572e27a0918848d50ec6935ed423c9
+    [member_id] => 14
+    [book_id] => 11
+    [copy_id] => 13
+    [notes] => 
+)
+
+[27-Aug-2026 22:39:49 Asia/Yangon] getAvailableCopies - book_id: 9
+[27-Aug-2026 22:39:49 Asia/Yangon] Available copies found: 5
+[27-Aug-2026 22:39:53 Asia/Yangon] === CREATE BORROW REQUEST ===
+[27-Aug-2026 22:39:53 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 12
+    [book_id] => 9
+    [copy_id] => 3
+    [notes] => 
+)
+
+[27-Aug-2026 22:40:33 Asia/Yangon] getAvailableCopies - book_id: 11
+[27-Aug-2026 22:40:33 Asia/Yangon] Available copies found: 2
+[27-Aug-2026 22:40:47 Asia/Yangon] getAvailableCopies - book_id: 12
+[27-Aug-2026 22:40:47 Asia/Yangon] Available copies found: 4
+[27-Aug-2026 22:40:49 Asia/Yangon] === CREATE BORROW REQUEST ===
+[27-Aug-2026 22:40:49 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 15
+    [book_id] => 12
+    [copy_id] => 16
+    [notes] => 
+)
+
+[27-Aug-2026 22:43:17 Asia/Yangon] getAvailableCopies - book_id: 14
+[27-Aug-2026 22:43:17 Asia/Yangon] Available copies found: 3
+[27-Aug-2026 22:43:46 Asia/Yangon] getAvailableCopies - book_id: 16
+[27-Aug-2026 22:43:46 Asia/Yangon] Available copies found: 0
+[27-Aug-2026 22:43:50 Asia/Yangon] getAvailableCopies - book_id: 9
+[27-Aug-2026 22:43:50 Asia/Yangon] Available copies found: 4
+[28-Aug-2026 00:03:57 Asia/Yangon] getAvailableCopies - book_id: 13
+[28-Aug-2026 00:03:57 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 00:04:13 Asia/Yangon] getAvailableCopies - book_id: 13
+[28-Aug-2026 00:04:13 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 00:04:13 Asia/Yangon] getAvailableCopies - book_id: 13
+[28-Aug-2026 00:04:13 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 00:04:39 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 00:04:39 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 14
+    [book_id] => 13
+    [copy_id] => 20
+    [notes] => 
+)
+
+[28-Aug-2026 01:24:50 Asia/Yangon] getAvailableCopies - book_id: 13
+[28-Aug-2026 01:24:50 Asia/Yangon] Available copies found: 2
+[28-Aug-2026 01:40:14 Asia/Yangon] getAvailableCopies - book_id: 10
+[28-Aug-2026 01:40:14 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 01:40:37 Asia/Yangon] getAvailableCopies - book_id: 11
+[28-Aug-2026 01:40:37 Asia/Yangon] Available copies found: 2
+[28-Aug-2026 01:44:02 Asia/Yangon] getAvailableCopies - book_id: 11
+[28-Aug-2026 01:44:02 Asia/Yangon] Available copies found: 2
+[28-Aug-2026 01:47:06 Asia/Yangon] getAvailableCopies - book_id: 11
+[28-Aug-2026 01:47:06 Asia/Yangon] Available copies found: 2
+[28-Aug-2026 01:48:13 Asia/Yangon] getAvailableCopies - book_id: 10
+[28-Aug-2026 01:48:13 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 01:48:16 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 01:48:16 Asia/Yangon] POST: Array
+(
+    [member_id] => 21
+    [book_id] => 10
+    [copy_id] => 8
+    [notes] => 
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+)
+
+[28-Aug-2026 01:49:33 Asia/Yangon] getAvailableCopies - book_id: 14
+[28-Aug-2026 01:49:33 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 01:50:32 Asia/Yangon] getAvailableCopies - book_id: 14
+[28-Aug-2026 01:50:32 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 01:51:01 Asia/Yangon] getAvailableCopies - book_id: 16
+[28-Aug-2026 01:51:01 Asia/Yangon] Available copies found: 0
+[28-Aug-2026 01:51:04 Asia/Yangon] getAvailableCopies - book_id: 9
+[28-Aug-2026 01:51:04 Asia/Yangon] Available copies found: 4
+[28-Aug-2026 01:51:06 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 01:51:06 Asia/Yangon] POST: Array
+(
+    [member_id] => 21
+    [book_id] => 9
+    [copy_id] => 1
+    [notes] => 
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+)
+
+[28-Aug-2026 02:12:19 Asia/Yangon] PHP Fatal error:  Cannot redeclare jsonResponse() (previously declared in C:\xampp\htdocs\smart-library-system\includes\functions.php:284) in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 306
+[28-Aug-2026 02:12:45 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:12:45 Asia/Yangon] Search query: john
+[28-Aug-2026 02:12:45 Asia/Yangon] Found 0 members
+[28-Aug-2026 02:14:01 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:14:01 Asia/Yangon] Search query: te
+[28-Aug-2026 02:14:01 Asia/Yangon] Found 6 members
+[28-Aug-2026 02:14:04 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:14:04 Asia/Yangon] Search query: teac
+[28-Aug-2026 02:14:04 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:14:05 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:14:05 Asia/Yangon] Search query: teacher
+[28-Aug-2026 02:14:05 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:14:19 Asia/Yangon] getAvailableCopies - book_id: 11
+[28-Aug-2026 02:14:19 Asia/Yangon] Available copies found: 2
+[28-Aug-2026 02:14:21 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 02:14:21 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 11
+    [copy_id] => 11
+    [notes] => 
+)
+
+[28-Aug-2026 02:15:11 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:15:11 Asia/Yangon] Search query: teacher
+[28-Aug-2026 02:15:11 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:15:45 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:15:45 Asia/Yangon] Search query: teacher
+[28-Aug-2026 02:15:45 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:15:58 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:15:58 Asia/Yangon] Search query: ဦဂ
+[28-Aug-2026 02:15:58 Asia/Yangon] Found 0 members
+[28-Aug-2026 02:15:59 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:15:59 Asia/Yangon] Search query: ဦး
+[28-Aug-2026 02:15:59 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:15:59 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:15:59 Asia/Yangon] Search query: ဦး
+[28-Aug-2026 02:15:59 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:16:09 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:16:09 Asia/Yangon] Search query: ဦး
+[28-Aug-2026 02:16:09 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:16:09 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:16:09 Asia/Yangon] Search query: ဦး
+[28-Aug-2026 02:16:09 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:16:20 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:16:20 Asia/Yangon] Search query: မမ
+[28-Aug-2026 02:16:20 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:16:21 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:16:21 Asia/Yangon] Search query: မမ
+[28-Aug-2026 02:16:21 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:18:52 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:18:52 Asia/Yangon] Search query: john
+[28-Aug-2026 02:18:52 Asia/Yangon] Found 0 members
+[28-Aug-2026 02:25:50 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:25:50 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:25:50 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:26:05 Asia/Yangon] getAvailableCopies - book_id: 13
+[28-Aug-2026 02:26:05 Asia/Yangon] Available copies found: 2
+[28-Aug-2026 02:26:07 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 02:26:07 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 13
+    [copy_id] => 18
+    [notes] => 
+)
+
+[28-Aug-2026 02:27:00 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:27:00 Asia/Yangon] Search query: teach
+[28-Aug-2026 02:27:00 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:27:09 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:27:09 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:27:09 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:27:18 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:27:18 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:27:18 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:27:27 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:27:27 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:27:27 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:27:34 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:27:34 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:27:34 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:28:48 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:28:48 Asia/Yangon] Search query: tes
+[28-Aug-2026 02:28:48 Asia/Yangon] Found 0 members
+[28-Aug-2026 02:28:50 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:28:50 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:28:50 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:30:38 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:30:38 Asia/Yangon] Search query: st
+[28-Aug-2026 02:30:38 Asia/Yangon] Found 6 members
+[28-Aug-2026 02:30:38 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:30:38 Asia/Yangon] Search query: stu
+[28-Aug-2026 02:30:38 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:30:55 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:30:55 Asia/Yangon] Search query: ကျောင်းသား
+[28-Aug-2026 02:30:55 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:31:00 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:31:00 Asia/Yangon] Search query: ဆရာ
+[28-Aug-2026 02:31:00 Asia/Yangon] Found 3 members
+[28-Aug-2026 02:34:29 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:34:29 Asia/Yangon] Search query: ဆရ
+[28-Aug-2026 02:34:29 Asia/Yangon] Found 3 members
+[28-Aug-2026 02:35:39 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:35:39 Asia/Yangon] Search query: teacher
+[28-Aug-2026 02:35:39 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:40:27 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:40:27 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:40:27 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:40:35 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:40:35 Asia/Yangon] Search query: ဆရာမ မမ
+[28-Aug-2026 02:40:35 Asia/Yangon] Found 1 members
+[28-Aug-2026 02:50:14 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:50:14 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:50:14 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:50:25 Asia/Yangon] getAvailableCopies - book_id: 11
+[28-Aug-2026 02:50:25 Asia/Yangon] Available copies found: 1
+[28-Aug-2026 02:50:28 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 02:50:28 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 11
+    [copy_id] => 12
+    [notes] => 
+)
+
+[28-Aug-2026 02:51:11 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:51:11 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:51:11 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:51:18 Asia/Yangon] getAvailableCopies - book_id: 14
+[28-Aug-2026 02:51:18 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 02:51:21 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 02:51:21 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 14
+    [copy_id] => 23
+    [notes] => 
+)
+
+[28-Aug-2026 02:57:58 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 02:57:58 Asia/Yangon] Search query: tea
+[28-Aug-2026 02:57:58 Asia/Yangon] Found 5 members
+[28-Aug-2026 02:58:05 Asia/Yangon] getAvailableCopies - book_id: 12
+[28-Aug-2026 02:58:05 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 02:58:07 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 02:58:07 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 23
+    [book_id] => 12
+    [copy_id] => 17
+    [notes] => 
+)
+
+[28-Aug-2026 03:23:05 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 03:23:05 Asia/Yangon] Search query: john
+[28-Aug-2026 03:23:05 Asia/Yangon] Found 0 members
+[28-Aug-2026 03:23:25 Asia/Yangon] PHP Warning:  Undefined global variable $_SESSION in C:\xampp\htdocs\smart-library-system\test_member.php on line 13
+[28-Aug-2026 03:23:25 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\smart-library-system\test_member.php on line 13
+[28-Aug-2026 03:33:58 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 03:33:58 Asia/Yangon] Search query: tea
+[28-Aug-2026 03:33:58 Asia/Yangon] Found 5 members
+[28-Aug-2026 03:34:04 Asia/Yangon] getAvailableCopies - book_id: 12
+[28-Aug-2026 03:34:04 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 03:34:07 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 03:34:07 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 17
+    [notes] => 
+)
+
+[28-Aug-2026 03:44:21 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 03:44:21 Asia/Yangon] Search query: tea
+[28-Aug-2026 03:44:21 Asia/Yangon] Found 5 members
+[28-Aug-2026 03:44:26 Asia/Yangon] getAvailableCopies - book_id: 12
+[28-Aug-2026 03:44:26 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 03:44:29 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 03:44:29 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 17
+    [notes] => 
+)
+
+[28-Aug-2026 03:45:56 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 03:51:38 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 03:51:39 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 03:51:39 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 03:51:40 Asia/Yangon] === MEMBER CREATE START ===
+[28-Aug-2026 03:51:40 Asia/Yangon] Data: Array
+(
+    [user_id] => 21
+    [membership_number] => MEM895936
+    [membership_type] => teacher
+    [join_date] => 2026-08-28
+    [expiry_date] => 2027-08-28
+    [borrow_limit] => 10
+    [is_verified] => 1
+)
+
+[28-Aug-2026 03:51:40 Asia/Yangon] PHP Warning:  Undefined array key "username" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 217
+[28-Aug-2026 03:51:40 Asia/Yangon] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 218
+[28-Aug-2026 03:51:40 Asia/Yangon] PHP Warning:  Undefined array key "password" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 219
+[28-Aug-2026 03:51:40 Asia/Yangon] PHP Warning:  Undefined array key "full_name" in C:\xampp\htdocs\smart-library-system\models\Member.php on line 220
+[28-Aug-2026 03:51:40 Asia/Yangon] PHP Deprecated:  password_hash(): Passing null to parameter #1 ($password) of type string is deprecated in C:\xampp\htdocs\smart-library-system\models\User.php on line 104
+[28-Aug-2026 03:51:40 Asia/Yangon] === MEMBER CREATE FAILED ===
+[28-Aug-2026 03:51:40 Asia/Yangon] Error: SQLSTATE[23000]: Integrity constraint violation: 1048 Column 'username' cannot be null
+[28-Aug-2026 03:51:40 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 100
+[28-Aug-2026 03:51:40 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\views\profile\index.php on line 129
+[28-Aug-2026 03:53:28 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 03:53:28 Asia/Yangon] Search query: student
+[28-Aug-2026 03:53:28 Asia/Yangon] Found 4 members
+[28-Aug-2026 03:53:35 Asia/Yangon] getAvailableCopies - book_id: 10
+[28-Aug-2026 03:53:35 Asia/Yangon] Available copies found: 4
+[28-Aug-2026 03:53:37 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 03:53:37 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 26
+    [book_id] => 10
+    [copy_id] => 9
+    [notes] => 
+)
+
+[28-Aug-2026 03:54:32 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 03:54:32 Asia/Yangon] Search query: stu
+[28-Aug-2026 03:54:32 Asia/Yangon] Found 4 members
+[28-Aug-2026 03:54:40 Asia/Yangon] getAvailableCopies - book_id: 14
+[28-Aug-2026 03:54:40 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 03:54:43 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 03:54:43 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 26
+    [book_id] => 14
+    [copy_id] => 23
+    [notes] => 
+)
+
+[28-Aug-2026 04:03:31 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 04:03:31 Asia/Yangon] Search query: အန‌ေ
+[28-Aug-2026 04:03:31 Asia/Yangon] Found 0 members
+[28-Aug-2026 04:03:36 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 04:03:36 Asia/Yangon] Search query: tea
+[28-Aug-2026 04:03:36 Asia/Yangon] Found 5 members
+[28-Aug-2026 04:03:44 Asia/Yangon] getAvailableCopies - book_id: 12
+[28-Aug-2026 04:03:44 Asia/Yangon] Available copies found: 3
+[28-Aug-2026 04:03:48 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 04:03:48 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 17
+    [notes] => 
+)
+
+[28-Aug-2026 04:04:04 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 04:04:37 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 04:04:38 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 04:04:38 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 04:04:38 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 04:05:09 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Member" not found in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php:19
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\my_borrowings.php on line 19
+[28-Aug-2026 04:06:25 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 04:06:25 Asia/Yangon] Search query: tea
+[28-Aug-2026 04:06:25 Asia/Yangon] Found 5 members
+[28-Aug-2026 04:06:32 Asia/Yangon] getAvailableCopies - book_id: 16
+[28-Aug-2026 04:06:32 Asia/Yangon] Available copies found: 0
+[28-Aug-2026 04:06:43 Asia/Yangon] getAvailableCopies - book_id: 13
+[28-Aug-2026 04:06:43 Asia/Yangon] Available copies found: 1
+[28-Aug-2026 04:06:46 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 04:06:46 Asia/Yangon] POST: Array
+(
+    [csrf_token] => b81f2a5ba07e0f7c29e28b310dafedcfa9e955e7930aed46b6e31d593edf6d72
+    [member_id] => 21
+    [book_id] => 13
+    [copy_id] => 19
+    [notes] => 
+)
+
+[28-Aug-2026 04:16:26 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Borrow" not found in C:\xampp\htdocs\smart-library-system\views\borrow\return.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\borrow\return.php on line 11
