@@ -13,20 +13,71 @@ class Setting {
         $this->loadAll();
     }
 
+    /**
+     * Load all settings into cache
+     */
     private function loadAll() {
-        $stmt = $this->db->prepare("SELECT setting_key, setting_value FROM {$this->table}");
-        $stmt->execute();
-        $settings = $stmt->fetchAll();
-        
-        foreach ($settings as $setting) {
-            $this->cache[$setting['setting_key']] = $setting['setting_value'];
+        try {
+            $stmt = $this->db->prepare("SELECT setting_key, setting_value, setting_type FROM {$this->table}");
+            $stmt->execute();
+            $settings = $stmt->fetchAll();
+            
+            foreach ($settings as $setting) {
+                // Convert value based on type
+                $value = $setting['setting_value'];
+                if ($setting['setting_type'] === 'boolean') {
+                    $value = $value === 'true' ? 'true' : 'false';
+                } elseif ($setting['setting_type'] === 'integer') {
+                    $value = (int)$value;
+                }
+                $this->cache[$setting['setting_key']] = $value;
+            }
+        } catch (Exception $e) {
+            error_log("Failed to load settings: " . $e->getMessage());
         }
     }
 
+    /**
+     * Get a setting value
+     */
     public function get($key, $default = null) {
         return $this->cache[$key] ?? $default;
     }
 
+    /**
+     * Get a setting value with type conversion
+     */
+    public function getValue($key, $default = null) {
+        $value = $this->get($key, $default);
+        
+        // Try to determine type from database
+        try {
+            $stmt = $this->db->prepare("SELECT setting_type FROM {$this->table} WHERE setting_key = ?");
+            $stmt->execute([$key]);
+            $result = $stmt->fetch();
+            
+            if ($result) {
+                switch ($result['setting_type']) {
+                    case 'boolean':
+                        return $value === 'true' || $value === '1' || $value === 1;
+                    case 'integer':
+                        return (int)$value;
+                    case 'json':
+                        return json_decode($value, true);
+                    default:
+                        return $value;
+                }
+            }
+        } catch (Exception $e) {
+            // Fallback to string
+        }
+        
+        return $value;
+    }
+
+    /**
+     * Get all settings
+     */
     public function getAll($category = null) {
         $sql = "SELECT * FROM {$this->table} WHERE 1=1";
         $params = [];
@@ -38,69 +89,139 @@ class Setting {
 
         $sql .= " ORDER BY category, setting_key";
         
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
-        return $stmt->fetchAll();
+        try {
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute($params);
+            return $stmt->fetchAll();
+        } catch (Exception $e) {
+            error_log("Failed to get settings: " . $e->getMessage());
+            return [];
+        }
     }
 
+    /**
+     * Get all categories
+     */
     public function getCategories() {
-        $stmt = $this->db->prepare("SELECT DISTINCT category FROM {$this->table}");
-        $stmt->execute();
-        return array_column($stmt->fetchAll(), 'category');
+        try {
+            $stmt = $this->db->prepare("SELECT DISTINCT category FROM {$this->table} ORDER BY category");
+            $stmt->execute();
+            return array_column($stmt->fetchAll(), 'category');
+        } catch (Exception $e) {
+            error_log("Failed to get categories: " . $e->getMessage());
+            return ['general'];
+        }
     }
 
-    public function set($key, $value, $category = 'general') {
-        $sql = "INSERT INTO {$this->table} (setting_key, setting_value, category) 
-                VALUES (?, ?, ?) 
-                ON DUPLICATE KEY UPDATE setting_value = ?, category = ?";
+    /**
+     * Set a setting value
+     */
+    public function set($key, $value, $category = 'general', $type = 'string') {
+        try {
+            // Check if setting exists
+            $stmt = $this->db->prepare("SELECT id FROM {$this->table} WHERE setting_key = ?");
+            $stmt->execute([$key]);
+            $exists = $stmt->fetch();
+            
+            if ($exists) {
+                // Update existing
+                $stmt = $this->db->prepare("
+                    UPDATE {$this->table} 
+                    SET setting_value = ?, updated_at = NOW() 
+                    WHERE setting_key = ?
+                ");
+                $result = $stmt->execute([$value, $key]);
+            } else {
+                // Insert new
+                $stmt = $this->db->prepare("
+                    INSERT INTO {$this->table} 
+                    (setting_key, setting_value, setting_type, category, created_at, updated_at) 
+                    VALUES (?, ?, ?, ?, NOW(), NOW())
+                ");
+                $result = $stmt->execute([$key, $value, $type, $category]);
+            }
+
+            if ($result) {
+                // Update cache
+                if ($type === 'boolean') {
+                    $this->cache[$key] = $value === 'true' ? 'true' : 'false';
+                } elseif ($type === 'integer') {
+                    $this->cache[$key] = (int)$value;
+                } else {
+                    $this->cache[$key] = $value;
+                }
+                return true;
+            }
+        } catch (Exception $e) {
+            error_log("Failed to set setting {$key}: " . $e->getMessage());
+        }
         
-        $stmt = $this->db->prepare($sql);
-        $result = $stmt->execute([$key, $value, $category, $value, $category]);
-
-        if ($result) {
-            $this->cache[$key] = $value;
-        }
-
-        return $result;
+        return false;
     }
 
+    /**
+     * Update a setting value (alias for set)
+     */
     public function update($key, $value) {
-        $stmt = $this->db->prepare("UPDATE {$this->table} SET setting_value = ? WHERE setting_key = ?");
-        $result = $stmt->execute([$value, $key]);
-
-        if ($result) {
-            $this->cache[$key] = $value;
-        }
-
-        return $result;
+        return $this->set($key, $value);
     }
 
+    /**
+     * Delete a setting
+     */
     public function delete($key) {
-        $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE setting_key = ?");
-        $result = $stmt->execute([$key]);
+        try {
+            $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE setting_key = ?");
+            $result = $stmt->execute([$key]);
 
-        if ($result) {
-            unset($this->cache[$key]);
+            if ($result) {
+                unset($this->cache[$key]);
+                return true;
+            }
+        } catch (Exception $e) {
+            error_log("Failed to delete setting {$key}: " . $e->getMessage());
         }
-
-        return $result;
+        
+        return false;
     }
 
+    /**
+     * Get settings for a category
+     */
     public function getSettingsForCategory($category) {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE category = ? ORDER BY setting_key");
-        $stmt->execute([$category]);
-        return $stmt->fetchAll();
+        try {
+            $stmt = $this->db->prepare("
+                SELECT * FROM {$this->table} 
+                WHERE category = ? 
+                ORDER BY setting_key
+            ");
+            $stmt->execute([$category]);
+            return $stmt->fetchAll();
+        } catch (Exception $e) {
+            error_log("Failed to get settings for category: " . $e->getMessage());
+            return [];
+        }
     }
 
+    /**
+     * Get all settings as array
+     */
     public function getAsArray() {
         return $this->cache;
     }
 
+    /**
+     * Refresh cache
+     */
     public function refresh() {
         $this->cache = [];
         $this->loadAll();
     }
 
+    // ============================================
+    // ✅ COMMON SETTING GETTERS
+    // ============================================
+    
     public function getLibraryName() {
         return $this->get('library_name', 'Smart Library System');
     }

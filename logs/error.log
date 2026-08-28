@@ -1529,3 +1529,48 @@ Stack trace:
 Stack trace:
 #0 {main}
   thrown in C:\xampp\htdocs\smart-library-system\views\borrow\return.php on line 11
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  Undefined variable $categories in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  Undefined variable $authors in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  Undefined variable $publishers in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  Undefined variable $shelves in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 10:39:35 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 11:59:52 Asia/Yangon] PHP Warning:  session_start(): Session cannot be started after headers have already been sent in C:\xampp\htdocs\smart-library-system\includes\session.php on line 28
+[28-Aug-2026 11:59:52 Asia/Yangon] PHP Warning:  session_regenerate_id(): Session ID cannot be regenerated when there is no active session in C:\xampp\htdocs\smart-library-system\includes\session.php on line 33
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  Undefined variable $categories in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  Undefined variable $authors in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  Undefined variable $publishers in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  Undefined variable $shelves in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 12:14:30 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  Undefined variable $categories in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  Undefined variable $authors in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  Undefined variable $publishers in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  Undefined variable $shelves in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 12:16:02 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  Undefined variable $categories in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  Undefined variable $authors in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  Undefined variable $publishers in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  Undefined variable $shelves in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 18:56:29 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  Undefined variable $categories in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 99
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  Undefined variable $authors in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 108
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  Undefined variable $publishers in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 120
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  Undefined variable $shelves in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 19:00:23 Asia/Yangon] PHP Warning:  foreach() argument must be of type array|object, null given in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 129
+[28-Aug-2026 21:11:08 Asia/Yangon] Create book - Title: sdfsdf, ISBN: 9780747532699, Copies: 3
+[28-Aug-2026 21:11:19 Asia/Yangon] Create book - Title: sdfsdf, ISBN: 9780747532700, Copies: 3
+[28-Aug-2026 21:11:19 Asia/Yangon] Book created with ID: 17

@@ -34,6 +34,8 @@ require_once __DIR__ . '/../controllers/API/RecommendationAPI.php';
 require_once __DIR__ . '/../controllers/API/NotificationAPI.php';
 require_once __DIR__ . '/../controllers/API/ProfileAPI.php';
 require_once __DIR__ . '/../controllers/API/MemberAPI.php';
+require_once __DIR__ . '/../controllers/API/AuthorAPI.php';      // ✅ ADD THIS
+require_once __DIR__ . '/../controllers/API/PublisherAPI.php';   // ✅ ADD THIS
 
 
 // Parse request
@@ -159,6 +161,74 @@ try {
                         $controller->deleteBook($id);
                     } else {
                         errorResponse('Book ID required', 400);
+                    }
+                    break;
+                default:
+                    errorResponse('Method not allowed', 405);
+            }
+            break;
+
+        // ============================================
+        // AUTHORS ENDPOINTS - ✅ ADD THIS
+        // ============================================
+        case 'authors':
+            if (!class_exists('AuthorAPI')) {
+                require_once __DIR__ . '/../controllers/API/AuthorAPI.php';
+            }
+            $controller = new AuthorAPI();
+            switch ($requestMethod) {
+                case 'GET':
+                    $controller->getAll();
+                    break;
+                case 'POST':
+                    $controller->create();
+                    break;
+                case 'PUT':
+                    if ($id) {
+                        $controller->update($id);
+                    } else {
+                        errorResponse('Author ID required', 400);
+                    }
+                    break;
+                case 'DELETE':
+                    if ($id) {
+                        $controller->delete($id);
+                    } else {
+                        errorResponse('Author ID required', 400);
+                    }
+                    break;
+                default:
+                    errorResponse('Method not allowed', 405);
+            }
+            break;
+
+        // ============================================
+        // PUBLISHERS ENDPOINTS - ✅ ADD THIS
+        // ============================================
+        case 'publishers':
+            if (!class_exists('PublisherAPI')) {
+                require_once __DIR__ . '/../controllers/API/PublisherAPI.php';
+            }
+            $controller = new PublisherAPI();
+            switch ($requestMethod) {
+                case 'GET':
+                    $controller->getAll();
+                    break;
+                case 'POST':
+                    $controller->create();
+                    break;
+                case 'PUT':
+                    if ($id) {
+                        $controller->update($id);
+                    } else {
+                        errorResponse('Publisher ID required', 400);
+                    }
+                    break;
+                case 'DELETE':
+                    if ($id) {
+                        $controller->delete($id);
+                    } else {
+                        errorResponse('Publisher ID required', 400);
                     }
                     break;
                 default:
@@ -316,7 +386,29 @@ try {
             ]);
             break;
 
+        // ============================================
+        // CATEGORIES ENDPOINTS - ✅ ADD THIS
+        // ============================================
+        case 'categories':
+            if (!class_exists('CategoryAPI')) {
+                require_once __DIR__ . '/../controllers/API/CategoryAPI.php';
+            }
+            $controller = new CategoryAPI();
+            switch ($requestMethod) {
+                case 'GET':
+                    $controller->getAll();
+                    break;
+                case 'POST':
+                    $controller->create();
+                    break;
+                default:
+                    errorResponse('Method not allowed', 405);
+            }
+            break;
 
+        // ============================================
+        // MEMBERS ENDPOINTS
+        // ============================================
         case 'members':
             if (!class_exists('MemberAPI')) {
                 errorResponse('Member API not available', 500);

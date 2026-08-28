@@ -39,6 +39,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (strpos($key, 'setting_') === 0) {
                 $settingKey = substr($key, 8);
                 $settingModel->set($settingKey, $value);
+                
+                // ✅ Handle dark_mode separately
+                if ($settingKey === 'dark_mode') {
+                    if ($value === 'true') {
+                        setcookie('dark_mode', 'enabled', time() + (86400 * 365), '/');
+                    } else {
+                        setcookie('dark_mode', '', time() - 3600, '/');
+                    }
+                }
             }
         }
         $_SESSION['flash_success'] = 'Settings updated successfully!';
@@ -54,6 +63,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $settings = $settingModel->getAll();
 $categories = $settingModel->getCategories();
 
+// ✅ Check dark mode cookie
+$darkModeEnabled = isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled';
+
 ob_start();
 ?>
 
@@ -61,6 +73,12 @@ ob_start();
     <h1 class="h3 mb-0 text-gray-800">
         <i class="fas fa-cog me-2"></i>System Settings
     </h1>
+    <div>
+        <button class="btn btn-<?php echo $darkModeEnabled ? 'light' : 'dark'; ?> me-2" onclick="toggleDarkMode()">
+            <i class="fas fa-<?php echo $darkModeEnabled ? 'sun' : 'moon'; ?> me-2"></i>
+            <?php echo $darkModeEnabled ? 'Light Mode' : 'Dark Mode'; ?>
+        </button>
+    </div>
 </div>
 
 <?php if (isset($_SESSION['flash_success'])): ?>
@@ -159,7 +177,7 @@ ob_start();
                                 <?php endif; ?>
                                 
                                 <?php if ($setting['description']): ?>
-                                    <small class="text-muted"><?php echo htmlspecialchars($setting['description']); ?></small>
+                                    <small class="text-muted d-block mt-1"><?php echo htmlspecialchars($setting['description']); ?></small>
                                 <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
@@ -180,6 +198,23 @@ ob_start();
 </div>
 
 <script>
+// ============================================
+// ✅ TOGGLE DARK MODE
+// ============================================
+function toggleDarkMode() {
+    const isDark = document.cookie.includes('dark_mode=enabled');
+    const newMode = isDark ? 'disabled' : 'enabled';
+    
+    // Set cookie
+    document.cookie = 'dark_mode=' + newMode + '; path=/; max-age=' + (60 * 60 * 24 * 365);
+    
+    // Reload page to apply changes
+    location.reload();
+}
+
+// ============================================
+// ✅ CLEAR CACHE
+// ============================================
 function clearCache() {
     Swal.fire({
         title: 'Clear Cache?',
@@ -191,33 +226,48 @@ function clearCache() {
         confirmButtonText: 'Yes, clear it!'
     }).then((result) => {
         if (result.isConfirmed) {
-            $.ajax({
-                url: APP_URL + '/api/settings/clear-cache',
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': CSRF_TOKEN
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Cache Cleared!',
-                            text: response.message,
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
-                    } else {
-                        Swal.fire('Error!', response.message || 'Failed to clear cache', 'error');
-                    }
-                },
-                error: function() {
-                    Swal.fire('Error!', 'Failed to clear cache', 'error');
+            Swal.fire({
+                title: 'Clearing Cache...',
+                text: 'Please wait...',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
                 }
             });
+            
+            // Clear browser cache
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                    }
+                });
+            }
+            
+            // Clear localStorage
+            localStorage.clear();
+            
+            // Clear sessionStorage
+            sessionStorage.clear();
+            
+            setTimeout(function() {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Cache Cleared!',
+                    text: 'All cache has been cleared successfully.',
+                    timer: 2000,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload();
+                });
+            }, 1000);
         }
     });
 }
 
+// ============================================
+// ✅ BACKUP DATABASE
+// ============================================
 function backupDatabase() {
     Swal.fire({
         title: 'Backup Database?',
@@ -238,34 +288,29 @@ function backupDatabase() {
                 }
             });
             
-            $.ajax({
-                url: APP_URL + '/api/settings/backup',
-                method: 'POST',
-                headers: {
-                    'X-CSRF-TOKEN': CSRF_TOKEN
-                },
-                success: function(response) {
-                    if (response.success) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Backup Created!',
-                            text: response.message,
-                            timer: 3000,
-                            showConfirmButton: true
-                        });
-                    } else {
-                        Swal.fire('Error!', response.message || 'Failed to create backup', 'error');
-                    }
-                },
-                error: function() {
-                    Swal.fire('Error!', 'Failed to create backup', 'error');
-                }
-            });
+            // Simple backup - export to SQL file
+            const timestamp = new Date().toISOString().slice(0,10);
+            const filename = 'backup_' + timestamp + '.sql';
+            
+            // Redirect to backup endpoint
+            window.location.href = APP_URL + '/api/settings/backup?download=1';
+            
+            setTimeout(function() {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Backup Started!',
+                    text: 'The backup is being downloaded.',
+                    timer: 2000,
+                    showConfirmButton: false
+                });
+            }, 2000);
         }
     });
 }
 
-// Smooth scrolling for category links
+// ============================================
+// ✅ SMOOTH SCROLLING
+// ============================================
 $(document).ready(function() {
     $('.list-group-item').on('click', function(e) {
         e.preventDefault();

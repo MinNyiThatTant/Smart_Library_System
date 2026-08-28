@@ -708,3 +708,55 @@ INSERT INTO members (
     NOW(),  -- created_at
     NOW()   -- updated_at
 );
+
+
+
+
+
+
+
+
+-- for setting table
+-- Create settings table if not exists
+CREATE TABLE IF NOT EXISTS `settings` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  `setting_type` enum('string','integer','boolean','json','text') DEFAULT 'string',
+  `category` varchar(50) DEFAULT 'general',
+  `is_editable` tinyint(1) DEFAULT 1,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `setting_key` (`setting_key`),
+  KEY `idx_key` (`setting_key`),
+  KEY `idx_category` (`category`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- Insert default settings
+INSERT INTO `settings` (`setting_key`, `setting_value`, `setting_type`, `category`, `description`) VALUES
+('library_name', 'Digital Library System', 'string', 'general', 'Name of the library'),
+('library_email', 'librarian@library.com', 'string', 'general', 'Library email address'),
+('library_phone', '09123456789', 'string', 'general', 'Library phone number'),
+('library_address', 'Library Room, Technological University.', 'text', 'general', 'Library physical address'),
+('fine_per_day', '1.00', 'string', 'general', 'Fine amount per day for overdue books'),
+('max_borrow_days', '13', 'integer', 'general', 'Maximum days allowed for borrowing'),
+('max_borrow_limit', '5', 'integer', 'general', 'Maximum books a member can borrow'),
+('grace_period_days', '3', 'integer', 'general', 'Grace period days before fine applies'),
+('max_renewal_count', '2', 'integer', 'general', 'Maximum number of times a book can be renewed'),
+('smtp_host', 'smtp.gmail.com', 'string', 'general', 'SMTP server host'),
+('smtp_port', '587', 'integer', 'general', 'SMTP server port'),
+('smtp_username', '', 'string', 'general', 'SMTP username'),
+('smtp_password', '', 'string', 'general', 'SMTP password'),
+('smtp_encryption', 'tls', 'string', 'general', 'SMTP encryption type'),
+('notification_email', 'notifications@library.com', 'string', 'general', 'Notification email address'),
+('site_logo', 'DLMS', 'string', 'general', 'Path to site logo'),
+('site_favicon', '', 'string', 'general', 'Path to site favicon'),
+('dark_mode_enabled', 'false', 'boolean', 'general', 'Enable dark mode by default'),
+('maintenance_mode', 'false', 'boolean', 'general', 'Put system in maintenance mode'),
+('debug_mode', 'false', 'boolean', 'general', 'Enable debug mode'),
+('session_timeout', '3600', 'integer', 'general', 'Session timeout in seconds'),
+('max_login_attempts', '10', 'integer', 'general', 'Maximum login attempts before lockout'),
+('block_duration_minutes', '30', 'integer', 'general', 'Block duration after failed attempts')
+ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value);
