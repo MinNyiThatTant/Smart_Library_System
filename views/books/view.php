@@ -51,7 +51,7 @@ $stmt->execute([$bookId]);
 $history = $stmt->fetchAll();
 
 
-isLibrarian = has_role('librarian') || has_role('admin') || has_role('super_admin');
+$isLibrarian = has_role('librarian') || has_role('admin') || has_role('super_admin');
 
 ob_start();
 ?>
@@ -59,10 +59,7 @@ ob_start();
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">Book Details</h1>
     <div>
-        <a href="<?= APP_URL ?>/books/edit.php?id=<?= $book['id'] ?>" class="btn btn-warning">
-            <i class="fas fa-edit me-2"></i>Edit
-        </a>
-        <a href="<?= APP_URL ?>/books/" class="btn btn-secondary">
+        <a href="<?= APP_URL ?>/views/books/index.php" class="btn btn-secondary">
             <i class="fas fa-arrow-left me-2"></i>Back
         </a>
     </div>

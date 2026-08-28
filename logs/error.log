@@ -1574,3 +1574,39 @@ Stack trace:
 [28-Aug-2026 21:11:08 Asia/Yangon] Create book - Title: sdfsdf, ISBN: 9780747532699, Copies: 3
 [28-Aug-2026 21:11:19 Asia/Yangon] Create book - Title: sdfsdf, ISBN: 9780747532700, Copies: 3
 [28-Aug-2026 21:11:19 Asia/Yangon] Book created with ID: 17
+[28-Aug-2026 21:27:41 Asia/Yangon] Create book - Title: hello, ISBN: 4.57E+12, Copies: 5
+[28-Aug-2026 21:31:06 Asia/Yangon] Create book - Title: hello, ISBN: 4.57E+12, Copies: 5
+[28-Aug-2026 21:32:01 Asia/Yangon] Create book - Title: hello, ISBN: 4254856254512, Copies: 5
+[28-Aug-2026 21:32:01 Asia/Yangon] Book created with ID: 22
+[28-Aug-2026 21:32:23 Asia/Yangon] Create book - Title: hello, ISBN: 4.57E+12, Copies: 5
+[28-Aug-2026 22:02:26 Asia/Yangon] 📝 Updating book ID: 22
+[28-Aug-2026 22:02:26 Asia/Yangon] 📝 POST data: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [_method] => PUT
+    [id] => 22
+    [title] => hello
+    [subtitle] => 
+    [isbn] => 4254856254512
+    [call_number] => FIC-ROW-001
+    [edition] => 3rd
+    [volume] => 3
+    [language] => English
+    [pages] => 223
+    [publication_year] => 1997
+    [category_id] => 14
+    [author_id] => 11
+    [publisher_id] => 1
+    [shelf_id] => 
+    [rack_number] => A-01
+    [total_copies] => 5
+    [price] => 90000
+    [purchase_date] => 2026-08-05
+    [keywords] => fantasy, magic, adventure
+    [description] => The first novel in the Harry Potter series
+    [notes] => 
+    [status] => available
+    [condition_rating] => 5
+)
+
+[28-Aug-2026 22:02:26 Asia/Yangon] 📝 Update result: true

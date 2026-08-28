@@ -128,45 +128,58 @@ try {
         // BOOKS ENDPOINTS
         // ============================================
         case 'books':
-            if (!class_exists('BookAPI')) {
-                errorResponse('Book API not available', 500);
-            }
-            $controller = new BookAPI();
-            switch ($requestMethod) {
-                case 'GET':
-                    if ($id === 'barcode') {
-                        $controller->getBookByBarcode();
-                    } elseif ($id === 'isbn') {
-                        $controller->getBookByISBN();
-                    } elseif ($id === 'search') {
-                        $controller->searchBooks();
-                    } elseif ($id) {
-                        $controller->getBook($id);
-                    } else {
-                        $controller->getBooks();
-                    }
-                    break;
-                case 'POST':
-                    $controller->createBook();
-                    break;
-                case 'PUT':
-                    if ($id) {
-                        $controller->updateBook($id);
-                    } else {
-                        errorResponse('Book ID required', 400);
-                    }
-                    break;
-                case 'DELETE':
-                    if ($id) {
-                        $controller->deleteBook($id);
-                    } else {
-                        errorResponse('Book ID required', 400);
-                    }
-                    break;
-                default:
-                    errorResponse('Method not allowed', 405);
+    if (!class_exists('BookAPI')) {
+        errorResponse('Book API not available', 500);
+    }
+    $controller = new BookAPI();
+    switch ($requestMethod) {
+        case 'GET':
+            if ($id === 'barcode') {
+                $controller->getBookByBarcode();
+            } elseif ($id === 'isbn') {
+                $controller->getBookByISBN();
+            } elseif ($id === 'search') {
+                $controller->searchBooks();
+            } elseif ($id === 'import') {
+                $controller->importBooks();
+            } elseif ($id === 'export') {
+                $controller->exportBooks();
+            } elseif ($id === 'import-history') {
+                // $controller->getImportHistory();
+            } elseif ($id) {
+                $controller->getBook($id);
+            } else {
+                $controller->getBooks();
             }
             break;
+        case 'POST':
+            // ✅ Check if it's an update (with _method=PUT)
+            if ($id && isset($_POST['_method']) && $_POST['_method'] === 'PUT') {
+                $controller->updateBook($id);
+            } elseif ($id === 'import') {
+                $controller->importBooks();
+            } else {
+                $controller->createBook();
+            }
+            break;
+        case 'PUT':
+            if ($id) {
+                $controller->updateBook($id);
+            } else {
+                errorResponse('Book ID required', 400);
+            }
+            break;
+        case 'DELETE':
+            if ($id) {
+                $controller->deleteBook($id);
+            } else {
+                errorResponse('Book ID required', 400);
+            }
+            break;
+        default:
+            errorResponse('Method not allowed', 405);
+    }
+    break;
 
         // ============================================
         // AUTHORS ENDPOINTS - ✅ ADD THIS

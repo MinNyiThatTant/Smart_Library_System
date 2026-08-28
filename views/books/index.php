@@ -18,7 +18,6 @@ require_once __DIR__ . '/../../models/Category.php';
 require_once __DIR__ . '/../../models/Author.php';
 require_once __DIR__ . '/../../models/Publisher.php';
 
-
 // ✅ Check login
 require_login();
 
@@ -59,7 +58,9 @@ ob_start();
 ?>
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
-    <h1 class="h3 mb-0 text-gray-800">Book Management</h1>
+    <h1 class="h3 mb-0 text-gray-800">
+        <i class="fas fa-book me-2"></i>Book Management
+    </h1>
     <div>
         <?php if ($isLibrarian || $isAdmin): ?>
             <a href="<?php echo APP_URL; ?>/views/books/add.php" class="btn btn-primary">
@@ -68,7 +69,8 @@ ob_start();
             <button class="btn btn-success" onclick="window.location.href='<?php echo APP_URL; ?>/views/books/import.php'">
                 <i class="fas fa-file-import me-2"></i>Import
             </button>
-            <button class="btn btn-info" onclick="window.location.href='<?php echo APP_URL; ?>/views/books/export.php'">
+            <!-- ✅ Export button with onclick -->
+            <button class="btn btn-info" onclick="exportBooks()">
                 <i class="fas fa-file-export me-2"></i>Export
             </button>
         <?php endif; ?>
@@ -81,7 +83,7 @@ ob_start();
         <h6 class="m-0 font-weight-bold text-primary">Filter Books</h6>
     </div>
     <div class="card-body">
-        <form method="GET" class="row g-3">
+        <form method="GET" class="row g-3" id="filterForm">
             <div class="col-md-3">
                 <input type="text" class="form-control" name="search" placeholder="Search books..." 
                        value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
@@ -233,8 +235,89 @@ ob_start();
 </div>
 
 <script>
+// ============================================
+// ✅ EXPORT BOOKS FUNCTION
+// ============================================
+function exportBooks() {
+    // Get current filters
+    const search = $('input[name="search"]').val() || '';
+    const category_id = $('select[name="category_id"]').val() || '';
+    const status = $('select[name="status"]').val() || '';
+    
+    Swal.fire({
+        title: 'Exporting Books...',
+        text: 'Please wait while we prepare your export file.',
+        allowOutsideClick: false,
+        didOpen: () => {
+            Swal.showLoading();
+        }
+    });
+    
+    $.ajax({
+        url: APP_URL + '/api/books/export',
+        method: 'GET',
+        data: {
+            search: search,
+            category_id: category_id,
+            status: status
+        },
+        headers: {
+            'X-CSRF-TOKEN': CSRF_TOKEN
+        },
+        xhrFields: {
+            responseType: 'blob'
+        },
+        success: function(response, status, xhr) {
+            Swal.close();
+            
+            // Get filename from header
+            const disposition = xhr.getResponseHeader('Content-Disposition');
+            let filename = 'books_export_' + new Date().toISOString().slice(0,10) + '.csv';
+            if (disposition) {
+                const match = disposition.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+                if (match && match[1]) {
+                    filename = match[1].replace(/['"]/g, '');
+                }
+            }
+            
+            // Download file
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(response);
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            Swal.fire({
+                icon: 'success',
+                title: 'Export Complete!',
+                text: 'File downloaded successfully.',
+                timer: 2000,
+                showConfirmButton: false
+            });
+        },
+        error: function(xhr) {
+            Swal.close();
+            let message = 'Failed to export books';
+            try {
+                const response = JSON.parse(xhr.responseText);
+                if (response.message) {
+                    message = response.message;
+                }
+            } catch(e) {}
+            Swal.fire({
+                icon: 'error',
+                title: 'Export Failed',
+                text: message
+            });
+        }
+    });
+}
+
+// ============================================
+// ✅ DELETE BOOK
+// ============================================
 $(document).ready(function() {
-    // Delete book with confirmation
     $('.delete-book').click(function() {
         const bookId = $(this).data('id');
         const bookTitle = $(this).data('title');
@@ -287,7 +370,9 @@ $(document).ready(function() {
     });
 });
 
-// DataTable initialization
+// ============================================
+// ✅ DATATABLE INITIALIZATION
+// ============================================
 $(document).ready(function() {
     if ($.fn.DataTable) {
         $('#booksTable').DataTable({
