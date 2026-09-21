@@ -72,7 +72,7 @@
 ---
 
 ## System Architecture
-![System Architecture](screenshots/system_architecture.pngpng)
+![System Architecture](screenshots/system_architecture.png)
 
 
 ### Setup RFID Reader Service
