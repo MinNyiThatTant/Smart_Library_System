@@ -427,9 +427,9 @@ http://192.168.1.100/smart-library-system/
 
 
 ### Admin/Librarinan Views
-1. Login Page
+1. Admin Login Page
 ![User Portal](screenshots/01-admin_login.png)
-Multi-role login with "Remember Me" option
+
 
 2. Dashboard
 https://docs/screenshots/02-admin-dashboard.png
