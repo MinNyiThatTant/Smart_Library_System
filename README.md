@@ -431,79 +431,46 @@ http://192.168.1.100/smart-library-system/
 ### Admin Login
 ![Admin Views](screenshots/01-admin_login.PNG)
 
+### Admin Dashboard
+![Admin Dashboard](screenshots/02-admin_dashboard.png)
 
-2. Dashboard
-https://docs/screenshots/02-admin-dashboard.png
-Real-time statistics: total books, members, active borrowings, overdue count
+### Book Management
+![Book Management](screenshots/03-admin_books.png)
 
-3. Book Management
-https://docs/screenshots/03-book-management.png
-Book list with ISBN, barcode, category, availability. CRUD operations.
+### Add/edit Book
+![Add Book](screenshots/04-add_book.png)
 
-3.1 Add / Edit Book
-https://docs/screenshots/03a-add-book.png
-Book form with cover upload, ISBN, copies, author/publisher/shelf selection
+### Borrowing Management
+![Borrowing Management](screenshots/05-import_books.png)
 
-4. Borrowing Management
-https://docs/screenshots/04-borrowing-management.png
-All borrowings with filters, status badges, overdue highlighting
 
-4.1 Issue Book (Barcode + RFID)
-https://docs/screenshots/04a-issue-book.png
-Scan RFID for member, scan barcode for book, select copy, auto-calculate due date
+### Issue Book
+![Issue Book](screenshots/07-issue_book.png)
 
-4.2 Return Book (Barcode Scanner)
-https://docs/screenshots/04b-return-book.png
-Barcode scanner auto-fills return record, calculates fine automatically
+### Return Book
+![Return Book](screenshots/08-return_book.png)
 
-5. Member List
-https://docs/screenshots/05-member-list.png
-Members with membership type, RFID card, borrow status, fines
+### Member Management
+![Member Management](screenshots/09-member_management.png)
 
-6. Register New Member
-https://docs/screenshots/06-register-member.png
-Register form with role-specific fields (student vs teacher), RFID card assignment
+### Register Member
+![Register Member](screenshots/10-register_member.png)
 
-7. Reports
-https://docs/screenshots/07-reports.png
-Charts, statistics, export to CSV/PDF/Excel
+### User Dashboard
+![User Dashboard](screenshots/01-teacher_dashboard.png)
 
-8. Settings
-https://docs/screenshots/08-settings.png
-Library name, email, phone, fine per day, borrow limits, SMTP, RFID API key
+### User Borrowing
+![User Borrowing](screenshots/02-my_borrowing.png)
 
-9. Wi-Fi Login (Mobile)
-https://docs/screenshots/09-student-login-wifi.png
-Access via Wi-Fi: http://192.168.1.100/smart-library-system/views/auth/login.php
-
-10. My Profile
-https://docs/screenshots/10-my-profile.png
-View/edit profile, upload photo, change password (RFID locked to librarian only)
-
-11. My Borrowings
-https://docs/screenshots/11-my-borrowings.png
-Currently borrowed books with due dates, days left, overdue warnings
-
-12. Book Search
-https://docs/screenshots/12-book-search.png
-Search by title, ISBN, author, category. Real-time availability.
-
-13. Book Details
-https://docs/screenshots/13-book-details.png
-Full book info: cover, description, availability, similar books
+### User Profile
+![User Profile](screenshots/03-my_profile.png)
 ---
 
 
-MIT License
+## License
 
-Copyright (c) 2026 Smart Library System
+This project is developed for educational and research purposes only.
+All Rights Reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+The source code, documentation, design, and related materials များကို လေ့လာရန်အတွက် ကြည့်ရှုခွင့်ရှိသည်။
+မည်သည့်အပိုင်းကိုမျှ မိတ္တူကူးခြင်း၊ ပြင်ဆင်ခြင်း၊ ပြန်လည်ဖြန့်ချိခြင်း၊ ထုတ်ဝေခြင်း သို့မဟုတ် စီးပွားဖြစ်အသုံးပြုခြင်း မပြုရ။ ခွင့်ပြုချက်မရှိဘဲ အသုံးပြုပါက တားမြစ်သည်။
