@@ -427,8 +427,9 @@ http://192.168.1.100/smart-library-system/
 
 
 ### Admin/Librarinan Views
-1. Admin Login Page
-![Admin Views](docs/01-admin_login.png)
+
+### Admin Login
+![Admin Views](docs/01-admin_login.PNG)
 
 
 2. Dashboard
