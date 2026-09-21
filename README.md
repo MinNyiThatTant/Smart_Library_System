@@ -425,11 +425,10 @@ http://192.168.1.100/smart-library-system/
 
 ```
 
-#🎓 Student / Teacher Views
 
-🔐 Admin / Librarian Views
+### Admin/Librarinan Views
 1. Login Page
-https://docs/screenshots/01-admin_login.png
+![User Portal](screenshots/01-admin_login.png)
 Multi-role login with "Remember Me" option
 
 2. Dashboard
