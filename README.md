@@ -118,21 +118,13 @@ sudo raspi-config
 sudo reboot
 ```
 
-## Configure Firewall
-```bash
-sudo ufw allow 80/tcp
-sudo ufw allow 443/tcp
-sudo ufw allow 22/tcp
-sudo ufw enable
-```
-
 ## Access from Network
 ```bash
 hostname -I
 # Example output: 192.168.1.100
 ```
 
-### Admin/Librarinan Views
+#### Admin/Librarinan Views
 
 ### Admin Login
 ![Admin Views](screenshots/01-admin_login.PNG)
