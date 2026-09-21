@@ -124,7 +124,7 @@ hostname -I
 # Example output: 192.168.1.100
 ```
 
-#### Admin/Librarinan Views
+## Admin/Librarinan Views
 
 ### Admin Login
 ![Admin Views](screenshots/01-admin_login.PNG)
