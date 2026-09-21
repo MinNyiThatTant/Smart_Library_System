@@ -12,57 +12,46 @@
 ## Features
 
 ### User Management
-- Multi-role system: **Super Admin**, **Admin**, **Librarian**, **Teacher**, **Student**, **Guest**
-- Role-based access control (RBAC)
-- Session-based authentication with "Remember Me"
-- Password reset via email
+- Multi-role system: **Admin/Librarian**, **Teacher**, **Student**
+- Password reset via self
 - Profile management with photo upload
 - RFID card assignment per member
 
 ### Book Management
 - Full CRUD operations
-- **ISBN**, **Barcode**, **Call Number**, **Accession Number** support
+- **ISBN**, **Barcode**, **Call Number** support
 - Cover image upload
 - Multi-copy management (`book_copies` table)
-- Category, Author, Publisher, Shelf organization
+- Category, Author, Publisher
 - CSV **Import/Export**
-- Advanced search with FULLTEXT index
+- Search with FULLTEXT index
 - Real-time copy availability tracking
 
 ### Borrowing System
 - Issue, Return, Renew operations
-- **Auto fine calculation** (grace period support)
-- Daily cron job for overdue tracking
+- **Auto fine calculation**
+- Overdue tracking
 - **Barcode scanner** support (USB HID)
 - **RFID card** support (member identification)
 - Overdue alerts & notifications
 - Borrow history per member/book
 
-### AI Features (Planned/Extensible)
-- Book recommendations (`ai_recommendations` table)
-- Overdue risk prediction (`ai_predictions` table)
-- Popular book analytics
-- Member activity insights
-
 ### Dashboard & Reports
-- Real-time statistics with Chart.js
-- Daily/Weekly/Monthly activity reports
-- Export to **CSV**, **PDF**, **Excel**
+- Real-time statistics Chart
+- Activity reports
+- Export to **CSV**
 - Activity logs with severity levels
-- Backup logs tracking
 
 ### Security
-- PDO prepared statements (SQL injection prevention)
 - CSRF token validation
 - XSS prevention via `htmlspecialchars()`
-- Password hashing with `password_hash()` (bcrypt)
+- Password hashing with `password_hash()`
 - Login attempt tracking & account lockout
 - Session hijacking prevention
 
 ### API
 - RESTful API endpoints
 - JSON responses
-- CORS support
 - Device authentication for Raspberry Pi (`X-API-Key`)
 
 ---
@@ -79,7 +68,6 @@
 | **Server (Dev)** | XAMPP (Apache + MySQL + PHP) |
 | **Server (Prod)** | Raspberry Pi 4 + Apache/Nginx + MariaDB |
 | **Hardware** | MFRC522 RFID Reader, USB Barcode Scanner |
-| **Architecture** | MVC-like (Model-View-Controller) |
 
 ---
 
