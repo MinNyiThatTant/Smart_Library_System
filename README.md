@@ -490,7 +490,7 @@ Search by title, ISBN, author, category. Real-time availability.
 13. Book Details
 https://docs/screenshots/13-book-details.png
 Full book info: cover, description, availability, similar books
-
+---
 
 
 MIT License
