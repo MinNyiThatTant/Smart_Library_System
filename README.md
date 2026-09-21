@@ -423,6 +423,76 @@ hostname -I
 Access from any device on Wi-Fi:
 http://192.168.1.100/smart-library-system/
 
+```
+
+#🎓 Student / Teacher Views
+
+🔐 Admin / Librarian Views
+1. Login Page
+https://docs/screenshots/01-admin_login.png
+Multi-role login with "Remember Me" option
+
+2. Dashboard
+https://docs/screenshots/02-admin-dashboard.png
+Real-time statistics: total books, members, active borrowings, overdue count
+
+3. Book Management
+https://docs/screenshots/03-book-management.png
+Book list with ISBN, barcode, category, availability. CRUD operations.
+
+3.1 Add / Edit Book
+https://docs/screenshots/03a-add-book.png
+Book form with cover upload, ISBN, copies, author/publisher/shelf selection
+
+4. Borrowing Management
+https://docs/screenshots/04-borrowing-management.png
+All borrowings with filters, status badges, overdue highlighting
+
+4.1 Issue Book (Barcode + RFID)
+https://docs/screenshots/04a-issue-book.png
+Scan RFID for member, scan barcode for book, select copy, auto-calculate due date
+
+4.2 Return Book (Barcode Scanner)
+https://docs/screenshots/04b-return-book.png
+Barcode scanner auto-fills return record, calculates fine automatically
+
+5. Member List
+https://docs/screenshots/05-member-list.png
+Members with membership type, RFID card, borrow status, fines
+
+6. Register New Member
+https://docs/screenshots/06-register-member.png
+Register form with role-specific fields (student vs teacher), RFID card assignment
+
+7. Reports
+https://docs/screenshots/07-reports.png
+Charts, statistics, export to CSV/PDF/Excel
+
+8. Settings
+https://docs/screenshots/08-settings.png
+Library name, email, phone, fine per day, borrow limits, SMTP, RFID API key
+
+9. Wi-Fi Login (Mobile)
+https://docs/screenshots/09-student-login-wifi.png
+Access via Wi-Fi: http://192.168.1.100/smart-library-system/views/auth/login.php
+
+10. My Profile
+https://docs/screenshots/10-my-profile.png
+View/edit profile, upload photo, change password (RFID locked to librarian only)
+
+11. My Borrowings
+https://docs/screenshots/11-my-borrowings.png
+Currently borrowed books with due dates, days left, overdue warnings
+
+12. Book Search
+https://docs/screenshots/12-book-search.png
+Search by title, ISBN, author, category. Real-time availability.
+
+13. Book Details
+https://docs/screenshots/13-book-details.png
+Full book info: cover, description, availability, similar books
+
+
 
 MIT License
 
