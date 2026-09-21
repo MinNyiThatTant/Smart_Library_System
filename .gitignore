@@ -203,7 +203,7 @@ config.local.php
 # SCREENSHOTS / IMAGES
 # ------------------------------
 
-screenshots/
+# screenshots/
 *.png
 *.jpg
 *.jpeg
