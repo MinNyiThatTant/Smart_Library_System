@@ -135,11 +135,11 @@ hostname -I
 ### Book Management
 ![Book Management](screenshots/03-admin_books.png)
 
-### Add/edit Book
+### Add/Edit Book
 ![Add Book](screenshots/04-add_book.png)
 
-### Borrowing Management
-![Borrowing Management](screenshots/05-import_books.png)
+### Import Book
+![Import Book](screenshots/05-import_books.png)
 
 ### Issue Book
 ![Issue Book](screenshots/07-issue_book.png)
