@@ -52,19 +52,34 @@ ob_start();
         </h6>
     </div>
     <div class="card-body">
-        <!-- Barcode Scanner Section -->
+        <!-- ========================================== -->
+        <!-- ✅ BARCODE SCANNER - ALWAYS VISIBLE        -->
+        <!-- ========================================== -->
         <div class="row mb-4">
             <div class="col-md-12">
                 <div class="alert alert-info">
-                    <i class="fas fa-barcode me-2"></i>
-                    <strong>Barcode Scanner:</strong> Scan the book barcode to auto-fill return information.
-                    <div class="mt-2">
-                        <div class="input-group">
-                            <input type="text" class="form-control" id="barcodeScanner" 
-                                   placeholder="Scan book barcode here..." autofocus>
-                            <button class="btn btn-primary" type="button" onclick="searchByBarcode()">
-                                <i class="fas fa-search"></i> Search
-                            </button>
+                    <div class="row align-items-center">
+                        <div class="col-md-2">
+                            <i class="fas fa-barcode fa-3x"></i>
+                        </div>
+                        <div class="col-md-10">
+                            <strong>Barcode Scanner:</strong> Scan the book barcode to auto-fill return information.
+                            <div class="mt-2">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-primary text-white">
+                                        <i class="fas fa-barcode"></i>
+                                    </span>
+                                    <input type="text" class="form-control form-control-lg" id="barcodeScanner" 
+                                           placeholder="Scan book barcode here..." autofocus>
+                                    <button class="btn btn-primary" type="button" onclick="searchByBarcode()">
+                                        <i class="fas fa-search"></i> Search
+                                    </button>
+                                    <button class="btn btn-secondary" type="button" onclick="clearBarcode()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                                <div id="barcodeStatus" class="mt-1"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -85,7 +100,7 @@ ob_start();
                         </div>
                         <div class="card-body">
                             <div class="mb-3">
-                                <label class="form-label">Select Borrowing</label>
+                                <label class="form-label">Or Select Borrowing</label>
                                 <select class="form-select" name="borrow_id_select" id="borrowSelect">
                                     <option value="">-- Select a borrowing record --</option>
                                     <?php foreach ($activeBorrowings as $record): ?>
@@ -204,14 +219,35 @@ ob_start();
 console.log('✅ APP_URL:', APP_URL);
 console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
 
+// ============================================
+// ✅ BARCODE SCANNER - ALWAYS ACTIVE
+// ============================================
 $(document).ready(function() {
+    // Focus on barcode scanner input
+    $('#barcodeScanner').focus();
+    
     // ==========================================
-    // BARCODE SCANNER
+    // BARCODE SCANNER - Enter key
     // ==========================================
     $('#barcodeScanner').on('keypress', function(e) {
         if (e.which === 13) {
             e.preventDefault();
             searchByBarcode();
+        }
+    });
+
+    // ==========================================
+    // BARCODE SCANNER - Auto search after paste
+    // ==========================================
+    $('#barcodeScanner').on('input', function() {
+        const value = $(this).val().trim();
+        // If barcode is long enough (scanner usually returns > 5 chars)
+        if (value.length >= 5) {
+            // Auto search after 300ms
+            clearTimeout(window.barcodeTimer);
+            window.barcodeTimer = setTimeout(function() {
+                searchByBarcode();
+            }, 300);
         }
     });
 
@@ -222,50 +258,92 @@ $(document).ready(function() {
         const barcode = $('#barcodeScanner').val().trim();
         if (!barcode) {
             Swal.fire('Error', 'Please scan or enter a barcode', 'error');
+            $('#barcodeScanner').focus();
             return;
         }
 
-        Swal.fire({
-            title: 'Searching...',
-            text: 'Looking for borrowing record...',
-            allowOutsideClick: false,
-            didOpen: () => {
-                Swal.showLoading();
-            }
-        });
+        // Show searching status
+        $('#barcodeStatus').html(`
+            <div class="text-info">
+                <i class="fas fa-spinner fa-spin me-1"></i> Searching for barcode: <strong>${barcode}</strong>
+            </div>
+        `);
 
         $.ajax({
             url: APP_URL + '/api/borrow/search-by-barcode',
             method: 'GET',
             data: { barcode: barcode },
             dataType: 'json',
+            timeout: 10000,
             success: function(response) {
-                Swal.close();
                 console.log('✅ Barcode search response:', response);
                 
                 if (response.success && response.data) {
                     const record = response.data;
+                    
+                    // ✅ Auto-select the borrowing
                     $('#borrowSelect').val(record.id).trigger('change');
+                    
+                    // ✅ Clear barcode input
                     $('#barcodeScanner').val('');
+                    $('#barcodeScanner').focus();
+                    
+                    // ✅ Show success status
+                    $('#barcodeStatus').html(`
+                        <div class="text-success">
+                            <i class="fas fa-check-circle me-1"></i> Found: <strong>${record.book_title}</strong> - 
+                            ${record.member_name}
+                        </div>
+                    `);
+                    
+                    // Auto-hide status after 3 seconds
+                    setTimeout(function() {
+                        $('#barcodeStatus').fadeOut('slow', function() {
+                            $(this).html('').fadeIn();
+                        });
+                    }, 3000);
                     
                     Swal.fire({
                         icon: 'success',
                         title: 'Borrowing Found!',
                         text: record.book_title + ' - ' + record.member_name,
-                        timer: 2000,
-                        showConfirmButton: false
+                        timer: 1500,
+                        showConfirmButton: false,
+                        toast: true,
+                        position: 'top-end'
                     });
                 } else {
+                    // Show not found
+                    $('#barcodeStatus').html(`
+                        <div class="text-danger">
+                            <i class="fas fa-exclamation-circle me-1"></i> 
+                            No active borrowing found for barcode: <strong>${barcode}</strong>
+                        </div>
+                    `);
+                    
+                    // Highlight input
+                    $('#barcodeScanner').addClass('is-invalid');
+                    setTimeout(function() {
+                        $('#barcodeScanner').removeClass('is-invalid');
+                    }, 3000);
+                    
                     Swal.fire({
                         icon: 'error',
                         title: 'Not Found',
-                        text: response.message || 'No active borrowing found for this barcode'
+                        text: response.message || 'No active borrowing found for this barcode',
+                        timer: 2000,
+                        showConfirmButton: false
                     });
                 }
             },
             error: function(xhr) {
-                Swal.close();
                 console.error('❌ Search error:', xhr);
+                $('#barcodeStatus').html(`
+                    <div class="text-danger">
+                        <i class="fas fa-exclamation-triangle me-1"></i> 
+                        Error searching barcode. Please try again.
+                    </div>
+                `);
                 Swal.fire({
                     icon: 'error',
                     title: 'Error',
@@ -276,6 +354,16 @@ $(document).ready(function() {
     };
 
     // ==========================================
+    // CLEAR BARCODE
+    // ==========================================
+    window.clearBarcode = function() {
+        $('#barcodeScanner').val('');
+        $('#barcodeStatus').html('');
+        $('#barcodeScanner').focus();
+        $('#barcodeScanner').removeClass('is-invalid');
+    };
+
+    // ==========================================
     // BORROW SELECTION
     // ==========================================
     $('#borrowSelect').on('change', function() {
@@ -283,6 +371,8 @@ $(document).ready(function() {
         if (id) {
             $('#borrowId').val(id);
             loadBorrowingInfo(id);
+            // Clear barcode status when manually selecting
+            $('#barcodeStatus').html('');
         } else {
             $('#borrowInfo').hide();
             $('#fineInfo').hide();
@@ -310,7 +400,7 @@ $(document).ready(function() {
                     // Check for overdue
                     if (data.due_date && isOverdue(data.due_date)) {
                         const days = daysOverdue(data.due_date);
-                        const finePerDay = 1.00; // Get from settings
+                        const finePerDay = 1.00;
                         const fine = days * finePerDay;
                         $('#fineInfo').show();
                         $('#fineAmount').text('$' + fine.toFixed(2));
@@ -458,6 +548,7 @@ $(document).ready(function() {
     $('button[type="reset"]').on('click', function(e) {
         e.preventDefault();
         $('#barcodeScanner').val('');
+        $('#barcodeStatus').html('');
         $('#borrowSelect').val('');
         $('#borrowId').val('');
         $('#borrowInfo').hide();
@@ -475,6 +566,41 @@ $(document).ready(function() {
     <?php endif; ?>
 });
 </script>
+
+<style>
+/* Barcode Scanner styling */
+#barcodeScanner {
+    font-size: 18px;
+    font-family: monospace;
+    letter-spacing: 2px;
+}
+
+#barcodeScanner:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+
+#barcodeScanner.is-invalid {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+#barcodeStatus {
+    min-height: 24px;
+    font-size: 14px;
+}
+
+/* Alert styling */
+.alert-info .fa-barcode {
+    color: #4e73df;
+}
+
+/* Form control focus */
+.form-control:focus {
+    border-color: #4e73df;
+    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+}
+</style>
 
 <?php
 $content = ob_get_clean();

@@ -132,7 +132,6 @@ class User {
         $fields = [];
         $params = [];
 
-        // ✅ Include ALL fields that can be updated
         $allowedFields = [
             'username', 'email', 'full_name', 'role', 'department', 
             'major', 'course', 'year_level', 'student_id', 'phone', 
@@ -154,7 +153,7 @@ class User {
         }
 
         if (empty($fields)) {
-            return true; // Nothing to update
+            return true;
         }
 
         $params[] = $id;

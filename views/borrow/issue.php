@@ -382,24 +382,24 @@ ob_start();
         // MEMBER SELECT CHANGE
         // ==========================================
         $('#memberSelect').on('change', function() {
-    const id = $(this).val();
-    const selectedText = $(this).find('option:selected').text().trim();
-    
-    console.log('👤 Member select changed to:', id);
-    console.log('👤 Selected text:', selectedText);
-    
-    if (id) {
-        // ✅ Load member info from server to get correct data
-        loadMemberInfo(id);
-        
-        // ✅ Update search box with selected text
-        $('#memberSearch').val(selectedText);
-    } else {
-        $('#memberInfo').hide();
-        $('#memberSearch').val('');
-        $('.selected-member-badge').remove();
-    }
-});
+            const id = $(this).val();
+            const selectedText = $(this).find('option:selected').text().trim();
+
+            console.log('👤 Member select changed to:', id);
+            console.log('👤 Selected text:', selectedText);
+
+            if (id) {
+                // ✅ Load member info from server to get correct data
+                loadMemberInfo(id);
+
+                // ✅ Update search box with selected text
+                $('#memberSearch').val(selectedText);
+            } else {
+                $('#memberInfo').hide();
+                $('#memberSearch').val('');
+                $('.selected-member-badge').remove();
+            }
+        });
 
         // ==========================================
         // BOOK SELECT CHANGE
@@ -780,106 +780,108 @@ ob_start();
 
 
     // ============================================
-// ✅ SELECT AND DISPLAY MEMBER - FIXED
-// ============================================
-function selectAndDisplayMember(member, data) {
-    console.log('🔍 selectAndDisplayMember called:', member);
-    console.log('🔍 Member ID:', member.id);
-    console.log('🔍 Member Name:', member.full_name);
-    console.log('🔍 Member Membership:', member.membership_number);
-    
-    // ✅ 1. Check if member exists in dropdown
-    let optionExists = false;
-    let matchedOption = null;
-    
-    $('#memberSelect option').each(function() {
-        if ($(this).val() == member.id) {
-            optionExists = true;
-            matchedOption = $(this);
-            console.log('✅ Found option with value:', $(this).val(), 'Text:', $(this).text());
-            return false;
-        }
-    });
-    
-    console.log('Member exists in dropdown?', optionExists);
-    
-    // ✅ 2. If not exists, add it
-    if (!optionExists) {
-        $('#memberSelect').append(
-            $('<option></option>')
-                .val(member.id)
+    // ✅ SELECT AND DISPLAY MEMBER - FIXED
+    // ============================================
+    // ============================================
+    // ✅ SELECT AND DISPLAY MEMBER - FINAL FIX
+    // ============================================
+    // ============================================
+    // ✅ SELECT AND DISPLAY MEMBER - FINAL FIX
+    // ============================================
+    function selectAndDisplayMember(member, data) {
+        console.log('🔍 selectAndDisplayMember called:', member);
+        console.log('🔍 Member ID (from API):', member.id); // Should be 31
+        console.log('🔍 User ID (from API):', member.user_id); // Should be 44
+        console.log('🔍 Member Name:', member.full_name);
+        console.log('🔍 Member Membership:', member.membership_number);
+
+        // ✅ Use member.id (which is the actual member ID from database)
+        const memberId = member.id;
+
+        // ✅ 1. Check if member exists in dropdown
+        let optionExists = false;
+        let matchedOption = null;
+
+        $('#memberSelect option').each(function() {
+            if ($(this).val() == memberId) {
+                optionExists = true;
+                matchedOption = $(this);
+                console.log('✅ Found option with value:', $(this).val(), 'Text:', $(this).text());
+                return false;
+            }
+        });
+
+        console.log('Member exists in dropdown?', optionExists);
+
+        // ✅ 2. If not exists, add it
+        if (!optionExists) {
+            $('#memberSelect').append(
+                $('<option></option>')
+                .val(memberId) // ✅ Use member ID (31), not user_id
                 .text(member.full_name + ' (' + member.membership_number + ')')
-        );
-        console.log('✅ Added member to dropdown');
-    } else {
-        // ✅ 3. Update the existing option text if it's wrong
-        const expectedText = member.full_name + ' (' + member.membership_number + ')';
-        const currentText = matchedOption.text().trim();
-        
-        if (currentText !== expectedText) {
-            console.log('⚠️ Option text mismatch!');
-            console.log('  Current text:', currentText);
-            console.log('  Expected text:', expectedText);
-            
-            // Update the option text
-            matchedOption.text(expectedText);
-            console.log('✅ Updated option text to:', expectedText);
+            );
+            console.log('✅ Added member to dropdown');
+        } else {
+            // ✅ 3. Update the existing option text if it's wrong
+            const expectedText = member.full_name + ' (' + member.membership_number + ')';
+            const currentText = matchedOption.text().trim();
+
+            if (currentText !== expectedText) {
+                console.log('⚠️ Option text mismatch!');
+                console.log('  Current text:', currentText);
+                console.log('  Expected text:', expectedText);
+                matchedOption.text(expectedText);
+                console.log('✅ Updated option text to:', expectedText);
+            }
         }
-    }
-    
-    // ✅ 4. Force set select value
-    $('#memberSelect').val(member.id);
-    
-    // ✅ 5. Verify
-    const selectedValue = $('#memberSelect').val();
-    const selectedText = $('#memberSelect option:selected').text().trim();
-    
-    console.log('✅ After setting:');
-    console.log('  Select value:', selectedValue);
-    console.log('  Selected text:', selectedText);
-    console.log('  Expected:', member.id, member.full_name);
-    
-    // ✅ 6. If still wrong, fix by removing and re-adding
-    if (selectedValue != member.id || !selectedText.includes(member.full_name)) {
-        console.log('⚠️ Still wrong! Force fixing...');
-        
-        // Remove existing option
-        $('#memberSelect option[value="' + member.id + '"]').remove();
-        
-        // Add new option
-        $('#memberSelect').append(
-            $('<option></option>')
-                .val(member.id)
+
+        // ✅ 4. Set select value to member ID (31)
+        $('#memberSelect').val(memberId);
+
+        // ✅ 5. Verify
+        const selectedValue = $('#memberSelect').val();
+        const selectedText = $('#memberSelect option:selected').text().trim();
+
+        console.log('✅ After setting:');
+        console.log('  Select value:', selectedValue);
+        console.log('  Selected text:', selectedText);
+        console.log('  Expected:', memberId, member.full_name);
+
+        // ✅ 6. If still wrong, fix by removing and re-adding
+        if (selectedValue != memberId || !selectedText.includes(member.full_name)) {
+            console.log('⚠️ Still wrong! Force fixing...');
+            $('#memberSelect option[value="' + memberId + '"]').remove();
+            $('#memberSelect').append(
+                $('<option></option>')
+                .val(memberId)
                 .text(member.full_name + ' (' + member.membership_number + ')')
-        );
-        
-        // Select it
-        $('#memberSelect').val(member.id);
-        
-        console.log('✅ Fixed! New select value:', $('#memberSelect').val());
-        console.log('✅ New selected text:', $('#memberSelect option:selected').text());
-    }
-    
-    // ✅ 7. Display member info
-    displayMemberInfo(member, data);
-    
-    // ✅ 8. Update search box
-    $('#memberSearch').val(member.full_name);
-    
-    // ✅ 9. Hide search results
-    $('#memberSearchResults').hide();
-    selectedIndex = -1;
-    
-    // ✅ 10. Show selected badge
-    $('.selected-member-badge').remove();
-    $('#memberSearch').after(`
+            );
+            $('#memberSelect').val(memberId);
+            console.log('✅ Fixed! New select value:', $('#memberSelect').val());
+            console.log('✅ New selected text:', $('#memberSelect option:selected').text());
+        }
+
+        // ✅ 7. Display member info
+        displayMemberInfo(member, data);
+
+        // ✅ 8. Update search box
+        $('#memberSearch').val(member.full_name);
+
+        // ✅ 9. Hide search results
+        $('#memberSearchResults').hide();
+        selectedIndex = -1;
+
+        // ✅ 10. Show selected badge
+        $('.selected-member-badge').remove();
+        $('#memberSearch').after(`
         <span class="badge bg-success ms-2 selected-member-badge">
             ✓ Selected: ${member.full_name} (${member.membership_number})
         </span>
     `);
-    
-    console.log('✅ Member selected successfully:', member.full_name);
-}
+
+        console.log('✅ Member selected successfully:', member.full_name);
+        console.log('✅ Member ID used in select:', memberId);
+    }
 
     // ============================================
     // ✅ CLEAR MEMBER SEARCH

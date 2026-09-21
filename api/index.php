@@ -423,22 +423,39 @@ try {
         // MEMBERS ENDPOINTS
         // ============================================
         case 'members':
-            if (!class_exists('MemberAPI')) {
-                errorResponse('Member API not available', 500);
-            }
-            $controller = new MemberAPI();
-            switch ($requestMethod) {
-                case 'GET':
-                    if ($id === 'search') {
-                        $controller->search();
-                    } else {
-                        $controller->getAll();
-                    }
-                    break;
-                default:
-                    errorResponse('Method not allowed', 405);
+    if (!class_exists('MemberAPI')) {
+        errorResponse('Member API not available', 500);
+    }
+    $controller = new MemberAPI();
+    switch ($requestMethod) {
+        case 'GET':
+            if ($id === 'search') {
+                $controller->search();
+            } else {
+                $controller->getAll();
             }
             break;
+        case 'POST':
+            $controller->create();
+            break;
+        case 'PUT':
+            if ($id) {
+                $controller->update($id);
+            } else {
+                errorResponse('Member ID required', 400);
+            }
+            break;
+        case 'DELETE':  // ✅ ADD THIS
+            if ($id) {
+                $controller->delete($id);
+            } else {
+                errorResponse('Member ID required', 400);
+            }
+            break;
+        default:
+            errorResponse('Method not allowed', 405);
+    }
+    break;
 
         // ============================================
         // DEFAULT - Endpoint not found

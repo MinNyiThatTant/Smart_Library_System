@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Members Management
  */
@@ -73,8 +74,8 @@ ob_start();
     <div class="card-body">
         <form method="GET" class="row g-3">
             <div class="col-md-3">
-                <input type="text" class="form-control" name="search" placeholder="Search members..." 
-                       value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
+                <input type="text" class="form-control" name="search" placeholder="Search members..."
+                    value="<?php echo htmlspecialchars($filters['search'] ?? ''); ?>">
             </div>
             <div class="col-md-2">
                 <select class="form-select" name="membership_type">
@@ -102,11 +103,11 @@ ob_start();
                 </a>
             </div>
         </form>
-        
+
         <!-- ✅ Show search result count -->
         <?php if (!empty($filters['search'])): ?>
             <div class="mt-2 text-muted small">
-                <i class="fas fa-search me-1"></i> 
+                <i class="fas fa-search me-1"></i>
                 Showing results for: <strong>"<?php echo htmlspecialchars($filters['search']); ?>"</strong>
                 (<?php echo number_format($total); ?> found)
             </div>
@@ -143,11 +144,11 @@ ob_start();
                                 <td><?php echo $member['id']; ?></td>
                                 <td>
                                     <?php if ($member['profile_image']): ?>
-                                        <img src="<?php echo APP_URL; ?>/<?php echo $member['profile_image']; ?>" 
-                                             alt="Profile" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
+                                        <img src="<?php echo APP_URL; ?>/<?php echo $member['profile_image']; ?>"
+                                            alt="Profile" style="width:40px;height:40px;border-radius:50%;object-fit:cover;">
                                     <?php else: ?>
-                                        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center" 
-                                             style="width:40px;height:40px;font-size:16px;">
+                                        <div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center"
+                                            style="width:40px;height:40px;font-size:16px;">
                                             <?php echo strtoupper(substr($member['full_name'] ?? 'U', 0, 1)); ?>
                                         </div>
                                     <?php endif; ?>
@@ -186,19 +187,19 @@ ob_start();
                                 </td>
                                 <td>
                                     <div class="btn-group btn-group-sm">
-                                        <a href="<?php echo APP_URL; ?>/views/members/view.php?id=<?php echo $member['id']; ?>" 
-                                           class="btn btn-outline-info" title="View">
+                                        <a href="<?php echo APP_URL; ?>/views/members/view.php?id=<?php echo $member['id']; ?>"
+                                            class="btn btn-outline-info" title="View">
                                             <i class="fas fa-eye"></i>
                                         </a>
                                         <?php if (has_role('librarian') || has_role('admin') || has_role('super_admin')): ?>
-                                            <a href="<?php echo APP_URL; ?>/views/members/edit.php?id=<?php echo $member['id']; ?>" 
-                                               class="btn btn-outline-primary" title="Edit">
+                                            <a href="<?php echo APP_URL; ?>/views/members/edit.php?id=<?php echo $member['id']; ?>"
+                                                class="btn btn-outline-primary" title="Edit">
                                                 <i class="fas fa-edit"></i>
                                             </a>
-                                            <button class="btn btn-outline-danger delete-member" 
-                                                    data-id="<?php echo $member['id']; ?>" 
-                                                    data-name="<?php echo htmlspecialchars($member['full_name'] ?? 'Unknown'); ?>"
-                                                    title="Delete">
+                                            <button class="btn btn-outline-danger delete-member"
+                                                data-id="<?php echo $member['id']; ?>"
+                                                data-name="<?php echo htmlspecialchars($member['full_name'] ?? 'Unknown'); ?>"
+                                                title="Delete">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         <?php endif; ?>
@@ -221,7 +222,7 @@ ob_start();
                 </tbody>
             </table>
         </div>
-        
+
         <!-- Pagination -->
         <?php if ($pagination['total_pages'] > 1): ?>
             <nav aria-label="Page navigation">
@@ -248,59 +249,80 @@ ob_start();
 </div>
 
 <script>
-$(document).ready(function() {
-    // ✅ Delete member - Single script only
-    $('.delete-member').click(function() {
-        const id = $(this).data('id');
-        const name = $(this).data('name');
-        
-        Swal.fire({
-            title: 'Are you sure?',
-            text: `Delete member "${name}"? This action cannot be undone.`,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#d33',
-            cancelButtonColor: '#3085d6',
-            confirmButtonText: 'Yes, delete it!'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: APP_URL + '/api/members/' + id,
-                    method: 'DELETE',
-                    headers: {
-                        'X-CSRF-TOKEN': CSRF_TOKEN
-                    },
-                    success: function(response) {
-                        if (response.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                                timer: 1500,
-                                showConfirmButton: false
-                            }).then(() => {
-                                location.reload();
-                            });
-                        } else {
+    $(document).ready(function() {
+        // ✅ Delete member - Single script only
+        // ✅ Delete member
+        $('.delete-member').click(function() {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+
+            Swal.fire({
+                title: 'Are you sure?',
+                text: `Delete member "${name}"? This action cannot be undone.`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6',
+                confirmButtonText: 'Yes, delete it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // ✅ Show loading
+                    Swal.fire({
+                        title: 'Deleting...',
+                        text: 'Please wait...',
+                        allowOutsideClick: false,
+                        didOpen: () => {
+                            Swal.showLoading();
+                        }
+                    });
+
+                    $.ajax({
+                        url: APP_URL + '/api/members/' + id,
+                        method: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': CSRF_TOKEN
+                        },
+                        success: function(response) {
+                            Swal.close();
+                            if (response.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted!',
+                                    text: response.message,
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                }).then(() => {
+                                    location.reload();
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error!',
+                                    text: response.message || 'Delete failed'
+                                });
+                            }
+                        },
+                        error: function(xhr) {
+                            Swal.close();
+                            console.error('❌ Delete error:', xhr);
+                            let message = 'Failed to delete member';
+                            try {
+                                const response = JSON.parse(xhr.responseText);
+                                if (response.message) {
+                                    message = response.message;
+                                }
+                            } catch (e) {}
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Error!',
-                                text: response.message || 'Delete failed'
+                                text: message
                             });
                         }
-                    },
-                    error: function() {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error!',
-                            text: 'Failed to delete member'
-                        });
-                    }
-                });
-            }
+                    });
+                }
+            });
         });
     });
-});
 </script>
 
 <?php

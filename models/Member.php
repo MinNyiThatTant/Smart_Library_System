@@ -15,9 +15,6 @@ class Member
     }
 
     /**
-     * Get all members with filters
-     */
-    /**
      * Get all members with filters - FIXED SEARCH
      */
     public function getAll($limit = null, $offset = null, $filters = [])
@@ -32,7 +29,6 @@ class Member
             WHERE 1=1";
         $params = [];
 
-        // ✅ FIXED: Search filter
         if (!empty($filters['search'])) {
             $search = '%' . $filters['search'] . '%';
             $sql .= " AND (
@@ -89,7 +85,6 @@ class Member
             WHERE 1=1";
         $params = [];
 
-        // ✅ FIXED: Search filter
         if (!empty($filters['search'])) {
             $search = '%' . $filters['search'] . '%';
             $sql .= " AND (
@@ -145,18 +140,19 @@ class Member
     }
 
     /**
- * Get member by user ID
- */
-public function getByUserId($userId) {
-    $stmt = $this->db->prepare("
-        SELECT m.*, u.full_name, u.email, u.phone, u.profile_image
-        FROM {$this->table} m
-        INNER JOIN users u ON m.user_id = u.id
-        WHERE m.user_id = ?
-    ");
-    $stmt->execute([$userId]);
-    return $stmt->fetch();
-}
+     * Get member by user ID
+     */
+    public function getByUserId($userId)
+    {
+        $stmt = $this->db->prepare("
+            SELECT m.*, u.* 
+            FROM {$this->table} m
+            INNER JOIN users u ON m.user_id = u.id
+            WHERE m.user_id = ?
+        ");
+        $stmt->execute([$userId]);
+        return $stmt->fetch();
+    }
 
     /**
      * Get member by membership number
@@ -189,19 +185,33 @@ public function getByUserId($userId) {
     }
 
     /**
+     * Search members by name, email, membership number, etc.
+     * @param string $query Search term
+     * @return array Members found
+     */
+    public function search($query) {
+        $search = '%' . $query . '%';
+        $stmt = $this->db->prepare("
+            SELECT m.*, u.full_name, u.email, u.phone, u.profile_image, 
+                   u.department, u.major, u.role
+            FROM {$this->table} m
+            INNER JOIN users u ON m.user_id = u.id
+            WHERE u.full_name LIKE ? 
+               OR m.membership_number LIKE ?
+               OR u.email LIKE ?
+               OR u.phone LIKE ?
+               OR m.rfid_card_number LIKE ?
+               OR u.username LIKE ?
+               OR u.student_id LIKE ?
+            ORDER BY u.full_name ASC
+            LIMIT 20
+        ");
+        $stmt->execute([$search, $search, $search, $search, $search, $search, $search]);
+        return $stmt->fetchAll();
+    }
+
+    /**
      * ✅ Create new member with user account
-     * Returns: member_id on success, false on failure
-     */
-    /**
-     * Create new member with user account
-     * Returns: member_id on success, false on failure
-     */
-    /**
-     * Create new member with user account
-     * Returns: array with member_id and user_id on success, false on failure
-     */
-    /**
-     * Create new member with user account
      * Returns: array with member_id and user_id on success, false on failure
      */
     public function create($data)
@@ -211,12 +221,14 @@ public function getByUserId($userId) {
 
         $this->db->beginTransaction();
         try {
-            // Create user first
+            // ✅ Create user first using User model
             $userModel = new User();
+            
+            // ✅ Prepare user data
             $userData = [
                 'username' => $data['username'],
                 'email' => $data['email'],
-                'password' => $data['password'],
+                'password' => $data['password'], // Will be hashed in User model
                 'full_name' => $data['full_name'],
                 'role' => $data['membership_type'] === 'teacher' ? 'teacher' : 'student',
                 'department' => $data['department'] ?? null,
@@ -246,15 +258,17 @@ public function getByUserId($userId) {
                 $userData['started_date'] = $data['started_date'] ?? null;
             }
 
+            // ✅ Create user
             $userCreated = $userModel->create($userData);
             if (!$userCreated) {
-                throw new Exception('Failed to create user');
+                throw new Exception('Failed to create user account');
             }
 
+            // ✅ Get the user ID
             $userId = $this->db->lastInsertId();
-            error_log("User ID: " . $userId);
+            error_log("User ID created: " . $userId);
 
-            // Create member
+            // ✅ Create member record
             $sql = "INSERT INTO {$this->table} 
                 (user_id, membership_number, membership_type, join_date, expiry_date, 
                  borrow_limit, current_borrowed, total_borrowed, total_fines, 
@@ -284,31 +298,21 @@ public function getByUserId($userId) {
             if (!$result) {
                 $errorInfo = $stmt->errorInfo();
                 error_log("SQL Error: " . print_r($errorInfo, true));
-                throw new Exception('Failed to create member: ' . $errorInfo[2]);
+                throw new Exception('Failed to create member record: ' . $errorInfo[2]);
             }
 
             $this->db->commit();
 
             // Get the member ID
             $memberId = $this->db->lastInsertId();
-            if ($memberId == 0) {
-                $stmt = $this->db->prepare("SELECT id FROM {$this->table} WHERE user_id = ? ORDER BY id DESC LIMIT 1");
-                $stmt->execute([$userId]);
-                $row = $stmt->fetch();
-                $memberId = $row['id'] ?? 0;
-            }
-
-            if ($memberId == 0) {
-                throw new Exception('Failed to get member ID');
-            }
-
-            error_log("Member ID: " . $memberId . ", User ID: " . $userId);
+            error_log("Member ID created: " . $memberId);
 
             // ✅ Return both IDs
             return [
                 'member_id' => $memberId,
                 'user_id' => $userId
             ];
+
         } catch (Exception $e) {
             $this->db->rollBack();
             error_log("=== MEMBER CREATE FAILED ===");
@@ -360,19 +364,7 @@ public function getByUserId($userId) {
     }
 
     /**
-     * Update user data for a member
-     */
-    public function updateUserData($memberId, $userData)
-    {
-        $member = $this->getById($memberId);
-        if (!$member) return false;
-
-        $userModel = new User();
-        return $userModel->update($member['user_id'], $userData);
-    }
-
-    /**
-     * Delete member and associated user
+     * Delete member
      */
     public function delete($id)
     {
@@ -459,87 +451,6 @@ public function getByUserId($userId) {
     }
 
     /**
-     * Get active members count
-     */
-    public function getActiveMembers()
-    {
-        $stmt = $this->db->prepare("
-            SELECT COUNT(*) as total 
-            FROM {$this->table} m
-            INNER JOIN users u ON m.user_id = u.id
-            WHERE u.is_active = 1 AND m.is_verified = 1
-        ");
-        $stmt->execute();
-        return $stmt->fetch()['total'] ?? 0;
-    }
-
-    /**
-     * Get membership type counts
-     */
-    public function getMembershipTypeCounts()
-    {
-        $stmt = $this->db->prepare("
-            SELECT membership_type, COUNT(*) as count 
-            FROM {$this->table} 
-            GROUP BY membership_type
-        ");
-        $stmt->execute();
-        return $stmt->fetchAll();
-    }
-
-    /**
-     * Get expiring memberships
-     */
-    public function getExpiringMemberships($days = 30)
-    {
-        $stmt = $this->db->prepare("
-            SELECT m.*, u.full_name, u.email 
-            FROM {$this->table} m
-            INNER JOIN users u ON m.user_id = u.id
-            WHERE m.expiry_date BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL ? DAY)
-            ORDER BY m.expiry_date ASC
-        ");
-        $stmt->execute([$days]);
-        return $stmt->fetchAll();
-    }
-
-    /**
-     * Get top readers
-     */
-    public function getTopReaders($limit = 10)
-    {
-        $stmt = $this->db->prepare("
-            SELECT u.full_name, m.membership_number, m.total_borrowed, 
-                   m.total_fines, m.current_borrowed
-            FROM {$this->table} m
-            INNER JOIN users u ON m.user_id = u.id
-            ORDER BY m.total_borrowed DESC
-            LIMIT ?
-        ");
-        $stmt->execute([$limit]);
-        return $stmt->fetchAll();
-    }
-
-    /**
-     * Get borrowing history for a member
-     */
-    public function getBorrowingHistory($memberId, $limit = 20)
-    {
-        $stmt = $this->db->prepare("
-            SELECT b.*, bk.title, bk.isbn, bk.barcode,
-                   bc.copy_number, bc.barcode as copy_barcode
-            FROM borrowings b
-            INNER JOIN books bk ON b.book_id = bk.id
-            INNER JOIN book_copies bc ON b.book_copy_id = bc.id
-            WHERE b.member_id = ?
-            ORDER BY b.created_at DESC
-            LIMIT ?
-        ");
-        $stmt->execute([$memberId, $limit]);
-        return $stmt->fetchAll();
-    }
-
-    /**
      * Get current borrowings for a member
      */
     public function getCurrentBorrowings($memberId)
@@ -559,66 +470,14 @@ public function getByUserId($userId) {
     }
 
     /**
-     * Validate RFID card
+     * Update user data for a member
      */
-    public function validateRFID($rfid)
+    public function updateUserData($memberId, $userData)
     {
-        $stmt = $this->db->prepare("
-            SELECT COUNT(*) as count 
-            FROM {$this->table} 
-            WHERE rfid_card_number = ? AND is_verified = 1
-        ");
-        $stmt->execute([$rfid]);
-        $result = $stmt->fetch();
-        return ($result['count'] ?? 0) > 0;
-    }
+        $member = $this->getById($memberId);
+        if (!$member) return false;
 
-    /**
-     * Get student statistics
-     */
-    public function getStudentStatistics($department = null)
-    {
-        $sql = "SELECT 
-                    COUNT(*) as total_students,
-                    SUM(CASE WHEN m.is_verified = 1 THEN 1 ELSE 0 END) as verified_students,
-                    SUM(m.current_borrowed) as total_borrowed,
-                    AVG(m.current_borrowed) as avg_borrowed,
-                    SUM(m.outstanding_fines) as total_outstanding_fines
-                FROM {$this->table} m
-                INNER JOIN users u ON m.user_id = u.id
-                WHERE m.membership_type = 'student'";
-
-        $params = [];
-        if ($department) {
-            $sql .= " AND u.department = ?";
-            $params[] = $department;
-        }
-
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute($params);
-        return $stmt->fetch();
-    }
-
-
-    public function search($query)
-    {
-        $search = '%' . $query . '%';
-        $stmt = $this->db->prepare("
-        SELECT m.*, u.full_name, u.email, u.phone, u.profile_image, 
-               u.department, u.major, u.role
-        FROM {$this->table} m
-        INNER JOIN users u ON m.user_id = u.id
-        WHERE u.full_name LIKE ? 
-           OR m.membership_number LIKE ?
-           OR u.email LIKE ?
-           OR u.phone LIKE ?
-           OR m.rfid_card_number LIKE ?
-           OR u.username LIKE ?
-           OR u.student_id LIKE ?
-        ORDER BY u.full_name ASC
-        LIMIT 20
-    ");
-        $stmt->execute([$search, $search, $search, $search, $search, $search, $search]);
-        return $stmt->fetchAll();
+        $userModel = new User();
+        return $userModel->update($member['user_id'], $userData);
     }
 }

@@ -1610,3 +1610,640 @@ Stack trace:
 )
 
 [28-Aug-2026 22:02:26 Asia/Yangon] 📝 Update result: true
+[28-Aug-2026 22:41:51 Asia/Yangon] 📝 Updating book ID: 22
+[28-Aug-2026 22:41:51 Asia/Yangon] 📝 POST data: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [_method] => PUT
+    [id] => 22
+    [title] => hello
+    [subtitle] => 
+    [isbn] => 4254856254512
+    [call_number] => FIC-ROW-001
+    [edition] => 3rd
+    [volume] => 3
+    [language] => English
+    [pages] => 223
+    [publication_year] => 1997
+    [category_id] => 14
+    [author_id] => 11
+    [publisher_id] => 1
+    [shelf_id] => 
+    [rack_number] => A-01
+    [total_copies] => 5
+    [price] => 90000.00
+    [purchase_date] => 2026-08-05
+    [keywords] => fantasy, magic, adventure
+    [description] => The first novel in the Harry Potter series
+    [notes] => 
+    [status] => available
+    [condition_rating] => 5
+)
+
+[28-Aug-2026 22:41:51 Asia/Yangon] 📝 Update result: true
+[28-Aug-2026 22:44:14 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:44:14 Asia/Yangon] Search query: tt
+[28-Aug-2026 22:44:14 Asia/Yangon] Found 0 members
+[28-Aug-2026 22:44:17 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:44:17 Asia/Yangon] Search query: t
+[28-Aug-2026 22:44:17 Asia/Yangon] Found 10 members
+[28-Aug-2026 22:44:28 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:44:28 Asia/Yangon] Search query: ဆရာ
+[28-Aug-2026 22:44:28 Asia/Yangon] Found 3 members
+[28-Aug-2026 22:44:28 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:44:28 Asia/Yangon] Search query: ဆရာ
+[28-Aug-2026 22:44:28 Asia/Yangon] Found 3 members
+[28-Aug-2026 22:44:38 Asia/Yangon] getAvailableCopies - book_id: 11
+[28-Aug-2026 22:44:38 Asia/Yangon] Available copies found: 1
+[28-Aug-2026 22:44:42 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 22:44:42 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 23
+    [book_id] => 11
+    [copy_id] => 13
+    [notes] => 
+)
+
+[28-Aug-2026 22:50:28 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:50:28 Asia/Yangon] Search query: ဆ
+[28-Aug-2026 22:50:28 Asia/Yangon] Found 3 members
+[28-Aug-2026 22:50:34 Asia/Yangon] getAvailableCopies - book_id: 12
+[28-Aug-2026 22:50:34 Asia/Yangon] Available copies found: 4
+[28-Aug-2026 22:50:37 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 22:50:37 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 23
+    [book_id] => 12
+    [copy_id] => 16
+    [notes] => 
+)
+
+[28-Aug-2026 22:55:49 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "if", expecting "function" or "const" in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 138
+[28-Aug-2026 22:56:11 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:56:11 Asia/Yangon] Search query: ဆ
+[28-Aug-2026 22:56:11 Asia/Yangon] Found 3 members
+[28-Aug-2026 22:56:12 Asia/Yangon] ❌ canBorrow: Member not found: 23
+[28-Aug-2026 22:56:17 Asia/Yangon] getAvailableCopies - book_id: 22
+[28-Aug-2026 22:56:17 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 22:56:19 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 22:56:19 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 23
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[28-Aug-2026 22:56:19 Asia/Yangon] PHP Warning:  Undefined variable $memberId in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 109
+[28-Aug-2026 22:56:19 Asia/Yangon] ❌ canBorrow: Member not found: 
+[28-Aug-2026 22:56:19 Asia/Yangon] PHP Warning:  Undefined variable $memberId in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 111
+[28-Aug-2026 22:56:19 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 114
+[28-Aug-2026 22:56:19 Asia/Yangon] PHP Warning:  Trying to access array offset on value of type bool in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 117
+[28-Aug-2026 22:56:19 Asia/Yangon] ❌ Member cannot borrow: Member cannot borrow books. Account is inactive. Member is not verified. 
+[28-Aug-2026 22:56:46 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:56:46 Asia/Yangon] Search query: ဆ
+[28-Aug-2026 22:56:46 Asia/Yangon] Found 3 members
+[28-Aug-2026 22:56:47 Asia/Yangon] ❌ canBorrow: Member not found: 23
+[28-Aug-2026 22:56:56 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 22:56:56 Asia/Yangon] Search query: ဆ
+[28-Aug-2026 22:56:56 Asia/Yangon] Found 3 members
+[28-Aug-2026 22:56:57 Asia/Yangon] ❌ canBorrow: Member not found: 23
+[28-Aug-2026 22:56:59 Asia/Yangon] getAvailableCopies - book_id: 22
+[28-Aug-2026 22:56:59 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 22:57:01 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 22:57:01 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 23
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[28-Aug-2026 22:57:01 Asia/Yangon] ❌ canBorrow: Member not found: 23
+[28-Aug-2026 23:01:26 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 23:01:26 Asia/Yangon] Search query: ဆ
+[28-Aug-2026 23:01:26 Asia/Yangon] Found 3 members
+[28-Aug-2026 23:01:27 Asia/Yangon] ❌ canBorrow: Member not found: 23
+[28-Aug-2026 23:01:29 Asia/Yangon] getAvailableCopies - book_id: 22
+[28-Aug-2026 23:01:29 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 23:01:31 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 23:01:31 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 23
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[28-Aug-2026 23:01:31 Asia/Yangon] Data: member=23, book=22, copy=35
+[28-Aug-2026 23:01:31 Asia/Yangon] ❌ Member not found: 23
+[28-Aug-2026 23:02:47 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 23:02:47 Asia/Yangon] Search query: tea
+[28-Aug-2026 23:02:47 Asia/Yangon] Found 5 members
+[28-Aug-2026 23:02:47 Asia/Yangon] === MEMBER SEARCH API CALLED ===
+[28-Aug-2026 23:02:47 Asia/Yangon] Search query: tea
+[28-Aug-2026 23:02:47 Asia/Yangon] Found 5 members
+[28-Aug-2026 23:02:51 Asia/Yangon] 🔍 canBorrow check for member: 21
+[28-Aug-2026 23:02:51 Asia/Yangon]   - full_name: ဆရာမ မမ
+[28-Aug-2026 23:02:51 Asia/Yangon]   - is_active: 1
+[28-Aug-2026 23:02:51 Asia/Yangon]   - is_verified: 1
+[28-Aug-2026 23:02:51 Asia/Yangon]   - current_borrowed: 0
+[28-Aug-2026 23:02:51 Asia/Yangon]   - borrow_limit: 10
+[28-Aug-2026 23:02:51 Asia/Yangon]   - outstanding_fines: 0.00
+[28-Aug-2026 23:02:51 Asia/Yangon]   - expiry_date: 2027-08-28
+[28-Aug-2026 23:02:51 Asia/Yangon] ✅ canBorrow: Member can borrow
+[28-Aug-2026 23:02:54 Asia/Yangon] getAvailableCopies - book_id: 22
+[28-Aug-2026 23:02:54 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 23:02:55 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 23:02:55 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 21
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[28-Aug-2026 23:02:55 Asia/Yangon] Data: member=21, book=22, copy=35
+[28-Aug-2026 23:02:55 Asia/Yangon] 🔍 canBorrow check for member: 21
+[28-Aug-2026 23:02:55 Asia/Yangon]   - full_name: ဆရာမ မမ
+[28-Aug-2026 23:02:55 Asia/Yangon]   - is_active: 1
+[28-Aug-2026 23:02:55 Asia/Yangon]   - is_verified: 1
+[28-Aug-2026 23:02:55 Asia/Yangon]   - current_borrowed: 0
+[28-Aug-2026 23:02:55 Asia/Yangon]   - borrow_limit: 10
+[28-Aug-2026 23:02:55 Asia/Yangon]   - outstanding_fines: 0.00
+[28-Aug-2026 23:02:55 Asia/Yangon]   - expiry_date: 2027-08-28
+[28-Aug-2026 23:02:55 Asia/Yangon] ✅ canBorrow: Member can borrow
+[28-Aug-2026 23:02:55 Asia/Yangon] Due date: 2026-09-10
+[28-Aug-2026 23:02:55 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-09-10
+    [borrow_date] => 2026-08-28
+    [issued_by] => 2
+    [notes] => 
+)
+
+[28-Aug-2026 23:02:56 Asia/Yangon] ✅ Borrow created successfully: 12
+[28-Aug-2026 23:04:48 Asia/Yangon] Returning book ID: 4, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-08-28
+    [condition] => good
+    [notes] => 
+)
+
+[28-Aug-2026 23:11:17 Asia/Yangon] Returning book ID: 12, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-08-28
+    [condition] => good
+    [notes] => 
+)
+
+[28-Aug-2026 23:30:14 Asia/Yangon] === MEMBER CREATE START ===
+[28-Aug-2026 23:30:14 Asia/Yangon] Data: Array
+(
+    [username] => student1
+    [email] => student1@gmail.com
+    [password] => student123
+    [full_name] => ကျောင်းသားသစ်
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 097777777777
+    [address] => dfdfd
+    [gender] => Male
+    [dob] => 2000-06-13
+    [membership_number] => MEM122891
+    [join_date] => 2026-08-28
+    [expiry_date] => 2027-08-28
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID7867034371
+    [academic_year] => 2026-2027
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-11
+    [student_id] => STU003
+    [major] => 
+    [course] => 
+    [year_level] => 
+)
+
+[28-Aug-2026 23:30:15 Asia/Yangon] User ID: 42
+[28-Aug-2026 23:30:15 Asia/Yangon] Member ID: 29, User ID: 42
+[28-Aug-2026 23:31:51 Asia/Yangon] ❌ canBorrow: Member not found: 42
+[28-Aug-2026 23:31:53 Asia/Yangon] getAvailableCopies - book_id: 22
+[28-Aug-2026 23:31:53 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 23:31:56 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 23:31:56 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 42
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[28-Aug-2026 23:31:56 Asia/Yangon] Data: member=42, book=22, copy=35
+[28-Aug-2026 23:31:56 Asia/Yangon] ❌ Member not found: 42
+[28-Aug-2026 23:33:42 Asia/Yangon] === MEMBER CREATE START ===
+[28-Aug-2026 23:33:42 Asia/Yangon] Data: Array
+(
+    [username] => teacher
+    [email] => teacher@gmail.com
+    [password] => teacher123
+    [full_name] => ဆရာ
+    [membership_type] => teacher
+    [department] => CEIT
+    [phone] => 098888888888
+    [address] => dfsdf
+    [gender] => Male
+    [dob] => 1984-02-07
+    [membership_number] => MEM358917
+    [join_date] => 2026-08-28
+    [expiry_date] => 2027-08-28
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID5993471548
+    [position] => Associate Professor
+    [staff_id] => 0122225
+    [started_date] => 2002-02-06
+)
+
+[28-Aug-2026 23:33:42 Asia/Yangon] User ID: 43
+[28-Aug-2026 23:33:42 Asia/Yangon] Member ID: 30, User ID: 43
+[28-Aug-2026 23:34:02 Asia/Yangon] ❌ canBorrow: Member not found: 43
+[28-Aug-2026 23:34:05 Asia/Yangon] getAvailableCopies - book_id: 22
+[28-Aug-2026 23:34:05 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 23:34:06 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 23:34:06 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 43
+    [book_id] => 22
+    [copy_id] => 36
+    [notes] => 
+)
+
+[28-Aug-2026 23:34:06 Asia/Yangon] Data: member=43, book=22, copy=36
+[28-Aug-2026 23:34:06 Asia/Yangon] ❌ Member not found: 43
+[28-Aug-2026 23:52:43 Asia/Yangon] === MEMBER CREATE START ===
+[28-Aug-2026 23:52:43 Asia/Yangon] Data: Array
+(
+    [username] => student1
+    [email] => student1@gmail.com
+    [password] => student123
+    [full_name] => student1
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 097777777777
+    [address] => dfsv
+    [gender] => Male
+    [dob] => 2006-06-06
+    [membership_number] => MEM972968
+    [join_date] => 2026-08-28
+    [expiry_date] => 2027-08-28
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID9870782942
+    [academic_year] => 2026-2027
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-30
+    [student_id] => STU003
+    [major] => 
+    [course] => 
+    [year_level] => 
+)
+
+[28-Aug-2026 23:52:43 Asia/Yangon] User ID created: 44
+[28-Aug-2026 23:52:43 Asia/Yangon] Member ID created: 0
+[28-Aug-2026 23:53:09 Asia/Yangon] getAvailableCopies - book_id: 22
+[28-Aug-2026 23:53:09 Asia/Yangon] Available copies found: 5
+[28-Aug-2026 23:53:11 Asia/Yangon] === CREATE BORROW REQUEST ===
+[28-Aug-2026 23:53:11 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[28-Aug-2026 23:53:11 Asia/Yangon] Data: member=44, book=22, copy=35
+[28-Aug-2026 23:53:11 Asia/Yangon] ❌ Member not found: 44
+[29-Aug-2026 00:02:30 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:02:30 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:02:30 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:02:30 Asia/Yangon] ❌ Member not found: 44
+[29-Aug-2026 00:12:00 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:12:00 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:12:01 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:12:01 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:12:01 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:13:50 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:13:50 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:13:52 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:13:52 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:13:52 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:14:34 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:14:34 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:14:36 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:14:36 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:14:36 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:14:36 Asia/Yangon] ✅ Found member with ID: 44 (user_id: 44)
+[29-Aug-2026 00:14:36 Asia/Yangon] ❌ Member cannot borrow: Member cannot borrow books. 
+[29-Aug-2026 00:26:39 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:26:39 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:26:41 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:26:41 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:26:41 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:26:41 Asia/Yangon] ✅ Found member with ID: 44 (user_id: 44)
+[29-Aug-2026 00:26:41 Asia/Yangon] ❌ Member cannot borrow: Member cannot borrow books. 
+[29-Aug-2026 00:26:55 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:26:55 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:26:57 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:26:57 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:26:57 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:26:57 Asia/Yangon] ✅ Found member with ID: 44 (user_id: 44)
+[29-Aug-2026 00:26:57 Asia/Yangon] ❌ Member cannot borrow: Member cannot borrow books. 
+[29-Aug-2026 00:27:56 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:27:56 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:27:58 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:27:58 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 38
+    [notes] => 
+)
+
+[29-Aug-2026 00:27:58 Asia/Yangon] Data: member=44, book=22, copy=38
+[29-Aug-2026 00:27:58 Asia/Yangon] ✅ Found member with ID: 44 (user_id: 44)
+[29-Aug-2026 00:27:58 Asia/Yangon] ❌ Member cannot borrow: Member cannot borrow books. 
+[29-Aug-2026 00:33:38 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 712
+[29-Aug-2026 00:34:39 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 712
+[29-Aug-2026 00:35:40 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 720
+[29-Aug-2026 00:36:57 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:36:57 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:36:59 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:36:59 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:36:59 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:36:59 Asia/Yangon] ✅ Found member with ID: 44 (user_id: 44)
+[29-Aug-2026 00:36:59 Asia/Yangon] Due date: 2026-09-11
+[29-Aug-2026 00:36:59 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 44
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-09-11
+    [borrow_date] => 2026-08-29
+    [issued_by] => 2
+    [notes] => 
+)
+
+[29-Aug-2026 00:36:59 Asia/Yangon] ❌ Create borrow error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`smart_library`.`borrowings`, CONSTRAINT `borrowings_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE)
+[29-Aug-2026 00:36:59 Asia/Yangon] Stack trace: #0 C:\xampp\htdocs\smart-library-system\models\Borrow.php(175): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php(236): Borrow->create(Array)
+#2 C:\xampp\htdocs\smart-library-system\api\index.php(282): BorrowAPI->createBorrow()
+#3 {main}
+[29-Aug-2026 00:41:05 Asia/Yangon] getAvailableCopies - book_id: 17
+[29-Aug-2026 00:41:05 Asia/Yangon] Available copies found: 3
+[29-Aug-2026 00:41:07 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:41:07 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 17
+    [copy_id] => 26
+    [notes] => 
+)
+
+[29-Aug-2026 00:41:07 Asia/Yangon] Data: member=44, book=17, copy=26
+[29-Aug-2026 00:41:07 Asia/Yangon] ✅ Found member with ID: 44 (user_id: 44)
+[29-Aug-2026 00:41:07 Asia/Yangon] Due date: 2026-09-11
+[29-Aug-2026 00:41:07 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 44
+    [book_id] => 17
+    [book_copy_id] => 26
+    [due_date] => 2026-09-11
+    [borrow_date] => 2026-08-29
+    [issued_by] => 2
+    [notes] => 
+)
+
+[29-Aug-2026 00:41:08 Asia/Yangon] ❌ Create borrow error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`smart_library`.`borrowings`, CONSTRAINT `borrowings_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE)
+[29-Aug-2026 00:41:08 Asia/Yangon] Stack trace: #0 C:\xampp\htdocs\smart-library-system\models\Borrow.php(175): PDOStatement->execute(Array)
+#1 C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php(236): Borrow->create(Array)
+#2 C:\xampp\htdocs\smart-library-system\api\index.php(282): BorrowAPI->createBorrow()
+#3 {main}
+[29-Aug-2026 00:44:41 Asia/Yangon] getAvailableCopies - book_id: 17
+[29-Aug-2026 00:44:41 Asia/Yangon] Available copies found: 3
+[29-Aug-2026 00:44:43 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:44:43 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 17
+    [copy_id] => 26
+    [notes] => 
+)
+
+[29-Aug-2026 00:44:43 Asia/Yangon] Data: member=44, book=17, copy=26
+[29-Aug-2026 00:44:43 Asia/Yangon] 🔍 Searching for member with user_id: 44
+[29-Aug-2026 00:44:43 Asia/Yangon] ✅✅✅ FOUND MEMBER: ID=44, user_id=44, name=student1
+[29-Aug-2026 00:44:43 Asia/Yangon] ❌ Member cannot borrow: Member cannot borrow books. 
+[29-Aug-2026 00:48:10 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "<", expecting end of file in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 691
+[29-Aug-2026 00:49:10 Asia/Yangon] PHP Parse error:  syntax error, unexpected token "public", expecting end of file in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 698
+[29-Aug-2026 00:50:12 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:50:12 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:50:14 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:50:14 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:50:14 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:50:14 Asia/Yangon] ✅ Found member: ID=44, user_id=44
+[29-Aug-2026 00:52:21 Asia/Yangon] getAvailableCopies - book_id: 22
+[29-Aug-2026 00:52:21 Asia/Yangon] Available copies found: 5
+[29-Aug-2026 00:52:22 Asia/Yangon] === CREATE BORROW REQUEST ===
+[29-Aug-2026 00:52:22 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 1f604ab099cbdd5f4347c48f80262e5ecdf7f4e932ace51181b96ad760493927
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[29-Aug-2026 00:52:22 Asia/Yangon] Data: member=44, book=22, copy=35
+[29-Aug-2026 00:52:22 Asia/Yangon] ✅ Found member: ID=44, user_id=44
+[01-Sep-2026 16:17:41 Asia/Yangon] getAvailableCopies - book_id: 22
+[01-Sep-2026 16:17:41 Asia/Yangon] Available copies found: 5
+[01-Sep-2026 16:17:41 Asia/Yangon] getAvailableCopies - book_id: 22
+[01-Sep-2026 16:17:41 Asia/Yangon] Available copies found: 5
+[01-Sep-2026 16:18:08 Asia/Yangon] === CREATE BORROW REQUEST ===
+[01-Sep-2026 16:18:08 Asia/Yangon] POST: Array
+(
+    [csrf_token] => a4e9cad140c1e1a0ff34362cf5cbfde4a3333150fc17134480cd2f10de72d394
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[01-Sep-2026 16:18:08 Asia/Yangon] Data: member=44, book=22, copy=35
+[01-Sep-2026 16:18:08 Asia/Yangon] ✅ Found member: ID=44, user_id=44
+[01-Sep-2026 16:18:19 Asia/Yangon] === CREATE BORROW REQUEST ===
+[01-Sep-2026 16:18:19 Asia/Yangon] POST: Array
+(
+    [csrf_token] => a4e9cad140c1e1a0ff34362cf5cbfde4a3333150fc17134480cd2f10de72d394
+    [member_id] => 21
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[01-Sep-2026 16:18:19 Asia/Yangon] Data: member=21, book=22, copy=35
+[01-Sep-2026 16:18:19 Asia/Yangon] ✅ Found member: ID=21, user_id=21
+[01-Sep-2026 16:18:19 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-09-14
+    [borrow_date] => 2026-09-01
+    [issued_by] => 2
+    [notes] => 
+)
+
+[01-Sep-2026 16:18:19 Asia/Yangon] ✅ Borrow created successfully: 15
+[01-Sep-2026 16:19:42 Asia/Yangon] Returning book ID: 15, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-01
+    [condition] => good
+    [notes] => grg
+)
+
+[01-Sep-2026 16:21:14 Asia/Yangon] ProfileAPI::updateProfile - Input: Array
+(
+    [csrf_token] => cffb144919868e96591cc63b87dfa1bba37577cccd3e2294fed133e3854fed5a
+    [full_name] => ဆရာမ မမ
+    [phone] => 097777777777
+    [gender] => Female
+    [dob] => 2002-02-21
+    [department] => CEIT
+    [address] => street one
+    [position] => Associate Professor
+    [staff_id] => 0122225
+    [started_date] => 2007-06-12
+)
+
+[20-Sep-2026 16:39:21 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:39:21 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:39:35 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:39:35 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:08 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:08 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:08 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:08 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:23 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:23 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:23 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[20-Sep-2026 16:40:23 Asia/Yangon] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in C:\xampp\htdocs\smart-library-system\includes\functions.php on line 25
+[21-Sep-2026 18:01:23 Asia/Yangon] getAvailableCopies - book_id: 22
+[21-Sep-2026 18:01:23 Asia/Yangon] Available copies found: 5
+[21-Sep-2026 18:01:27 Asia/Yangon] === CREATE BORROW REQUEST ===
+[21-Sep-2026 18:01:27 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 07c62325bfd64b04f74a4cb6a00e21771078e42a0ee3914023a5fcf4fa19c9f1
+    [member_id] => 21
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[21-Sep-2026 18:01:27 Asia/Yangon] Data: member=21, book=22, copy=35
+[21-Sep-2026 18:01:27 Asia/Yangon] ✅ Found member: ID=21, user_id=21
+[21-Sep-2026 18:01:27 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-10-04
+    [borrow_date] => 2026-09-21
+    [issued_by] => 2
+    [notes] => 
+)
+
+[21-Sep-2026 18:01:27 Asia/Yangon] ✅ Borrow created successfully: 16
