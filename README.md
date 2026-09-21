@@ -1,4 +1,4 @@
-# 📚 Smart AI Library Management System
+# Smart AI Library Management System
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.0+-777BB4?logo=php&logoColor=white)
@@ -8,36 +8,6 @@
 
 **Library Management System** built with **Pure PHP 8+** and **MySQL/MariaDB**. Designed to run on **XAMPP (Windows)** for development and deploy to **Raspberry Pi** for production with **RFID card** and **Barcode scanner** integration.
 
----
-
-## 📖 Table of Contents
-
-- [Features](#-features)
-- [Technology Stack](#-technology-stack)
-- [System Architecture](#-system-architecture)
-- [Installation](#-installation)
-  - [Prerequisites](#prerequisites)
-  - [XAMPP Setup (Windows)](#xampp-setup-windows)
-  - [Database Setup](#database-setup)
-  - [Configuration](#configuration)
-  - [Raspberry Pi Deployment](#raspberry-pi-deployment)
-- [Default Credentials](#-default-credentials)
-- [Screenshots](#-screenshots)
-  - [Admin / Librarian Views](#-admin--librarian-views)
-  - [Student / Teacher Views](#-student--teacher-views)
-- [RFID & Barcode Integration](#-rfid--barcode-integration)
-- [API Documentation](#-api-documentation)
-- [Folder Structure](#-folder-structure)
-- [Troubleshooting](#-troubleshooting)
-- [Testing](#-testing)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Author](#-author)
-- [Acknowledgments](#-acknowledgments)
-- [Support](#-support)
-- [Roadmap](#-roadmap)
-
----
 
 ## Features
 
