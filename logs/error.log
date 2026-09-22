@@ -2247,3 +2247,376 @@ Stack trace:
 )
 
 [21-Sep-2026 18:01:27 Asia/Yangon] ✅ Borrow created successfully: 16
+[22-Sep-2026 14:14:04 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 14:14:04 Asia/Yangon] Available copies found: 4
+[22-Sep-2026 14:14:07 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 14:14:07 Asia/Yangon] POST: Array
+(
+    [csrf_token] => be453d53c4a6a14926ceae89ed6f23a7140da5471c4b3d2cc5ddd296a3500116
+    [member_id] => 44
+    [book_id] => 22
+    [copy_id] => 36
+    [notes] => 
+)
+
+[22-Sep-2026 14:14:07 Asia/Yangon] Data: member=44, book=22, copy=36
+[22-Sep-2026 14:14:07 Asia/Yangon] ✅ Found member: ID=44, user_id=44
+[22-Sep-2026 14:17:55 Asia/Yangon] === MEMBER CREATE START ===
+[22-Sep-2026 14:17:55 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@gmail.com
+    [password] => student123
+    [full_name] => student3
+    [membership_type] => student
+    [department] => Other
+    [phone] => 093333333333
+    [address] => dfdfdfdfdfdfd
+    [gender] => Female
+    [dob] => 2000-02-02
+    [membership_number] => MEM228601
+    [join_date] => 2026-09-22
+    [expiry_date] => 2027-09-22
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID6623223335
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-30
+    [student_id] => STU0333
+    [major] => 
+    [course] => 
+    [year_level] => 
+)
+
+[22-Sep-2026 14:17:55 Asia/Yangon] User ID created: 45
+[22-Sep-2026 14:17:55 Asia/Yangon] Member ID created: 0
+[22-Sep-2026 14:18:32 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 14:18:32 Asia/Yangon] Available copies found: 4
+[22-Sep-2026 14:18:33 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 14:18:33 Asia/Yangon] POST: Array
+(
+    [csrf_token] => be453d53c4a6a14926ceae89ed6f23a7140da5471c4b3d2cc5ddd296a3500116
+    [member_id] => 32
+    [book_id] => 22
+    [copy_id] => 36
+    [notes] => 
+)
+
+[22-Sep-2026 14:18:33 Asia/Yangon] Data: member=32, book=22, copy=36
+[22-Sep-2026 14:18:33 Asia/Yangon] ✅ Found member: ID=45, user_id=45
+[22-Sep-2026 14:18:43 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 14:18:43 Asia/Yangon] POST: Array
+(
+    [csrf_token] => be453d53c4a6a14926ceae89ed6f23a7140da5471c4b3d2cc5ddd296a3500116
+    [member_id] => 21
+    [book_id] => 22
+    [copy_id] => 36
+    [notes] => 
+)
+
+[22-Sep-2026 14:18:43 Asia/Yangon] Data: member=21, book=22, copy=36
+[22-Sep-2026 14:18:43 Asia/Yangon] ✅ Found member: ID=21, user_id=21
+[22-Sep-2026 14:18:43 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 22
+    [book_copy_id] => 36
+    [due_date] => 2026-10-05
+    [borrow_date] => 2026-09-22
+    [issued_by] => 2
+    [notes] => 
+)
+
+[22-Sep-2026 14:18:43 Asia/Yangon] ✅ Borrow created successfully: 17
+[22-Sep-2026 16:04:18 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 16:04:18 Asia/Yangon] Available copies found: 3
+[22-Sep-2026 16:04:21 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 16:04:21 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 45
+    [book_id] => 22
+    [copy_id] => 37
+    [notes] => 
+)
+
+[22-Sep-2026 16:04:21 Asia/Yangon] Data: member=45, book=22, copy=37
+[22-Sep-2026 16:04:21 Asia/Yangon] ✅ Found member: ID=45, user_id=45
+[22-Sep-2026 16:06:51 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 16:06:51 Asia/Yangon] Available copies found: 3
+[22-Sep-2026 16:06:53 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 16:06:53 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 32
+    [book_id] => 22
+    [copy_id] => 37
+    [notes] => 
+)
+
+[22-Sep-2026 16:06:53 Asia/Yangon] Data: member=32, book=22, copy=37
+[22-Sep-2026 16:06:53 Asia/Yangon] ✅ Found member: ID=45, user_id=45
+[22-Sep-2026 16:07:44 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 16:07:44 Asia/Yangon] Available copies found: 3
+[22-Sep-2026 16:07:46 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 16:07:46 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 32
+    [book_id] => 22
+    [copy_id] => 37
+    [notes] => 
+)
+
+[22-Sep-2026 16:07:46 Asia/Yangon] Data: member=32, book=22, copy=37
+[22-Sep-2026 16:07:46 Asia/Yangon] ✅ Found member: ID=45, user_id=45
+[22-Sep-2026 16:13:06 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 16:13:06 Asia/Yangon] Available copies found: 3
+[22-Sep-2026 16:13:08 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 16:13:08 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 45
+    [book_id] => 22
+    [copy_id] => 37
+    [notes] => 
+)
+
+[22-Sep-2026 16:13:08 Asia/Yangon] ✅ Found member: member_id=45, user_id=45
+[22-Sep-2026 16:17:02 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 16:17:02 Asia/Yangon] Available copies found: 3
+[22-Sep-2026 16:17:03 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 16:17:03 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 32
+    [book_id] => 22
+    [copy_id] => 37
+    [notes] => 
+)
+
+[22-Sep-2026 16:17:03 Asia/Yangon] ✅ Found member: member_id=32, user_id=45
+[22-Sep-2026 16:17:03 Asia/Yangon] PHP Warning:  Undefined variable $notes in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 182
+[22-Sep-2026 16:17:03 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 32
+    [book_id] => 22
+    [book_copy_id] => 37
+    [due_date] => 2026-10-05
+    [borrow_date] => 2026-09-22
+    [issued_by] => 2
+    [notes] => 
+)
+
+[22-Sep-2026 16:17:03 Asia/Yangon] ✅ Borrow created successfully: 18
+[22-Sep-2026 16:17:16 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 16:17:16 Asia/Yangon] Available copies found: 2
+[22-Sep-2026 16:17:18 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 16:17:18 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 32
+    [book_id] => 22
+    [copy_id] => 38
+    [notes] => 
+)
+
+[22-Sep-2026 16:17:18 Asia/Yangon] ✅ Found member: member_id=32, user_id=45
+[22-Sep-2026 16:17:18 Asia/Yangon] PHP Warning:  Undefined variable $notes in C:\xampp\htdocs\smart-library-system\controllers\API\BorrowAPI.php on line 182
+[22-Sep-2026 16:17:18 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 32
+    [book_id] => 22
+    [book_copy_id] => 38
+    [due_date] => 2026-10-05
+    [borrow_date] => 2026-09-22
+    [issued_by] => 2
+    [notes] => 
+)
+
+[22-Sep-2026 16:17:18 Asia/Yangon] ✅ Borrow created successfully: 19
+[22-Sep-2026 16:23:58 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 16:23:58 Asia/Yangon] Available copies found: 1
+[22-Sep-2026 16:24:00 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 16:24:00 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 31
+    [book_id] => 22
+    [copy_id] => 39
+    [notes] => 
+)
+
+[22-Sep-2026 16:24:00 Asia/Yangon] ✅ Found member: member_id=31, user_id=44
+[22-Sep-2026 16:24:00 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 31
+    [book_id] => 22
+    [book_copy_id] => 39
+    [due_date] => 2026-10-05
+    [borrow_date] => 2026-09-22
+    [issued_by] => 2
+    [notes] => 
+)
+
+[22-Sep-2026 16:24:00 Asia/Yangon] ✅ Borrow created successfully: 20
+[22-Sep-2026 16:36:45 Asia/Yangon] Returning book ID: 20, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-22
+    [condition] => good
+    [notes] => 
+)
+
+[22-Sep-2026 17:06:45 Asia/Yangon] PHP Fatal error:  Cannot redeclare MemberAPI::update() in C:\xampp\htdocs\smart-library-system\controllers\API\MemberAPI.php on line 289
+[22-Sep-2026 17:07:46 Asia/Yangon] PHP Fatal error:  Cannot redeclare MemberAPI::update() in C:\xampp\htdocs\smart-library-system\controllers\API\MemberAPI.php on line 289
+[22-Sep-2026 17:08:47 Asia/Yangon] PHP Fatal error:  Cannot redeclare MemberAPI::update() in C:\xampp\htdocs\smart-library-system\controllers\API\MemberAPI.php on line 289
+[22-Sep-2026 17:09:45 Asia/Yangon] PHP Fatal error:  Cannot redeclare MemberAPI::update() in C:\xampp\htdocs\smart-library-system\controllers\API\MemberAPI.php on line 289
+[22-Sep-2026 17:10:44 Asia/Yangon] PHP Fatal error:  Cannot redeclare MemberAPI::update() in C:\xampp\htdocs\smart-library-system\controllers\API\MemberAPI.php on line 289
+[22-Sep-2026 17:11:45 Asia/Yangon] PHP Fatal error:  Cannot redeclare MemberAPI::update() in C:\xampp\htdocs\smart-library-system\controllers\API\MemberAPI.php on line 289
+[22-Sep-2026 17:12:45 Asia/Yangon] PHP Fatal error:  Cannot redeclare MemberAPI::update() in C:\xampp\htdocs\smart-library-system\controllers\API\MemberAPI.php on line 289
+[22-Sep-2026 17:23:27 Asia/Yangon] === MEMBER CREATE START ===
+[22-Sep-2026 17:23:27 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@gmail.com
+    [password] => student123
+    [full_name] => student3
+    [membership_type] => student
+    [department] => Other
+    [phone] => 098888888888
+    [address] => sdfdfsdfdfsdfsd
+    [gender] => Female
+    [dob] => 2004-02-03
+    [membership_number] => MEM326965
+    [join_date] => 2026-09-22
+    [expiry_date] => 2027-09-22
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID8015070054
+    [academic_year] => 2025-2026
+    [class_year] => V-Mech
+    [roll_number] => V-Mech-15
+    [student_id] => STU0111
+    [major] => 
+    [course] => 
+    [year_level] => 
+)
+
+[22-Sep-2026 17:23:28 Asia/Yangon] User ID created: 46
+[22-Sep-2026 17:23:28 Asia/Yangon] Member ID created: 0
+[22-Sep-2026 17:23:57 Asia/Yangon] getAvailableCopies - book_id: 17
+[22-Sep-2026 17:23:57 Asia/Yangon] Available copies found: 3
+[22-Sep-2026 17:23:59 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 17:23:59 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 33
+    [book_id] => 17
+    [copy_id] => 26
+    [notes] => 
+)
+
+[22-Sep-2026 17:23:59 Asia/Yangon] ✅ Found member: member_id=33, user_id=46
+[22-Sep-2026 17:23:59 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 33
+    [book_id] => 17
+    [book_copy_id] => 26
+    [due_date] => 2026-10-05
+    [borrow_date] => 2026-09-22
+    [issued_by] => 2
+    [notes] => 
+)
+
+[22-Sep-2026 17:23:59 Asia/Yangon] ✅ Borrow created successfully: 21
+[22-Sep-2026 17:24:46 Asia/Yangon] Returning book ID: 21, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-22
+    [condition] => good
+    [notes] => 
+)
+
+[22-Sep-2026 17:30:47 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 17:30:47 Asia/Yangon] Available copies found: 1
+[22-Sep-2026 17:30:49 Asia/Yangon] === CREATE BORROW REQUEST ===
+[22-Sep-2026 17:30:49 Asia/Yangon] POST: Array
+(
+    [csrf_token] => eb8d2d0142c1097268d27632d96ea9ddfc32ee4ac990bd93ee24ca588a1a2915
+    [member_id] => 21
+    [book_id] => 22
+    [copy_id] => 39
+    [notes] => 
+)
+
+[22-Sep-2026 17:30:49 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[22-Sep-2026 17:30:49 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 22
+    [book_copy_id] => 39
+    [due_date] => 2026-10-05
+    [borrow_date] => 2026-09-22
+    [issued_by] => 2
+    [notes] => 
+)
+
+[22-Sep-2026 17:30:50 Asia/Yangon] ✅ Borrow created successfully: 22
+[22-Sep-2026 17:56:07 Asia/Yangon] === MEMBER CREATE START ===
+[22-Sep-2026 17:56:07 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@gmail.com
+    [password] => student123
+    [full_name] => student3
+    [membership_type] => student
+    [department] => Other
+    [phone] => 098888888888
+    [address] => sdfsdf
+    [gender] => Female
+    [dob] => 2004-02-03
+    [membership_number] => MEM329932
+    [join_date] => 2026-09-22
+    [expiry_date] => 2027-09-22
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID8015070054
+    [academic_year] => 2025-2026
+    [class_year] => V-Mech
+    [roll_number] => V-Mech-15
+    [student_id] => STU0111
+    [major] => 
+    [course] => 
+    [year_level] => 
+)
+
+[22-Sep-2026 17:56:07 Asia/Yangon] User ID created: 47
+[22-Sep-2026 17:56:07 Asia/Yangon] Member ID created: 0
+[22-Sep-2026 17:56:40 Asia/Yangon] Returning book ID: 22, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-22
+    [condition] => good
+    [notes] => 
+)
+
+[22-Sep-2026 17:57:04 Asia/Yangon] Returning book ID: 17, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-22
+    [condition] => good
+    [notes] => 
+)
+
+[22-Sep-2026 17:57:11 Asia/Yangon] Returning book ID: 16, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-22
+    [condition] => good
+    [notes] => 
+)
+
+[22-Sep-2026 17:57:34 Asia/Yangon] getAvailableCopies - book_id: 22
+[22-Sep-2026 17:57:34 Asia/Yangon] Available copies found: 3

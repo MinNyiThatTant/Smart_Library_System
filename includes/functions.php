@@ -1,49 +1,59 @@
 <?php
+
 /**
  * Helper Functions
  */
 require_once __DIR__ . '/session.php';
 
 // Database connection helper
-function db() {
+function db()
+{
     return Database::getInstance()->getConnection();
 }
 
 // Sanitization functions
-function sanitize($input) {
+function sanitize($input)
+{
     if (is_array($input)) {
         return array_map('sanitize', $input);
     }
     return htmlspecialchars(trim($input), ENT_QUOTES, 'UTF-8');
 }
 
-function sanitizeInput($input) {
+function sanitizeInput($input)
+{
     return sanitize($input);
 }
 
-function escape($input) {
+function escape($input)
+{
     return htmlspecialchars($input, ENT_QUOTES, 'UTF-8');
 }
 
-function escapeJs($input) {
+function escapeJs($input)
+{
     return json_encode($input);
 }
 
 // Validation functions
-function validateEmail($email) {
+function validateEmail($email)
+{
     return filter_var($email, FILTER_VALIDATE_EMAIL);
 }
 
-function validatePhone($phone) {
+function validatePhone($phone)
+{
     return preg_match('/^[0-9+\-\s()]+$/', $phone);
 }
 
-function validateDate($date, $format = 'Y-m-d') {
+function validateDate($date, $format = 'Y-m-d')
+{
     $d = DateTime::createFromFormat($format, $date);
     return $d && $d->format($format) === $date;
 }
 
-function validateISBN($isbn) {
+function validateISBN($isbn)
+{
     $isbn = preg_replace('/[^0-9xX]/', '', $isbn);
     if (strlen($isbn) == 10) {
         return validateISBN10($isbn);
@@ -53,7 +63,8 @@ function validateISBN($isbn) {
     return false;
 }
 
-function validateISBN10($isbn) {
+function validateISBN10($isbn)
+{
     $sum = 0;
     for ($i = 0; $i < 9; $i++) {
         $sum += (10 - $i) * intval($isbn[$i]);
@@ -68,7 +79,8 @@ function validateISBN10($isbn) {
     return $sum % 11 == 0;
 }
 
-function validateISBN13($isbn) {
+function validateISBN13($isbn)
+{
     $sum = 0;
     for ($i = 0; $i < 12; $i++) {
         if ($i % 2 == 0) {
@@ -82,37 +94,43 @@ function validateISBN13($isbn) {
 }
 
 // Date functions
-function formatDate($date, $format = 'M d, Y') {
+function formatDate($date, $format = 'M d, Y')
+{
     if (empty($date)) return '';
     $timestamp = strtotime($date);
     return date($format, $timestamp);
 }
 
-function formatDateTime($datetime, $format = 'M d, Y h:i A') {
+function formatDateTime($datetime, $format = 'M d, Y h:i A')
+{
     if (empty($datetime)) return '';
     $timestamp = strtotime($datetime);
     return date($format, $timestamp);
 }
 
-function isOverdue($dueDate) {
+function isOverdue($dueDate)
+{
     if (empty($dueDate)) return false;
     return strtotime($dueDate) < time();
 }
 
-function daysBetween($date1, $date2) {
+function daysBetween($date1, $date2)
+{
     $datetime1 = new DateTime($date1);
     $datetime2 = new DateTime($date2);
     $interval = $datetime1->diff($datetime2);
     return $interval->days;
 }
 
-function daysOverdue($dueDate) {
+function daysOverdue($dueDate)
+{
     if (!isOverdue($dueDate)) return 0;
     return daysBetween($dueDate, date('Y-m-d'));
 }
 
 // File functions
-function uploadFile($file, $targetDir, $allowedTypes = null) {
+function uploadFile($file, $targetDir, $allowedTypes = null)
+{
     if ($file['error'] !== UPLOAD_ERR_OK) {
         return ['success' => false, 'message' => 'Upload failed'];
     }
@@ -140,7 +158,8 @@ function uploadFile($file, $targetDir, $allowedTypes = null) {
     return ['success' => true, 'filename' => $filename, 'path' => $targetPath];
 }
 
-function deleteFile($path) {
+function deleteFile($path)
+{
     if (file_exists($path) && is_file($path)) {
         return unlink($path);
     }
@@ -148,27 +167,33 @@ function deleteFile($path) {
 }
 
 // String functions
-function generateRandomString($length = 10) {
+function generateRandomString($length = 10)
+{
     return bin2hex(random_bytes($length));
 }
 
-function generateBarcode($prefix = 'BAR') {
+function generateBarcode($prefix = 'BAR')
+{
     return $prefix . str_pad(rand(1, 9999999), 7, '0', STR_PAD_LEFT);
 }
 
-function generateRFIDTag($prefix = 'RFID') {
+function generateRFIDTag($prefix = 'RFID')
+{
     return $prefix . str_pad(rand(1, 9999999999), 10, '0', STR_PAD_LEFT);
 }
 
-function generateMembershipNumber() {
+function generateMembershipNumber()
+{
     return 'MEM' . str_pad(rand(1, 999999), 6, '0', STR_PAD_LEFT);
 }
 
-function generateAccessionNumber() {
+function generateAccessionNumber()
+{
     return 'ACC' . date('Y') . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT);
 }
 
-function generateISBN13() {
+function generateISBN13()
+{
     $isbn = '978';
     for ($i = 0; $i < 9; $i++) {
         $isbn .= rand(0, 9);
@@ -186,30 +211,36 @@ function generateISBN13() {
 }
 
 // URL functions
-function redirect($url) {
+function redirect($url)
+{
     header('Location: ' . $url);
     exit;
 }
 
-function url($path = '') {
+function url($path = '')
+{
     return APP_URL . '/' . ltrim($path, '/');
 }
 
-function currentUrl() {
-    return (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') . 
+function currentUrl()
+{
+    return (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http') .
         '://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI'];
 }
 
 // Array helpers
-function arrayGet($array, $key, $default = null) {
+function arrayGet($array, $key, $default = null)
+{
     return isset($array[$key]) ? $array[$key] : $default;
 }
 
-function arrayOnly($array, $keys) {
+function arrayOnly($array, $keys)
+{
     return array_intersect_key($array, array_flip($keys));
 }
 
-function arrayExcept($array, $keys) {
+function arrayExcept($array, $keys)
+{
     return array_diff_key($array, array_flip($keys));
 }
 
@@ -220,12 +251,13 @@ function arrayExcept($array, $keys) {
 /**
  * Log activity - FIXED for foreign key constraint
  */
-function log_activity($userId, $action, $description = '', $severity = 'info') {
+function log_activity($userId, $action, $description = '', $severity = 'info')
+{
     // ✅ If userId is 0 or null or invalid, use NULL instead
     if (empty($userId) || $userId == 0) {
         $userId = null;
     }
-    
+
     // ✅ If userId is not null, verify it exists in users table
     if ($userId !== null) {
         try {
@@ -240,18 +272,18 @@ function log_activity($userId, $action, $description = '', $severity = 'info') {
             $userId = null; // On error, use NULL
         }
     }
-    
+
     $db = db();
     $stmt = $db->prepare("
         INSERT INTO activity_logs (user_id, action, description, ip_address, user_agent, request_method, request_url, severity)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ");
-    
+
     $ip = $_SERVER['REMOTE_ADDR'] ?? '';
     $userAgent = $_SERVER['HTTP_USER_AGENT'] ?? '';
     $method = $_SERVER['REQUEST_METHOD'] ?? '';
     $url = $_SERVER['REQUEST_URI'] ?? '';
-    
+
     try {
         $stmt->execute([
             $userId,  // This can be NULL
@@ -269,7 +301,8 @@ function log_activity($userId, $action, $description = '', $severity = 'info') {
     }
 }
 
-function log_error($message, $context = []) {
+function log_error($message, $context = [])
+{
     $logMessage = date('Y-m-d H:i:s') . ' - ERROR: ' . $message;
     if (!empty($context)) {
         $logMessage .= ' - Context: ' . json_encode($context);
@@ -281,14 +314,16 @@ function log_error($message, $context = []) {
 // ✅ Response helpers - Define ONCE only!
 // =============================================
 
-function jsonResponse($data, $statusCode = 200) {
+function jsonResponse($data, $statusCode = 200)
+{
     http_response_code($statusCode);
     header('Content-Type: application/json');
     echo json_encode($data);
     exit;
 }
 
-function errorResponse($message, $code = 400) {
+function errorResponse($message, $code = 400)
+{
     http_response_code($code);
     header('Content-Type: application/json');
     echo json_encode([
@@ -299,7 +334,46 @@ function errorResponse($message, $code = 400) {
     exit;
 }
 
-function successResponse($data = null, $message = 'Success') {
+/**
+ * Generate unique borrow number
+ * Format: BRW + YYYY + 4-digit sequence
+ * Example: BRW20260001, BRW20260002, ...
+ */
+function generateBorrowNumber()
+{
+    $db = db();
+    $year = date('Y');
+    $prefix = 'BRW' . $year;
+
+    // ဒီနှစ်အတွက် နောက်ဆုံး borrow number ကို ရယူ
+    $stmt = $db->prepare("
+        SELECT borrow_number 
+        FROM borrowings 
+        WHERE borrow_number LIKE ? 
+        ORDER BY id DESC 
+        LIMIT 1
+    ");
+    $stmt->execute([$prefix . '%']);
+    $last = $stmt->fetch();
+
+    if ($last) {
+        // နောက်ဆုံး sequence + 1
+        $sequence = (int) substr($last['borrow_number'], -4) + 1;
+    } else {
+        $sequence = 1;
+    }
+
+    // Max 9999
+    if ($sequence > 9999) {
+        $sequence = 1;
+    }
+
+    return $prefix . str_pad($sequence, 4, '0', STR_PAD_LEFT);
+}
+
+
+function successResponse($data = null, $message = 'Success')
+{
     jsonResponse([
         'success' => true,
         'message' => $message,
@@ -308,18 +382,21 @@ function successResponse($data = null, $message = 'Success') {
 }
 
 // CSRF functions
-function generateCSRFToken() {
+function generateCSRFToken()
+{
     if (empty($_SESSION[CSRF_TOKEN_NAME])) {
         $_SESSION[CSRF_TOKEN_NAME] = bin2hex(random_bytes(CSRF_TOKEN_LENGTH));
     }
     return $_SESSION[CSRF_TOKEN_NAME];
 }
 
-function getCSRFToken() {
+function getCSRFToken()
+{
     return generateCSRFToken();
 }
 
-function validateCSRFToken($token) {
+function validateCSRFToken($token)
+{
     if (empty($token) || empty($_SESSION[CSRF_TOKEN_NAME])) {
         return false;
     }
@@ -327,11 +404,13 @@ function validateCSRFToken($token) {
 }
 
 // Flash message functions
-function setFlash($key, $message) {
+function setFlash($key, $message)
+{
     $_SESSION['_flash'][$key] = $message;
 }
 
-function getFlash($key) {
+function getFlash($key)
+{
     if (isset($_SESSION['_flash'][$key])) {
         $value = $_SESSION['_flash'][$key];
         unset($_SESSION['_flash'][$key]);
@@ -340,11 +419,13 @@ function getFlash($key) {
     return null;
 }
 
-function hasFlash($key) {
+function hasFlash($key)
+{
     return isset($_SESSION['_flash'][$key]);
 }
 
-function displayFlash($key, $type = 'info') {
+function displayFlash($key, $type = 'info')
+{
     $message = getFlash($key);
     if ($message) {
         $typeClass = $type === 'danger' ? 'danger' : $type;
@@ -356,22 +437,26 @@ function displayFlash($key, $type = 'info') {
 }
 
 // Permission checking function
-function checkPermission($requiredPermission) {
+function checkPermission($requiredPermission)
+{
     return auth()->hasPermission($requiredPermission);
 }
 
 // Get current user
-function getCurrentUser() {
+function getCurrentUser()
+{
     return auth()->getCurrentUser();
 }
 
 // Format currency
-function formatCurrency($amount) {
+function formatCurrency($amount)
+{
     return '₱' . number_format((float)$amount, 2);
 }
 
 // Get status badge HTML
-function getStatusBadge($status, $type = 'book') {
+function getStatusBadge($status, $type = 'book')
+{
     $classes = [
         'available' => 'success',
         'borrowed' => 'warning',
@@ -387,15 +472,16 @@ function getStatusBadge($status, $type = 'book') {
         'paid' => 'success',
         'waived' => 'info',
     ];
-    
+
     $class = isset($classes[$status]) ? $classes[$status] : 'secondary';
     $label = ucfirst(str_replace('_', ' ', $status));
-    
+
     return "<span class='badge bg-$class'>$label</span>";
 }
 
 // Get user role badge
-function getRoleBadge($role) {
+function getRoleBadge($role)
+{
     $colors = [
         'super_admin' => 'danger',
         'admin' => 'primary',
@@ -404,15 +490,16 @@ function getRoleBadge($role) {
         'student' => 'warning',
         'guest' => 'secondary'
     ];
-    
+
     $color = isset($colors[$role]) ? $colors[$role] : 'secondary';
     $label = ucfirst(str_replace('_', ' ', $role));
-    
+
     return "<span class='badge bg-$color'>$label</span>";
 }
 
 // Truncate text
-function truncate($text, $length = 100, $suffix = '...') {
+function truncate($text, $length = 100, $suffix = '...')
+{
     if (strlen($text) <= $length) {
         return $text;
     }
@@ -420,17 +507,19 @@ function truncate($text, $length = 100, $suffix = '...') {
 }
 
 // Check if AJAX request
-function isAjax() {
-    return !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && 
+function isAjax()
+{
+    return !empty($_SERVER['HTTP_X_REQUESTED_WITH']) &&
         strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest';
 }
 
 // Generate pagination
-function paginate($totalItems, $currentPage, $itemsPerPage = ITEMS_PER_PAGE) {
+function paginate($totalItems, $currentPage, $itemsPerPage = ITEMS_PER_PAGE)
+{
     $totalPages = ceil($totalItems / $itemsPerPage);
     $currentPage = max(1, min($currentPage, $totalPages));
     $offset = ($currentPage - 1) * $itemsPerPage;
-    
+
     return [
         'total_items' => $totalItems,
         'total_pages' => $totalPages,
@@ -451,13 +540,14 @@ function paginate($totalItems, $currentPage, $itemsPerPage = ITEMS_PER_PAGE) {
 /**
  * Time ago helper
  */
-function timeAgo($datetime) {
+function timeAgo($datetime)
+{
     if (empty($datetime)) return 'Never';
-    
+
     $time = strtotime($datetime);
     $now = time();
     $diff = $now - $time;
-    
+
     if ($diff < 60) return 'Just now';
     if ($diff < 3600) return floor($diff / 60) . 'm ago';
     if ($diff < 86400) return floor($diff / 3600) . 'h ago';
@@ -469,7 +559,8 @@ function timeAgo($datetime) {
 /**
  * Convert array to options for select
  */
-function arrayToOptions($array, $valueField = 'id', $labelField = 'name', $selected = null) {
+function arrayToOptions($array, $valueField = 'id', $labelField = 'name', $selected = null)
+{
     $html = '';
     foreach ($array as $item) {
         $val = $item[$valueField] ?? '';
@@ -483,7 +574,8 @@ function arrayToOptions($array, $valueField = 'id', $labelField = 'name', $selec
 /**
  * Get file size human readable
  */
-function humanFileSize($bytes) {
+function humanFileSize($bytes)
+{
     if ($bytes >= 1073741824) {
         return number_format($bytes / 1073741824, 2) . ' GB';
     }
@@ -499,7 +591,8 @@ function humanFileSize($bytes) {
 /**
  * Generate random password
  */
-function generatePassword($length = 12) {
+function generatePassword($length = 12)
+{
     $chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()';
     return substr(str_shuffle($chars), 0, $length);
 }
@@ -507,7 +600,8 @@ function generatePassword($length = 12) {
 /**
  * Get user by ID helper
  */
-function getUserById($userId) {
+function getUserById($userId)
+{
     $db = db();
     $stmt = $db->prepare("SELECT * FROM users WHERE id = ?");
     $stmt->execute([$userId]);
@@ -517,7 +611,8 @@ function getUserById($userId) {
 /**
  * Get member by user ID
  */
-function getMemberByUserId($userId) {
+function getMemberByUserId($userId)
+{
     $db = db();
     $stmt = $db->prepare("SELECT * FROM members WHERE user_id = ?");
     $stmt->execute([$userId]);
@@ -527,11 +622,65 @@ function getMemberByUserId($userId) {
 /**
  * Check if user is logged in and has specific role
  */
-function requireRole($role) {
+function requireRole($role)
+{
     require_login();
     if (!has_role($role)) {
         header('HTTP/1.1 403 Forbidden');
         die('Access Denied. You do not have permission to access this page.');
     }
 }
-?>
+
+
+/**
+ * Get setting value from database with caching
+ * 
+ * @param string $key Setting key
+ * @param mixed $default Default value if not found
+ * @return mixed Setting value
+ */
+function getSetting($key, $default = null)
+{
+    static $cache = [];
+
+    // Cache ရှိရင် return
+    if (array_key_exists($key, $cache)) {
+        return $cache[$key];
+    }
+
+    try {
+        $db = db();
+        $stmt = $db->prepare("SELECT setting_value, setting_type FROM settings WHERE setting_key = ?");
+        $stmt->execute([$key]);
+        $row = $stmt->fetch();
+
+        if (!$row) {
+            $cache[$key] = $default;
+            return $default;
+        }
+
+        // Type cast
+        $value = $row['setting_value'];
+        switch ($row['setting_type']) {
+            case 'integer':
+                $value = (int) $value;
+                break;
+            case 'boolean':
+                $value = ($value === 'true' || $value === '1' || $value === 1);
+                break;
+            case 'json':
+                $value = json_decode($value, true);
+                break;
+            default:
+                // string, text
+                break;
+        }
+
+        $cache[$key] = $value;
+        return $value;
+    } catch (Exception $e) {
+        error_log("getSetting error for '$key': " . $e->getMessage());
+        $cache[$key] = $default;
+        return $default;
+    }
+}

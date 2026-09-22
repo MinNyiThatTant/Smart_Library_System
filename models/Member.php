@@ -128,61 +128,161 @@ class Member
      * Get member by ID with user data
      */
     public function getById($id)
-    {
-        $stmt = $this->db->prepare("
-            SELECT m.*, u.* 
-            FROM {$this->table} m
-            INNER JOIN users u ON m.user_id = u.id
-            WHERE m.id = ?
-        ");
-        $stmt->execute([$id]);
-        return $stmt->fetch();
-    }
+{
+    $stmt = $this->db->prepare("
+        SELECT 
+            m.*,
+            u.id AS user_id,
+            u.username,
+            u.email,
+            u.full_name,
+            u.role,
+            u.department,
+            u.major,
+            u.course,
+            u.year_level,
+            u.student_id,
+            u.phone,
+            u.address,
+            u.profile_image,
+            u.rfid_uid,
+            u.is_active,
+            u.last_login,
+            u.academic_year,
+            u.class_year,
+            u.roll_number,
+            u.position,
+            u.staff_id,
+            u.started_date,
+            u.gender,
+            u.dob
+        FROM {$this->table} m
+        INNER JOIN users u ON m.user_id = u.id
+        WHERE m.id = ?
+    ");
+    $stmt->execute([$id]);
+    return $stmt->fetch();
+}
 
     /**
      * Get member by user ID
      */
     public function getByUserId($userId)
-    {
-        $stmt = $this->db->prepare("
-            SELECT m.*, u.* 
-            FROM {$this->table} m
-            INNER JOIN users u ON m.user_id = u.id
-            WHERE m.user_id = ?
-        ");
-        $stmt->execute([$userId]);
-        return $stmt->fetch();
-    }
+{
+    $stmt = $this->db->prepare("
+        SELECT 
+            m.*,
+            u.id AS user_id,
+            u.username,
+            u.email,
+            u.full_name,
+            u.role,
+            u.department,
+            u.major,
+            u.course,
+            u.year_level,
+            u.student_id,
+            u.phone,
+            u.address,
+            u.profile_image,
+            u.rfid_uid,
+            u.is_active,
+            u.last_login,
+            u.academic_year,
+            u.class_year,
+            u.roll_number,
+            u.position,
+            u.staff_id,
+            u.started_date,
+            u.gender,
+            u.dob
+        FROM {$this->table} m
+        INNER JOIN users u ON m.user_id = u.id
+        WHERE m.user_id = ?
+    ");
+    $stmt->execute([$userId]);
+    return $stmt->fetch();
+}
 
     /**
      * Get member by membership number
      */
     public function getByMembershipNumber($number)
-    {
-        $stmt = $this->db->prepare("
-            SELECT m.*, u.* 
-            FROM {$this->table} m
-            INNER JOIN users u ON m.user_id = u.id
-            WHERE m.membership_number = ?
-        ");
-        $stmt->execute([$number]);
-        return $stmt->fetch();
-    }
+{
+    $stmt = $this->db->prepare("
+        SELECT 
+            m.*,
+            u.id AS user_id,
+            u.username,
+            u.email,
+            u.full_name,
+            u.role,
+            u.department,
+            u.major,
+            u.course,
+            u.year_level,
+            u.student_id,
+            u.phone,
+            u.address,
+            u.profile_image,
+            u.rfid_uid,
+            u.is_active,
+            u.last_login,
+            u.academic_year,
+            u.class_year,
+            u.roll_number,
+            u.position,
+            u.staff_id,
+            u.started_date,
+            u.gender,
+            u.dob
+        FROM {$this->table} m
+        INNER JOIN users u ON m.user_id = u.id
+        WHERE m.membership_number = ?
+    ");
+    $stmt->execute([$number]);
+    return $stmt->fetch();
+}
 
     /**
      * Get member by RFID card
      */
     public function getByRFID($rfid)
-    {
-        $stmt = $this->db->prepare("
-            SELECT m.*, u.* 
-            FROM {$this->table} m
-            INNER JOIN users u ON m.user_id = u.id
-            WHERE m.rfid_card_number = ? OR u.rfid_uid = ?
-        ");
-        $stmt->execute([$rfid, $rfid]);
-        return $stmt->fetch();
-    }
+{
+    $stmt = $this->db->prepare("
+        SELECT 
+            m.*,
+            u.id AS user_id,
+            u.username,
+            u.email,
+            u.full_name,
+            u.role,
+            u.department,
+            u.major,
+            u.course,
+            u.year_level,
+            u.student_id,
+            u.phone,
+            u.address,
+            u.profile_image,
+            u.rfid_uid,
+            u.is_active,
+            u.last_login,
+            u.academic_year,
+            u.class_year,
+            u.roll_number,
+            u.position,
+            u.staff_id,
+            u.started_date,
+            u.gender,
+            u.dob
+        FROM {$this->table} m
+        INNER JOIN users u ON m.user_id = u.id
+        WHERE m.rfid_card_number = ? OR u.rfid_uid = ?
+    ");
+    $stmt->execute([$rfid, $rfid]);
+    return $stmt->fetch();
+}
 
     /**
      * Search members by name, email, membership number, etc.
