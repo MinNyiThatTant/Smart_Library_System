@@ -78,22 +78,36 @@
 ### Setup RFID Reader Service
 ```bash
 sudo apt install python3-pip python3-dev -y
-pip3 install mfrc522 requests RPi.GPIO
+```
 
+```bash
+pip3 install mfrc522 requests RPi.GPIO
+```
+
+```bash
 sudo mkdir -p /opt/rfid-reader
+```
+
+```bash
 sudo cp /var/www/html/smart-library-system/rfid-reader/reader.py /opt/rfid-reader/reader.py
+```
+
+```bash
 sudo chmod +x /opt/rfid-reader/reader.py
 ```
 
 ## Create service:
 ```bash
 sudo nano /etc/systemd/system/rfid-reader.service
+```
 
-
+```bash
 [Unit]
 Description=Smart Library RFID Reader
 After=network.target
+```
 
+```bash
 [Service]
 Type=simple
 User=pi
@@ -101,20 +115,32 @@ WorkingDirectory=/opt/rfid-reader
 ExecStart=/usr/bin/python3 /opt/rfid-reader/reader.py
 Restart=always
 RestartSec=5
+```
 
+```bash
 [Install]
 WantedBy=multi-user.target
+```
 
 
+```bash
 sudo systemctl daemon-reload
+```
+
+```bash
 sudo systemctl enable --now rfid-reader.service
+```
+
+```bash
 sudo systemctl status rfid-reader.service
 ```
 
 ## Enable SPI for RFID
 ```bash
 sudo raspi-config
+```
 # Interface Options → SPI → Enable
+```bash
 sudo reboot
 ```
 
