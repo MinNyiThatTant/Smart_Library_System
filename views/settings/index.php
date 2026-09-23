@@ -119,6 +119,12 @@ ob_start();
     </div>
     <div class="card-body">
 
+        <!-- ✅ Positions -->
+<a href="<?php echo APP_URL; ?>/views/settings/positions.php" 
+   class="btn btn-info w-100 mb-2">
+    <i class="fas fa-briefcase me-2"></i>Manage Positions
+</a>
+
         <!-- ✅ Categories -->
         <a href="<?php echo APP_URL; ?>/views/settings/categories.php" 
            class="btn btn-primary w-100 mb-2">

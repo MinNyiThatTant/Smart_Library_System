@@ -515,7 +515,7 @@ ob_start();
             console.log('📤 Form data:', formData);
 
             $.ajax({
-                url: APP_URL + '/api/borrow',
+                url: APP_URL + '/api/borrow/index.php',
                 method: 'POST',
                 data: formData,
                 headers: {
@@ -1011,7 +1011,7 @@ ob_start();
         console.log('🔍 Selecting book from search:', bookId);
 
         $.ajax({
-            url: APP_URL + '/api/books/' + bookId,
+            url: APP_URL + '/api/books/index.php?id=' + bookId,
             success: function(response) {
                 if (response.success && response.data) {
                     const book = response.data;
@@ -1104,7 +1104,7 @@ ob_start();
         }
 
         $.ajax({
-            url: APP_URL + '/api/borrow/available-copies',
+            url: APP_URL + '/api/borrow/available-copies.php',
             method: 'GET',
             data: {
                 book_id: bookId

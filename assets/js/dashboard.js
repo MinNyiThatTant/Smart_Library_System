@@ -142,7 +142,7 @@ function initDashboardCharts() {
  */
 function refreshStatistics() {
     $.ajax({
-        url: APP_URL + '/api/dashboard/stats',
+        url: APP_URL + '/api/dashboard/stats.php',
         method: 'GET',
         success: function(response) {
             if (response.success && response.data) {

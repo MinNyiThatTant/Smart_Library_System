@@ -3796,3 +3796,37 @@ Stack trace:
     [notes] => 
 )
 
+[24-Sep-2026 00:55:09 Asia/Yangon] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list'
+[24-Sep-2026 00:55:50 Asia/Yangon] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list'
+[24-Sep-2026 00:56:02 Asia/Yangon] Password reset error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'password' in 'field list'
+[24-Sep-2026 01:08:20 Asia/Yangon] === MEMBER CREATE START ===
+[24-Sep-2026 01:08:20 Asia/Yangon] Data: Array
+(
+    [username] => teacher2
+    [email] => teacher2@library.com
+    [password] => 12345
+    [full_name] => teacher2
+    [membership_type] => teacher
+    [department] => CEIT
+    [phone] => 097777757778
+    [address] => fdfs
+    [gender] => Male
+    [dob] => 2004-07-15
+    [membership_number] => MEM225003
+    [join_date] => 2026-09-24
+    [expiry_date] => 2027-09-24
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID3174476114
+    [position] => Associate Professor
+    [staff_id] => 0122223
+    [started_date] => 2023-02-23
+)
+
+[24-Sep-2026 01:08:20 Asia/Yangon] User ID created: 56
+[24-Sep-2026 01:08:20 Asia/Yangon] Member ID created: 0
+[24-Sep-2026 01:39:52 Asia/Yangon] PHP Fatal error:  Uncaught Error: Class "Setting" not found in C:\xampp\htdocs\smart-library-system\models\Borrow.php:661
+Stack trace:
+#0 C:\xampp\htdocs\smart-library-system\api\borrow\index.php(113): Borrow->getBorrowDays()
+#1 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\models\Borrow.php on line 661

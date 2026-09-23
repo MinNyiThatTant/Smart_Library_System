@@ -251,76 +251,65 @@ ob_start();
         // FORM SUBMISSION
         // ==========================================
         $('#returnForm').on('submit', function(e) {
-            e.preventDefault();
+    e.preventDefault();
 
-            const id = $('#borrowId').val();
-            if (!id) {
+    const id = $('#borrowId').val();
+    if (!id) {
+        Swal.fire('Error', 'Please select a borrowing record', 'error');
+        return;
+    }
+
+    // ✅ FormData သုံး
+    const formData = new FormData(this);
+    formData.append('_method', 'PUT');
+    formData.append('csrf_token', CSRF_TOKEN);
+
+    Swal.fire({
+        title: 'Processing Return...',
+        text: 'Please wait...',
+        allowOutsideClick: false,
+        didOpen: () => Swal.showLoading()
+    });
+
+    $.ajax({
+        url: APP_URL + '/api/borrow/index.php?id=' + id,
+        method: 'POST',
+        data: formData,
+        processData: false,
+        contentType: false,
+        headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
+        dataType: 'json',
+        success: function(response) {
+            Swal.close();
+            if (response.success) {
+                let message = response.message || 'Book returned successfully';
+                if (response.data && response.data.fine_amount > 0) {
+                    message += ' Fine: ' + response.data.fine_amount.toLocaleString() + ' Ks';
+                }
                 Swal.fire({
-                    icon: 'error',
-                    title: 'Error',
-                    text: 'Please select a borrowing record'
+                    icon: 'success',
+                    title: '✅ Returned!',
+                    text: message,
+                    timer: 3000,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.href = APP_URL + '/views/borrow/index.php';
                 });
-                return;
+            } else {
+                Swal.fire('Error', response.message, 'error');
             }
-
-            const formData = $(this).serialize();
-
-            Swal.fire({
-                title: 'Processing Return...',
-                text: 'Please wait while we process the return.',
-                allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
-            });
-
-            $.ajax({
-                url: APP_URL + '/api/borrow/' + id,
-                method: 'PUT',
-                data: formData,
-                headers: {
-                    'X-CSRF-TOKEN': CSRF_TOKEN
-                },
-                dataType: 'json',
-                success: function(response) {
-                    Swal.close();
-                    if (response.success) {
-                        let message = response.message || 'Book returned successfully';
-                        if (response.data && response.data.fine_amount > 0) {
-                            message += ' Fine: $' + response.data.fine_amount.toFixed(2);
-                        }
-                        Swal.fire({
-                            icon: 'success',
-                            title: '✅ Returned!',
-                            text: message,
-                            timer: 3000,
-                            showConfirmButton: false
-                        }).then(() => {
-                            window.location.href = APP_URL + '/views/borrow/index.php';
-                        });
-                    } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: response.message || 'Failed to return book'
-                        });
-                    }
-                },
-                error: function(xhr) {
-                    Swal.close();
-                    let message = 'Failed to return book';
-                    try {
-                        const response = JSON.parse(xhr.responseText);
-                        if (response.message) message = response.message;
-                    } catch (e) {}
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error (' + xhr.status + ')',
-                        text: message
-                    });
-                }
-            });
-        });
+        },
+        error: function(xhr) {
+            Swal.close();
+            let message = 'Failed to return book';
+            try {
+                const response = JSON.parse(xhr.responseText);
+                if (response.message) message = response.message;
+            } catch (e) {}
+            Swal.fire('Error (' + xhr.status + ')', message, 'error');
+        }
+    });
+});
 
         // ==========================================
         // RESET BUTTON
@@ -455,8 +444,8 @@ ob_start();
     // ============================================
     function loadBorrowingInfo(id) {
     $.ajax({
-        url: APP_URL + '/api/borrow/' + id,
-        method: 'GET',
+        url: APP_URL + '/api/borrow/index.php?id=' + id,
+method: 'GET',
         dataType: 'json',
         success: function(response) {
             if (response.success) {

@@ -3,6 +3,9 @@
  * Borrow Model
  */
 
+require_once __DIR__ . '/Setting.php';
+
+
 class Borrow {
     private $db;
     private $table = 'borrowings';
@@ -657,13 +660,16 @@ class Borrow {
     }
 
     public function getBorrowDays() {
-        try {
+    try {
+        if (class_exists('Setting')) {
             $settings = new Setting();
-            return intval($settings->get('max_borrow_days', '14'));
-        } catch (Exception $e) {
-            return 14;
+            return intval($settings->get('max_borrow_days', '7'));
         }
+        return 7; // Default value if Setting class doesn't exist
+    } catch (Exception $e) {
+        return 7; // Default value on error
     }
+}
 
     public function getMaxRenewals() {
         try {

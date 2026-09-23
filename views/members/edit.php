@@ -62,118 +62,148 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf()) {
         $error = 'CSRF token validation failed';
     } else {
-        // Get RFID from form
-        $rfidValue = trim($_POST['rfid_card_number'] ?? '');
+        // ✅ Check if password reset requested
+        // ✅ Check if password reset requested
+$newPassword = trim($_POST['new_password'] ?? '');
+$confirmPassword = trim($_POST['confirm_password'] ?? '');
+
+if (!empty($newPassword)) {
+    if (strlen($newPassword) < 5) {
+        $error = 'Password must be at least 5 characters long.';
+    } elseif ($newPassword !== $confirmPassword) {
+        $error = 'Passwords do not match.';
+    } else {
+        try {
+            // ✅ User.php ရဲ့ update() ကို သုံး (password_hash column handle လုပ်ပြီးသား)
+            $pwdResult = $userModel->update($member['user_id'], [
+                'password' => $newPassword
+            ]);
+            
+            if ($pwdResult) {
+                $success = 'Member updated and password reset successfully!';
+                log_activity(get_user_id(), 'reset_password', "Reset password for member: {$member['full_name']}");
+            } else {
+                $error = 'Failed to reset password.';
+            }
+        } catch (Exception $e) {
+            $error = 'Password reset error: ' . $e->getMessage();
+            error_log("Password reset error: " . $e->getMessage());
+        }
+    }
+}
         
-        // Update user data
-        $userData = [
-            'full_name' => trim($_POST['full_name'] ?? $member['full_name']),
-            'email' => trim($_POST['email'] ?? $member['email']),
-            'phone' => trim($_POST['phone'] ?? $member['phone']),
-            'department' => trim($_POST['department'] ?? $member['department']),
-            'address' => trim($_POST['address'] ?? $member['address']),
-            'gender' => trim($_POST['gender'] ?? $member['gender']),
-            'dob' => trim($_POST['dob'] ?? $member['dob']),
-            'is_active' => isset($_POST['is_active']) ? 1 : 0
-        ];
+        // ✅ ကျန်တဲ့ member data update (password error မရှိရင်)
+        if (empty($error)) {
+            // Get RFID from form
+            $rfidValue = trim($_POST['rfid_card_number'] ?? '');
+            
+            // Update user data
+            $userData = [
+                'full_name' => trim($_POST['full_name'] ?? $member['full_name']),
+                'email' => trim($_POST['email'] ?? $member['email']),
+                'phone' => trim($_POST['phone'] ?? $member['phone']),
+                'department' => trim($_POST['department'] ?? $member['department']),
+                'address' => trim($_POST['address'] ?? $member['address']),
+                'gender' => trim($_POST['gender'] ?? $member['gender']),
+                'dob' => trim($_POST['dob'] ?? $member['dob']),
+                'is_active' => isset($_POST['is_active']) ? 1 : 0
+            ];
 
-        // Student specific fields
-        if (($member['role'] ?? '') === 'student') {
-            $userData['academic_year'] = trim($_POST['academic_year'] ?? $member['academic_year']);
-            $userData['class_year'] = trim($_POST['class_year'] ?? $member['class_year']);
-            $userData['roll_number'] = trim($_POST['roll_number'] ?? $member['roll_number']);
-            $userData['student_id'] = trim($_POST['student_id'] ?? $member['student_id']);
-        }
+            // Student specific fields
+            if (($member['role'] ?? '') === 'student') {
+                $userData['academic_year'] = trim($_POST['academic_year'] ?? $member['academic_year']);
+                $userData['class_year'] = trim($_POST['class_year'] ?? $member['class_year']);
+                $userData['roll_number'] = trim($_POST['roll_number'] ?? $member['roll_number']);
+                $userData['student_id'] = trim($_POST['student_id'] ?? $member['student_id']);
+            }
 
-        // Teacher specific fields
-        if (($member['role'] ?? '') === 'teacher') {
-            $userData['position'] = trim($_POST['position'] ?? $member['position']);
-            $userData['staff_id'] = trim($_POST['staff_id'] ?? $member['staff_id']);
-            $userData['started_date'] = trim($_POST['started_date'] ?? $member['started_date']);
-        }
+            // Teacher specific fields
+            if (($member['role'] ?? '') === 'teacher') {
+                $userData['position'] = trim($_POST['position'] ?? $member['position']);
+                $userData['staff_id'] = trim($_POST['staff_id'] ?? $member['staff_id']);
+                $userData['started_date'] = trim($_POST['started_date'] ?? $member['started_date']);
+            }
 
-        // ✅ Handle Profile Image Upload
-        if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
-            $uploadResult = uploadProfileImage($_FILES['profile_image']);
-            if ($uploadResult['success']) {
-                // Delete old profile image if exists
+            // ✅ Handle Profile Image Upload
+            if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
+                $uploadResult = uploadProfileImage($_FILES['profile_image']);
+                if ($uploadResult['success']) {
+                    if (!empty($member['profile_image']) && file_exists(BASE_PATH . '/' . $member['profile_image'])) {
+                        @unlink(BASE_PATH . '/' . $member['profile_image']);
+                    }
+                    $userData['profile_image'] = $uploadResult['path'];
+                } else {
+                    $error = $uploadResult['message'];
+                }
+            }
+
+            // ✅ Remove photo if requested
+            if (isset($_POST['remove_photo']) && $_POST['remove_photo'] == '1') {
                 if (!empty($member['profile_image']) && file_exists(BASE_PATH . '/' . $member['profile_image'])) {
                     @unlink(BASE_PATH . '/' . $member['profile_image']);
                 }
-                $userData['profile_image'] = $uploadResult['path'];
-            } else {
-                $error = $uploadResult['message'];
+                $userData['profile_image'] = null;
             }
-        }
 
-        // ✅ Remove photo if requested
-        if (isset($_POST['remove_photo']) && $_POST['remove_photo'] == '1') {
-            if (!empty($member['profile_image']) && file_exists(BASE_PATH . '/' . $member['profile_image'])) {
-                @unlink(BASE_PATH . '/' . $member['profile_image']);
-            }
-            $userData['profile_image'] = null;
-        }
+            // Update member data
+            $memberData = [
+                'membership_type' => trim($_POST['membership_type'] ?? $member['membership_type']),
+                'borrow_limit' => (int)($_POST['borrow_limit'] ?? $member['borrow_limit']),
+                'is_verified' => isset($_POST['is_verified']) ? 1 : 0,
+                'rfid_card_number' => $rfidValue,
+                'expiry_date' => trim($_POST['expiry_date'] ?? $member['expiry_date']),
+                'notes' => trim($_POST['notes'] ?? $member['notes'])
+            ];
 
-        // Update member data
-        $memberData = [
-            'membership_type' => trim($_POST['membership_type'] ?? $member['membership_type']),
-            'borrow_limit' => (int)($_POST['borrow_limit'] ?? $member['borrow_limit']),
-            'is_verified' => isset($_POST['is_verified']) ? 1 : 0,
-            'rfid_card_number' => $rfidValue,
-            'expiry_date' => trim($_POST['expiry_date'] ?? $member['expiry_date']),
-            'notes' => trim($_POST['notes'] ?? $member['notes'])
-        ];
-
-        try {
-            // ✅ Update user
-            $userResult = $userModel->update($member['user_id'], $userData);
-            
-            // ✅ Update member using direct SQL
-            $memberSql = "UPDATE members SET 
-                membership_type = ?,
-                borrow_limit = ?,
-                is_verified = ?,
-                rfid_card_number = ?,
-                expiry_date = ?,
-                notes = ?
-                WHERE id = ?";
-            
-            $memberStmt = $db->prepare($memberSql);
-            $memberResult = $memberStmt->execute([
-                $memberData['membership_type'],
-                $memberData['borrow_limit'],
-                $memberData['is_verified'],
-                $memberData['rfid_card_number'],
-                $memberData['expiry_date'],
-                $memberData['notes'],
-                $memberId
-            ]);
-
-            if ($userResult && $memberResult) {
-                $success = 'Member updated successfully!';
-                log_activity(get_user_id(), 'edit_member', "Updated member: {$member['full_name']}");
+            try {
+                $userResult = $userModel->update($member['user_id'], $userData);
                 
-                // ✅ Refresh member data after update
-                $stmt = $db->prepare("
-                    SELECT m.*, u.* 
-                    FROM members m
-                    INNER JOIN users u ON m.user_id = u.id
-                    WHERE m.id = ?
-                ");
-                $stmt->execute([$memberId]);
-                $member = $stmt->fetch();
+                $memberSql = "UPDATE members SET 
+                    membership_type = ?,
+                    borrow_limit = ?,
+                    is_verified = ?,
+                    rfid_card_number = ?,
+                    expiry_date = ?,
+                    notes = ?
+                    WHERE id = ?";
                 
-                // ✅ Update session if editing own profile
-                if (get_user_id() == $member['user_id']) {
-                    $_SESSION['user_name'] = $userData['full_name'];
+                $memberStmt = $db->prepare($memberSql);
+                $memberResult = $memberStmt->execute([
+                    $memberData['membership_type'],
+                    $memberData['borrow_limit'],
+                    $memberData['is_verified'],
+                    $memberData['rfid_card_number'],
+                    $memberData['expiry_date'],
+                    $memberData['notes'],
+                    $memberId
+                ]);
+
+                if ($userResult && $memberResult) {
+                    if (empty($success)) {
+                        $success = 'Member updated successfully!';
+                    }
+                    log_activity(get_user_id(), 'edit_member', "Updated member: {$member['full_name']}");
+                    
+                    // ✅ Refresh member data
+                    $stmt = $db->prepare("
+                        SELECT m.*, u.* 
+                        FROM members m
+                        INNER JOIN users u ON m.user_id = u.id
+                        WHERE m.id = ?
+                    ");
+                    $stmt->execute([$memberId]);
+                    $member = $stmt->fetch();
+                    
+                    if (get_user_id() == $member['user_id']) {
+                        $_SESSION['user_name'] = $userData['full_name'];
+                    }
+                } else {
+                    $error = 'Failed to update member.';
                 }
-            } else {
-                $error = 'Failed to update member.';
-                error_log("Member update failed for ID: $memberId");
+            } catch (Exception $e) {
+                $error = 'Error: ' . $e->getMessage();
+                error_log("Member update exception: " . $e->getMessage());
             }
-        } catch (Exception $e) {
-            $error = 'Error: ' . $e->getMessage();
-            error_log("Member update exception: " . $e->getMessage());
         }
     }
 }
@@ -184,12 +214,10 @@ $departments = $stmt->fetchAll();
 
 // ✅ Helper function for photo upload
 function uploadProfileImage($file) {
-    // Check file size (max 2MB)
     if ($file['size'] > 2097152) {
         return ['success' => false, 'message' => 'Image size must be less than 2MB'];
     }
 
-    // Check file type
     $allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
     $finfo = finfo_open(FILEINFO_MIME_TYPE);
     $mimeType = finfo_file($finfo, $file['tmp_name']);
@@ -199,17 +227,14 @@ function uploadProfileImage($file) {
         return ['success' => false, 'message' => 'Only JPG, PNG, GIF and WEBP images are allowed'];
     }
 
-    // Generate unique filename
     $extension = pathinfo($file['name'], PATHINFO_EXTENSION);
     $filename = 'profile_' . uniqid() . '.' . $extension;
     $uploadPath = BASE_PATH . '/uploads/profiles/';
 
-    // Create directory if not exists
     if (!is_dir($uploadPath)) {
         mkdir($uploadPath, 0777, true);
     }
 
-    // Move uploaded file
     if (!move_uploaded_file($file['tmp_name'], $uploadPath . $filename)) {
         return ['success' => false, 'message' => 'Failed to upload image'];
     }
@@ -254,7 +279,7 @@ ob_start();
         <h6 class="m-0 font-weight-bold text-primary">Member Information</h6>
     </div>
     <div class="card-body">
-        <form method="POST" action="" enctype="multipart/form-data">
+        <form method="POST" action="" enctype="multipart/form-data" id="memberForm">
             <?php echo csrf_field(); ?>
             
             <div class="row">
@@ -287,6 +312,61 @@ ob_start();
                                     </button>
                                 </div>
                             <?php endif; ?>
+                        </div>
+                    </div>
+
+                    <!-- ✅ Password Reset Card -->
+                    <div class="card mb-3 border-warning">
+                        <div class="card-header bg-warning text-dark">
+                            <h6 class="m-0 font-weight-bold">
+                                <i class="fas fa-key me-2"></i>Reset Password
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="alert alert-info small mb-3">
+                                <i class="fas fa-info-circle me-1"></i>
+                                <strong>Admin Action:</strong> Leave blank if you don't want to change password.
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">New Password</label>
+                                <div class="input-group">
+                                    <input type="password" name="new_password" id="newPassword" 
+                                           class="form-control" placeholder="Enter new password"
+                                           minlength="5" autocomplete="new-password">
+                                    <button class="btn btn-outline-secondary toggle-password" 
+                                            type="button" data-target="#newPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <small class="text-muted">Minimum 5 characters</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Confirm Password</label>
+                                <div class="input-group">
+                                    <input type="password" name="confirm_password" id="confirmPassword" 
+                                           class="form-control" placeholder="Confirm new password"
+                                           autocomplete="new-password">
+                                    <button class="btn btn-outline-secondary toggle-password" 
+                                            type="button" data-target="#confirmPassword">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3" id="passwordStrengthContainer" style="display: none;">
+                                <label class="form-label small">Password Strength:</label>
+                                <div class="progress" style="height: 5px;">
+                                    <div id="passwordStrength" class="progress-bar" 
+                                         role="progressbar" style="width: 0%;"></div>
+                                </div>
+                                <small id="passwordStrengthText" class="text-muted"></small>
+                            </div>
+                            
+                            <button type="button" class="btn btn-warning w-100" onclick="generatePassword()">
+                                <i class="fas fa-random me-1"></i>Generate Strong Password
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -380,7 +460,6 @@ ob_start();
                                        value="<?php echo $member['expiry_date'] ?? date('Y-m-d', strtotime('+1 year')); ?>">
                             </div>
                             
-                            <!-- ✅ RFID Card Number -->
                             <div class="mb-3">
                                 <label class="form-label">RFID Card Number</label>
                                 <div class="input-group">
@@ -505,9 +584,6 @@ ob_start();
             <hr>
             
             <div class="text-end">
-                <!-- <button type="reset" class="btn btn-secondary me-2">
-                    <i class="fas fa-undo me-2"></i>Reset
-                </button> -->
                 <button type="submit" class="btn btn-primary">
                     <i class="fas fa-save me-2"></i>Update Member
                 </button>
@@ -547,14 +623,12 @@ $(document).ready(function() {
             confirmButtonText: 'Yes, remove it!'
         }).then((result) => {
             if (result.isConfirmed) {
-                // Add hidden field to indicate photo removal
                 $('<input>').attr({
                     type: 'hidden',
                     name: 'remove_photo',
                     value: '1'
                 }).appendTo('form');
                 
-                // Update preview
                 const preview = $('#photoPreview');
                 const name = '<?php echo strtoupper(substr($member['full_name'] ?? 'U', 0, 1)); ?>';
                 preview.html('<div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 150px; height: 150px; font-size: 60px; border: 3px solid #4e73df;">' + name + '</div>');
@@ -593,6 +667,158 @@ $(document).ready(function() {
             showConfirmButton: false
         });
     });
+
+    // ✅ Toggle Password Visibility
+    $('.toggle-password').on('click', function() {
+        const target = $($(this).data('target'));
+        const icon = $(this).find('i');
+        
+        if (target.attr('type') === 'password') {
+            target.attr('type', 'text');
+            icon.removeClass('fa-eye').addClass('fa-eye-slash');
+        } else {
+            target.attr('type', 'password');
+            icon.removeClass('fa-eye-slash').addClass('fa-eye');
+        }
+    });
+
+    // ✅ Password Strength Check
+    $('#newPassword').on('input', function() {
+        const password = $(this).val();
+        const container = $('#passwordStrengthContainer');
+        const bar = $('#passwordStrength');
+        const text = $('#passwordStrengthText');
+        
+        if (password.length === 0) {
+            container.hide();
+            return;
+        }
+        
+        container.show();
+        
+        let strength = 0;
+        if (password.length >= 6) strength += 25;
+        if (password.length >= 10) strength += 15;
+        if (/[a-z]/.test(password)) strength += 15;
+        if (/[A-Z]/.test(password)) strength += 15;
+        if (/[0-9]/.test(password)) strength += 15;
+        if (/[^a-zA-Z0-9]/.test(password)) strength += 15;
+        
+        strength = Math.min(strength, 100);
+        
+        bar.css('width', strength + '%');
+        
+        let color, label;
+        if (strength < 40) {
+            color = 'bg-danger'; label = 'Weak';
+        } else if (strength < 70) {
+            color = 'bg-warning'; label = 'Medium';
+        } else {
+            color = 'bg-success'; label = 'Strong';
+        }
+        
+        bar.removeClass('bg-danger bg-warning bg-success').addClass(color);
+        text.text(label + ' (' + strength + '%)');
+    });
+
+    // ✅ Generate Strong Password
+    window.generatePassword = function() {
+        const length = 12;
+        const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
+        let password = '';
+        
+        // Ensure at least one of each
+        password += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random() * 26)];
+        password += 'abcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random() * 26)];
+        password += '0123456789'[Math.floor(Math.random() * 10)];
+        password += '!@#$%^&*'[Math.floor(Math.random() * 8)];
+        
+        // Fill rest
+        for (let i = password.length; i < length; i++) {
+            password += charset[Math.floor(Math.random() * charset.length)];
+        }
+        
+        // Shuffle
+        password = password.split('').sort(() => Math.random() - 0.5).join('');
+        
+        $('#newPassword').val(password).trigger('input');
+        $('#confirmPassword').val(password);
+        
+        // Show in Swal
+        Swal.fire({
+            icon: 'success',
+            title: 'Password Generated',
+            html: `
+                <p class="mb-2">Copy this password:</p>
+                <div class="input-group mb-3">
+                    <input type="text" class="form-control" value="${password}" id="generatedPwd" readonly>
+                    <button class="btn btn-primary" onclick="copyPassword()">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+                <small class="text-muted">⚠️ Save this password before closing</small>
+            `,
+            showConfirmButton: true,
+            confirmButtonText: 'OK'
+        });
+    };
+
+    // ✅ Copy Password
+    window.copyPassword = function() {
+        const input = document.getElementById('generatedPwd');
+        input.select();
+        document.execCommand('copy');
+        Swal.fire({
+            icon: 'success',
+            title: 'Copied!',
+            timer: 1000,
+            showConfirmButton: false
+        });
+    };
+
+    // ✅ Form Submit Validation
+    $('#memberForm').on('submit', function(e) {
+        const newPwd = $('#newPassword').val();
+        const confirmPwd = $('#confirmPassword').val();
+        
+        if (newPwd || confirmPwd) {
+            if (newPwd.length < 5) {
+                e.preventDefault();
+                Swal.fire('Error', 'Password must be at least 5 characters.', 'error');
+                return false;
+            }
+            
+            if (newPwd !== confirmPwd) {
+                e.preventDefault();
+                Swal.fire('Error', 'Passwords do not match.', 'error');
+                return false;
+            }
+            
+            // ✅ Confirm dialog
+            e.preventDefault();
+            Swal.fire({
+                title: 'Reset Password?',
+                html: `Are you sure you want to reset <strong>${escapeHtml('<?php echo $member['full_name']; ?>')}</strong>'s password?<br><br><small class="text-muted">The user will need to use the new password on next login.</small>`,
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ffc107',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Yes, reset it!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Submit form
+                    $('#memberForm').off('submit').submit();
+                }
+            });
+        }
+    });
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
 });
 </script>
 
