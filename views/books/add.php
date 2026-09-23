@@ -152,58 +152,64 @@ ob_start();
                         </div>
                     </div>
                     
-                    <!-- ✅ Category - Dropdown -->
+                    <!-- ✅ Category - Dropdown (Add button မပါ) -->
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Category <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <select class="form-select" name="category_id" id="category_id" required>
-                                    <option value="">-- Select Category --</option>
-                                    <?php foreach ($categories as $category): ?>
-                                        <option value="<?php echo $category['id']; ?>">
-                                            <?php echo htmlspecialchars($category['name']); ?>
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
-                                <button class="btn btn-outline-primary" type="button" onclick="showAddCategory()">
-                                    <i class="fas fa-plus"></i>
-                                </button>
-                            </div>
+                            <select class="form-select" name="category_id" id="category_id" required>
+                                <option value="">-- Select Category --</option>
+                                <?php foreach ($categories as $category): ?>
+                                    <option value="<?php echo $category['id']; ?>">
+                                        <?php echo htmlspecialchars($category['name']); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Manage categories in 
+                                <a href="<?php echo APP_URL; ?>/views/settings/categories.php" target="_blank">
+                                    Settings → Categories
+                                </a>
+                            </small>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Author <span class="text-danger">*</span></label>
-                            <div class="input-group">
-                                <select class="form-select" name="author_id" id="author_id" required>
-                                    <option value="">-- Select Author --</option>
-                                    <?php foreach ($authors as $author): ?>
-                                        <option value="<?php echo $author['id']; ?>">
-                                            <?php echo htmlspecialchars($author['name']); ?>
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
-                                <button class="btn btn-outline-primary" type="button" onclick="showAddAuthor()">
-                                    <i class="fas fa-plus"></i>
-                                </button>
-                            </div>
+                            <select class="form-select" name="author_id" id="author_id" required>
+                                <option value="">-- Select Author --</option>
+                                <?php foreach ($authors as $author): ?>
+                                    <option value="<?php echo $author['id']; ?>">
+                                        <?php echo htmlspecialchars($author['name']); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Manage authors in 
+                                <a href="<?php echo APP_URL; ?>/views/settings/authors.php" target="_blank">
+                                    Settings → Authors
+                                </a>
+                            </small>
                         </div>
                     </div>
                     
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label">Publisher</label>
-                            <div class="input-group">
-                                <select class="form-select" name="publisher_id" id="publisher_id">
-                                    <option value="">-- Select Publisher --</option>
-                                    <?php foreach ($publishers as $publisher): ?>
-                                        <option value="<?php echo $publisher['id']; ?>">
-                                            <?php echo htmlspecialchars($publisher['name']); ?>
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
-                                <button class="btn btn-outline-primary" type="button" onclick="showAddPublisher()">
-                                    <i class="fas fa-plus"></i>
-                                </button>
-                            </div>
+                            <select class="form-select" name="publisher_id" id="publisher_id">
+                                <option value="">-- Select Publisher --</option>
+                                <?php foreach ($publishers as $publisher): ?>
+                                    <option value="<?php echo $publisher['id']; ?>">
+                                        <?php echo htmlspecialchars($publisher['name']); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Manage publishers in 
+                                <a href="<?php echo APP_URL; ?>/views/settings/publishers.php" target="_blank">
+                                    Settings → Publishers
+                                </a>
+                            </small>
                         </div>
                         <div class="col-md-6">
                             <label class="form-label">Shelf</label>
@@ -359,108 +365,6 @@ ob_start();
 </div>
 
 <!-- ========================================== -->
-<!-- ✅ Modal: Add New Category                 -->
-<!-- ========================================== -->
-<div class="modal fade" id="addCategoryModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-tag me-2"></i>Add New Category</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label">Category Name <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="newCategoryName" placeholder="Enter category name">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea class="form-control" id="newCategoryDesc" rows="2" placeholder="Enter description"></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" onclick="saveNewCategory()">
-                    <i class="fas fa-save me-2"></i>Save Category
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ========================================== -->
-<!-- ✅ Modal: Add New Author                   -->
-<!-- ========================================== -->
-<div class="modal fade" id="addAuthorModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Add New Author</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label">Author Name <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="newAuthorName" placeholder="Enter author name">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Biography</label>
-                    <textarea class="form-control" id="newAuthorBio" rows="3" placeholder="Enter biography"></textarea>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Nationality</label>
-                    <input type="text" class="form-control" id="newAuthorNationality" placeholder="Enter nationality">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" onclick="saveNewAuthor()">
-                    <i class="fas fa-save me-2"></i>Save Author
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ========================================== -->
-<!-- ✅ Modal: Add New Publisher               -->
-<!-- ========================================== -->
-<div class="modal fade" id="addPublisherModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title"><i class="fas fa-building me-2"></i>Add New Publisher</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
-            <div class="modal-body">
-                <div class="mb-3">
-                    <label class="form-label">Publisher Name <span class="text-danger">*</span></label>
-                    <input type="text" class="form-control" id="newPublisherName" placeholder="Enter publisher name">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Address</label>
-                    <textarea class="form-control" id="newPublisherAddress" rows="2" placeholder="Enter address"></textarea>
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Phone</label>
-                    <input type="text" class="form-control" id="newPublisherPhone" placeholder="Enter phone">
-                </div>
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" class="form-control" id="newPublisherEmail" placeholder="Enter email">
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="button" class="btn btn-primary" onclick="saveNewPublisher()">
-                    <i class="fas fa-save me-2"></i>Save Publisher
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ========================================== -->
 <!-- ✅ Print Barcode Modal                    -->
 <!-- ========================================== -->
 <div class="modal fade" id="barcodePrintModal" tabindex="-1">
@@ -586,267 +490,6 @@ function printBarcodeLabel() {
 }
 
 // ============================================
-// ✅ SHOW ADD CATEGORY MODAL
-// ============================================
-function showAddCategory() {
-    $('#newCategoryName').val('');
-    $('#newCategoryDesc').val('');
-    $('#addCategoryModal').modal('show');
-}
-
-
-// ============================================
-// ✅ SHOW ADD AUTHOR MODAL
-// ============================================
-function showAddAuthor() {
-    console.log('🔍 Opening Author Modal'); // ✅ Debug
-    $('#newAuthorName').val('');
-    $('#newAuthorBio').val('');
-    $('#newAuthorNationality').val('');
-    $('#addAuthorModal').modal('show');
-}
-
-// ============================================
-// ✅ SHOW ADD PUBLISHER MODAL
-// ============================================
-function showAddPublisher() {
-    console.log('🔍 Opening Publisher Modal'); // ✅ Debug
-    $('#newPublisherName').val('');
-    $('#newPublisherAddress').val('');
-    $('#newPublisherPhone').val('');
-    $('#newPublisherEmail').val('');
-    $('#addPublisherModal').modal('show');
-}
-
-// ============================================
-// ✅ SAVE NEW CATEGORY - Without Page Reload
-// ============================================
-function saveNewCategory() {
-    const name = $('#newCategoryName').val().trim();
-    if (!name) {
-        Swal.fire('Error', 'Please enter category name.', 'error');
-        return;
-    }
-    
-    // Show loading
-    Swal.fire({
-        title: 'Adding Category...',
-        text: 'Please wait...',
-        allowOutsideClick: false,
-        didOpen: () => {
-            Swal.showLoading();
-        }
-    });
-    
-    $.ajax({
-        url: APP_URL + '/api/categories',
-        method: 'POST',
-        data: {
-            name: name,
-            description: $('#newCategoryDesc').val().trim(),
-            csrf_token: CSRF_TOKEN
-        },
-        headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
-        success: function(response) {
-            Swal.close();
-            
-            if (response.success) {
-                // ✅ Get the new category ID
-                const categoryId = response.data?.id || response.id || Date.now();
-                const categoryName = name;
-                
-                // ✅ Add to dropdown and select it
-                const option = $('<option></option>')
-                    .val(categoryId)
-                    .text(categoryName)
-                    .prop('selected', true);
-                
-                $('#category_id').append(option);
-                
-                // ✅ Close modal
-                $('#addCategoryModal').modal('hide');
-                
-                // ✅ Clear modal fields
-                $('#newCategoryName').val('');
-                $('#newCategoryDesc').val('');
-                
-                // ✅ Show success
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Category Added!',
-                    text: '"' + categoryName + '" has been added.',
-                    timer: 1500,
-                    showConfirmButton: false
-                });
-                
-            } else {
-                Swal.fire('Error', response.message || 'Failed to add category', 'error');
-            }
-        },
-        error: function(xhr) {
-            Swal.close();
-            console.error('Error:', xhr);
-            let message = 'Failed to add category';
-            try {
-                const response = JSON.parse(xhr.responseText);
-                if (response.message) message = response.message;
-            } catch(e) {}
-            Swal.fire('Error', message, 'error');
-        }
-    });
-}
-
-// ============================================
-// ✅ SAVE NEW AUTHOR - Without Page Reload
-// ============================================
-function saveNewAuthor() {
-    const name = $('#newAuthorName').val().trim();
-    if (!name) {
-        Swal.fire('Error', 'Please enter author name.', 'error');
-        return;
-    }
-    
-    Swal.fire({
-        title: 'Adding Author...',
-        text: 'Please wait...',
-        allowOutsideClick: false,
-        didOpen: () => {
-            Swal.showLoading();
-        }
-    });
-    
-    $.ajax({
-        url: APP_URL + '/api/authors',
-        method: 'POST',
-        data: {
-            name: name,
-            biography: $('#newAuthorBio').val().trim(),
-            nationality: $('#newAuthorNationality').val().trim(),
-            csrf_token: CSRF_TOKEN
-        },
-        headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
-        success: function(response) {
-            Swal.close();
-            
-            if (response.success) {
-                const authorId = response.data?.id || response.id || Date.now();
-                const authorName = name;
-                
-                // ✅ Add to dropdown and select it
-                const option = $('<option></option>')
-                    .val(authorId)
-                    .text(authorName)
-                    .prop('selected', true);
-                
-                $('#author_id').append(option);
-                
-                $('#addAuthorModal').modal('hide');
-                $('#newAuthorName').val('');
-                $('#newAuthorBio').val('');
-                $('#newAuthorNationality').val('');
-                
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Author Added!',
-                    text: '"' + authorName + '" has been added.',
-                    timer: 1500,
-                    showConfirmButton: false
-                });
-                
-            } else {
-                Swal.fire('Error', response.message || 'Failed to add author', 'error');
-            }
-        },
-        error: function(xhr) {
-            Swal.close();
-            console.error('Error:', xhr);
-            let message = 'Failed to add author';
-            try {
-                const response = JSON.parse(xhr.responseText);
-                if (response.message) message = response.message;
-            } catch(e) {}
-            Swal.fire('Error', message, 'error');
-        }
-    });
-}
-
-// ============================================
-// ✅ SAVE NEW PUBLISHER - Without Page Reload
-// ============================================
-function saveNewPublisher() {
-    const name = $('#newPublisherName').val().trim();
-    if (!name) {
-        Swal.fire('Error', 'Please enter publisher name.', 'error');
-        return;
-    }
-    
-    Swal.fire({
-        title: 'Adding Publisher...',
-        text: 'Please wait...',
-        allowOutsideClick: false,
-        didOpen: () => {
-            Swal.showLoading();
-        }
-    });
-    
-    $.ajax({
-        url: APP_URL + '/api/publishers',
-        method: 'POST',
-        data: {
-            name: name,
-            address: $('#newPublisherAddress').val().trim(),
-            phone: $('#newPublisherPhone').val().trim(),
-            email: $('#newPublisherEmail').val().trim(),
-            csrf_token: CSRF_TOKEN
-        },
-        headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
-        success: function(response) {
-            Swal.close();
-            
-            if (response.success) {
-                const publisherId = response.data?.id || response.id || Date.now();
-                const publisherName = name;
-                
-                // ✅ Add to dropdown and select it
-                const option = $('<option></option>')
-                    .val(publisherId)
-                    .text(publisherName)
-                    .prop('selected', true);
-                
-                $('#publisher_id').append(option);
-                
-                $('#addPublisherModal').modal('hide');
-                $('#newPublisherName').val('');
-                $('#newPublisherAddress').val('');
-                $('#newPublisherPhone').val('');
-                $('#newPublisherEmail').val('');
-                
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Publisher Added!',
-                    text: '"' + publisherName + '" has been added.',
-                    timer: 1500,
-                    showConfirmButton: false
-                });
-                
-            } else {
-                Swal.fire('Error', response.message || 'Failed to add publisher', 'error');
-            }
-        },
-        error: function(xhr) {
-            Swal.close();
-            console.error('Error:', xhr);
-            let message = 'Failed to add publisher';
-            try {
-                const response = JSON.parse(xhr.responseText);
-                if (response.message) message = response.message;
-            } catch(e) {}
-            Swal.fire('Error', message, 'error');
-        }
-    });
-}
-
-// ============================================
 // ✅ DOCUMENT READY
 // ============================================
 $(document).ready(function() {
@@ -884,13 +527,13 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ FORM SUBMIT - Fixed
+    // ✅ FORM SUBMIT
     $('#bookForm').submit(function(e) {
-        e.preventDefault();  // ✅ Prevent page reload
+        e.preventDefault();
         
         const formData = new FormData(this);
         
-        // ✅ Debug - log form data
+        // ✅ Debug
         console.log('📤 Form data being sent:');
         for (let [key, value] of formData.entries()) {
             console.log(key + ': ' + value);

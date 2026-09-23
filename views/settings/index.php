@@ -118,6 +118,25 @@ ob_start();
         <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
     </div>
     <div class="card-body">
+
+        <!-- ✅ Categories -->
+        <a href="<?php echo APP_URL; ?>/views/settings/categories.php" 
+           class="btn btn-primary w-100 mb-2">
+            <i class="fas fa-tags me-2"></i>Manage Categories
+        </a>
+
+        <!-- ✅ Authors -->
+        <a href="<?php echo APP_URL; ?>/views/settings/authors.php" 
+           class="btn btn-success w-100 mb-2">
+            <i class="fas fa-user-edit me-2"></i>Manage Authors
+        </a>
+
+        <!-- ✅ Publishers -->
+        <a href="<?php echo APP_URL; ?>/views/settings/publishers.php" 
+           class="btn btn-info w-100 mb-2">
+            <i class="fas fa-building me-2"></i>Manage Publishers
+        </a>
+
         <!-- ✅ Departments Link -->
         <a href="<?php echo APP_URL; ?>/views/settings/departments.php" 
            class="btn btn-primary w-100 mb-2">

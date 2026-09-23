@@ -1,3 +1,8 @@
+# ============================================
+# Smart Library System - .htaccess
+# ============================================
+
+# ✅ Enable Rewrite Engine
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /smart-library-system/
@@ -8,26 +13,35 @@
     RewriteRule ^(.*)$ index.php [QSA,L]
 </IfModule>
 
+# ✅ Allow ALL HTTP methods (GET, POST, PUT, DELETE, OPTIONS, PATCH)
+<LimitExcept GET POST PUT DELETE OPTIONS PATCH HEAD>
+    Require all denied
+</LimitExcept>
+
 # Security: Prevent directory listing
 Options -Indexes
 
 # Security: Protect sensitive files
 <FilesMatch "\.(env|json|config|database|schema|sql|log|ini)$">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 # Security: Protect .htaccess and .htpasswd
 <FilesMatch "^\.ht">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </FilesMatch>
 
-# Enable CORS for API
+# ✅ Enable CORS for API
 <IfModule mod_headers.c>
     Header set Access-Control-Allow-Origin "*"
-    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
-    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-CSRF-TOKEN"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-CSRF-TOKEN, X-Requested-With"
+</IfModule>
+
+# ✅ Handle OPTIONS preflight requests
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
 </IfModule>
 
 # PHP settings
@@ -37,4 +51,3 @@ Options -Indexes
     php_value max_execution_time 300
     php_value memory_limit 256M
 </IfModule>
-

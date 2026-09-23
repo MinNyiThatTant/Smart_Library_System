@@ -1,26 +1,65 @@
+# ============================================
+# API Routing
+# ============================================
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /smart-library-system/api/
     
-    # Handle routing - send all requests to index.php
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ index.php [QSA,L]
+    # ✅ /api/categories/16 → /api/categories/index.php?id=16
+    RewriteRule ^categories/([0-9]+)/?$ categories/index.php?id=$1 [QSA,L]
+    RewriteRule ^categories/?$ categories/index.php [QSA,L]
+    
+    # ✅ /api/authors/16 → /api/authors/index.php?id=16
+    RewriteRule ^authors/([0-9]+)/?$ authors/index.php?id=$1 [QSA,L]
+    RewriteRule ^authors/?$ authors/index.php [QSA,L]
+    
+    # ✅ /api/publishers/16 → /api/publishers/index.php?id=16
+    RewriteRule ^publishers/([0-9]+)/?$ publishers/index.php?id=$1 [QSA,L]
+    RewriteRule ^publishers/?$ publishers/index.php [QSA,L]
+    
+    # ✅ /api/books/datatable → /api/books/datatable.php
+    RewriteRule ^books/datatable/?$ books/datatable.php [QSA,L]
+    
+    # ✅ /api/books/22 → /api/books/index.php?id=22
+    RewriteRule ^books/([0-9]+)/?$ books/index.php?id=$1 [QSA,L]
+    RewriteRule ^books/?$ books/index.php [QSA,L]
+    
+    # ✅ /api/members/datatable → /api/members/datatable.php
+    RewriteRule ^members/datatable/?$ members/datatable.php [QSA,L]
+    RewriteRule ^members/([0-9]+)/?$ members/index.php?id=$1 [QSA,L]
+    RewriteRule ^members/?$ members/index.php [QSA,L]
+    
+    # ✅ /api/borrow/datatable → /api/borrow/datatable.php
+    RewriteRule ^borrow/datatable/?$ borrow/datatable.php [QSA,L]
+    RewriteRule ^borrow/([0-9]+)/renew/?$ borrow/renew.php?id=$1 [QSA,L]
+    RewriteRule ^borrow/([0-9]+)/?$ borrow/index.php?id=$1 [QSA,L]
+    RewriteRule ^borrow/?$ borrow/index.php [QSA,L]
 </IfModule>
 
+# ✅ Allow all methods
+<LimitExcept GET POST PUT DELETE OPTIONS PATCH HEAD>
+    Require all denied
+</LimitExcept>
+
+# Security
 <FilesMatch "^\.">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </FilesMatch>
 
 <Files "*.sql">
-    Order allow,deny
-    Deny from all
+    Require all denied
 </Files>
 
-# Enable CORS
+# CORS
 <IfModule mod_headers.c>
     Header set Access-Control-Allow-Origin "*"
-    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
-    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-CSRF-TOKEN"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS, PATCH"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization, X-CSRF-TOKEN, X-Requested-With"
+</IfModule>
+
+# OPTIONS preflight
+<IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_METHOD} OPTIONS
+    RewriteRule ^(.*)$ $1 [R=200,L]
 </IfModule>
