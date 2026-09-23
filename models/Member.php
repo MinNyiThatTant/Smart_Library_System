@@ -527,14 +527,25 @@ class Member
      * Update borrow count
      */
     public function updateBorrowCount($memberId, $increment = true)
-    {
+{
+    // ✅ Increment — total_borrowed ပါ တိုး
+    // ✅ Decrement — current_borrowed ကို 0 အောက် မကျ
+    if ($increment) {
         $sql = "UPDATE {$this->table} SET 
-                current_borrowed = current_borrowed + ?,
+                current_borrowed = current_borrowed + 1,
                 total_borrowed = total_borrowed + 1
                 WHERE id = ?";
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([$increment ? 1 : -1, $memberId]);
+        return $stmt->execute([$memberId]);
+    } else {
+        // ✅ GREATEST(0, current_borrowed - 1) — negative မဖြစ်
+        $sql = "UPDATE {$this->table} SET 
+                current_borrowed = GREATEST(0, current_borrowed - 1)
+                WHERE id = ?";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([$memberId]);
     }
+}
 
     /**
      * Update fines

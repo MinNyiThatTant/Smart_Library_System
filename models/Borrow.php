@@ -322,8 +322,16 @@ class Borrow {
             $stmt = $this->db->prepare("UPDATE books SET borrow_count = borrow_count + 1 WHERE id = ?");
             $stmt->execute([$borrowing['book_id']]);
 
-            $memberModel = new Member();
-            $memberModel->updateBorrowCount($borrowing['member_id'], false);
+            // Member borrow count — negative မဖြစ်အောင်
+$memberModel = new Member();
+$member = $memberModel->getById($borrowing['member_id']);
+
+if ($member && $member['current_borrowed'] > 0) {
+    $memberModel->updateBorrowCount($borrowing['member_id'], false);
+} else {
+    // ✅ current_borrowed = 0 ဖြစ်နေရင် 0 ပဲ ထား
+    error_log("⚠️ Member {$borrowing['member_id']} current_borrowed already 0");
+}
 
             if ($fineAmount > 0) {
                 $fineModel = new Fine();
