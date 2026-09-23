@@ -14,28 +14,36 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?php echo csrf_token(); ?>">
     <title><?php echo APP_NAME; ?> - <?php echo $page_title ?? 'Dashboard'; ?></title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- ========================================== -->
+    <!-- ✅ STEP 1: Load CSS (LOCAL FILES)         -->
+    <!-- ========================================== -->
+    <!-- Bootstrap 5 CSS - LOCAL -->
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/bootstrap.min.css">
+    
+    <!-- Font Awesome - LOCAL -->
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/all.min.css">
+    
+    <!-- SweetAlert2 CSS - LOCAL -->
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/sweetalert2.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/style.css">
+    <script src="<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js"></script>
+    <?php if (isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled'): ?>
+        <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/dark-mode.css">
+    <?php endif; ?>
     
     <!-- ========================================== -->
-    <!-- ✅ STEP 1: Load jQuery FIRST              -->
-    <!-- ========================================== -->
-    <!-- Try CDN first, fallback to local -->
-    <script src="https://code.jquery.com/jquery-3.7.0.min.js"
-            onerror="this.onerror=null; this.src='<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js';">
-    </script>
-    
-    <!-- ========================================== -->
-    <!-- ✅ STEP 2: Define APP_URL                  -->
+    <!-- ✅ STEP 2: Define Global Variables        -->
     <!-- ========================================== -->
     <script>
-        // Use the PHP-defined APP_URL
         const APP_URL = '<?php echo APP_URL; ?>';
         const BASE_URL = APP_URL;
         const CSRF_TOKEN = '<?php echo csrf_token(); ?>';
         const API_URL = APP_URL + '/api';
         const ASSETS_URL = APP_URL + '/assets';
         
-        // Make available globally
         window.APP_URL = APP_URL;
         window.BASE_URL = BASE_URL;
         window.API_URL = API_URL;
@@ -47,36 +55,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
         console.log('✅ ASSETS_URL:', ASSETS_URL);
         console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
     </script>
-    
-    <!-- ========================================== -->
-    <!-- ✅ STEP 3: Load CSS                       -->
-    <!-- ========================================== -->
-    <!-- Bootstrap 5 CSS - Try CDN first -->
-    <link id="bootstrap-css" 
-          rel="stylesheet" 
-          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
-          onerror="this.onerror=null; this.href='<?php echo APP_URL; ?>/assets/css/bootstrap.min.css';">
-    
-    <!-- Font Awesome 6 - Try CDN first -->
-    <link id="fontawesome-css"
-          rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-          onerror="this.onerror=null; this.href='<?php echo APP_URL; ?>/assets/css/all.min.css';">
-    
-    <!-- ========================================== -->
-    <!-- ✅ STEP 4: Load SweetAlert2 with Fallback  -->
-    <!-- ========================================== -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"
-            onerror="this.onerror=null; this.src='<?php echo APP_URL; ?>/assets/js/sweetalert2.min.js';">
-    </script>
-    
-    <!-- ========================================== -->
-    <!-- ✅ STEP 5: Custom CSS                     -->
-    <!-- ========================================== -->
-    <link href="<?php echo APP_URL; ?>/assets/css/style.css" rel="stylesheet">
-    <?php if (isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled'): ?>
-        <link href="<?php echo APP_URL; ?>/assets/css/dark-mode.css" rel="stylesheet">
-    <?php endif; ?>
     
     <style>
         body {
@@ -133,23 +111,18 @@ require_once __DIR__ . '/../../includes/csrf.php';
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
-                    <!-- Dashboard -->
                     <li class="nav-item">
                         <a class="nav-link <?php echo ($active_page ?? '') === 'dashboard' ? 'active' : ''; ?>" 
                            href="<?php echo APP_URL; ?>/views/dashboard/index.php">
                             <i class="fas fa-chart-pie me-1"></i>Dashboard
                         </a>
                     </li>
-
-                    <!-- Books -->
                     <li class="nav-item">
                         <a class="nav-link <?php echo ($active_page ?? '') === 'books' ? 'active' : ''; ?>" 
                            href="<?php echo APP_URL; ?>/views/books/index.php">
                             <i class="fas fa-book me-1"></i>Books
                         </a>
                     </li>
-
-                    <!-- My Borrowings -->
                     <?php if (is_normal_user()): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'my_borrowings' ? 'active' : ''; ?>" 
@@ -158,8 +131,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
                             </a>
                         </li>
                     <?php endif; ?>
-
-                    <!-- Borrowing Management -->
                     <?php if (is_admin()): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'borrow' ? 'active' : ''; ?>" 
@@ -168,8 +139,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
                             </a>
                         </li>
                     <?php endif; ?>
-
-                    <!-- Members -->
                     <?php if (has_permission('view_all_members')): ?>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle <?php echo ($active_page ?? '') === 'members' ? 'active' : ''; ?>" 
@@ -188,8 +157,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
                             </ul>
                         </li>
                     <?php endif; ?>
-
-                    <!-- Reports -->
                     <?php if (has_permission('view_reports')): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'reports' ? 'active' : ''; ?>" 
@@ -198,8 +165,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
                             </a>
                         </li>
                     <?php endif; ?>
-
-                    <!-- Settings -->
                     <?php if (has_permission('manage_settings')): ?>
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'settings' ? 'active' : ''; ?>" 
@@ -220,7 +185,6 @@ require_once __DIR__ . '/../../includes/csrf.php';
                             </span>
                         </span>
                     </li>
-
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
                             <i class="fas fa-cog"></i>
@@ -269,20 +233,23 @@ require_once __DIR__ . '/../../includes/csrf.php';
     </footer>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 6: Load Bootstrap JS with Fallback -->
+    <!-- ✅ STEP 3: Load JS (LOCAL FILES)          -->
     <!-- ========================================== -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
-            onerror="this.onerror=null; this.src='<?php echo APP_URL; ?>/assets/js/bootstrap.bundle.min.js';">
-    </script>
+    <!-- jQuery - LOCAL -->
+    <script src="<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js"></script>
     
-    <!-- ========================================== -->
-    <!-- ✅ STEP 7: Custom JS Files                -->
-    <!-- ========================================== -->
+    <!-- Bootstrap 5 JS - LOCAL -->
+    <script src="<?php echo APP_URL; ?>/assets/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- SweetAlert2 JS - LOCAL -->
+    <script src="<?php echo APP_URL; ?>/assets/js/sweetalert2.min.js"></script>
+    
+    <!-- Custom JS -->
     <script src="<?php echo APP_URL; ?>/assets/js/main.js"></script>
     <script src="<?php echo APP_URL; ?>/assets/js/dashboard.js"></script>
     
     <!-- ========================================== -->
-    <!-- ✅ STEP 8: jQuery Check                   -->
+    <!-- ✅ STEP 4: Resource Check                 -->
     <!-- ========================================== -->
     <script>
     (function() {
@@ -290,20 +257,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
         
         // Check jQuery
         if (typeof jQuery === 'undefined') {
-            console.warn('⚠️ jQuery not loaded! Loading from local...');
-            // Load jQuery from local
-            const script = document.createElement('script');
-            script.src = '<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js';
-            script.onload = function() {
-                console.log('✅ jQuery loaded from local');
-                // Re-run any jQuery dependent code
-                if (typeof $ !== 'undefined') {
-                    $(document).ready(function() {
-                        console.log('✅ jQuery ready after local load');
-                    });
-                }
-            };
-            document.head.appendChild(script);
+            console.warn('⚠️ jQuery not loaded!');
         } else {
             console.log('✅ jQuery loaded (version: ' + jQuery.fn.jquery + ')');
         }

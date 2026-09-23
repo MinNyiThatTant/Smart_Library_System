@@ -265,6 +265,8 @@ try {
                             $controller->getMemberInfo();
                         } elseif ($id === 'available-copies') {
                             $controller->getAvailableCopies();
+                        } elseif ($id === 'search-by-barcode') {        // ✅ ဒါကို ထည့်
+                            $controller->searchByBarcode();
                         } elseif ($id === 'overdue') {
                             $controller->getOverdue();
                         } elseif ($id === 'due-soon') {

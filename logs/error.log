@@ -2620,3 +2620,36 @@ Stack trace:
 
 [22-Sep-2026 17:57:34 Asia/Yangon] getAvailableCopies - book_id: 22
 [22-Sep-2026 17:57:34 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 12:19:55 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 12:19:55 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 12:19:58 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 12:19:58 Asia/Yangon] POST: Array
+(
+    [csrf_token] => f43cede027d94ceee9de3122f54f681c1df1e0096cf34071e77fe22b7acea25c
+    [member_id] => 34
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[23-Sep-2026 12:19:58 Asia/Yangon] ✅ Found member: member_id=34, user_id=47
+[23-Sep-2026 12:19:58 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 34
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-10-06
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 12:19:58 Asia/Yangon] ✅ Borrow created successfully: 23
+[23-Sep-2026 12:22:49 Asia/Yangon] Returning book ID: 23, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
