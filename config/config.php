@@ -33,6 +33,8 @@ $host = $_SERVER['HTTP_HOST'];
 $projectPath = '/smart-library-system';
 
 define('APP_URL', $protocol . '://' . $host . $projectPath);
+define('API_URL', APP_URL . '/api');
+
 
 // Application Constants
 define('APP_NAME', 'Digital Library Management System');

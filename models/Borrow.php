@@ -35,10 +35,8 @@ class Borrow {
                 WHERE 1=1";
         $params = [];
 
-        // ✅ Status filter — Dynamic Overdue
         if (!empty($filters['status'])) {
             if ($filters['status'] === 'overdue') {
-                // Overdue: status='overdue' OR (status='borrowed' AND due_date < today)
                 $sql .= " AND (
                     b.status = 'overdue' 
                     OR (
@@ -48,10 +46,8 @@ class Borrow {
                     )
                 )";
             } elseif ($filters['status'] === 'borrowed') {
-                // Borrowed (not overdue)
                 $sql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
             } elseif ($filters['status'] === 'returned') {
-                // Returned (includes lost, damaged)
                 $sql .= " AND b.status IN ('returned', 'lost', 'damaged')";
             } else {
                 $sql .= " AND b.status = ?";
@@ -111,7 +107,6 @@ class Borrow {
                 WHERE 1=1";
         $params = [];
 
-        // ✅ Status filter — Dynamic Overdue (getCount အတွက်)
         if (!empty($filters['status'])) {
             if ($filters['status'] === 'overdue') {
                 $sql .= " AND (
@@ -223,14 +218,11 @@ class Borrow {
 
             $borrowId = $this->db->lastInsertId();
 
-            // Update book copy status
             $stmt = $this->db->prepare("UPDATE book_copies SET status = 'borrowed' WHERE id = ?");
             $stmt->execute([$data['book_copy_id']]);
 
-            // Recalculate book counts
             $this->recalculateBookCounts($data['book_id']);
 
-            // Update member borrow count
             $memberModel = new Member();
             $memberModel->updateBorrowCount($data['member_id'], true);
 
@@ -279,7 +271,6 @@ class Borrow {
                 $borrowStatus = 'damaged';
             }
             
-            // Fine calculation
             $fineAmount = 0;
             if (strtotime($actualReturnDate) > strtotime($borrowing['due_date'])) {
                 $daysOverdue = daysBetween($borrowing['due_date'], $actualReturnDate);
@@ -291,7 +282,6 @@ class Borrow {
                 }
             }
 
-            // Update borrowing record
             $sql = "UPDATE {$this->table} SET 
                     return_date = ?,
                     actual_return_date = ?,
@@ -312,7 +302,6 @@ class Borrow {
                 $id
             ]);
 
-            // Update book copy status
             $stmt = $this->db->prepare("
                 UPDATE book_copies 
                 SET status = ?, 
@@ -325,18 +314,14 @@ class Borrow {
             ");
             $stmt->execute([$newCopyStatus, $condition, $condition, $borrowing['book_copy_id']]);
 
-            // Recalculate book counts
             $this->recalculateBookCounts($borrowing['book_id']);
 
-            // Book borrow_count
             $stmt = $this->db->prepare("UPDATE books SET borrow_count = borrow_count + 1 WHERE id = ?");
             $stmt->execute([$borrowing['book_id']]);
 
-            // Member borrow count
             $memberModel = new Member();
             $memberModel->updateBorrowCount($borrowing['member_id'], false);
 
-            // Fine record
             if ($fineAmount > 0) {
                 $fineModel = new Fine();
                 $fineModel->create([
@@ -687,5 +672,175 @@ class Borrow {
         } catch (Exception $e) {
             return 2;
         }
+    }
+
+        /**
+     * DataTable Server-side: Get borrowings
+     * ✅ FIXED: Search box + Renewed filter
+     */
+    public function getForDataTable($params = [])
+    {
+        $start  = isset($params['start']) ? (int)$params['start'] : 0;
+        $length = isset($params['length']) ? (int)$params['length'] : 25;
+        $orderColumn = $params['order'][0]['column'] ?? 4;
+        $orderDir = strtoupper($params['order'][0]['dir'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
+
+        $columns = [
+            0 => 'b.id',
+            1 => 'b.borrow_number',
+            2 => 'u.full_name',
+            3 => 'bk.title',
+            4 => 'b.borrow_date',
+            5 => 'b.due_date',
+            6 => 'b.return_date',
+            7 => 'b.status',
+            8 => 'b.fine_amount',
+        ];
+        $orderBy = $columns[$orderColumn] ?? 'b.id';
+
+        // ✅ DataTable search box + Filter form search — နှစ်ခုလုံး
+        $dtSearch     = $params['search']['value'] ?? '';       // DataTable built-in
+        $filterSearch = $params['filters']['search'] ?? '';     // Filter form
+        
+        // DataTable search က ဦးစားပေး၊ မရှိရင် filter form search ကို သုံး
+        $search = !empty($dtSearch) ? $dtSearch : $filterSearch;
+
+        // ✅ recordsTotal — borrowings table ရဲ့ စုစုပေါင်း
+        $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM {$this->table}");
+        $stmtCount->execute();
+        $recordsTotal = (int)$stmtCount->fetchColumn();
+
+        // ✅ Base FROM + JOIN
+        $baseFrom = "FROM {$this->table} b
+                     INNER JOIN members m ON b.member_id = m.id
+                     INNER JOIN users u ON m.user_id = u.id
+                     INNER JOIN books bk ON b.book_id = bk.id
+                     INNER JOIN book_copies bc ON b.book_copy_id = bc.id
+                     WHERE 1=1";
+        
+        // ✅ WHERE conditions
+        $whereSql = "";
+        $whereParams = [];
+
+        // ✅ Search — DataTable ဒါမှမဟုတ် Filter form
+        if (!empty($search)) {
+            $s = '%' . $search . '%';
+            $whereSql .= " AND (u.full_name LIKE ? OR bk.title LIKE ? 
+                                OR b.borrow_number LIKE ? OR m.membership_number LIKE ?)";
+            $whereParams = array_merge($whereParams, [$s, $s, $s, $s]);
+        }
+
+        // ✅ Status filter — renewed အပါအဝင်
+        if (!empty($params['filters']['status'])) {
+            $status = $params['filters']['status'];
+            if ($status === 'overdue') {
+                $whereSql .= " AND (b.status = 'overdue' OR (b.status = 'borrowed' 
+                               AND b.due_date < CURDATE() AND b.actual_return_date IS NULL))";
+            } elseif ($status === 'borrowed') {
+                $whereSql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
+            } elseif ($status === 'returned') {
+                $whereSql .= " AND b.status IN ('returned', 'lost', 'damaged')";
+            } elseif ($status === 'renewed') {
+                // ✅ Renewed — renewal_count > 0
+                $whereSql .= " AND b.renewal_count > 0";
+            } else {
+                $whereSql .= " AND b.status = ?";
+                $whereParams[] = $status;
+            }
+        }
+        if (!empty($params['filters']['member_id'])) {
+            $whereSql .= " AND b.member_id = ?";
+            $whereParams[] = $params['filters']['member_id'];
+        }
+        if (!empty($params['filters']['date_from'])) {
+            $whereSql .= " AND b.borrow_date >= ?";
+            $whereParams[] = $params['filters']['date_from'];
+        }
+        if (!empty($params['filters']['date_to'])) {
+            $whereSql .= " AND b.borrow_date <= ?";
+            $whereParams[] = $params['filters']['date_to'];
+        }
+
+        // ✅ recordsFiltered — သီးသန့် count query
+        $countSql = "SELECT COUNT(*) FROM {$this->table} b WHERE 1=1";
+        $countParams = [];
+
+        if (!empty($search)) {
+            $s = '%' . $search . '%';
+            $countSql .= " AND (b.borrow_number LIKE ? OR b.id IN (
+                SELECT b2.id FROM {$this->table} b2
+                INNER JOIN members m2 ON b2.member_id = m2.id
+                INNER JOIN users u2 ON m2.user_id = u2.id
+                INNER JOIN books bk2 ON b2.book_id = bk2.id
+                WHERE u2.full_name LIKE ? OR bk2.title LIKE ? OR m2.membership_number LIKE ?
+            ))";
+            $countParams = array_merge($countParams, [$s, $s, $s, $s]);
+        }
+
+        if (!empty($params['filters']['status'])) {
+            $status = $params['filters']['status'];
+            if ($status === 'overdue') {
+                $countSql .= " AND (b.status = 'overdue' OR (b.status = 'borrowed' 
+                               AND b.due_date < CURDATE() AND b.actual_return_date IS NULL))";
+            } elseif ($status === 'borrowed') {
+                $countSql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
+            } elseif ($status === 'returned') {
+                $countSql .= " AND b.status IN ('returned', 'lost', 'damaged')";
+            } elseif ($status === 'renewed') {
+                // ✅ Renewed — renewal_count > 0
+                $countSql .= " AND b.renewal_count > 0";
+            } else {
+                $countSql .= " AND b.status = ?";
+                $countParams[] = $status;
+            }
+        }
+        if (!empty($params['filters']['member_id'])) {
+            $countSql .= " AND b.member_id = ?";
+            $countParams[] = $params['filters']['member_id'];
+        }
+        if (!empty($params['filters']['date_from'])) {
+            $countSql .= " AND b.borrow_date >= ?";
+            $countParams[] = $params['filters']['date_from'];
+        }
+        if (!empty($params['filters']['date_to'])) {
+            $countSql .= " AND b.borrow_date <= ?";
+            $countParams[] = $params['filters']['date_to'];
+        }
+
+        $stmtFiltered = $this->db->prepare($countSql);
+        $stmtFiltered->execute($countParams);
+        $recordsFiltered = (int)$stmtFiltered->fetchColumn();
+
+        // ✅ Data query
+        $sql = "SELECT b.*, 
+                       u.full_name as member_name, u.email as member_email,
+                       m.membership_number,
+                       bk.title as book_title, bk.isbn,
+                       bc.copy_number,
+                       DATEDIFF(CURDATE(), b.due_date) as days_overdue,
+                       CASE 
+                           WHEN b.due_date < CURDATE() AND b.status IN ('borrowed', 'overdue') 
+                           AND b.actual_return_date IS NULL
+                           THEN 1 ELSE 0 
+                       END as is_overdue
+                " . $baseFrom . $whereSql . "
+                ORDER BY $orderBy $orderDir";
+
+        if ($length != -1) {
+            $sql .= " LIMIT ? OFFSET ?";
+            $whereParams[] = $length;
+            $whereParams[] = $start;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($whereParams);
+        $data = $stmt->fetchAll();
+
+        return [
+            'draw' => intval($params['draw'] ?? 0),
+            'recordsTotal' => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data' => $data
+        ];
     }
 }

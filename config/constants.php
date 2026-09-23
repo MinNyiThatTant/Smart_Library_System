@@ -3,6 +3,9 @@
  * Application Constants
  */
 
+require_once __DIR__ . '/config.php';  
+
+
 // CSRF Settings
 define('CSRF_TOKEN_NAME', 'csrf_token');
 define('CSRF_TOKEN_LENGTH', 32);

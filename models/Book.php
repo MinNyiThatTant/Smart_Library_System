@@ -498,4 +498,168 @@ class Book
         $stmt->execute([$copyId]);
         return $stmt->fetch();
     }
+
+
+    /**
+ * DataTable Server-side: Get books with search, sort, pagination
+ */
+    /**
+     * DataTable Server-side: Get books with search, filters, pagination
+     * ✅ FIXED: recordsTotal & recordsFiltered
+     */
+    public function getForDataTable($params = [])
+    {
+        $start  = isset($params['start']) ? (int)$params['start'] : 0;
+        $length = isset($params['length']) ? (int)$params['length'] : 25;
+
+        // ✅ DataTable search box + Filter form search
+        $dtSearch     = $params['search']['value'] ?? '';
+        $filterSearch = $params['filters']['search'] ?? '';
+        $search = !empty($dtSearch) ? $dtSearch : $filterSearch;
+
+        $orderColumn = $params['order'][0]['column'] ?? 2;
+        $orderDir = strtoupper($params['order'][0]['dir'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
+
+        $columns = [
+            0 => 'b.id',
+            1 => 'b.cover_image',
+            2 => 'b.title',
+            3 => 'b.isbn',
+            4 => 'a.name',
+            5 => 'c.name',
+            6 => 'b.total_copies',
+            7 => 'b.available_copies',
+            8 => 'b.status',
+        ];
+        $orderBy = $columns[$orderColumn] ?? 'b.id';
+
+        // ✅ recordsTotal — books table ရဲ့ စုစုပေါင်း (JOIN မပါ)
+        $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM {$this->table}");
+        $stmtCount->execute();
+        $recordsTotal = (int)$stmtCount->fetchColumn();
+
+        // ✅ WHERE conditions (data query အတွက်)
+        $whereSql = "";
+        $whereParams = [];
+
+        // ✅ Search
+        if (!empty($search)) {
+            $s = '%' . $search . '%';
+            $whereSql .= " AND (b.title LIKE ? OR b.isbn LIKE ? 
+                                OR b.barcode LIKE ? OR b.call_number LIKE ? 
+                                OR a.name LIKE ?)";
+            $whereParams = array_merge($whereParams, [$s, $s, $s, $s, $s]);
+        }
+
+        // ✅ Filters
+        if (!empty($params['filters']['category_id'])) {
+            $whereSql .= " AND b.category_id = ?";
+            $whereParams[] = $params['filters']['category_id'];
+        }
+        if (!empty($params['filters']['author_id'])) {
+            $whereSql .= " AND b.author_id = ?";
+            $whereParams[] = $params['filters']['author_id'];
+        }
+        if (!empty($params['filters']['publisher_id'])) {
+            $whereSql .= " AND b.publisher_id = ?";
+            $whereParams[] = $params['filters']['publisher_id'];
+        }
+        if (!empty($params['filters']['status'])) {
+            $whereSql .= " AND b.status = ?";
+            $whereParams[] = $params['filters']['status'];
+        }
+        if (!empty($params['filters']['year_from'])) {
+            $whereSql .= " AND b.publication_year >= ?";
+            $whereParams[] = $params['filters']['year_from'];
+        }
+        if (!empty($params['filters']['year_to'])) {
+            $whereSql .= " AND b.publication_year <= ?";
+            $whereParams[] = $params['filters']['year_to'];
+        }
+        if (!empty($params['filters']['language'])) {
+            $whereSql .= " AND b.language = ?";
+            $whereParams[] = $params['filters']['language'];
+        }
+
+        // ✅ recordsFiltered — သီးသန့် count query (JOIN မပါဘဲ)
+        $countSql = "SELECT COUNT(*) FROM {$this->table} b WHERE 1=1";
+        $countParams = [];
+
+        // Search — books table ရဲ့ column တွေပဲ
+        if (!empty($search)) {
+            $s = '%' . $search . '%';
+            $countSql .= " AND (b.title LIKE ? OR b.isbn LIKE ? 
+                                OR b.barcode LIKE ? OR b.call_number LIKE ? 
+                                OR b.id IN (
+                                    SELECT b2.id FROM {$this->table} b2
+                                    LEFT JOIN authors a2 ON b2.author_id = a2.id
+                                    WHERE a2.name LIKE ?
+                                ))";
+            $countParams = array_merge($countParams, [$s, $s, $s, $s, $s]);
+        }
+
+        // Filters
+        if (!empty($params['filters']['category_id'])) {
+            $countSql .= " AND b.category_id = ?";
+            $countParams[] = $params['filters']['category_id'];
+        }
+        if (!empty($params['filters']['author_id'])) {
+            $countSql .= " AND b.author_id = ?";
+            $countParams[] = $params['filters']['author_id'];
+        }
+        if (!empty($params['filters']['publisher_id'])) {
+            $countSql .= " AND b.publisher_id = ?";
+            $countParams[] = $params['filters']['publisher_id'];
+        }
+        if (!empty($params['filters']['status'])) {
+            $countSql .= " AND b.status = ?";
+            $countParams[] = $params['filters']['status'];
+        }
+        if (!empty($params['filters']['year_from'])) {
+            $countSql .= " AND b.publication_year >= ?";
+            $countParams[] = $params['filters']['year_from'];
+        }
+        if (!empty($params['filters']['year_to'])) {
+            $countSql .= " AND b.publication_year <= ?";
+            $countParams[] = $params['filters']['year_to'];
+        }
+        if (!empty($params['filters']['language'])) {
+            $countSql .= " AND b.language = ?";
+            $countParams[] = $params['filters']['language'];
+        }
+
+        $stmtFiltered = $this->db->prepare($countSql);
+        $stmtFiltered->execute($countParams);
+        $recordsFiltered = (int)$stmtFiltered->fetchColumn();
+
+        // ✅ Data query (JOIN ပါ)
+        $baseFrom = "FROM {$this->table} b
+                     LEFT JOIN categories c ON b.category_id = c.id
+                     LEFT JOIN authors a ON b.author_id = a.id
+                     LEFT JOIN publishers p ON b.publisher_id = p.id
+                     LEFT JOIN shelves s ON b.shelf_id = s.id
+                     WHERE 1=1";
+
+        $sql = "SELECT b.*, c.name as category_name, a.name as author_name, 
+                       p.name as publisher_name, s.name as shelf_name
+                " . $baseFrom . $whereSql . "
+                ORDER BY $orderBy $orderDir";
+
+        if ($length != -1) {
+            $sql .= " LIMIT ? OFFSET ?";
+            $whereParams[] = $length;
+            $whereParams[] = $start;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($whereParams);
+        $data = $stmt->fetchAll();
+
+        return [
+            'draw' => intval($params['draw'] ?? 0),
+            'recordsTotal' => $recordsTotal,
+            'recordsFiltered' => $recordsFiltered,
+            'data' => $data
+        ];
+    }
 }

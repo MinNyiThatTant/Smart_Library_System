@@ -580,4 +580,96 @@ class Member
         $userModel = new User();
         return $userModel->update($member['user_id'], $userData);
     }
+
+
+    /**
+ * DataTable Server-side: Get members
+ */
+public function getForDataTable($params = [])
+{
+    $start  = isset($params['start']) ? (int)$params['start'] : 0;
+    $length = isset($params['length']) ? (int)$params['length'] : 25;
+    $search = $params['search']['value'] ?? '';
+    $orderColumn = $params['order'][0]['column'] ?? 0;
+    $orderDir = strtoupper($params['order'][0]['dir'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
+
+    $columns = [
+        0 => 'm.id',
+        1 => 'u.profile_image',
+        2 => 'u.full_name',
+        3 => 'm.membership_number',
+        4 => 'm.membership_type',
+        5 => 'u.department',
+        6 => 'm.rfid_card_number',
+        7 => 'm.current_borrowed',
+        8 => 'm.is_verified',
+    ];
+    $orderBy = $columns[$orderColumn] ?? 'm.id';
+
+    $sql = "SELECT m.*, u.full_name, u.email, u.phone, u.department, 
+                   u.profile_image, u.is_active, u.student_id, u.username
+            FROM {$this->table} m
+            INNER JOIN users u ON m.user_id = u.id
+            WHERE 1=1";
+    $whereParams = [];
+
+    // ✅ Global search
+    if (!empty($search)) {
+        $s = '%' . $search . '%';
+        $sql .= " AND (u.full_name LIKE ? OR u.email LIKE ? 
+                       OR m.membership_number LIKE ? OR u.student_id LIKE ? 
+                       OR u.username LIKE ? OR u.phone LIKE ?)";
+        $whereParams = array_merge($whereParams, [$s, $s, $s, $s, $s, $s]);
+    }
+
+    // ✅ Custom filters
+    if (!empty($params['filters']['search'])) {
+        $s = '%' . $params['filters']['search'] . '%';
+        $sql .= " AND (u.full_name LIKE ? OR u.email LIKE ? 
+                       OR m.membership_number LIKE ? OR u.student_id LIKE ?)";
+        $whereParams = array_merge($whereParams, [$s, $s, $s, $s]);
+    }
+    if (!empty($params['filters']['membership_type'])) {
+        $sql .= " AND m.membership_type = ?";
+        $whereParams[] = $params['filters']['membership_type'];
+    }
+    if (isset($params['filters']['is_verified']) && $params['filters']['is_verified'] !== '') {
+        $sql .= " AND m.is_verified = ?";
+        $whereParams[] = (int)$params['filters']['is_verified'];
+    }
+    if (!empty($params['filters']['department'])) {
+        $sql .= " AND u.department = ?";
+        $whereParams[] = $params['filters']['department'];
+    }
+
+    // ✅ Counts
+    $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM {$this->table}");
+    $stmtCount->execute();
+    $recordsTotal = $stmtCount->fetchColumn();
+
+    $countSql = preg_replace('/SELECT .* FROM/', 'SELECT COUNT(*) FROM', $sql);
+    $countSql = preg_replace('/ORDER BY .*/', '', $countSql);
+    $stmtFiltered = $this->db->prepare($countSql);
+    $stmtFiltered->execute($whereParams);
+    $recordsFiltered = $stmtFiltered->fetchColumn();
+
+    // ✅ Order + Limit
+    $sql .= " ORDER BY $orderBy $orderDir";
+    if ($length != -1) {
+        $sql .= " LIMIT ? OFFSET ?";
+        $whereParams[] = $length;
+        $whereParams[] = $start;
+    }
+
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute($whereParams);
+    $data = $stmt->fetchAll();
+
+    return [
+        'draw' => intval($params['draw'] ?? 0),
+        'recordsTotal' => (int)$recordsTotal,
+        'recordsFiltered' => (int)$recordsFiltered,
+        'data' => $data
+    ];
+}
 }

@@ -3605,3 +3605,194 @@ Stack trace:
 [23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
 [23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
 [23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:26:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:26:08 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:27:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:27:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:28:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:28:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:29:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:29:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:30:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:30:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:31:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:31:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:32:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:32:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:33:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:33:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:34:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:34:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:35:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:35:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:36:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:36:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:37:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:37:07 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:02 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:08 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:08 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:09 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:09 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:09 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:09 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:09 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:09 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:10 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:10 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:10 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:10 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:10 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:10 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:10 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:11 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:11 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:11 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:11 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:11 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:11 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:12 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:12 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:12 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:12 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:12 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:12 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:13 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:13 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:13 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:13 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:13 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:13 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:14 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:14 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:14 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:14 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:14 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:14 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:15 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:15 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:15 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:15 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:15 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:15 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:16 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:16 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:16 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:38:16 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:39:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:39:16 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:40:06 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:40:16 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:40:17 Asia/Yangon] PHP Warning:  Constant ITEMS_PER_PAGE already defined in C:\xampp\htdocs\smart-library-system\config\constants.php on line 98
+[23-Sep-2026 20:49:30 Asia/Yangon] === getForDataTable DEBUG ===
+[23-Sep-2026 20:49:30 Asia/Yangon] Table: borrowings
+[23-Sep-2026 20:49:30 Asia/Yangon] Params: Array
+(
+    [draw] => 1
+    [start] => 0
+    [length] => 25
+    [search] => Array
+        (
+            [value] => 
+            [regex] => false
+        )
+
+    [order] => Array
+        (
+            [0] => Array
+                (
+                    [column] => 4
+                    [dir] => desc
+                )
+
+        )
+
+    [filters] => Array
+        (
+            [search] => 
+            [status] => 
+            [member_id] => 
+            [date_from] => 
+            [date_to] => 
+        )
+
+)
+
+[23-Sep-2026 20:50:48 Asia/Yangon] === getForDataTable DEBUG ===
+[23-Sep-2026 20:50:48 Asia/Yangon] Table: borrowings
+[23-Sep-2026 20:50:48 Asia/Yangon] Params: Array
+(
+    [draw] => 1
+    [start] => 0
+    [length] => 25
+    [search] => Array
+        (
+            [value] => 
+            [regex] => false
+        )
+
+    [order] => Array
+        (
+            [0] => Array
+                (
+                    [column] => 4
+                    [dir] => desc
+                )
+
+        )
+
+    [filters] => Array
+        (
+            [search] => 
+            [status] => 
+            [member_id] => 
+            [date_from] => 
+            [date_to] => 
+        )
+
+)
+
+[23-Sep-2026 20:51:01 Asia/Yangon] === getForDataTable DEBUG ===
+[23-Sep-2026 20:51:01 Asia/Yangon] Table: borrowings
+[23-Sep-2026 20:51:01 Asia/Yangon] Params: Array
+(
+    [draw] => 1
+    [start] => 0
+    [length] => 25
+    [search] => Array
+        (
+            [value] => 
+            [regex] => false
+        )
+
+    [order] => Array
+        (
+            [0] => Array
+                (
+                    [column] => 4
+                    [dir] => desc
+                )
+
+        )
+
+    [filters] => Array
+        (
+            [search] => 
+            [status] => 
+            [member_id] => 
+            [date_from] => 
+            [date_to] => 
+        )
+
+)
+
+[23-Sep-2026 21:02:37 Asia/Yangon] Returning book ID: 53, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+

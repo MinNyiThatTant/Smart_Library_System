@@ -16,40 +16,50 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <title><?php echo APP_NAME; ?> - <?php echo $page_title ?? 'Dashboard'; ?></title>
     
     <!-- Library favicon -->
-     <!-- // Copy & paste the code below into your <head> section [Credit to https://favicongenerator.io] -->
-<link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-package/apple-touch-icon.png">
-<link rel="icon" href="/assets/images/favicon-package/favicon-96x96.png" type="image/svg+xml" sizes="any">
-<link rel="icon" href="/assets/images/favicon-package/favicon.ico">
-<link rel="apple-touch-icon" href="/assets/images/favicon-package/apple-touch-icon.png">
-<link rel="manifest" href="/assets/images/favicon-package/site.webmanifest">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="96x96" href="<?php echo APP_URL; ?>/assets/images/favicon-package/apple-touch-icon.png">
+    <link rel="icon" href="<?php echo APP_URL; ?>/assets/images/favicon-package/favicon-96x96.png" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="<?php echo APP_URL; ?>/assets/images/favicon-package/favicon.ico">
+    <link rel="apple-touch-icon" href="<?php echo APP_URL; ?>/assets/images/favicon-package/apple-touch-icon.png">
+    <link rel="manifest" href="<?php echo APP_URL; ?>/assets/images/favicon-package/site.webmanifest">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
 
-
-
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- ========================================== -->
-    <!-- ✅ STEP 1: Load CSS (LOCAL FILES)         -->
+    <!-- ✅ STEP 1: Load CSS                       -->
     <!-- ========================================== -->
-    <!-- Bootstrap 5 CSS - LOCAL -->
-    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/bootstrap.min.css">
     
-    <!-- Font Awesome - LOCAL -->
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/all.min.css">
     
-    <!-- SweetAlert2 CSS - LOCAL -->
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/bootstrap.min.css">
+    
+    <!-- SweetAlert2 CSS -->
     <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/sweetalert2.min.css">
+    
+    <!-- ✅ DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/style.css">
-    <script src="<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js"></script>
+    
     <?php if (isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled'): ?>
         <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/dark-mode.css">
     <?php endif; ?>
     
     <!-- ========================================== -->
-    <!-- ✅ STEP 2: Define Global Variables        -->
+    <!-- ✅ STEP 2: Load JS (Correct Order!)       -->
+    <!-- ========================================== -->
+    
+    <!-- ✅ 1. jQuery FIRST (required for DataTables) -->
+    <script src="<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js"></script>
+    
+    <!-- ✅ 2. DataTables JS (AFTER jQuery) -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    
+    <!-- ========================================== -->
+    <!-- ✅ STEP 3: Define Global Variables        -->
     <!-- ========================================== -->
     <script>
         const APP_URL = '<?php echo APP_URL; ?>';
@@ -111,6 +121,28 @@ require_once __DIR__ . '/../../includes/csrf.php';
         .role-badge.librarian { background: #0dcaf0; color: #000; }
         .role-badge.teacher { background: #198754; color: white; }
         .role-badge.student { background: #ffc107; color: #000; }
+        
+        /* DataTables custom styling */
+        .dataTables_wrapper .dataTables_processing {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 8px;
+            z-index: 100;
+        }
+        .dataTables_wrapper .dataTables_length,
+        .dataTables_wrapper .dataTables_filter {
+            margin-bottom: 15px;
+        }
+        .dataTables_wrapper .dataTables_info {
+            padding-top: 15px;
+        }
+        .dataTables_wrapper .dataTables_paginate {
+            padding-top: 10px;
+        }
     </style>
 </head>
 <body>
@@ -247,15 +279,13 @@ require_once __DIR__ . '/../../includes/csrf.php';
     </footer>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 3: Load JS (LOCAL FILES)          -->
+    <!-- ✅ STEP 4: Load Remaining JS              -->
     <!-- ========================================== -->
-    <!-- jQuery - LOCAL -->
-    <script src="<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js"></script>
     
-    <!-- Bootstrap 5 JS - LOCAL -->
+    <!-- Bootstrap 5 JS -->
     <script src="<?php echo APP_URL; ?>/assets/js/bootstrap.bundle.min.js"></script>
     
-    <!-- SweetAlert2 JS - LOCAL -->
+    <!-- SweetAlert2 JS -->
     <script src="<?php echo APP_URL; ?>/assets/js/sweetalert2.min.js"></script>
     
     <!-- Custom JS -->
@@ -263,7 +293,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <script src="<?php echo APP_URL; ?>/assets/js/dashboard.js"></script>
     
     <!-- ========================================== -->
-    <!-- ✅ STEP 4: Resource Check                 -->
+    <!-- ✅ STEP 5: Resource Check                 -->
     <!-- ========================================== -->
     <script>
     (function() {
@@ -274,6 +304,13 @@ require_once __DIR__ . '/../../includes/csrf.php';
             console.warn('⚠️ jQuery not loaded!');
         } else {
             console.log('✅ jQuery loaded (version: ' + jQuery.fn.jquery + ')');
+        }
+        
+        // Check DataTables
+        if (typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable === 'undefined') {
+            console.warn('⚠️ DataTables not loaded!');
+        } else if (typeof jQuery !== 'undefined') {
+            console.log('✅ DataTables loaded');
         }
         
         // Check SweetAlert2
