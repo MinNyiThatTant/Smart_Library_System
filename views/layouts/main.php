@@ -14,6 +14,20 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="<?php echo csrf_token(); ?>">
     <title><?php echo APP_NAME; ?> - <?php echo $page_title ?? 'Dashboard'; ?></title>
+    
+    <!-- Library favicon -->
+     <!-- // Copy & paste the code below into your <head> section [Credit to https://favicongenerator.io] -->
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/images/favicon-package/apple-touch-icon.png">
+<link rel="icon" href="/assets/images/favicon-package/favicon-96x96.png" type="image/svg+xml" sizes="any">
+<link rel="icon" href="/assets/images/favicon-package/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/images/favicon-package/apple-touch-icon.png">
+<link rel="manifest" href="/assets/images/favicon-package/site.webmanifest">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
+
+
+
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- ========================================== -->
     <!-- ✅ STEP 1: Load CSS (LOCAL FILES)         -->

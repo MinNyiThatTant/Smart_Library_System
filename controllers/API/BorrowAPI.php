@@ -253,7 +253,7 @@ class BorrowAPI
                 if ($member && $book) {
                     $message = "You have returned '{$book['title']}'.";
                     if ($result['fine_amount'] > 0) {
-                        $message .= " A fine of $" . number_format($result['fine_amount'], 2) . " has been applied.";
+                        $message .= " A fine of " . formatCurrency($result['fine_amount']) . " has been applied.";
                     }
 
                     $this->notificationModel->create([

@@ -248,7 +248,7 @@ function validateISBN(isbn) {
  * Format currency
  */
 function formatCurrency(amount) {
-    return '₱' + parseFloat(amount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return 'Ks ' + parseFloat(amount).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 /**

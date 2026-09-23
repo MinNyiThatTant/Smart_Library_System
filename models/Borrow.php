@@ -35,9 +35,28 @@ class Borrow {
                 WHERE 1=1";
         $params = [];
 
+        // ✅ Status filter — Dynamic Overdue
         if (!empty($filters['status'])) {
-            $sql .= " AND b.status = ?";
-            $params[] = $filters['status'];
+            if ($filters['status'] === 'overdue') {
+                // Overdue: status='overdue' OR (status='borrowed' AND due_date < today)
+                $sql .= " AND (
+                    b.status = 'overdue' 
+                    OR (
+                        b.status = 'borrowed' 
+                        AND b.due_date < CURDATE() 
+                        AND b.actual_return_date IS NULL
+                    )
+                )";
+            } elseif ($filters['status'] === 'borrowed') {
+                // Borrowed (not overdue)
+                $sql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
+            } elseif ($filters['status'] === 'returned') {
+                // Returned (includes lost, damaged)
+                $sql .= " AND b.status IN ('returned', 'lost', 'damaged')";
+            } else {
+                $sql .= " AND b.status = ?";
+                $params[] = $filters['status'];
+            }
         }
 
         if (!empty($filters['member_id'])) {
@@ -92,9 +111,25 @@ class Borrow {
                 WHERE 1=1";
         $params = [];
 
+        // ✅ Status filter — Dynamic Overdue (getCount အတွက်)
         if (!empty($filters['status'])) {
-            $sql .= " AND b.status = ?";
-            $params[] = $filters['status'];
+            if ($filters['status'] === 'overdue') {
+                $sql .= " AND (
+                    b.status = 'overdue' 
+                    OR (
+                        b.status = 'borrowed' 
+                        AND b.due_date < CURDATE() 
+                        AND b.actual_return_date IS NULL
+                    )
+                )";
+            } elseif ($filters['status'] === 'borrowed') {
+                $sql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
+            } elseif ($filters['status'] === 'returned') {
+                $sql .= " AND b.status IN ('returned', 'lost', 'damaged')";
+            } else {
+                $sql .= " AND b.status = ?";
+                $params[] = $filters['status'];
+            }
         }
 
         if (!empty($filters['member_id'])) {
@@ -162,10 +197,8 @@ class Borrow {
     public function create($data) {
         $this->db->beginTransaction();
         try {
-            // Generate borrow number
             $borrowNumber = generateBorrowNumber();
 
-            // Create borrowing record
             $sql = "INSERT INTO {$this->table} 
                     (borrow_number, member_id, book_id, book_copy_id, borrow_date, 
                      due_date, status, issued_by, notes) 
@@ -190,20 +223,19 @@ class Borrow {
 
             $borrowId = $this->db->lastInsertId();
 
-            // ✅ Update book copy status
+            // Update book copy status
             $stmt = $this->db->prepare("UPDATE book_copies SET status = 'borrowed' WHERE id = ?");
             $stmt->execute([$data['book_copy_id']]);
 
-            // ✅ Recalculate book counts
+            // Recalculate book counts
             $this->recalculateBookCounts($data['book_id']);
 
-            // ✅ Update member borrow count
+            // Update member borrow count
             $memberModel = new Member();
             $memberModel->updateBorrowCount($data['member_id'], true);
 
             $this->db->commit();
 
-            // Log activity
             log_activity($data['issued_by'], 'issue_book', "Issued book to member ID: {$data['member_id']}");
 
             return $borrowId;
@@ -231,7 +263,6 @@ class Borrow {
             $actualReturnDate = $returnData['return_date'] ?? date('Y-m-d');
             $condition = $returnData['condition'] ?? 'good';
             
-            // ✅ Condition အလိုက် copy status သတ်မှတ်
             $newCopyStatus = 'available';
             if ($condition === 'damaged') {
                 $newCopyStatus = 'damaged';
@@ -241,7 +272,6 @@ class Borrow {
                 $newCopyStatus = 'available';
             }
             
-            // ✅ Borrowing status သတ်မှတ်
             $borrowStatus = 'returned';
             if ($newCopyStatus === 'lost') {
                 $borrowStatus = 'lost';
@@ -249,7 +279,7 @@ class Borrow {
                 $borrowStatus = 'damaged';
             }
             
-            // ✅ Fine calculation (grace period ပါ)
+            // Fine calculation
             $fineAmount = 0;
             if (strtotime($actualReturnDate) > strtotime($borrowing['due_date'])) {
                 $daysOverdue = daysBetween($borrowing['due_date'], $actualReturnDate);
@@ -261,7 +291,7 @@ class Borrow {
                 }
             }
 
-            // ✅ Update borrowing record
+            // Update borrowing record
             $sql = "UPDATE {$this->table} SET 
                     return_date = ?,
                     actual_return_date = ?,
@@ -282,7 +312,7 @@ class Borrow {
                 $id
             ]);
 
-            // ✅ Update book copy status (condition အလိုက်)
+            // Update book copy status
             $stmt = $this->db->prepare("
                 UPDATE book_copies 
                 SET status = ?, 
@@ -295,18 +325,18 @@ class Borrow {
             ");
             $stmt->execute([$newCopyStatus, $condition, $condition, $borrowing['book_copy_id']]);
 
-            // ✅ Recalculate book counts (books table sync)
+            // Recalculate book counts
             $this->recalculateBookCounts($borrowing['book_id']);
 
-            // ✅ Book borrow_count တိုး
+            // Book borrow_count
             $stmt = $this->db->prepare("UPDATE books SET borrow_count = borrow_count + 1 WHERE id = ?");
             $stmt->execute([$borrowing['book_id']]);
 
-            // ✅ Member borrow count လျှော့
+            // Member borrow count
             $memberModel = new Member();
             $memberModel->updateBorrowCount($borrowing['member_id'], false);
 
-            // ✅ Fine ရှိရင် fines table မှာ record ထည့်
+            // Fine record
             if ($fineAmount > 0) {
                 $fineModel = new Fine();
                 $fineModel->create([
@@ -317,7 +347,6 @@ class Borrow {
                     'status' => 'pending'
                 ]);
                 
-                // ✅ Member outstanding_fines update
                 $stmt = $this->db->prepare("
                     UPDATE members 
                     SET outstanding_fines = outstanding_fines + ?, 
@@ -348,11 +377,9 @@ class Borrow {
     }
 
     /**
-     * ✅ Recalculate book counts from book_copies
-     * ဒါက books table ကို book_copies နဲ့ sync လုပ်တယ်
+     * Recalculate book counts from book_copies
      */
     public function recalculateBookCounts($bookId) {
-        // ✅ Update counts
         $sql = "UPDATE books SET 
                     total_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = ?),
                     available_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = ? AND status = 'available'),
@@ -365,7 +392,6 @@ class Borrow {
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$bookId, $bookId, $bookId, $bookId, $bookId, $bookId, $bookId]);
         
-        // ✅ Sync book status
         $stmt = $this->db->prepare("
             UPDATE books SET status = CASE
                 WHEN available_copies > 0 THEN 'available'
@@ -406,7 +432,6 @@ class Borrow {
             $borrowDays = $this->getBorrowDays();
             $newDueDate = date('Y-m-d', strtotime($borrowing['due_date'] . ' + ' . $borrowDays . ' days'));
 
-            // ✅ status ကို 'borrowed' အတိုင်း ထား၊ renewal_count ပဲ တိုး
             $sql = "UPDATE {$this->table} SET 
                     due_date = ?,
                     renewal_count = renewal_count + 1
@@ -451,13 +476,15 @@ class Borrow {
     }
 
     /**
-     * Get overdue borrowings count
+     * Get overdue borrowings count (dynamic)
      */
     public function getOverdueBorrowings() {
         $stmt = $this->db->prepare("
             SELECT COUNT(*) as total 
             FROM {$this->table} 
-            WHERE due_date < CURDATE() AND status IN ('borrowed', 'overdue')
+            WHERE due_date < CURDATE() 
+              AND status IN ('borrowed', 'overdue')
+              AND actual_return_date IS NULL
         ");
         $stmt->execute();
         return $stmt->fetch()['total'] ?? 0;
@@ -475,7 +502,9 @@ class Borrow {
                 INNER JOIN members m ON b.member_id = m.id
                 INNER JOIN users u ON m.user_id = u.id
                 INNER JOIN books bk ON b.book_id = bk.id
-                WHERE b.due_date < CURDATE() AND b.status IN ('borrowed', 'overdue')
+                WHERE b.due_date < CURDATE() 
+                  AND b.status IN ('borrowed', 'overdue')
+                  AND b.actual_return_date IS NULL
                 ORDER BY b.due_date ASC";
         
         if ($limit) {
@@ -512,14 +541,23 @@ class Borrow {
     }
 
     /**
-     * Get borrowing statistics
+     * Get borrowing statistics — Dynamic Overdue
      */
     public function getStatistics($period = 'monthly') {
         $sql = "SELECT 
                     COUNT(*) as total_borrowings,
                     SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) as total_returns,
-                    SUM(CASE WHEN status IN ('borrowed', 'overdue') THEN 1 ELSE 0 END) as active_borrowings,
-                    SUM(CASE WHEN status = 'overdue' THEN 1 ELSE 0 END) as overdue_count,
+                    SUM(CASE 
+                        WHEN status IN ('borrowed', 'overdue') 
+                        AND actual_return_date IS NULL 
+                        THEN 1 ELSE 0 
+                    END) as active_borrowings,
+                    SUM(CASE 
+                        WHEN due_date < CURDATE() 
+                        AND status IN ('borrowed', 'overdue') 
+                        AND actual_return_date IS NULL 
+                        THEN 1 ELSE 0 
+                    END) as overdue_count,
                     AVG(CASE WHEN status = 'returned' THEN DATEDIFF(return_date, borrow_date) ELSE NULL END) as avg_borrow_days,
                     SUM(CASE WHEN status = 'returned' AND return_date > due_date THEN 1 ELSE 0 END) as late_returns,
                     SUM(fine_amount) as total_fines
@@ -564,7 +602,10 @@ class Borrow {
                        bc.copy_number, bc.barcode as copy_barcode,
                        DATEDIFF(CURDATE(), b.due_date) as days_overdue,
                        CASE 
-                           WHEN b.due_date < CURDATE() AND b.status IN ('borrowed', 'overdue') THEN 1 
+                           WHEN b.due_date < CURDATE() 
+                           AND b.status IN ('borrowed', 'overdue') 
+                           AND b.actual_return_date IS NULL 
+                           THEN 1 
                            ELSE 0 
                        END as is_overdue
                 FROM {$this->table} b
@@ -608,15 +649,16 @@ class Borrow {
         return $stmt->fetchAll();
     }
 
-    /**
-     * Get settings values
-     */
+    // ============================================
+    // Settings
+    // ============================================
+    
     public function getFinePerDay() {
         try {
             $settings = new Setting();
-            return floatval($settings->get('fine_per_day', '1.00'));
+            return floatval($settings->get('fine_per_day', '1000'));
         } catch (Exception $e) {
-            return 1.00;
+            return 1000;
         }
     }
 

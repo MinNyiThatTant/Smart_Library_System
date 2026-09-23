@@ -96,3 +96,18 @@ define('ALLOWED_EXTENSIONS', ['jpg', 'jpeg', 'png', 'gif', 'pdf', 'csv']);
 
 // Pagination
 define('ITEMS_PER_PAGE', 20);
+
+// ============================================
+// Currency Settings
+// ============================================
+define('CURRENCY_SYMBOL', 'Ks');        // မြန်မာကျပ်
+define('CURRENCY_CODE', 'MMK');          // ISO code
+define('CURRENCY_NAME', 'Myanmar Kyat'); // နာမည်
+
+
+// ============================================
+// Default Password
+// ============================================
+define('DEFAULT_MEMBER_PASSWORD', '12345');
+define('DEFAULT_STUDENT_PASSWORD', '12345');
+define('DEFAULT_TEACHER_PASSWORD', '12345');

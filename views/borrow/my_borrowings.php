@@ -100,10 +100,10 @@ ob_start();
                     <div>
                         <?php if ($member['outstanding_fines'] > 0): ?>
                             <span class="text-danger fw-bold">
-                                $<?php echo number_format($member['outstanding_fines'], 2); ?>
+                                <?php echo formatCurrency($member['outstanding_fines']); ?>
                             </span>
                         <?php else: ?>
-                            <span class="text-success">$0.00</span>
+                            <span class="text-success"><?php echo formatCurrency(0); ?></span>
                         <?php endif; ?>
                     </div>
                 </div>

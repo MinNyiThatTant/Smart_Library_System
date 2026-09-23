@@ -2653,3 +2653,955 @@ Stack trace:
     [notes] => 
 )
 
+[23-Sep-2026 13:50:07 Asia/Yangon] PHP Warning:  Undefined array key "my_fines" in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php on line 263
+[23-Sep-2026 13:52:52 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 13:52:52 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@library.com
+    [password] => student123
+    [full_name] => student3
+    [membership_type] => student
+    [department] => Other
+    [phone] => 098789878589
+    [address] => adfsdfsd
+    [gender] => Female
+    [dob] => 2000-12-01
+    [membership_number] => MEM864323
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID6105330578
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-21
+    [student_id] => STU003
+    [major] => 
+    [course] => 
+    [year_level] => 
+)
+
+[23-Sep-2026 13:52:52 Asia/Yangon] User ID created: 48
+[23-Sep-2026 13:52:52 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 13:53:34 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 13:53:34 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 13:53:37 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 13:53:37 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[23-Sep-2026 13:53:37 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 13:53:37 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-10-06
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 13:53:37 Asia/Yangon] ✅ Borrow created successfully: 24
+[23-Sep-2026 13:54:37 Asia/Yangon] Returning book ID: 24, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => excellent
+    [notes] => vjmbnmbvmvbmvb
+)
+
+[23-Sep-2026 13:55:00 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 13:55:00 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 13:55:06 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 13:55:06 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[23-Sep-2026 13:55:06 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 13:55:06 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 13:55:06 Asia/Yangon] ✅ Borrow created successfully: 25
+[23-Sep-2026 13:56:25 Asia/Yangon] Returning book ID: 25, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 13:58:02 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 13:58:02 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 13:58:05 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 13:58:05 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[23-Sep-2026 13:58:05 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 13:58:05 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 13:58:05 Asia/Yangon] ✅ Borrow created successfully: 26
+[23-Sep-2026 13:58:11 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 13:58:11 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 13:58:14 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 13:58:14 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 22
+    [copy_id] => 36
+    [notes] => 
+)
+
+[23-Sep-2026 13:58:14 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 13:58:14 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 22
+    [book_copy_id] => 36
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 13:58:14 Asia/Yangon] ✅ Borrow created successfully: 27
+[23-Sep-2026 14:02:55 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 14:02:55 Asia/Yangon] Available copies found: 2
+[23-Sep-2026 14:02:58 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:02:58 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 37
+    [notes] => 
+)
+
+[23-Sep-2026 14:02:58 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:02:58 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 37
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:02:58 Asia/Yangon] ✅ Borrow created successfully: 28
+[23-Sep-2026 14:03:04 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 14:03:04 Asia/Yangon] Available copies found: 1
+[23-Sep-2026 14:03:07 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:03:07 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 39
+    [notes] => 
+)
+
+[23-Sep-2026 14:03:07 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:03:07 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 39
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:03:07 Asia/Yangon] ✅ Borrow created successfully: 29
+[23-Sep-2026 14:05:39 Asia/Yangon] Returning book ID: 29, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:05:50 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 14:05:50 Asia/Yangon] Available copies found: 1
+[23-Sep-2026 14:05:57 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:05:57 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 39
+    [notes] => 
+)
+
+[23-Sep-2026 14:05:57 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:05:57 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 39
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:05:57 Asia/Yangon] ✅ Borrow created successfully: 30
+[23-Sep-2026 14:06:18 Asia/Yangon] getAvailableCopies - book_id: 17
+[23-Sep-2026 14:06:18 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 14:06:20 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:06:20 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 17
+    [copy_id] => 26
+    [notes] => 
+)
+
+[23-Sep-2026 14:06:20 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:06:20 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 17
+    [book_copy_id] => 26
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:06:20 Asia/Yangon] ✅ Borrow created successfully: 31
+[23-Sep-2026 14:06:26 Asia/Yangon] getAvailableCopies - book_id: 12
+[23-Sep-2026 14:06:26 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 14:06:28 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:06:28 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 16
+    [notes] => 
+)
+
+[23-Sep-2026 14:06:28 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:06:28 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 12
+    [book_copy_id] => 16
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:06:28 Asia/Yangon] ✅ Borrow created successfully: 32
+[23-Sep-2026 14:08:08 Asia/Yangon] Returning book ID: 32, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:13 Asia/Yangon] Returning book ID: 31, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:17 Asia/Yangon] Returning book ID: 30, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:21 Asia/Yangon] Returning book ID: 28, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:26 Asia/Yangon] Returning book ID: 27, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:30 Asia/Yangon] Returning book ID: 26, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:41 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 14:08:41 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 14:08:43 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:08:43 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:43 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:08:43 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:43 Asia/Yangon] ✅ Borrow created successfully: 33
+[23-Sep-2026 14:08:53 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 14:08:53 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 14:08:55 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:08:55 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 36
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:55 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:08:55 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 36
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:08:55 Asia/Yangon] ✅ Borrow created successfully: 34
+[23-Sep-2026 14:08:59 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 14:08:59 Asia/Yangon] Available copies found: 2
+[23-Sep-2026 14:09:02 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:09:02 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 37
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:02 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:09:02 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 37
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:02 Asia/Yangon] ✅ Borrow created successfully: 35
+[23-Sep-2026 14:09:06 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 14:09:06 Asia/Yangon] Available copies found: 1
+[23-Sep-2026 14:09:08 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:09:08 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 22
+    [copy_id] => 39
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:08 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:09:08 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 22
+    [book_copy_id] => 39
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:08 Asia/Yangon] ✅ Borrow created successfully: 36
+[23-Sep-2026 14:09:13 Asia/Yangon] getAvailableCopies - book_id: 17
+[23-Sep-2026 14:09:13 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 14:09:16 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:09:16 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 17
+    [copy_id] => 26
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:16 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:09:16 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 35
+    [book_id] => 17
+    [book_copy_id] => 26
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:16 Asia/Yangon] ✅ Borrow created successfully: 37
+[23-Sep-2026 14:09:26 Asia/Yangon] getAvailableCopies - book_id: 17
+[23-Sep-2026 14:09:26 Asia/Yangon] Available copies found: 2
+[23-Sep-2026 14:09:31 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:09:31 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 17
+    [copy_id] => 24
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:31 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:09:45 Asia/Yangon] getAvailableCopies - book_id: 12
+[23-Sep-2026 14:09:45 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 14:09:49 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:09:49 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 14
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:49 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:09:49 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 12
+    [book_copy_id] => 14
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:09:49 Asia/Yangon] ✅ Borrow created successfully: 38
+[23-Sep-2026 14:10:01 Asia/Yangon] getAvailableCopies - book_id: 17
+[23-Sep-2026 14:10:01 Asia/Yangon] Available copies found: 2
+[23-Sep-2026 14:10:03 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:10:03 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 17
+    [copy_id] => 24
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:03 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:10:03 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 17
+    [book_copy_id] => 24
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:03 Asia/Yangon] ✅ Borrow created successfully: 39
+[23-Sep-2026 14:10:08 Asia/Yangon] getAvailableCopies - book_id: 17
+[23-Sep-2026 14:10:08 Asia/Yangon] Available copies found: 1
+[23-Sep-2026 14:10:10 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:10:10 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 17
+    [copy_id] => 25
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:10 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:10:10 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 17
+    [book_copy_id] => 25
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:10 Asia/Yangon] ✅ Borrow created successfully: 40
+[23-Sep-2026 14:10:15 Asia/Yangon] getAvailableCopies - book_id: 12
+[23-Sep-2026 14:10:15 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 14:10:17 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:10:17 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 16
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:17 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:10:17 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 12
+    [book_copy_id] => 16
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:17 Asia/Yangon] ✅ Borrow created successfully: 41
+[23-Sep-2026 14:10:22 Asia/Yangon] getAvailableCopies - book_id: 12
+[23-Sep-2026 14:10:22 Asia/Yangon] Available copies found: 2
+[23-Sep-2026 14:10:25 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:10:25 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 17
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:25 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:10:25 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 12
+    [book_copy_id] => 17
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:25 Asia/Yangon] ✅ Borrow created successfully: 42
+[23-Sep-2026 14:10:30 Asia/Yangon] getAvailableCopies - book_id: 12
+[23-Sep-2026 14:10:30 Asia/Yangon] Available copies found: 1
+[23-Sep-2026 14:10:32 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:10:32 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 12
+    [copy_id] => 15
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:32 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:10:32 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 12
+    [book_copy_id] => 15
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:10:32 Asia/Yangon] ✅ Borrow created successfully: 43
+[23-Sep-2026 14:48:28 Asia/Yangon] getAvailableCopies - book_id: 14
+[23-Sep-2026 14:48:28 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 14:48:30 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:48:30 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 35
+    [book_id] => 14
+    [copy_id] => 21
+    [notes] => 
+)
+
+[23-Sep-2026 14:48:30 Asia/Yangon] ✅ Found member: member_id=35, user_id=48
+[23-Sep-2026 14:48:35 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:48:35 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 14
+    [copy_id] => 21
+    [notes] => 
+)
+
+[23-Sep-2026 14:48:35 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:48:35 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 14
+    [book_copy_id] => 21
+    [due_date] => 2026-09-30
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:48:35 Asia/Yangon] ✅ Borrow created successfully: 44
+[23-Sep-2026 14:50:23 Asia/Yangon] Returning book ID: 44, Data: Array
+(
+    [returned_by] => 2
+    [return_date] => 2026-09-23
+    [condition] => good
+    [notes] => 
+)
+
+[23-Sep-2026 14:50:29 Asia/Yangon] getAvailableCopies - book_id: 14
+[23-Sep-2026 14:50:29 Asia/Yangon] Available copies found: 3
+[23-Sep-2026 14:50:32 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 14:50:32 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 499ade584e24bd6b9d2b0744121f7f41b2704e7d8608376f5611eb2c1d16057e
+    [member_id] => 21
+    [book_id] => 14
+    [copy_id] => 22
+    [notes] => 
+)
+
+[23-Sep-2026 14:50:32 Asia/Yangon] ✅ Found member: member_id=21, user_id=21
+[23-Sep-2026 14:50:32 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 21
+    [book_id] => 14
+    [book_copy_id] => 22
+    [due_date] => 2026-09-24
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 14:50:32 Asia/Yangon] ✅ Borrow created successfully: 45
+[23-Sep-2026 15:06:58 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 15:06:58 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => teacher3@library.com
+    [password] => student123
+    [full_name] => teacher3
+    [membership_type] => student
+    [department] => Other
+    [phone] => 097777777777
+    [address] => adfsdf
+    [gender] => Male
+    [dob] => 2018-01-30
+    [membership_number] => MEM823971
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID9514940332
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-21
+    [student_id] => STU003
+    [major] => 
+    [course] => 
+    [year_level] => 
+)
+
+[23-Sep-2026 15:06:58 Asia/Yangon] User ID created: 49
+[23-Sep-2026 15:06:58 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 15:27:57 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function generateRandomPassword() in C:\xampp\htdocs\smart-library-system\views\auth\register.php:81
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 81
+[23-Sep-2026 19:16:49 Asia/Yangon] PHP Fatal error:  Uncaught Error: Call to undefined function generateRandomPassword() in C:\xampp\htdocs\smart-library-system\views\auth\register.php:81
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 81
+[23-Sep-2026 19:20:53 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 19:20:53 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@library.com
+    [password] => a**QPQH8ju
+    [full_name] => student3
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 098754785478
+    [address] => sfsdfds
+    [gender] => Male
+    [dob] => 2017-01-31
+    [membership_number] => MEM344928
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID5097071283
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-11
+    [student_id] => STU003
+)
+
+[23-Sep-2026 19:20:53 Asia/Yangon] User ID created: 50
+[23-Sep-2026 19:20:53 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 19:26:33 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 19:26:33 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@library.com
+    [password] => *Z$@@8f8J3
+    [full_name] => student3
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 095421452632
+    [address] => fsdfd
+    [gender] => Female
+    [dob] => 2017-01-31
+    [membership_number] => MEM417263
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID6054854732
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-11
+    [student_id] => STU023
+)
+
+[23-Sep-2026 19:26:33 Asia/Yangon] User ID created: 51
+[23-Sep-2026 19:26:33 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 19:28:46 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 19:28:46 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@library.com
+    [password] => 12345
+    [full_name] => student3
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 098523645215
+    [address] => dsfdsf
+    [gender] => Male
+    [dob] => 2015-06-10
+    [membership_number] => MEM440332
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID0418582864
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-21
+    [student_id] => STU003
+)
+
+[23-Sep-2026 19:28:46 Asia/Yangon] User ID created: 52
+[23-Sep-2026 19:28:46 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 19:31:27 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 19:31:27 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@library.com
+    [password] => 12345
+    [full_name] => student3
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 094521256325
+    [address] => sddfdf
+    [gender] => Male
+    [dob] => 2017-03-02
+    [membership_number] => MEM193307
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID3852910202
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-11
+    [student_id] => STU003
+)
+
+[23-Sep-2026 19:31:27 Asia/Yangon] User ID created: 53
+[23-Sep-2026 19:31:27 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 19:40:01 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 19:40:01 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@library.com
+    [password] => 12345
+    [full_name] => student3
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 098541256325
+    [address] => sdfsdfsd
+    [gender] => Male
+    [dob] => 2013-02-27
+    [membership_number] => MEM826979
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID5372749614
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-11
+    [student_id] => STU003
+)
+
+[23-Sep-2026 19:40:01 Asia/Yangon] User ID created: 54
+[23-Sep-2026 19:40:01 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 19:43:44 Asia/Yangon] === MEMBER CREATE START ===
+[23-Sep-2026 19:43:44 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@library.com
+    [password] => 12345
+    [full_name] => student3
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 095214523652
+    [address] => ဖီ
+    [gender] => Male
+    [dob] => 2006-11-16
+    [membership_number] => MEM107217
+    [join_date] => 2026-09-23
+    [expiry_date] => 2027-09-23
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID5966613507
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-11
+    [student_id] => STU003
+)
+
+[23-Sep-2026 19:43:44 Asia/Yangon] User ID created: 55
+[23-Sep-2026 19:43:44 Asia/Yangon] Member ID created: 0
+[23-Sep-2026 19:48:19 Asia/Yangon] getAvailableCopies - book_id: 22
+[23-Sep-2026 19:48:19 Asia/Yangon] Available copies found: 4
+[23-Sep-2026 19:48:21 Asia/Yangon] === CREATE BORROW REQUEST ===
+[23-Sep-2026 19:48:21 Asia/Yangon] POST: Array
+(
+    [csrf_token] => 4925595f2b690ce40b6bbf4c60f59685232ad5560a748c2398bc50f0ceb92314
+    [member_id] => 42
+    [book_id] => 22
+    [copy_id] => 35
+    [notes] => 
+)
+
+[23-Sep-2026 19:48:21 Asia/Yangon] ✅ Found member: member_id=42, user_id=55
+[23-Sep-2026 19:48:21 Asia/Yangon] Borrow data: Array
+(
+    [member_id] => 42
+    [book_id] => 22
+    [book_copy_id] => 35
+    [due_date] => 2026-09-24
+    [borrow_date] => 2026-09-23
+    [issued_by] => 2
+    [notes] => 
+)
+
+[23-Sep-2026 19:48:21 Asia/Yangon] ✅ Borrow created successfully: 46
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 19:59:13 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:23 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 295
+[23-Sep-2026 20:00:30 Asia/Yangon] PHP Warning:  Undefined array key "is_current" in C:\xampp\htdocs\smart-library-system\views\auth\register.php on line 297

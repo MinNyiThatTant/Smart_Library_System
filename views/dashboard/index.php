@@ -260,7 +260,7 @@ ob_start();
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
                             <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Pending Fines</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800"><?php echo number_format($stats['my_fines'] ?? 0, 2); ?></div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800"><?php echo formatCurrency($stats['my_fines']); ?></div>
                         </div>
                         <div class="col-auto"><i class="fas fa-coins fa-2x text-gray-300"></i></div>
                     </div>

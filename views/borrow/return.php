@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Return Book View
  */
@@ -66,7 +67,7 @@ ob_start();
                                         <i class="fas fa-barcode"></i>
                                     </span>
                                     <input type="text" class="form-control form-control-lg" id="barcodeScanner"
-                                           placeholder="Scan book barcode here..." autofocus autocomplete="off">
+                                        placeholder="Scan book barcode here..." autofocus autocomplete="off">
                                     <button class="btn btn-primary" type="button" onclick="searchByBarcode()">
                                         <i class="fas fa-search"></i> Search
                                     </button>
@@ -101,7 +102,7 @@ ob_start();
                                     <option value="">-- Select a borrowing record --</option>
                                     <?php foreach ($activeBorrowings as $record): ?>
                                         <option value="<?php echo $record['id']; ?>"
-                                                <?php echo ($borrowing && $borrowing['id'] == $record['id']) ? 'selected' : ''; ?>>
+                                            <?php echo ($borrowing && $borrowing['id'] == $record['id']) ? 'selected' : ''; ?>>
                                             <?php echo htmlspecialchars($record['book_title']); ?> -
                                             <?php echo htmlspecialchars($record['member_name']); ?>
                                             (Due: <?php echo date('M d, Y', strtotime($record['due_date'])); ?>)
@@ -154,7 +155,7 @@ ob_start();
                             <div class="mb-3">
                                 <label class="form-label">Return Date</label>
                                 <input type="date" class="form-control" name="return_date"
-                                       value="<?php echo date('Y-m-d'); ?>">
+                                    value="<?php echo date('Y-m-d'); ?>">
                             </div>
 
                             <div class="mb-3">
@@ -172,14 +173,14 @@ ob_start();
                             <div class="mb-3">
                                 <label class="form-label">Notes</label>
                                 <textarea class="form-control" name="notes" rows="3"
-                                          placeholder="Any notes about the return..."></textarea>
+                                    placeholder="Any notes about the return..."></textarea>
                             </div>
 
                             <div id="fineInfo" style="display:none;">
                                 <div class="alert alert-warning">
                                     <i class="fas fa-coins me-2"></i>
                                     <strong>Fine Amount:</strong>
-                                    <span id="fineAmount" class="h5">$0.00</span>
+                                    <span id="fineAmount" class="h5">Ks 0</span>
                                     <br>
                                     <small>Fine is calculated automatically based on overdue days.</small>
                                 </div>
@@ -202,193 +203,197 @@ ob_start();
 </div>
 
 <script>
-// ============================================
-// Global Variables
-// ============================================
-console.log('✅ APP_URL:', APP_URL);
-console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
+    // ============================================
+    // Global Variables
+    // ============================================
+    console.log('✅ APP_URL:', APP_URL);
+    console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
 
-// Prevent duplicate search
-let isSearchingBarcode = false;
+    // Prevent duplicate search
+    let isSearchingBarcode = false;
 
-// ============================================
-// Document Ready
-// ============================================
-$(document).ready(function() {
-    // Focus barcode scanner
-    $('#barcodeScanner').focus();
+    // ============================================
+    // Document Ready
+    // ============================================
+    $(document).ready(function() {
+        // Focus barcode scanner
+        $('#barcodeScanner').focus();
 
-    // ==========================================
-    // BARCODE SCANNER - Enter key ONLY
-    // ==========================================
-    // USB Scanner က barcode ရိုက်ပြီး Enter key ကို auto-send လုပ်တယ်
-    $('#barcodeScanner').on('keypress', function(e) {
-        if (e.which === 13) {
-            e.preventDefault();
-            searchByBarcode();
-        }
-    });
-
-    // ❌ input auto-search ကို ဖျက် (scanner ရဲ့ Enter key ကို သုံး)
-
-    // ==========================================
-    // BORROW SELECTION
-    // ==========================================
-    $('#borrowSelect').on('change', function() {
-        const id = $(this).val();
-        if (id) {
-            $('#borrowId').val(id);
-            loadBorrowingInfo(id);
-        } else {
-            $('#borrowInfo').hide();
-            $('#fineInfo').hide();
-            $('#borrowId').val('');
-        }
-    });
-
-    // ==========================================
-    // FORM SUBMISSION
-    // ==========================================
-    $('#returnForm').on('submit', function(e) {
-        e.preventDefault();
-
-        const id = $('#borrowId').val();
-        if (!id) {
-            Swal.fire({
-                icon: 'error',
-                title: 'Error',
-                text: 'Please select a borrowing record'
-            });
-            return;
-        }
-
-        const formData = $(this).serialize();
-
-        Swal.fire({
-            title: 'Processing Return...',
-            text: 'Please wait while we process the return.',
-            allowOutsideClick: false,
-            didOpen: () => {
-                Swal.showLoading();
+        // ==========================================
+        // BARCODE SCANNER - Enter key ONLY
+        // ==========================================
+        // USB Scanner က barcode ရိုက်ပြီး Enter key ကို auto-send လုပ်တယ်
+        $('#barcodeScanner').on('keypress', function(e) {
+            if (e.which === 13) {
+                e.preventDefault();
+                searchByBarcode();
             }
         });
 
-        $.ajax({
-            url: APP_URL + '/api/borrow/' + id,
-            method: 'PUT',
-            data: formData,
-            headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
-            dataType: 'json',
-            success: function(response) {
-                Swal.close();
-                if (response.success) {
-                    let message = response.message || 'Book returned successfully';
-                    if (response.data && response.data.fine_amount > 0) {
-                        message += ' Fine: $' + response.data.fine_amount.toFixed(2);
-                    }
-                    Swal.fire({
-                        icon: 'success',
-                        title: '✅ Returned!',
-                        text: message,
-                        timer: 3000,
-                        showConfirmButton: false
-                    }).then(() => {
-                        window.location.href = APP_URL + '/views/borrow/index.php';
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: response.message || 'Failed to return book'
-                    });
-                }
-            },
-            error: function(xhr) {
-                Swal.close();
-                let message = 'Failed to return book';
-                try {
-                    const response = JSON.parse(xhr.responseText);
-                    if (response.message) message = response.message;
-                } catch(e) {}
+        // ❌ input auto-search ကို ဖျက် (scanner ရဲ့ Enter key ကို သုံး)
+
+        // ==========================================
+        // BORROW SELECTION
+        // ==========================================
+        $('#borrowSelect').on('change', function() {
+            const id = $(this).val();
+            if (id) {
+                $('#borrowId').val(id);
+                loadBorrowingInfo(id);
+            } else {
+                $('#borrowInfo').hide();
+                $('#fineInfo').hide();
+                $('#borrowId').val('');
+            }
+        });
+
+        // ==========================================
+        // FORM SUBMISSION
+        // ==========================================
+        $('#returnForm').on('submit', function(e) {
+            e.preventDefault();
+
+            const id = $('#borrowId').val();
+            if (!id) {
                 Swal.fire({
                     icon: 'error',
-                    title: 'Error (' + xhr.status + ')',
-                    text: message
+                    title: 'Error',
+                    text: 'Please select a borrowing record'
                 });
+                return;
             }
+
+            const formData = $(this).serialize();
+
+            Swal.fire({
+                title: 'Processing Return...',
+                text: 'Please wait while we process the return.',
+                allowOutsideClick: false,
+                didOpen: () => {
+                    Swal.showLoading();
+                }
+            });
+
+            $.ajax({
+                url: APP_URL + '/api/borrow/' + id,
+                method: 'PUT',
+                data: formData,
+                headers: {
+                    'X-CSRF-TOKEN': CSRF_TOKEN
+                },
+                dataType: 'json',
+                success: function(response) {
+                    Swal.close();
+                    if (response.success) {
+                        let message = response.message || 'Book returned successfully';
+                        if (response.data && response.data.fine_amount > 0) {
+                            message += ' Fine: $' + response.data.fine_amount.toFixed(2);
+                        }
+                        Swal.fire({
+                            icon: 'success',
+                            title: '✅ Returned!',
+                            text: message,
+                            timer: 3000,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = APP_URL + '/views/borrow/index.php';
+                        });
+                    } else {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Error',
+                            text: response.message || 'Failed to return book'
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    Swal.close();
+                    let message = 'Failed to return book';
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        if (response.message) message = response.message;
+                    } catch (e) {}
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error (' + xhr.status + ')',
+                        text: message
+                    });
+                }
+            });
         });
+
+        // ==========================================
+        // RESET BUTTON
+        // ==========================================
+        $('button[type="reset"]').on('click', function(e) {
+            e.preventDefault();
+            $('#barcodeScanner').val('');
+            $('#barcodeStatus').html('');
+            $('#borrowSelect').val('');
+            $('#borrowId').val('');
+            $('#borrowInfo').hide();
+            $('#fineInfo').hide();
+            $('textarea[name="notes"]').val('');
+            $('input[name="return_date"]').val('<?php echo date("Y-m-d"); ?>');
+            $('#barcodeScanner').focus();
+            isSearchingBarcode = false;
+        });
+
+        // ==========================================
+        // LOAD INITIAL BORROWING IF ID EXISTS
+        // ==========================================
+        <?php if ($borrowing): ?>
+            $('#borrowSelect').val(<?php echo $borrowing['id']; ?>).trigger('change');
+        <?php endif; ?>
     });
 
-    // ==========================================
-    // RESET BUTTON
-    // ==========================================
-    $('button[type="reset"]').on('click', function(e) {
-        e.preventDefault();
-        $('#barcodeScanner').val('');
-        $('#barcodeStatus').html('');
-        $('#borrowSelect').val('');
-        $('#borrowId').val('');
-        $('#borrowInfo').hide();
-        $('#fineInfo').hide();
-        $('textarea[name="notes"]').val('');
-        $('input[name="return_date"]').val('<?php echo date("Y-m-d"); ?>');
-        $('#barcodeScanner').focus();
-        isSearchingBarcode = false;
-    });
+    // ============================================
+    // SEARCH BY BARCODE
+    // ============================================
+    function searchByBarcode() {
+        const barcode = $('#barcodeScanner').val().trim();
 
-    // ==========================================
-    // LOAD INITIAL BORROWING IF ID EXISTS
-    // ==========================================
-    <?php if ($borrowing): ?>
-        $('#borrowSelect').val(<?php echo $borrowing['id']; ?>).trigger('change');
-    <?php endif; ?>
-});
-
-// ============================================
-// SEARCH BY BARCODE
-// ============================================
-function searchByBarcode() {
-    const barcode = $('#barcodeScanner').val().trim();
-
-    if (!barcode) {
-        $('#barcodeStatus').html(`
+        if (!barcode) {
+            $('#barcodeStatus').html(`
             <div class="alert alert-warning py-2 mb-0">
                 <i class="fas fa-exclamation-triangle me-1"></i>
                 Please scan or enter a barcode
             </div>
         `);
-        $('#barcodeScanner').focus();
-        return;
-    }
+            $('#barcodeScanner').focus();
+            return;
+        }
 
-    if (isSearchingBarcode) {
-        console.log('⏭️ Already searching, skipping');
-        return;
-    }
+        if (isSearchingBarcode) {
+            console.log('⏭️ Already searching, skipping');
+            return;
+        }
 
-    isSearchingBarcode = true;
+        isSearchingBarcode = true;
 
-    $('#barcodeStatus').html(`
+        $('#barcodeStatus').html(`
         <div class="alert alert-info py-2 mb-0">
             <i class="fas fa-spinner fa-spin me-1"></i>
             Searching for barcode: <strong>${barcode}</strong>
         </div>
     `);
 
-    $.ajax({
-        url: APP_URL + '/api/borrow/search-by-barcode',
-        method: 'GET',
-        data: { barcode: barcode },
-        dataType: 'json',
-        timeout: 10000,
-        success: function(response) {
-            isSearchingBarcode = false;
+        $.ajax({
+            url: APP_URL + '/api/borrow/search-by-barcode',
+            method: 'GET',
+            data: {
+                barcode: barcode
+            },
+            dataType: 'json',
+            timeout: 10000,
+            success: function(response) {
+                isSearchingBarcode = false;
 
-            if (response.success && response.data) {
-                const record = response.data;
+                if (response.success && response.data) {
+                    const record = response.data;
 
-                // ✅ Show success status
-                $('#barcodeStatus').html(`
+                    // ✅ Show success status
+                    $('#barcodeStatus').html(`
                     <div class="alert alert-success py-2 mb-0">
                         <i class="fas fa-check-circle me-1"></i>
                         <strong>Found:</strong> ${record.book_title} - ${record.member_name}
@@ -399,14 +404,14 @@ function searchByBarcode() {
                     </div>
                 `);
 
-                // ✅ Auto-select
-                $('#borrowSelect').val(record.id).trigger('change');
+                    // ✅ Auto-select
+                    $('#borrowSelect').val(record.id).trigger('change');
 
-                // ✅ Clear input ONLY after success
-                $('#barcodeScanner').val('').focus();
+                    // ✅ Clear input ONLY after success
+                    $('#barcodeScanner').val('').focus();
 
-            } else {
-                $('#barcodeStatus').html(`
+                } else {
+                    $('#barcodeStatus').html(`
                     <div class="alert alert-danger py-2 mb-0">
                         <i class="fas fa-exclamation-circle me-1"></i>
                         <strong>Not Found:</strong>
@@ -414,41 +419,41 @@ function searchByBarcode() {
                     </div>
                 `);
 
-                $('#barcodeScanner').addClass('is-invalid');
-                setTimeout(function() {
-                    $('#barcodeScanner').removeClass('is-invalid');
-                }, 10000);
+                    $('#barcodeScanner').addClass('is-invalid');
+                    setTimeout(function() {
+                        $('#barcodeScanner').removeClass('is-invalid');
+                    }, 10000);
 
-                // ✅ Clear input on failure too
-                $('#barcodeScanner').val('').focus();
-            }
-        },
-        error: function(xhr) {
-            isSearchingBarcode = false;
-            $('#barcodeStatus').html(`
+                    // ✅ Clear input on failure too
+                    $('#barcodeScanner').val('').focus();
+                }
+            },
+            error: function(xhr) {
+                isSearchingBarcode = false;
+                $('#barcodeStatus').html(`
                 <div class="alert alert-danger py-2 mb-0">
                     <i class="fas fa-exclamation-triangle me-1"></i>
                     Error searching barcode. Please try again.
                 </div>
             `);
-        }
-    });
-}
+            }
+        });
+    }
 
-// ============================================
-// CLEAR BARCODE
-// ============================================
-function clearBarcode() {
-    $('#barcodeScanner').val('').focus();
-    $('#barcodeStatus').html('');
-    $('#barcodeScanner').removeClass('is-invalid');
-    isSearchingBarcode = false;
-}
+    // ============================================
+    // CLEAR BARCODE
+    // ============================================
+    function clearBarcode() {
+        $('#barcodeScanner').val('').focus();
+        $('#barcodeStatus').html('');
+        $('#barcodeScanner').removeClass('is-invalid');
+        isSearchingBarcode = false;
+    }
 
-// ============================================
-// LOAD BORROWING INFO
-// ============================================
-function loadBorrowingInfo(id) {
+    // ============================================
+    // LOAD BORROWING INFO
+    // ============================================
+    function loadBorrowingInfo(id) {
     $.ajax({
         url: APP_URL + '/api/borrow/' + id,
         method: 'GET',
@@ -456,20 +461,52 @@ function loadBorrowingInfo(id) {
         success: function(response) {
             if (response.success) {
                 const data = response.data;
+                
+                // ✅ Display book info
                 $('#infoBook').text(data.book_title || '-');
                 $('#infoCopy').text(data.copy_number || data.copy_barcode || '-');
                 $('#infoMember').text(data.member_name || '-');
                 $('#infoDueDate').text(formatDate(data.due_date));
-                $('#infoStatus').html(getStatusBadgeHtml(data.status));
+                
+                // ✅ Status — Dynamic (overdue check ပါ)
+                $('#infoStatus').html(getStatusBadgeHtml(data.status, data.due_date));
+                
                 $('#borrowInfo').show();
 
-                if (data.due_date && isOverdue(data.due_date)) {
+                // ✅ Dynamic Overdue Check
+                const overdue = data.due_date && isOverdue(data.due_date);
+                
+                if (overdue) {
                     const days = daysOverdue(data.due_date);
-                    const fine = days * 1.00;
+                    const finePerDay = 1000;
+                    const gracePeriod = 0;
+                    const chargeableDays = Math.max(0, days - gracePeriod);
+                    const fine = chargeableDays * finePerDay;
+                    
+                    // Show fine info
                     $('#fineInfo').show();
-                    $('#fineAmount').text('$' + fine.toFixed(2));
+                    $('#fineAmount').text('Ks ' + fine.toLocaleString());
+                    
+                    // Show overdue alert (if not exists)
+                    if ($('#overdueAlert').length === 0) {
+                        $('#borrowInfo').append(`
+                            <div id="overdueAlert" class="alert alert-danger mt-2">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                This book is <strong>${days} days overdue</strong>.
+                                Fine will be calculated (Ks ${fine.toLocaleString()}).
+                            </div>
+                        `);
+                    } else {
+                        $('#overdueAlert').html(`
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            This book is <strong>${days} days overdue</strong>.
+                            Fine will be calculated (Ks ${fine.toLocaleString()}).
+                        `);
+                    }
                 } else {
+                    // ✅ Hide alert if not overdue
                     $('#fineInfo').hide();
+                    $('#overdueAlert').remove();
                 }
             }
         },
@@ -479,27 +516,35 @@ function loadBorrowingInfo(id) {
     });
 }
 
-// ============================================
-// HELPER FUNCTIONS
-// ============================================
-function formatDate(dateStr) {
-    if (!dateStr) return '-';
-    const date = new Date(dateStr);
-    return date.toLocaleDateString('en-US', {
-        month: 'short', day: 'numeric', year: 'numeric'
-    });
-}
+    // ============================================
+    // HELPER FUNCTIONS
+    // ============================================
+    function formatDate(dateStr) {
+        if (!dateStr) return '-';
+        const date = new Date(dateStr);
+        return date.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric'
+        });
+    }
 
-function isOverdue(dueDate) {
-    return new Date(dueDate) < new Date();
-}
+    function isOverdue(dueDate) {
+        return new Date(dueDate) < new Date();
+    }
 
-function daysOverdue(dueDate) {
-    const diff = Math.ceil((new Date() - new Date(dueDate)) / (1000 * 60 * 60 * 24));
-    return Math.max(0, diff);
-}
+    function daysOverdue(dueDate) {
+        const diff = Math.ceil((new Date() - new Date(dueDate)) / (1000 * 60 * 60 * 24));
+        return Math.max(0, diff);
+    }
 
-function getStatusBadgeHtml(status) {
+    function getStatusBadgeHtml(status, dueDate = null) {
+    // ✅ Dynamic Overdue Check
+    // status = 'borrowed' ဖြစ်ပေမဲ့ due_date အတိတ်ရက် ဖြစ်ရင် 'overdue' ပြ
+    if (status === 'borrowed' && dueDate && isOverdue(dueDate)) {
+        status = 'overdue';
+    }
+    
     const colors = {
         'borrowed': 'warning',
         'returned': 'success',
@@ -515,35 +560,42 @@ function getStatusBadgeHtml(status) {
 </script>
 
 <style>
-#barcodeScanner {
-    font-size: 18px;
-    font-family: monospace;
-    letter-spacing: 2px;
-}
+    #barcodeScanner {
+        font-size: 18px;
+        font-family: monospace;
+        letter-spacing: 2px;
+    }
 
-#barcodeScanner:focus {
-    border-color: #4e73df;
-    box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
-}
+    #barcodeScanner:focus {
+        border-color: #4e73df;
+        box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+    }
 
-#barcodeScanner.is-invalid {
-    border-color: #dc3545;
-    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
-}
+    #barcodeScanner.is-invalid {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+    }
 
-#barcodeStatus {
-    min-height: 40px;
-    font-size: 14px;
-}
+    #barcodeStatus {
+        min-height: 40px;
+        font-size: 14px;
+    }
 
-#barcodeStatus .alert {
-    animation: slideDown 0.3s ease;
-}
+    #barcodeStatus .alert {
+        animation: slideDown 0.3s ease;
+    }
 
-@keyframes slideDown {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 </style>
 
 <?php

@@ -5,7 +5,6 @@
 $page_title = 'Borrowing Management';
 $active_page = 'borrow';
 
-// ✅ Add required includes
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -18,7 +17,6 @@ require_once __DIR__ . '/../../models/Member.php';
 
 require_login();
 
-// Only admins and librarians can access
 if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
     $_SESSION['flash_error'] = 'You do not have permission to access borrowing management.';
     header('Location: ' . APP_URL . '/views/dashboard/index.php');
@@ -46,10 +44,8 @@ $borrowings = $borrowModel->getAll($limit, $offset, $filters);
 $total = $borrowModel->getCount($filters);
 $pagination = paginate($total, $page, $limit);
 
-// Get statistics
 $stats = $borrowModel->getStatistics();
 
-// Get members and books for dropdowns
 $members = $memberModel->getAll();
 $books = $bookModel->getAll();
 
@@ -204,6 +200,16 @@ ob_start();
                 <tbody>
                     <?php if (!empty($borrowings)): ?>
                         <?php foreach ($borrowings as $index => $borrow): ?>
+                            <?php
+                            // ✅ Dynamic display status
+                            $displayStatus = $borrow['status'];
+                            if ($displayStatus === 'borrowed' 
+                                && !empty($borrow['due_date']) 
+                                && strtotime($borrow['due_date']) < time()
+                                && empty($borrow['actual_return_date'])) {
+                                $displayStatus = 'overdue';
+                            }
+                            ?>
                             <tr>
                                 <td><?php echo $index + 1; ?></td>
                                 <td>
@@ -230,10 +236,10 @@ ob_start();
                                 <td>
                                     <?php echo $borrow['return_date'] ? date('M d, Y', strtotime($borrow['return_date'])) : '<span class="text-muted">-</span>'; ?>
                                 </td>
-                                <td><?php echo getStatusBadge($borrow['status']); ?></td>
+                                <td><?php echo getStatusBadge($displayStatus); ?></td>
                                 <td>
                                     <?php if ($borrow['fine_amount'] > 0): ?>
-                                        <span class="text-danger"><?php echo number_format($borrow['fine_amount'], 2); ?></span>
+                                        <span class="text-danger"><?php echo formatCurrency($borrow['fine_amount']); ?></span>
                                     <?php else: ?>
                                         <span class="text-muted">-</span>
                                     <?php endif; ?>
@@ -245,11 +251,13 @@ ob_start();
                                                class="btn btn-success" title="Return">
                                                 <i class="fas fa-undo"></i>
                                             </a>
-                                            <button class="btn btn-info renew-book" 
-                                                    data-id="<?php echo $borrow['id']; ?>" 
-                                                    title="Renew">
-                                                <i class="fas fa-sync-alt"></i>
-                                            </button>
+                                            <?php if ($displayStatus !== 'overdue'): ?>
+                                                <button class="btn btn-info renew-book" 
+                                                        data-id="<?php echo $borrow['id']; ?>" 
+                                                        title="Renew">
+                                                    <i class="fas fa-sync-alt"></i>
+                                                </button>
+                                            <?php endif; ?>
                                         <?php endif; ?>
                                         <a href="<?php echo APP_URL; ?>/views/borrow/view.php?id=<?php echo $borrow['id']; ?>" 
                                            class="btn btn-info" title="View">

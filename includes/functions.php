@@ -248,9 +248,6 @@ function arrayExcept($array, $keys)
 /**
  * Log activity - FIXED for foreign key constraint
  */
-/**
- * Log activity - FIXED for foreign key constraint
- */
 function log_activity($userId, $action, $description = '', $severity = 'info')
 {
     // ✅ If userId is 0 or null or invalid, use NULL instead
@@ -311,7 +308,7 @@ function log_error($message, $context = [])
 }
 
 // =============================================
-// ✅ Response helpers - Define ONCE only!
+// Response helpers
 // =============================================
 
 function jsonResponse($data, $statusCode = 200)
@@ -334,10 +331,18 @@ function errorResponse($message, $code = 400)
     exit;
 }
 
+function successResponse($data = null, $message = 'Success')
+{
+    jsonResponse([
+        'success' => true,
+        'message' => $message,
+        'data' => $data
+    ]);
+}
+
 /**
  * Generate unique borrow number
  * Format: BRW + YYYY + 4-digit sequence
- * Example: BRW20260001, BRW20260002, ...
  */
 function generateBorrowNumber()
 {
@@ -345,7 +350,6 @@ function generateBorrowNumber()
     $year = date('Y');
     $prefix = 'BRW' . $year;
 
-    // ဒီနှစ်အတွက် နောက်ဆုံး borrow number ကို ရယူ
     $stmt = $db->prepare("
         SELECT borrow_number 
         FROM borrowings 
@@ -357,28 +361,16 @@ function generateBorrowNumber()
     $last = $stmt->fetch();
 
     if ($last) {
-        // နောက်ဆုံး sequence + 1
         $sequence = (int) substr($last['borrow_number'], -4) + 1;
     } else {
         $sequence = 1;
     }
 
-    // Max 9999
     if ($sequence > 9999) {
         $sequence = 1;
     }
 
     return $prefix . str_pad($sequence, 4, '0', STR_PAD_LEFT);
-}
-
-
-function successResponse($data = null, $message = 'Success')
-{
-    jsonResponse([
-        'success' => true,
-        'message' => $message,
-        'data' => $data
-    ]);
 }
 
 // CSRF functions
@@ -448,10 +440,35 @@ function getCurrentUser()
     return auth()->getCurrentUser();
 }
 
-// Format currency
-function formatCurrency($amount)
+// Format currency — Myanmar Kyat
+function formatCurrency($amount, $withSymbol = true)
 {
-    return '₱' . number_format((float)$amount, 2);
+    $amount = (float)$amount;
+    $formatted = number_format($amount, 2);
+
+    if ($withSymbol) {
+        return CURRENCY_SYMBOL . ' ' . $formatted;
+    }
+
+    return $formatted;
+}
+
+// Format currency — Myanmar style (no decimals for whole numbers)
+function formatKyat($amount, $withSymbol = true)
+{
+    $amount = (float)$amount;
+
+    if ($amount == floor($amount)) {
+        $formatted = number_format($amount, 0);
+    } else {
+        $formatted = number_format($amount, 2);
+    }
+
+    if ($withSymbol) {
+        return CURRENCY_SYMBOL . ' ' . $formatted;
+    }
+
+    return $formatted;
 }
 
 // Get status badge HTML
@@ -534,8 +551,6 @@ function paginate($totalItems, $currentPage, $itemsPerPage = ITEMS_PER_PAGE)
         'last_page' => $totalPages
     ];
 }
-
-// ---------- HELPER FUNCTIONS ----------
 
 /**
  * Time ago helper
@@ -631,19 +646,13 @@ function requireRole($role)
     }
 }
 
-
 /**
  * Get setting value from database with caching
- * 
- * @param string $key Setting key
- * @param mixed $default Default value if not found
- * @return mixed Setting value
  */
 function getSetting($key, $default = null)
 {
     static $cache = [];
 
-    // Cache ရှိရင် return
     if (array_key_exists($key, $cache)) {
         return $cache[$key];
     }
@@ -659,7 +668,6 @@ function getSetting($key, $default = null)
             return $default;
         }
 
-        // Type cast
         $value = $row['setting_value'];
         switch ($row['setting_type']) {
             case 'integer':
@@ -672,7 +680,6 @@ function getSetting($key, $default = null)
                 $value = json_decode($value, true);
                 break;
             default:
-                // string, text
                 break;
         }
 
@@ -683,4 +690,43 @@ function getSetting($key, $default = null)
         $cache[$key] = $default;
         return $default;
     }
+}
+
+// =============================================
+// ✅ Password Generation Functions
+// =============================================
+
+/**
+ * Generate a random password
+ */
+function generateRandomPassword($length = 10)
+{
+    $lowercase = 'abcdefghijkmnopqrstuvwxyz';
+    $uppercase = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    $numbers = '23456789';
+    $symbols = '!@#$%&*';
+
+    $all = $lowercase . $uppercase . $numbers . $symbols;
+
+    $password = $lowercase[rand(0, strlen($lowercase) - 1)]
+        . $uppercase[rand(0, strlen($uppercase) - 1)]
+        . $numbers[rand(0, strlen($numbers) - 1)]
+        . $symbols[rand(0, strlen($symbols) - 1)];
+
+    for ($i = 4; $i < $length; $i++) {
+        $password .= $all[rand(0, strlen($all) - 1)];
+    }
+
+    return str_shuffle($password);
+}
+
+/**
+ * Generate a readable password
+ */
+function generateReadablePassword($length = 8)
+{
+    $words = ['Book', 'Read', 'Page', 'Study', 'Learn', 'Smart', 'Lib', 'Info', 'Data', 'Tech'];
+    $numbers = rand(1000, 9999);
+    $word = $words[array_rand($words)];
+    return $word . '@' . $numbers;
 }

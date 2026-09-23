@@ -114,18 +114,30 @@ ob_start();
         </div>
         
         <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
-            </div>
-            <div class="card-body">
-                <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
-                    <i class="fas fa-trash me-2"></i>Clear Cache
-                </button>
-                <button class="btn btn-warning w-100" onclick="backupDatabase()">
-                    <i class="fas fa-database me-2"></i>Backup Database
-                </button>
-            </div>
-        </div>
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+    </div>
+    <div class="card-body">
+        <!-- ✅ Departments Link -->
+        <a href="<?php echo APP_URL; ?>/views/settings/departments.php" 
+           class="btn btn-primary w-100 mb-2">
+            <i class="fas fa-building me-2"></i>Manage Departments
+        </a>
+
+        <!-- ✅ Academic Years — အသစ်ထည့် -->
+        <a href="<?php echo APP_URL; ?>/views/settings/academic_years.php" 
+           class="btn btn-info w-100 mb-2">
+            <i class="fas fa-calendar-alt me-2"></i>Manage Academic Years
+        </a>
+        
+        <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
+            <i class="fas fa-trash me-2"></i>Clear Cache
+        </button>
+        <button class="btn btn-warning w-100" onclick="backupDatabase()">
+            <i class="fas fa-database me-2"></i>Backup Database
+        </button>
+    </div>
+</div>
     </div>
     
     <!-- Settings Form -->
