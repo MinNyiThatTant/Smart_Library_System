@@ -154,6 +154,12 @@ ob_start();
            class="btn btn-info w-100 mb-2">
             <i class="fas fa-calendar-alt me-2"></i>Manage Academic Years
         </a>
+
+        <!-- ✅ Shelves -->
+<a href="<?php echo APP_URL; ?>/views/settings/shelves.php" 
+   class="btn btn-secondary w-100 mb-2">
+    <i class="fas fa-layer-group me-2"></i>Manage Shelves
+</a>
         
         <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
             <i class="fas fa-trash me-2"></i>Clear Cache

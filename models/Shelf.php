@@ -11,14 +11,42 @@ class Shelf {
         $this->db = Database::getInstance()->getConnection();
     }
 
-    public function getAll() {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE status = 'active' ORDER BY name");
-        $stmt->execute();
+    /**
+     * Get all shelves with book count
+     */
+    public function getAll($limit = null, $offset = null) {
+        $sql = "SELECT s.*, COUNT(b.id) as book_count 
+                FROM {$this->table} s
+                LEFT JOIN books b ON s.id = b.shelf_id
+                WHERE s.status = 'active'
+                GROUP BY s.id
+                ORDER BY s.name";
+        
+        if ($limit !== null) {
+            $sql .= " LIMIT ? OFFSET ?";
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute([$limit, $offset]);
+        } else {
+            $stmt = $this->db->prepare($sql);
+            $stmt->execute();
+        }
+        
         return $stmt->fetchAll();
     }
 
+    public function getCount() {
+        $stmt = $this->db->query("SELECT COUNT(*) FROM {$this->table} WHERE status = 'active'");
+        return (int)$stmt->fetchColumn();
+    }
+
     public function getById($id) {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE id = ?");
+        $stmt = $this->db->prepare("
+            SELECT s.*, COUNT(b.id) as book_count 
+            FROM {$this->table} s
+            LEFT JOIN books b ON s.id = b.shelf_id
+            WHERE s.id = ?
+            GROUP BY s.id
+        ");
         $stmt->execute([$id]);
         return $stmt->fetch();
     }
@@ -30,21 +58,28 @@ class Shelf {
     }
 
     public function create($data) {
-        $sql = "INSERT INTO {$this->table} (name, location, rack_number, capacity) VALUES (?, ?, ?, ?)";
+        $sql = "INSERT INTO {$this->table} (name, location, description, capacity, status) 
+                VALUES (?, ?, ?, ?, ?)";
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([
+        $result = $stmt->execute([
             $data['name'],
             $data['location'] ?? null,
-            $data['rack_number'] ?? null,
-            $data['capacity'] ?? 100
+            $data['description'] ?? null,
+            $data['capacity'] ?? 0,
+            $data['status'] ?? 'active'
         ]);
+        
+        if ($result) {
+            return (int)$this->db->lastInsertId();
+        }
+        return false;
     }
 
     public function update($id, $data) {
         $fields = [];
         $params = [];
 
-        $allowedFields = ['name', 'location', 'rack_number', 'capacity', 'status'];
+        $allowedFields = ['name', 'location', 'description', 'capacity', 'status'];
 
         foreach ($allowedFields as $field) {
             if (isset($data[$field])) {
@@ -53,6 +88,8 @@ class Shelf {
             }
         }
 
+        if (empty($fields)) return true;
+
         $params[] = $id;
         $sql = "UPDATE {$this->table} SET " . implode(', ', $fields) . " WHERE id = ?";
         
@@ -60,8 +97,20 @@ class Shelf {
         return $stmt->execute($params);
     }
 
+    /**
+     * ✅ Delete shelf — books.shelf_id → NULL အရင်
+     */
     public function delete($id) {
+        $stmt = $this->db->prepare("UPDATE books SET shelf_id = NULL WHERE shelf_id = ?");
+        $stmt->execute([$id]);
+        
         $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE id = ?");
         return $stmt->execute([$id]);
+    }
+
+    public function getBookCount($id) {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM books WHERE shelf_id = ?");
+        $stmt->execute([$id]);
+        return (int)$stmt->fetchColumn();
     }
 }

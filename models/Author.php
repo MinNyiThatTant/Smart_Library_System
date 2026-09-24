@@ -11,6 +11,9 @@ class Author {
         $this->db = Database::getInstance()->getConnection();
     }
 
+    /**
+     * Get all authors with book count
+     */
     public function getAll($limit = null, $offset = null) {
         $sql = "SELECT a.*, COUNT(b.id) as book_count 
                 FROM {$this->table} a
@@ -30,12 +33,18 @@ class Author {
         return $stmt->fetchAll();
     }
 
+    /**
+     * Get count
+     */
     public function getCount() {
         $stmt = $this->db->prepare("SELECT COUNT(*) as total FROM {$this->table}");
         $stmt->execute();
-        return $stmt->fetch()['total'];
+        return (int)$stmt->fetch()['total'];
     }
 
+    /**
+     * Get author by ID
+     */
     public function getById($id) {
         $stmt = $this->db->prepare("
             SELECT a.*, COUNT(b.id) as book_count 
@@ -48,12 +57,21 @@ class Author {
         return $stmt->fetch();
     }
 
+    /**
+     * ✅ Get author by name — case-insensitive + trimmed
+     */
     public function getByName($name) {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE name = ?");
+        $stmt = $this->db->prepare("
+            SELECT * FROM {$this->table} 
+            WHERE LOWER(TRIM(name)) = LOWER(TRIM(?))
+        ");
         $stmt->execute([$name]);
         return $stmt->fetch();
     }
 
+    /**
+     * Search authors
+     */
     public function search($query) {
         $stmt = $this->db->prepare("
             SELECT * FROM {$this->table} 
@@ -66,12 +84,23 @@ class Author {
         return $stmt->fetchAll();
     }
 
+    /**
+     * ✅ Create author — returns new ID
+     */
     public function create($data) {
-        $sql = "INSERT INTO {$this->table} (name, biography, birth_date, death_date, nationality, website, email) 
+        // ✅ Duplicate check — case-insensitive
+        $name = trim($data['name']);
+        $existing = $this->getByName($name);
+        if ($existing) {
+            return (int)$existing['id'];
+        }
+        
+        $sql = "INSERT INTO {$this->table} 
+                (name, biography, birth_date, death_date, nationality, website, email) 
                 VALUES (?, ?, ?, ?, ?, ?, ?)";
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([
-            $data['name'],
+        $result = $stmt->execute([
+            $name,
             $data['biography'] ?? null,
             $data['birth_date'] ?? null,
             $data['death_date'] ?? null,
@@ -79,9 +108,30 @@ class Author {
             $data['website'] ?? null,
             $data['email'] ?? null
         ]);
+        
+        if ($result) {
+            return (int)$this->db->lastInsertId();
+        }
+        return false;
     }
 
+    /**
+     * ✅ Update author — duplicate check
+     */
     public function update($id, $data) {
+        // ✅ Duplicate check
+        if (!empty($data['name'])) {
+            $name = trim($data['name']);
+            $stmt = $this->db->prepare("
+                SELECT * FROM {$this->table} 
+                WHERE LOWER(TRIM(name)) = LOWER(TRIM(?)) AND id != ?
+            ");
+            $stmt->execute([$name, $id]);
+            if ($stmt->fetch()) {
+                return false;   // ✅ Duplicate
+            }
+        }
+        
         $fields = [];
         $params = [];
 
@@ -94,6 +144,10 @@ class Author {
             }
         }
 
+        if (empty($fields)) {
+            return true;
+        }
+
         $params[] = $id;
         $sql = "UPDATE {$this->table} SET " . implode(', ', $fields) . " WHERE id = ?";
         
@@ -101,11 +155,20 @@ class Author {
         return $stmt->execute($params);
     }
 
+    /**
+     * ✅ Delete author — books.author_id → NULL အရင်
+     */
     public function delete($id) {
+        $stmt = $this->db->prepare("UPDATE books SET author_id = NULL WHERE author_id = ?");
+        $stmt->execute([$id]);
+        
         $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE id = ?");
         return $stmt->execute([$id]);
     }
 
+    /**
+     * Get top authors
+     */
     public function getTopAuthors($limit = 10) {
         $stmt = $this->db->prepare("
             SELECT a.*, COUNT(b.id) as book_count, SUM(b.borrow_count) as total_borrows
@@ -117,5 +180,14 @@ class Author {
         ");
         $stmt->execute([$limit]);
         return $stmt->fetchAll();
+    }
+
+    /**
+     * Get book count for author
+     */
+    public function getBookCount($id) {
+        $stmt = $this->db->prepare("SELECT COUNT(*) FROM books WHERE author_id = ?");
+        $stmt->execute([$id]);
+        return (int)$stmt->fetchColumn();
     }
 }

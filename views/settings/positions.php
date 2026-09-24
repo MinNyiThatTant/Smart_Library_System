@@ -228,19 +228,25 @@ function savePosition() {
         contentType: false,
         headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
         success: function(response) {
-            Swal.close();
-            if (response.success) {
-                Swal.fire({
-                    icon: 'success',
-                    title: isEdit ? 'Updated!' : 'Added!',
-                    text: response.message,
-                    timer: 1500,
-                    showConfirmButton: false
-                }).then(() => location.reload());
-            } else {
-                Swal.fire('Error', response.message, 'error');
-            }
-        },
+    Swal.close();
+    if (response.success) {
+        Swal.fire({
+            icon: 'success',
+            title: isEdit ? 'Updated!' : 'Added!',
+            text: response.message,
+            timer: 1500,
+            showConfirmButton: false
+        }).then(() => location.reload());
+    } else {
+        // ✅ Duplicate error
+        Swal.fire({
+            icon: 'warning',
+            title: 'Already Exists',
+            text: response.message,
+            confirmButtonText: 'OK'
+        });
+    }
+},
         error: function(xhr) {
             Swal.close();
             let message = 'Failed to save position';

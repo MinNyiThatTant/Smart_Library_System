@@ -49,10 +49,13 @@ class Category {
      * Get category by name
      */
     public function getByName($name) {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE name = ?");
-        $stmt->execute([$name]);
-        return $stmt->fetch();
-    }
+    $stmt = $this->db->prepare("
+        SELECT * FROM {$this->table} 
+        WHERE LOWER(TRIM(name)) = LOWER(TRIM(?))
+    ");
+    $stmt->execute([$name]);
+    return $stmt->fetch();
+}
 
     /**
      * ✅ Create category — returns new ID
