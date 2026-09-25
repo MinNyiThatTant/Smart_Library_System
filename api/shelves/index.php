@@ -102,11 +102,11 @@ try {
         }
         
         $newId = $shelfModel->create([
-            'name' => $name,
-            'location' => trim($input['location'] ?? ''),
-            'description' => trim($input['description'] ?? ''),
-            'capacity' => (int)($input['capacity'] ?? 0)
-        ]);
+    'name' => $name,
+    'location' => trim($input['location'] ?? ''),
+    'rack_number' => trim($input['rack_number'] ?? ''),   
+    'capacity' => (int)($input['capacity'] ?? 100)
+]);
         
         if ($newId) {
             echo json_encode([
@@ -136,11 +136,11 @@ try {
         }
         
         $result = $shelfModel->update($id, [
-            'name' => $name,
-            'location' => trim($input['location'] ?? ''),
-            'description' => trim($input['description'] ?? ''),
-            'capacity' => (int)($input['capacity'] ?? 0)
-        ]);
+    'name' => $name,
+    'location' => trim($input['location'] ?? ''),
+    'rack_number' => trim($input['rack_number'] ?? ''),   
+    'capacity' => (int)($input['capacity'] ?? 100)
+]);
         
         echo json_encode([
             'success' => (bool)$result,

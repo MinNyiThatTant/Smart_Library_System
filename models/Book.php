@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Book Model
  */
@@ -145,6 +144,9 @@ class Book
         return $stmt->fetch();
     }
 
+    /**
+     * ✅ Create book — returns new ID
+     */
     public function create($data)
     {
         $sql = "INSERT INTO {$this->table} 
@@ -157,7 +159,7 @@ class Book
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([
+        $result = $stmt->execute([
             $data['title'],
             $data['subtitle'] ?? null,
             $data['isbn'] ?? null,
@@ -190,6 +192,11 @@ class Book
             $data['is_rare'] ?? 0,
             $data['keywords'] ?? null
         ]);
+
+        if ($result) {
+            return (int)$this->db->lastInsertId();   // ✅ ID ပြန်
+        }
+        return false;
     }
 
     public function update($id, $data)
@@ -198,37 +205,13 @@ class Book
         $params = [];
 
         $allowedFields = [
-            'title',
-            'subtitle',
-            'isbn',
-            'barcode',
-            'call_number',
-            'edition',
-            'volume',
-            'language',
-            'pages',
-            'publication_year',
-            'description',
-            'cover_image',
-            'category_id',
-            'author_id',
-            'publisher_id',
-            'shelf_id',
-            'rack_number',
-            'total_copies',
-            'available_copies',
-            'borrowed_copies',
-            'reserved_copies',
-            'damaged_copies',
-            'lost_copies',
-            'status',
-            'accession_number',
-            'price',
-            'purchase_date',
-            'condition_rating',
-            'is_reference',
-            'is_rare',
-            'keywords'
+            'title', 'subtitle', 'isbn', 'barcode', 'call_number', 'edition',
+            'volume', 'language', 'pages', 'publication_year', 'description',
+            'cover_image', 'category_id', 'author_id', 'publisher_id', 'shelf_id',
+            'rack_number', 'total_copies', 'available_copies', 'borrowed_copies',
+            'reserved_copies', 'damaged_copies', 'lost_copies', 'status',
+            'accession_number', 'price', 'purchase_date', 'condition_rating',
+            'is_reference', 'is_rare', 'keywords'
         ];
 
         foreach ($allowedFields as $field) {
@@ -237,6 +220,10 @@ class Book
                 $params[] = $data[$field];
             }
         }
+
+        if (empty($fields)) {
+        return true;
+    }
 
         $params[] = $id;
         $sql = "UPDATE {$this->table} SET " . implode(', ', $fields) . " WHERE id = ?";
@@ -343,13 +330,17 @@ class Book
         return $stmt->fetch();
     }
 
+    /**
+     * ✅ Add book copy — returns new ID
+     */
     public function addBookCopy($data)
     {
-        $sql = "INSERT INTO book_copies (book_id, copy_number, barcode, rfid_tag, status, condition_rating, purchase_date, price, location, notes) 
+        $sql = "INSERT INTO book_copies 
+                (book_id, copy_number, barcode, rfid_tag, status, condition_rating, purchase_date, price, location, notes) 
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->db->prepare($sql);
-        return $stmt->execute([
+        $result = $stmt->execute([
             $data['book_id'],
             $data['copy_number'],
             $data['barcode'] ?? generateBarcode(),
@@ -361,6 +352,11 @@ class Book
             $data['location'] ?? null,
             $data['notes'] ?? null
         ]);
+
+        if ($result) {
+            return (int)$this->db->lastInsertId();   // ✅ ID ပြန်
+        }
+        return false;
     }
 
     public function updateBookCopy($id, $data)
@@ -369,15 +365,8 @@ class Book
         $params = [];
 
         $allowedFields = [
-            'copy_number',
-            'barcode',
-            'rfid_tag',
-            'status',
-            'condition_rating',
-            'purchase_date',
-            'price',
-            'location',
-            'notes'
+            'copy_number', 'barcode', 'rfid_tag', 'status',
+            'condition_rating', 'purchase_date', 'price', 'location', 'notes'
         ];
 
         foreach ($allowedFields as $field) {
@@ -483,36 +472,29 @@ class Book
         return $this->getAll(null, null, $filters);
     }
 
-
     /**
      * Get book copy by ID
      */
     public function getBookCopyById($copyId)
     {
         $stmt = $this->db->prepare("
-        SELECT bc.*, b.title, b.isbn, b.barcode as book_barcode
-        FROM book_copies bc
-        INNER JOIN books b ON bc.book_id = b.id
-        WHERE bc.id = ?
-    ");
+            SELECT bc.*, b.title, b.isbn, b.barcode as book_barcode
+            FROM book_copies bc
+            INNER JOIN books b ON bc.book_id = b.id
+            WHERE bc.id = ?
+        ");
         $stmt->execute([$copyId]);
         return $stmt->fetch();
     }
 
-
-    /**
- * DataTable Server-side: Get books with search, sort, pagination
- */
     /**
      * DataTable Server-side: Get books with search, filters, pagination
-     * ✅ FIXED: recordsTotal & recordsFiltered
      */
     public function getForDataTable($params = [])
     {
         $start  = isset($params['start']) ? (int)$params['start'] : 0;
         $length = isset($params['length']) ? (int)$params['length'] : 25;
 
-        // ✅ DataTable search box + Filter form search
         $dtSearch     = $params['search']['value'] ?? '';
         $filterSearch = $params['filters']['search'] ?? '';
         $search = !empty($dtSearch) ? $dtSearch : $filterSearch;
@@ -533,16 +515,15 @@ class Book
         ];
         $orderBy = $columns[$orderColumn] ?? 'b.id';
 
-        // ✅ recordsTotal — books table ရဲ့ စုစုပေါင်း (JOIN မပါ)
+        // recordsTotal
         $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM {$this->table}");
         $stmtCount->execute();
         $recordsTotal = (int)$stmtCount->fetchColumn();
 
-        // ✅ WHERE conditions (data query အတွက်)
+        // WHERE conditions
         $whereSql = "";
         $whereParams = [];
 
-        // ✅ Search
         if (!empty($search)) {
             $s = '%' . $search . '%';
             $whereSql .= " AND (b.title LIKE ? OR b.isbn LIKE ? 
@@ -551,7 +532,6 @@ class Book
             $whereParams = array_merge($whereParams, [$s, $s, $s, $s, $s]);
         }
 
-        // ✅ Filters
         if (!empty($params['filters']['category_id'])) {
             $whereSql .= " AND b.category_id = ?";
             $whereParams[] = $params['filters']['category_id'];
@@ -581,11 +561,10 @@ class Book
             $whereParams[] = $params['filters']['language'];
         }
 
-        // ✅ recordsFiltered — သီးသန့် count query (JOIN မပါဘဲ)
+        // recordsFiltered
         $countSql = "SELECT COUNT(*) FROM {$this->table} b WHERE 1=1";
         $countParams = [];
 
-        // Search — books table ရဲ့ column တွေပဲ
         if (!empty($search)) {
             $s = '%' . $search . '%';
             $countSql .= " AND (b.title LIKE ? OR b.isbn LIKE ? 
@@ -598,7 +577,6 @@ class Book
             $countParams = array_merge($countParams, [$s, $s, $s, $s, $s]);
         }
 
-        // Filters
         if (!empty($params['filters']['category_id'])) {
             $countSql .= " AND b.category_id = ?";
             $countParams[] = $params['filters']['category_id'];
@@ -632,7 +610,7 @@ class Book
         $stmtFiltered->execute($countParams);
         $recordsFiltered = (int)$stmtFiltered->fetchColumn();
 
-        // ✅ Data query (JOIN ပါ)
+        // Data query
         $baseFrom = "FROM {$this->table} b
                      LEFT JOIN categories c ON b.category_id = c.id
                      LEFT JOIN authors a ON b.author_id = a.id

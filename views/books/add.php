@@ -222,6 +222,13 @@ ob_start();
                                     </option>
                                 <?php endforeach; ?>
                             </select>
+                            <small class="text-muted">
+                                <i class="fas fa-info-circle me-1"></i>
+                                Manage Shelves in 
+                                <a href="<?php echo APP_URL; ?>/views/settings/shelves.php" target="_blank">
+                                    Settings → Shelves
+                                </a>
+                            </small>
                         </div>
                     </div>
                     
@@ -549,7 +556,7 @@ $(document).ready(function() {
         });
         
         $.ajax({
-            url: APP_URL + '/api/books',
+            url: APP_URL + '/api/books/index.php',
             method: 'POST',
             data: formData,
             processData: false,

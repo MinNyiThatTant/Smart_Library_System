@@ -388,7 +388,7 @@ $(document).ready(function() {
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
-                    url: APP_URL + '/api/books/<?php echo $book['id']; ?>',
+                    url: APP_URL + '/api/books/index.php?id=<?php echo $book['id']; ?>',
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': CSRF_TOKEN
@@ -452,7 +452,7 @@ $(document).ready(function() {
         }
         
         $.ajax({
-            url: APP_URL + '/api/books/' + bookId,
+            url: APP_URL + '/api/books/index.php?id=' + bookId,
             method: 'POST',  // ✅ Use POST with _method=PUT
             data: formData,
             processData: false,

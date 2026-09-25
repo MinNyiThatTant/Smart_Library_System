@@ -3836,3 +3836,36 @@ Stack trace:
 [24-Sep-2026 16:14:22 Asia/Yangon] Publishers API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'contact_person' in 'field list'
 [24-Sep-2026 16:14:29 Asia/Yangon] Publishers API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'contact_person' in 'field list'
 [24-Sep-2026 16:14:37 Asia/Yangon] Publishers API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'contact_person' in 'field list'
+[25-Sep-2026 09:10:43 Asia/Yangon] === MEMBER CREATE START ===
+[25-Sep-2026 09:10:43 Asia/Yangon] Data: Array
+(
+    [username] => staff1
+    [email] => staff1@library.com
+    [password] => 12345
+    [full_name] => staff1
+    [membership_type] => teacher
+    [department] => Academic Affair
+    [phone] => 091236589652
+    [address] => dsfsdfsd
+    [gender] => Male
+    [dob] => 1995-03-01
+    [membership_number] => MEM708027
+    [join_date] => 2026-09-25
+    [expiry_date] => 2027-09-25
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID1128688764
+    [position] => Clark
+    [staff_id] => 0122555
+    [started_date] => 2000-06-06
+)
+
+[25-Sep-2026 09:10:43 Asia/Yangon] User ID created: 57
+[25-Sep-2026 09:10:43 Asia/Yangon] Member ID created: 0
+[25-Sep-2026 09:17:01 Asia/Yangon] Shelves API error: SQLSTATE[42S22]: Column not found: 1054 Unknown column 'description' in 'field list'
+[25-Sep-2026 09:48:57 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1452 Cannot add or update a child row: a foreign key constraint fails (`smart_library`.`book_copies`, CONSTRAINT `book_copies_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`) ON DELETE CASCADE)
+[25-Sep-2026 10:09:28 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532100' for key 'isbn'
+[25-Sep-2026 10:15:31 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532700' for key 'isbn'
+[25-Sep-2026 10:24:10 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532700' for key 'isbn'
+[25-Sep-2026 10:24:23 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532700' for key 'isbn'
+[25-Sep-2026 10:24:27 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532700' for key 'isbn'

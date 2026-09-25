@@ -133,7 +133,15 @@ $(document).ready(function() {
             }
         },
         columns: [
-            { data: 'id' },
+            { 
+        data: null,                  // ✅ data မလိုဘူး
+        orderable: false,            // ✅ Sort မလုပ်နိုင်
+        searchable: false,           // ✅ Search မလုပ်နိုင်
+        render: function(data, type, row, meta) {
+            // ✅ Row number — current page + offset
+            return meta.row + meta.settings._iDisplayStart + 1;
+        }
+    },
             { 
                 data: 'profile_image', 
                 orderable: false,

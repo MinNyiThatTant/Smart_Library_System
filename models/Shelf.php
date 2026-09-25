@@ -18,7 +18,7 @@ class Shelf {
         $sql = "SELECT s.*, COUNT(b.id) as book_count 
                 FROM {$this->table} s
                 LEFT JOIN books b ON s.id = b.shelf_id
-                WHERE s.status = 'active'
+                WHERE s.status IN ('active', 'full')
                 GROUP BY s.id
                 ORDER BY s.name";
         
@@ -35,7 +35,7 @@ class Shelf {
     }
 
     public function getCount() {
-        $stmt = $this->db->query("SELECT COUNT(*) FROM {$this->table} WHERE status = 'active'");
+        $stmt = $this->db->query("SELECT COUNT(*) FROM {$this->table} WHERE status IN ('active', 'full')");
         return (int)$stmt->fetchColumn();
     }
 
@@ -51,21 +51,38 @@ class Shelf {
         return $stmt->fetch();
     }
 
+    /**
+     * ✅ Get by name — case-insensitive
+     */
     public function getByName($name) {
-        $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE name = ?");
+        $stmt = $this->db->prepare("
+            SELECT * FROM {$this->table} 
+            WHERE LOWER(TRIM(name)) = LOWER(TRIM(?))
+        ");
         $stmt->execute([$name]);
         return $stmt->fetch();
     }
 
+    /**
+     * ✅ Create shelf — table column တွေနဲ့ ကိုက်
+     */
     public function create($data) {
-        $sql = "INSERT INTO {$this->table} (name, location, description, capacity, status) 
+        // Duplicate check
+        $name = trim($data['name']);
+        $existing = $this->getByName($name);
+        if ($existing) {
+            return (int)$existing['id'];
+        }
+        
+        $sql = "INSERT INTO {$this->table} 
+                (name, location, rack_number, capacity, status) 
                 VALUES (?, ?, ?, ?, ?)";
         $stmt = $this->db->prepare($sql);
         $result = $stmt->execute([
-            $data['name'],
+            $name,
             $data['location'] ?? null,
-            $data['description'] ?? null,
-            $data['capacity'] ?? 0,
+            $data['rack_number'] ?? null,
+            $data['capacity'] ?? 100,
             $data['status'] ?? 'active'
         ]);
         
@@ -75,11 +92,28 @@ class Shelf {
         return false;
     }
 
+    /**
+     * ✅ Update shelf — duplicate check
+     */
     public function update($id, $data) {
+        // Duplicate check
+        if (!empty($data['name'])) {
+            $name = trim($data['name']);
+            $stmt = $this->db->prepare("
+                SELECT * FROM {$this->table} 
+                WHERE LOWER(TRIM(name)) = LOWER(TRIM(?)) AND id != ?
+            ");
+            $stmt->execute([$name, $id]);
+            if ($stmt->fetch()) {
+                return false;
+            }
+        }
+        
         $fields = [];
         $params = [];
 
-        $allowedFields = ['name', 'location', 'description', 'capacity', 'status'];
+        // ✅ Table column တွေနဲ့ ကိုက်
+        $allowedFields = ['name', 'location', 'rack_number', 'capacity', 'status'];
 
         foreach ($allowedFields as $field) {
             if (isset($data[$field])) {

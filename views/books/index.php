@@ -160,7 +160,14 @@ $(document).ready(function() {
     const isAdmin = <?php echo ($isLibrarian || $isAdmin) ? 'true' : 'false'; ?>;
     
     const columns = [
-        { data: 'id' },
+        {
+        data: null,
+        orderable: false,
+        searchable: false,
+        render: function(data, type, row, meta) {
+            return meta.row + meta.settings._iDisplayStart + 1;
+        }
+    },
         { 
             data: 'cover_image', 
             orderable: false,

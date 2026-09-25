@@ -53,11 +53,12 @@ ob_start();
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>Name</th>
-                        <th>Location</th>
-                        <th>Capacity</th>
-                        <th>Books</th>
-                        <th>Actions</th>
+<th>Name</th>
+<th>Location</th>
+<th>Rack</th>
+<th>Capacity</th>
+<th>Books</th>
+<th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -67,7 +68,8 @@ ob_start();
                                 <td><?php echo $shelf['id']; ?></td>
                                 <td><strong><?php echo htmlspecialchars($shelf['name']); ?></strong></td>
                                 <td><?php echo htmlspecialchars($shelf['location'] ?? '-'); ?></td>
-                                <td><?php echo $shelf['capacity'] ?? 0; ?></td>
+<td><?php echo htmlspecialchars($shelf['rack_number'] ?? '-'); ?></td>
+<td><?php echo $shelf['capacity'] ?? 0; ?></td>
                                 <td>
                                     <span class="badge bg-info">
                                         <?php echo $shelf['book_count'] ?? 0; ?>
@@ -76,12 +78,12 @@ ob_start();
                                 <td>
                                     <div class="btn-group btn-group-sm">
                                         <button class="btn btn-outline-primary edit-shelf"
-                                            data-id="<?php echo $shelf['id']; ?>"
-                                            data-name="<?php echo htmlspecialchars($shelf['name'], ENT_QUOTES); ?>"
-                                            data-location="<?php echo htmlspecialchars($shelf['location'] ?? '', ENT_QUOTES); ?>"
-                                            data-description="<?php echo htmlspecialchars($shelf['description'] ?? '', ENT_QUOTES); ?>"
-                                            data-capacity="<?php echo $shelf['capacity'] ?? 0; ?>"
-                                            title="Edit">
+    data-id="<?php echo $shelf['id']; ?>"
+    data-name="<?php echo htmlspecialchars($shelf['name'], ENT_QUOTES); ?>"
+    data-location="<?php echo htmlspecialchars($shelf['location'] ?? '', ENT_QUOTES); ?>"
+    data-rack-number="<?php echo htmlspecialchars($shelf['rack_number'] ?? '', ENT_QUOTES); ?>"
+    data-capacity="<?php echo $shelf['capacity'] ?? 100; ?>"
+    title="Edit">
                                             <i class="fas fa-edit"></i>
                                         </button>
                                         <button class="btn btn-outline-danger delete-shelf"
@@ -139,9 +141,11 @@ ob_start();
                 </div>
                 
                 <div class="mb-3">
-                    <label class="form-label">Description</label>
-                    <textarea class="form-control" id="shelfDescription" rows="2"></textarea>
-                </div>
+    <label class="form-label">Rack Number</label>
+    <input type="text" class="form-control" id="shelfRackNumber" 
+           placeholder="e.g., A-01">
+    <small class="text-muted">Physical rack identifier</small>
+</div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -172,7 +176,7 @@ function showAddShelf() {
     $('#shelfName').val('');
     $('#shelfLocation').val('');
     $('#shelfCapacity').val('0');
-    $('#shelfDescription').val('');
+    $('#shelfRackNumber').val('');   
     $('#shelfModalTitle').html('<i class="fas fa-layer-group me-2"></i>Add Shelf');
     $('#shelfModal').modal('show');
 }
@@ -182,7 +186,7 @@ $(document).on('click', '.edit-shelf', function() {
     $('#shelfName').val($(this).data('name'));
     $('#shelfLocation').val($(this).data('location'));
     $('#shelfCapacity').val($(this).data('capacity'));
-    $('#shelfDescription').val($(this).data('description'));
+    $('#shelfRackNumber').val($(this).data('rack-number'));   
     $('#shelfModalTitle').html('<i class="fas fa-edit me-2"></i>Edit Shelf');
     $('#shelfModal').modal('show');
 });
@@ -200,8 +204,8 @@ function saveShelf() {
     const formData = new FormData();
     formData.append('name', name);
     formData.append('location', $('#shelfLocation').val().trim());
-    formData.append('capacity', $('#shelfCapacity').val());
-    formData.append('description', $('#shelfDescription').val().trim());
+formData.append('capacity', $('#shelfCapacity').val());
+formData.append('rack_number', $('#shelfRackNumber').val().trim());   
     formData.append('csrf_token', CSRF_TOKEN);
     
     if (isEdit) formData.append('_method', 'PUT');
