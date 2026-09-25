@@ -322,14 +322,14 @@ class Borrow {
             $stmt = $this->db->prepare("UPDATE books SET borrow_count = borrow_count + 1 WHERE id = ?");
             $stmt->execute([$borrowing['book_id']]);
 
-            // Member borrow count — negative မဖြစ်အောင်
+            // Member borrow count 
 $memberModel = new Member();
 $member = $memberModel->getById($borrowing['member_id']);
 
 if ($member && $member['current_borrowed'] > 0) {
     $memberModel->updateBorrowCount($borrowing['member_id'], false);
 } else {
-    // ✅ current_borrowed = 0 ဖြစ်နေရင် 0 ပဲ ထား
+    // ✅ current_borrowed = 0 
     error_log("⚠️ Member {$borrowing['member_id']} current_borrowed already 0");
 }
 
@@ -404,7 +404,7 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Renew book
      */
-    public function renew($id, $renewData) {
+    public function renew($id, $renewData = []) {
         $borrowing = $this->getById($id);
         if (!$borrowing) {
             throw new Exception('Borrowing record not found');

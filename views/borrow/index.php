@@ -285,8 +285,9 @@ $(document).ready(function() {
         }).then((result) => {
             if (result.isConfirmed) {
                 $.ajax({
-                    url: APP_URL + '/api/borrow/' + id + '/renew',
-                    method: 'PUT',
+                    url: APP_URL + '/api/borrow/renew.php?id=' + id,
+                    method: 'POST',
+                    data: { _method: 'PUT', csrf_token: CSRF_TOKEN },
                     headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
                     success: function(response) {
                         if (response.success) {

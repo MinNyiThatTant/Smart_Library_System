@@ -349,8 +349,9 @@ $(document).ready(function() {
                 });
                 
                 $.ajax({
-                    url: APP_URL + '/api/borrow/' + borrowId + '/renew',
-                    method: 'PUT',
+                    url: APP_URL + '/api/borrow/renew.php?id=' + borrowId + '/renew',
+                    method: 'POST',
+                    data: { _method: 'PUT', csrf_token: CSRF_TOKEN },
                     headers: {
                         'X-CSRF-TOKEN': CSRF_TOKEN
                     },

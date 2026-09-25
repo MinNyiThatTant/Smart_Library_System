@@ -1,10 +1,10 @@
 <?php
 /**
- * API: Borrow (GET, POST, PUT)
+ * API: Borrow (GET + POST + PUT)
  * 
- * GET  /api/borrow/{id}    → Get borrowing info
- * POST /api/borrow         → Issue book
- * PUT  /api/borrow/{id}    → Return book
+ * GET    /api/borrow/{id}    → Get borrowing info
+ * POST   /api/borrow         → Issue book
+ * PUT    /api/borrow/{id}    → Return book
  */
 header('Content-Type: application/json');
 
@@ -32,25 +32,9 @@ $borrowModel = new Borrow();
 $memberModel = new Member();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override — $_POST ဒါမှမဟုတ် php://input
-if ($method === 'POST') {
-    $overrideMethod = $_POST['_method'] 
-                   ?? $_GET['_method'] 
-                   ?? null;
-    
-    // php://input ကနေလည်း စစ်
-    if (!$overrideMethod) {
-        $method = strtoupper($overrideMethod);
-        $rawInput = file_get_contents('php://input');
-        if (!empty($rawInput)) {
-            parse_str($rawInput, $parsed);
-            $overrideMethod = $parsed['_method'] ?? null;
-        }
-    }
-    
-    if ($overrideMethod) {
-        $method = strtoupper($overrideMethod);
-    }
+// ✅ Method Override
+if ($method === 'POST' && isset($_POST['_method'])) {
+    $method = strtoupper($_POST['_method']);
 }
 
 // ✅ Get ID
@@ -66,9 +50,6 @@ if (isset($_GET['id'])) {
     }
 }
 
-/**
- * ✅ Input reader
- */
 function getRequestInput() {
     $input = [];
     if (!empty($_POST)) $input = $_POST;
@@ -116,16 +97,7 @@ try {
     // ✅ CSRF Verify — POST/PUT
     // ============================================
     $input = getRequestInput();
-    $csrfValid = false;
-    
-    if (!empty($input['csrf_token'])) {
-        $csrfValid = verify_csrf_token($input['csrf_token']);
-    }
-    if (!$csrfValid) {
-        $csrfValid = verify_csrf_token();
-    }
-    
-    if (!$csrfValid) {
+    if (!verify_csrf_token()) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'Invalid CSRF token']);
         exit;
@@ -142,10 +114,7 @@ try {
         
         if (!$memberId || !$bookId || !$copyId) {
             http_response_code(400);
-            echo json_encode([
-                'success' => false, 
-                'message' => 'Member, Book, and Copy are required'
-            ]);
+            echo json_encode(['success' => false, 'message' => 'Member, Book, and Copy are required']);
             exit;
         }
         
@@ -158,14 +127,10 @@ try {
         
         if (!$memberModel->canBorrow($memberId)) {
             http_response_code(400);
-            echo json_encode([
-                'success' => false, 
-                'message' => 'Member cannot borrow at this time'
-            ]);
+            echo json_encode(['success' => false, 'message' => 'Member cannot borrow at this time']);
             exit;
         }
         
-        // Check copy available
         $db = Database::getInstance()->getConnection();
         $stmt = $db->prepare("SELECT * FROM book_copies WHERE id = ? AND book_id = ? AND status = 'available'");
         $stmt->execute([$copyId, $bookId]);
@@ -227,17 +192,11 @@ try {
         exit;
     }
     
-    // ============================================
-    // ❌ Method not allowed
-    // ============================================
     http_response_code(405);
     echo json_encode(['success' => false, 'message' => 'Method not allowed']);
     
 } catch (Exception $e) {
     error_log("Borrow API error: " . $e->getMessage());
-    http_response_code(500);
-    echo json_encode([
-        'success' => false,
-        'message' => 'Server error: ' . $e->getMessage()
-    ]);
+    http_response_code(400);
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
