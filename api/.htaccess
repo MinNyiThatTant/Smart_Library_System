@@ -64,11 +64,24 @@
     RewriteRule ^(.*)$ $1 [R=200,L]
 </IfModule>
 
-# ✅ Borrow routes
-RewriteRule ^borrow/search-by-barcode/?$ borrow/search-by-barcode.php [QSA,L]
-RewriteRule ^borrow/available-copies/?$ borrow/available-copies.php [QSA,L]
+# ✅ Borrow
 RewriteRule ^borrow/member-info/?$ borrow/member-info.php [QSA,L]
+RewriteRule ^borrow/available-copies/?$ borrow/available-copies.php [QSA,L]
 RewriteRule ^borrow/datatable/?$ borrow/datatable.php [QSA,L]
 RewriteRule ^borrow/([0-9]+)/renew/?$ borrow/renew.php?id=$1 [QSA,L]
 RewriteRule ^borrow/([0-9]+)/?$ borrow/index.php?id=$1 [QSA,L]
 RewriteRule ^borrow/?$ borrow/index.php [QSA,L]
+
+# ✅ Books
+RewriteRule ^books/search/?$ books/search.php [QSA,L]
+RewriteRule ^books/barcode/?$ books/barcode.php [QSA,L]
+RewriteRule ^books/isbn/?$ books/isbn.php [QSA,L]
+RewriteRule ^books/datatable/?$ books/datatable.php [QSA,L]
+RewriteRule ^books/([0-9]+)/?$ books/index.php?id=$1 [QSA,L]
+RewriteRule ^books/?$ books/index.php [QSA,L]
+
+# ✅ Members
+RewriteRule ^members/search/?$ members/search.php [QSA,L]
+RewriteRule ^members/datatable/?$ members/datatable.php [QSA,L]
+RewriteRule ^members/([0-9]+)/?$ members/index.php?id=$1 [QSA,L]
+RewriteRule ^members/?$ members/index.php [QSA,L]

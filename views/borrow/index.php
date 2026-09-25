@@ -240,7 +240,7 @@ $(document).ready(function() {
                             html += `<button class="btn btn-info renew-book" data-id="${r.id}" title="Renew"><i class="fas fa-sync-alt"></i></button>`;
                         }
                     }
-                    html += `<a href="${APP_URL}/views/borrow/view.php?id=${r.id}" class="btn btn-info" title="View"><i class="fas fa-eye"></i></a></div>`;
+                    // html += `<a href="${APP_URL}/views/borrow/view.php?id=${r.id}" class="btn btn-info" title="View"><i class="fas fa-eye"></i></a></div>`;
                     return html;
                 }
             }

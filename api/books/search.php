@@ -1,6 +1,7 @@
 <?php
 /**
  * API: Search Books
+ * GET /api/books/search.php?q={query}
  */
 header('Content-Type: application/json');
 

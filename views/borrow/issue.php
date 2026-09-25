@@ -1,5 +1,4 @@
 <?php
-
 /**
  * Issue Book - Simple & Fast
  */
@@ -56,16 +55,13 @@ ob_start();
             <?php echo csrf_field(); ?>
 
             <div class="row">
-                <!-- ========================================== -->
-                <!-- MEMBER SECTION - Search + RFID + Select     -->
-                <!-- ========================================== -->
+                <!-- MEMBER SECTION -->
                 <div class="col-md-6">
                     <div class="card mb-3">
                         <div class="card-header bg-light">
                             <h6 class="mb-0"><i class="fas fa-user me-2"></i>Member</h6>
                         </div>
                         <div class="card-body">
-                            <!-- ✅ RFID / Member ID Scan -->
                             <div class="mb-2">
                                 <label class="form-label">RFID / Member ID</label>
                                 <div class="input-group">
@@ -77,7 +73,6 @@ ob_start();
                                 </div>
                             </div>
 
-                            <!-- ✅ Search Member -->
                             <div class="mb-2">
                                 <label class="form-label">Search Member</label>
                                 <div class="input-group">
@@ -95,7 +90,6 @@ ob_start();
                                 </div>
                             </div>
 
-                            <!-- ✅ Select Member -->
                             <div class="mb-2">
                                 <label class="form-label">Or Select Member</label>
                                 <select class="form-select" name="member_id" id="memberSelect">
@@ -109,7 +103,6 @@ ob_start();
                                 </select>
                             </div>
 
-                            <!-- Member Info Display -->
                             <div id="memberInfo" style="display:none;">
                                 <div class="alert alert-info p-2 mt-2">
                                     <div class="row small">
@@ -127,16 +120,13 @@ ob_start();
                     </div>
                 </div>
 
-                <!-- ========================================== -->
-                <!-- BOOK SECTION - Barcode + Search + Select    -->
-                <!-- ========================================== -->
+                <!-- BOOK SECTION -->
                 <div class="col-md-6">
                     <div class="card mb-3">
                         <div class="card-header bg-light">
                             <h6 class="mb-0"><i class="fas fa-book me-2"></i>Book</h6>
                         </div>
                         <div class="card-body">
-                            <!-- ✅ Barcode / ISBN Scan -->
                             <div class="mb-2">
                                 <label class="form-label">Barcode / ISBN</label>
                                 <div class="input-group">
@@ -148,7 +138,6 @@ ob_start();
                                 </div>
                             </div>
 
-                            <!-- ✅ Search Book -->
                             <div class="mb-2">
                                 <label class="form-label">Search Book</label>
                                 <div class="input-group">
@@ -166,7 +155,6 @@ ob_start();
                                 </div>
                             </div>
 
-                            <!-- ✅ Select Book -->
                             <div class="mb-2">
                                 <label class="form-label">Or Select Book</label>
                                 <select class="form-select" name="book_id" id="bookSelect">
@@ -180,7 +168,6 @@ ob_start();
                                 </select>
                             </div>
 
-                            <!-- Book Info Display -->
                             <div id="bookInfo" style="display:none;">
                                 <div class="alert alert-success p-2 mt-2">
                                     <div class="row small">
@@ -192,7 +179,6 @@ ob_start();
                                 </div>
                             </div>
 
-                            <!-- Select Copy -->
                             <div class="mb-2">
                                 <label class="form-label">Select Copy</label>
                                 <select class="form-select" name="copy_id" id="copySelect">
@@ -223,10 +209,22 @@ ob_start();
 
 <script>
     // ============================================
-    // ✅ APP_URL from main.php
+    // ✅ API ENDPOINTS — .php တိုက်ရိုက်
     // ============================================
+    const API = {
+        memberInfo:     APP_URL + '/api/borrow/member-info.php',
+        membersSearch:  APP_URL + '/api/members/search.php',
+        bookInfo:       APP_URL + '/api/books/index.php',
+        booksSearch:    APP_URL + '/api/books/search.php',
+        bookBarcode:    APP_URL + '/api/books/barcode.php',
+        bookIsbn:       APP_URL + '/api/books/isbn.php',
+        availableCopies: APP_URL + '/api/borrow/available-copies.php',
+        issueBook:      APP_URL + '/api/borrow/index.php'
+    };
+
     console.log('✅ APP_URL:', APP_URL);
     console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
+    console.log('✅ API endpoints:', API);
 
     // Ignore browser extension errors
     (function() {
@@ -240,12 +238,9 @@ ob_start();
                 console.warn('⚠️ Browser extension error ignored:', message);
                 return true;
             }
-            if (originalError) {
-                return originalError(message, source, lineno, colno, error);
-            }
+            if (originalError) return originalError(message, source, lineno, colno, error);
             return false;
         };
-
         window.addEventListener('unhandledrejection', function(e) {
             if (e.reason && e.reason.message && (
                     e.reason.message.includes('Could not establish connection') ||
@@ -266,80 +261,39 @@ ob_start();
     let bookSelectedIndex = -1;
 
     $(document).ready(function() {
-        console.log('✅ APP_URL in issue.php:', APP_URL);
-        console.log('✅ CSRF_TOKEN in issue.php:', CSRF_TOKEN);
-
-        // ==========================================
         // ENTER KEY HANDLERS
-        // ==========================================
         $('#memberScan').on('keypress', function(e) {
-            if (e.which === 13) {
-                e.preventDefault();
-                findMember();
-            }
+            if (e.which === 13) { e.preventDefault(); findMember(); }
         });
-
         $('#memberSearch').on('keypress', function(e) {
-            if (e.which === 13) {
-                e.preventDefault();
-                searchMembers();
-            }
+            if (e.which === 13) { e.preventDefault(); searchMembers(); }
         });
-
         $('#bookScan').on('keypress', function(e) {
-            if (e.which === 13) {
-                e.preventDefault();
-                findBook();
-            }
+            if (e.which === 13) { e.preventDefault(); findBook(); }
         });
-
         $('#bookSearch').on('keypress', function(e) {
-            if (e.which === 13) {
-                e.preventDefault();
-                searchBooks();
-            }
+            if (e.which === 13) { e.preventDefault(); searchBooks(); }
         });
 
-        // ==========================================
         // AUTO-SEARCH ON TYPING (Member)
-        // ==========================================
         $('#memberSearch').on('input', function() {
             clearTimeout(searchTimer);
             const query = $(this).val().trim();
-
-            if (query.length < 2) {
-                $('#memberSearchResults').hide();
-                return;
-            }
-
-            searchTimer = setTimeout(function() {
-                searchMembers();
-            }, 500);
+            if (query.length < 2) { $('#memberSearchResults').hide(); return; }
+            searchTimer = setTimeout(searchMembers, 500);
         });
 
-        // ==========================================
         // AUTO-SEARCH ON TYPING (Book)
-        // ==========================================
         $('#bookSearch').on('input', function() {
             clearTimeout(searchTimer);
             const query = $(this).val().trim();
-
-            if (query.length < 2) {
-                $('#bookSearchResults').hide();
-                return;
-            }
-
-            searchTimer = setTimeout(function() {
-                searchBooks();
-            }, 500);
+            if (query.length < 2) { $('#bookSearchResults').hide(); return; }
+            searchTimer = setTimeout(searchBooks, 500);
         });
 
-        // ==========================================
         // KEYBOARD NAVIGATION (Member)
-        // ==========================================
         $('#memberSearch').on('keydown', function(e) {
             const results = $('#memberSearchResults .list-group-item-action');
-
             if (e.key === 'ArrowDown') {
                 e.preventDefault();
                 selectedIndex = Math.min(selectedIndex + 1, results.length - 1);
@@ -350,18 +304,13 @@ ob_start();
                 highlightResult(results);
             } else if (e.key === 'Enter' && selectedIndex >= 0) {
                 e.preventDefault();
-                if (results[selectedIndex]) {
-                    results[selectedIndex].click();
-                }
+                if (results[selectedIndex]) results[selectedIndex].click();
             }
         });
 
-        // ==========================================
         // KEYBOARD NAVIGATION (Book)
-        // ==========================================
         $('#bookSearch').on('keydown', function(e) {
             const results = $('#bookSearchResults .list-group-item-action');
-
             if (e.key === 'ArrowDown') {
                 e.preventDefault();
                 bookSelectedIndex = Math.min(bookSelectedIndex + 1, results.length - 1);
@@ -372,27 +321,16 @@ ob_start();
                 highlightBookResult(results);
             } else if (e.key === 'Enter' && bookSelectedIndex >= 0) {
                 e.preventDefault();
-                if (results[bookSelectedIndex]) {
-                    results[bookSelectedIndex].click();
-                }
+                if (results[bookSelectedIndex]) results[bookSelectedIndex].click();
             }
         });
 
-        // ==========================================
         // MEMBER SELECT CHANGE
-        // ==========================================
         $('#memberSelect').on('change', function() {
             const id = $(this).val();
             const selectedText = $(this).find('option:selected').text().trim();
-
-            console.log('👤 Member select changed to:', id);
-            console.log('👤 Selected text:', selectedText);
-
             if (id) {
-                // ✅ Load member info from server to get correct data
                 loadMemberInfo(id);
-
-                // ✅ Update search box with selected text
                 $('#memberSearch').val(selectedText);
             } else {
                 $('#memberInfo').hide();
@@ -401,20 +339,14 @@ ob_start();
             }
         });
 
-        // ==========================================
         // BOOK SELECT CHANGE
-        // ==========================================
         $('#bookSelect').on('change', function() {
             const id = $(this).val();
-            console.log('📚 Book selected:', id);
-
             if (id) {
                 $('#copySelect').html('<option value="">-- Loading copies... --</option>');
-
                 $.ajax({
-                    url: APP_URL + '/api/books/' + id,
+                    url: API.bookInfo + '?id=' + id,
                     success: function(response) {
-                        console.log('📖 Book response:', response);
                         if (response.success && response.data) {
                             const book = response.data;
                             $('#bookInfo').show();
@@ -423,8 +355,6 @@ ob_start();
                             $('#dispBookIsbn').text(book.isbn || '-');
                             $('#dispBookAvailable').text(book.available_copies || 0);
                             loadAvailableCopies(id);
-
-                            // Update search box with selected title
                             $('#bookSearch').val(book.title);
                         }
                     },
@@ -442,9 +372,7 @@ ob_start();
             }
         });
 
-        // ==========================================
         // CLOSE SEARCH RESULTS ON CLICK OUTSIDE
-        // ==========================================
         $(document).on('click', function(e) {
             if (!$(e.target).closest('#memberSearch').length && !$(e.target).closest('#memberSearchResults').length) {
                 setTimeout(function() {
@@ -460,37 +388,19 @@ ob_start();
             }
         });
 
-        // ==========================================
         // FORM SUBMIT
-        // ==========================================
-        // ==========================================
-        // FORM SUBMIT - FIXED
-        // ==========================================
         $('#issueForm').on('submit', function(e) {
             e.preventDefault();
 
             const memberId = $('#memberSelect').val();
             const bookId = $('#bookSelect').val();
             const copyId = $('#copySelect').val();
-            const notes = $('textarea[name="notes"]').val();
 
-            console.log('📝 Form submit:');
-            console.log('  Member ID from select:', memberId);
-            console.log('  Book ID:', bookId);
-            console.log('  Copy ID:', copyId);
-
-            // ✅ Check if member ID is valid
-            if (!memberId || memberId === '') {
+            if (!memberId) {
                 Swal.fire('Error', 'Please select a member', 'error');
                 $('#memberSearch').focus();
                 return;
             }
-
-            // ✅ Check if the selected member exists in dropdown
-            const selectedOption = $('#memberSelect option:selected');
-            console.log('  Selected option text:', selectedOption.text());
-            console.log('  Selected option value:', selectedOption.val());
-
             if (!bookId) {
                 Swal.fire('Error', 'Please select a book', 'error');
                 $('#bookSelect').focus();
@@ -506,24 +416,18 @@ ob_start();
                 title: 'Issuing Book...',
                 text: 'Please wait...',
                 allowOutsideClick: false,
-                didOpen: () => {
-                    Swal.showLoading();
-                }
+                didOpen: () => { Swal.showLoading(); }
             });
 
             const formData = $(this).serialize();
-            console.log('📤 Form data:', formData);
 
             $.ajax({
-                url: APP_URL + '/api/borrow/index.php',
+                url: API.issueBook,
                 method: 'POST',
                 data: formData,
-                headers: {
-                    'X-CSRF-TOKEN': CSRF_TOKEN
-                },
+                headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
                 dataType: 'json',
                 success: function(response) {
-                    console.log('✅ Success:', response);
                     if (response.success) {
                         Swal.fire({
                             icon: 'success',
@@ -535,39 +439,21 @@ ob_start();
                             window.location.href = APP_URL + '/views/borrow/index.php';
                         });
                     } else {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: response.message
-                        });
+                        Swal.fire({ icon: 'error', title: 'Error', text: response.message });
                     }
                 },
-                error: function(xhr, status, error) {
-                    console.error('❌ Error:', xhr, status, error);
-                    console.error('Response:', xhr.responseText);
-
+                error: function(xhr) {
                     let message = 'Failed to issue book';
                     try {
                         const response = JSON.parse(xhr.responseText);
-                        if (response.message) {
-                            message = response.message;
-                        }
-                    } catch (e) {
-                        console.error('Parse error:', e);
-                    }
-
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error (' + xhr.status + ')',
-                        text: message
-                    });
+                        if (response.message) message = response.message;
+                    } catch (e) {}
+                    Swal.fire({ icon: 'error', title: 'Error (' + xhr.status + ')', text: message });
                 }
             });
         });
 
-        // ==========================================
         // RESET
-        // ==========================================
         $('button[type="reset"]').on('click', function(e) {
             e.preventDefault();
             $('#memberScan').val('');
@@ -625,29 +511,20 @@ ob_start();
             Swal.fire('Error', 'Please enter or scan RFID/Member ID', 'error');
             return;
         }
-
         $.ajax({
-            url: APP_URL + '/api/borrow/member-info',
-            data: {
-                rfid: input
-            },
+            url: API.memberInfo,
+            data: { rfid: input },
             success: function(response) {
                 if (response.success && response.data) {
-                    const data = response.data;
-                    const member = data.member;
-                    selectAndDisplayMember(member, data);
+                    selectAndDisplayMember(response.data.member, response.data);
                     $('#memberScan').val('');
                 } else {
                     $.ajax({
-                        url: APP_URL + '/api/borrow/member-info',
-                        data: {
-                            member_id: input
-                        },
+                        url: API.memberInfo,
+                        data: { member_id: input },
                         success: function(resp) {
                             if (resp.success && resp.data) {
-                                const data = resp.data;
-                                const member = data.member;
-                                selectAndDisplayMember(member, data);
+                                selectAndDisplayMember(resp.data.member, resp.data);
                                 $('#memberScan').val('');
                             } else {
                                 Swal.fire('Not Found', 'Member not found', 'warning');
@@ -665,40 +542,28 @@ ob_start();
     // ============================================
     // ✅ SEARCH MEMBERS
     // ============================================
-    // ============================================
-    // ✅ SEARCH MEMBERS - FIXED
-    // ============================================
     function searchMembers() {
         const query = $('#memberSearch').val().trim();
         if (!query) {
             Swal.fire('Error', 'Please enter a search term', 'error');
             return;
         }
-
         $('#memberSearchResults').show();
         $('#memberSearchResults').html('<div class="list-group-item">Searching...</div>');
 
-        console.log('🔍 Searching members with query:', query);
-
         $.ajax({
-            url: APP_URL + '/api/members/search',
+            url: API.membersSearch,
             method: 'GET',
-            data: {
-                q: query
-            },
+            data: { q: query },
             dataType: 'json',
             timeout: 10000,
             success: function(response) {
-                console.log('✅ Member search response:', response);
-
                 if (response.success && response.data && response.data.length > 0) {
                     let html = '';
                     $.each(response.data, function(index, member) {
-                        // ✅ Show member ID in search results for debugging
                         html += `
                         <a href="#" class="list-group-item list-group-item-action" 
-                           onclick="selectMemberFromSearch(${member.id})"
-                           data-member-id="${member.id}">
+                           onclick="selectMemberFromSearch(${member.id})">
                             <div class="d-flex justify-content-between align-items-center">
                                 <div>
                                     <strong>${escapeHtml(member.full_name)}</strong>
@@ -707,22 +572,16 @@ ob_start();
                                 </div>
                                 <span class="badge bg-primary">${escapeHtml(member.membership_type)}</span>
                             </div>
-                        </a>
-                    `;
+                        </a>`;
                     });
                     $('#memberSearchResults').html(html);
                     selectedIndex = -1;
                 } else {
-                    $('#memberSearchResults').html(`
-                    <div class="list-group-item text-danger">No members found</div>
-                `);
+                    $('#memberSearchResults').html('<div class="list-group-item text-danger">No members found</div>');
                 }
             },
-            error: function(xhr, status, error) {
-                console.error('❌ Search error:', xhr, status, error);
-                $('#memberSearchResults').html(`
-                <div class="list-group-item text-danger">Error searching members</div>
-            `);
+            error: function() {
+                $('#memberSearchResults').html('<div class="list-group-item text-danger">Error searching members</div>');
             }
         });
     }
@@ -730,75 +589,36 @@ ob_start();
     // ============================================
     // ✅ SELECT MEMBER FROM SEARCH
     // ============================================
-    // ============================================
-    // ✅ SELECT MEMBER FROM SEARCH - FIXED
-    // ============================================
     function selectMemberFromSearch(memberId) {
-        console.log('🔍 Selecting member from search with ID:', memberId);
-
-        // ✅ Show loading
         Swal.fire({
             title: 'Loading...',
-            text: 'Please wait...',
             allowOutsideClick: false,
-            didOpen: () => {
-                Swal.showLoading();
-            }
+            didOpen: () => Swal.showLoading()
         });
-
         $.ajax({
-            url: APP_URL + '/api/borrow/member-info',
+            url: API.memberInfo,
             method: 'GET',
-            data: {
-                member_id: memberId
-            },
+            data: { member_id: memberId },
             success: function(response) {
                 Swal.close();
-
-                console.log('✅ Member info response:', response);
-
                 if (response.success && response.data) {
-                    const data = response.data;
-                    const member = data.member;
-
-                    console.log('✅ Member loaded:', member);
-                    console.log('✅ Member ID from API:', member.id);
-
-                    // ✅ Call selectAndDisplayMember with correct data
-                    selectAndDisplayMember(member, data);
+                    selectAndDisplayMember(response.data.member, response.data);
                 } else {
                     Swal.fire('Error', 'Failed to load member', 'error');
                 }
             },
-            error: function(xhr) {
+            error: function() {
                 Swal.close();
-                console.error('❌ Error loading member:', xhr);
                 Swal.fire('Error', 'Failed to load member details', 'error');
             }
         });
     }
 
-
     // ============================================
-    // ✅ SELECT AND DISPLAY MEMBER - FIXED
-    // ============================================
-    // ============================================
-    // ✅ SELECT AND DISPLAY MEMBER - FINAL FIX
-    // ============================================
-    // ============================================
-    // ✅ SELECT AND DISPLAY MEMBER - FINAL FIX
+    // ✅ SELECT AND DISPLAY MEMBER
     // ============================================
     function selectAndDisplayMember(member, data) {
-        console.log('🔍 selectAndDisplayMember called:', member);
-        console.log('🔍 Member ID (from API):', member.id); // Should be 31
-        console.log('🔍 User ID (from API):', member.user_id); // Should be 44
-        console.log('🔍 Member Name:', member.full_name);
-        console.log('🔍 Member Membership:', member.membership_number);
-
-        // ✅ Use member.id (which is the actual member ID from database)
         const memberId = member.id;
-
-        // ✅ 1. Check if member exists in dropdown
         let optionExists = false;
         let matchedOption = null;
 
@@ -806,81 +626,35 @@ ob_start();
             if ($(this).val() == memberId) {
                 optionExists = true;
                 matchedOption = $(this);
-                console.log('✅ Found option with value:', $(this).val(), 'Text:', $(this).text());
                 return false;
             }
         });
 
-        console.log('Member exists in dropdown?', optionExists);
-
-        // ✅ 2. If not exists, add it
         if (!optionExists) {
-            $('#memberSelect').append(
-                $('<option></option>')
-                .val(memberId) // ✅ Use member ID (31), not user_id
-                .text(member.full_name + ' (' + member.membership_number + ')')
-            );
-            console.log('✅ Added member to dropdown');
-        } else {
-            // ✅ 3. Update the existing option text if it's wrong
-            const expectedText = member.full_name + ' (' + member.membership_number + ')';
-            const currentText = matchedOption.text().trim();
-
-            if (currentText !== expectedText) {
-                console.log('⚠️ Option text mismatch!');
-                console.log('  Current text:', currentText);
-                console.log('  Expected text:', expectedText);
-                matchedOption.text(expectedText);
-                console.log('✅ Updated option text to:', expectedText);
-            }
-        }
-
-        // ✅ 4. Set select value to member ID (31)
-        $('#memberSelect').val(memberId);
-
-        // ✅ 5. Verify
-        const selectedValue = $('#memberSelect').val();
-        const selectedText = $('#memberSelect option:selected').text().trim();
-
-        console.log('✅ After setting:');
-        console.log('  Select value:', selectedValue);
-        console.log('  Selected text:', selectedText);
-        console.log('  Expected:', memberId, member.full_name);
-
-        // ✅ 6. If still wrong, fix by removing and re-adding
-        if (selectedValue != memberId || !selectedText.includes(member.full_name)) {
-            console.log('⚠️ Still wrong! Force fixing...');
-            $('#memberSelect option[value="' + memberId + '"]').remove();
             $('#memberSelect').append(
                 $('<option></option>')
                 .val(memberId)
                 .text(member.full_name + ' (' + member.membership_number + ')')
             );
-            $('#memberSelect').val(memberId);
-            console.log('✅ Fixed! New select value:', $('#memberSelect').val());
-            console.log('✅ New selected text:', $('#memberSelect option:selected').text());
+        } else {
+            const expectedText = member.full_name + ' (' + member.membership_number + ')';
+            if (matchedOption.text().trim() !== expectedText) {
+                matchedOption.text(expectedText);
+            }
         }
 
-        // ✅ 7. Display member info
+        $('#memberSelect').val(memberId);
         displayMemberInfo(member, data);
-
-        // ✅ 8. Update search box
         $('#memberSearch').val(member.full_name);
-
-        // ✅ 9. Hide search results
         $('#memberSearchResults').hide();
         selectedIndex = -1;
 
-        // ✅ 10. Show selected badge
         $('.selected-member-badge').remove();
         $('#memberSearch').after(`
-        <span class="badge bg-success ms-2 selected-member-badge">
-            ✓ Selected: ${member.full_name} (${member.membership_number})
-        </span>
-    `);
-
-        console.log('✅ Member selected successfully:', member.full_name);
-        console.log('✅ Member ID used in select:', memberId);
+            <span class="badge bg-success ms-2 selected-member-badge">
+                ✓ Selected: ${member.full_name} (${member.membership_number})
+            </span>
+        `);
     }
 
     // ============================================
@@ -912,27 +686,20 @@ ob_start();
             Swal.fire('Error', 'Please enter or scan barcode/ISBN', 'error');
             return;
         }
-
         $.ajax({
-            url: APP_URL + '/api/books/barcode',
-            data: {
-                barcode: input
-            },
+            url: API.bookBarcode,
+            data: { barcode: input },
             success: function(response) {
                 if (response.success && response.data) {
-                    const book = response.data;
-                    selectAndDisplayBook(book);
+                    selectAndDisplayBook(response.data);
                     $('#bookScan').val('');
                 } else {
                     $.ajax({
-                        url: APP_URL + '/api/books/isbn',
-                        data: {
-                            isbn: input
-                        },
+                        url: API.bookIsbn,
+                        data: { isbn: input },
                         success: function(resp) {
                             if (resp.success && resp.data) {
-                                const book = resp.data;
-                                selectAndDisplayBook(book);
+                                selectAndDisplayBook(resp.data);
                                 $('#bookScan').val('');
                             } else {
                                 Swal.fire('Not Found', 'Book not found', 'warning');
@@ -956,20 +723,15 @@ ob_start();
             Swal.fire('Error', 'Please enter a search term', 'error');
             return;
         }
-
         $('#bookSearchResults').show();
         $('#bookSearchResults').html('<div class="list-group-item">Searching...</div>');
 
         $.ajax({
-            url: APP_URL + '/api/books/search',
+            url: API.booksSearch,
             method: 'GET',
-            data: {
-                q: query
-            },
+            data: { q: query },
             dataType: 'json',
             success: function(response) {
-                console.log('✅ Book search response:', response);
-
                 if (response.success && response.data && response.data.length > 0) {
                     let html = '';
                     $.each(response.data, function(index, book) {
@@ -984,22 +746,16 @@ ob_start();
                                 </div>
                                 <span class="badge bg-success">${book.available_copies || 0} available</span>
                             </div>
-                        </a>
-                    `;
+                        </a>`;
                     });
                     $('#bookSearchResults').html(html);
                     bookSelectedIndex = -1;
                 } else {
-                    $('#bookSearchResults').html(`
-                    <div class="list-group-item text-danger">No books found</div>
-                `);
+                    $('#bookSearchResults').html('<div class="list-group-item text-danger">No books found</div>');
                 }
             },
-            error: function(xhr) {
-                console.error('❌ Search error:', xhr);
-                $('#bookSearchResults').html(`
-                <div class="list-group-item text-danger">Error searching books</div>
-            `);
+            error: function() {
+                $('#bookSearchResults').html('<div class="list-group-item text-danger">Error searching books</div>');
             }
         });
     }
@@ -1008,14 +764,11 @@ ob_start();
     // ✅ SELECT BOOK FROM SEARCH
     // ============================================
     function selectBookFromSearch(bookId) {
-        console.log('🔍 Selecting book from search:', bookId);
-
         $.ajax({
-            url: APP_URL + '/api/books/index.php?id=' + bookId,
+            url: API.bookInfo + '?id=' + bookId,
             success: function(response) {
                 if (response.success && response.data) {
-                    const book = response.data;
-                    selectAndDisplayBook(book);
+                    selectAndDisplayBook(response.data);
                 }
             },
             error: function() {
@@ -1028,28 +781,18 @@ ob_start();
     // ✅ SELECT AND DISPLAY BOOK
     // ============================================
     function selectAndDisplayBook(book) {
-        // ✅ 1. Set select dropdown
         $('#bookSelect').val(book.id).trigger('change');
-
-        // ✅ 2. Display book info
         displayBookInfo(book);
-
-        // ✅ 3. Update search box
         $('#bookSearch').val(book.title);
-
-        // ✅ 4. Hide search results
         $('#bookSearchResults').hide();
         bookSelectedIndex = -1;
 
-        // ✅ 5. Show selected badge
         $('.selected-book-badge').remove();
         $('#bookSearch').after(`
-        <span class="badge bg-success ms-2 selected-book-badge">
-            ✓ Selected: ${book.title}
-        </span>
-    `);
-
-        console.log('✅ Book selected:', book.title);
+            <span class="badge bg-success ms-2 selected-book-badge">
+                ✓ Selected: ${book.title}
+            </span>
+        `);
     }
 
     // ============================================
@@ -1057,10 +800,8 @@ ob_start();
     // ============================================
     function loadMemberInfo(memberId) {
         $.ajax({
-            url: APP_URL + '/api/borrow/member-info',
-            data: {
-                member_id: memberId
-            },
+            url: API.memberInfo,
+            data: { member_id: memberId },
             success: function(response) {
                 if (response.success && response.data) {
                     displayMemberInfo(response.data.member, response.data);
@@ -1092,30 +833,17 @@ ob_start();
     // ✅ LOAD AVAILABLE COPIES
     // ============================================
     function loadAvailableCopies(bookId) {
-        console.log('🔍 Loading copies for book ID:', bookId);
-
         const select = $('#copySelect');
         select.html('<option value="">-- Loading copies... --</option>');
 
-        if (typeof APP_URL === 'undefined') {
-            console.error('❌ APP_URL is not defined!');
-            select.html('<option value="">-- Configuration Error --</option>');
-            return;
-        }
-
         $.ajax({
-            url: APP_URL + '/api/borrow/available-copies.php',
+            url: API.availableCopies,
             method: 'GET',
-            data: {
-                book_id: bookId
-            },
+            data: { book_id: bookId },
             dataType: 'json',
             success: function(response) {
-                console.log('✅ Copies response:', response);
-
                 select.empty();
                 select.append('<option value="">-- Select Copy --</option>');
-
                 if (response && response.success && response.data && response.data.length > 0) {
                     $.each(response.data, function(index, copy) {
                         select.append(
@@ -1124,15 +852,11 @@ ob_start();
                             .text(copy.copy_number + ' - ' + copy.barcode)
                         );
                     });
-                    console.log('✅ Loaded ' + response.data.length + ' copies');
                 } else {
                     select.append('<option value="" disabled>No available copies</option>');
-                    console.log('❌ No available copies');
                 }
             },
-            error: function(xhr, status, error) {
-                console.error('❌ AJAX Error:', status, error);
-                console.error('Response:', xhr.responseText);
+            error: function() {
                 select.empty();
                 select.append('<option value="">-- Error loading --</option>');
             }
@@ -1149,6 +873,16 @@ ob_start();
         $('#dispBookIsbn').text(book.isbn || '-');
         $('#dispBookAvailable').text(book.available_copies || 0);
         loadAvailableCopies(book.id);
+    }
+
+    // ============================================
+    // ✅ ESCAPE HTML
+    // ============================================
+    function escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 </script>
 
