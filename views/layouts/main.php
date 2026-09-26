@@ -6,6 +6,8 @@ require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
+require_once __DIR__ . '/../../includes/notifications.php';
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -144,11 +146,30 @@ require_once __DIR__ . '/../../includes/csrf.php';
             border-radius: 10px;
         }
 
-        .role-badge.super_admin { background: #dc3545; color: white; }
-        .role-badge.admin { background: #0d6efd; color: white; }
-        .role-badge.librarian { background: #0dcaf0; color: #000; }
-        .role-badge.teacher { background: #198754; color: white; }
-        .role-badge.student { background: #ffc107; color: #000; }
+        .role-badge.super_admin {
+            background: #dc3545;
+            color: white;
+        }
+
+        .role-badge.admin {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .role-badge.librarian {
+            background: #0dcaf0;
+            color: #000;
+        }
+
+        .role-badge.teacher {
+            background: #198754;
+            color: white;
+        }
+
+        .role-badge.student {
+            background: #ffc107;
+            color: #000;
+        }
 
         /* ✅ Dark Mode Toggle icon */
         #darkModeToggle {
@@ -283,6 +304,85 @@ require_once __DIR__ . '/../../includes/csrf.php';
                 </ul>
 
                 <ul class="navbar-nav">
+
+                    <!-- ✅ Notifications Bell -->
+                    <?php if (is_logged_in()):
+                        $unreadCount = function_exists('get_unread_notification_count')
+                            ? get_unread_notification_count() : 0;
+                        $recentNotifs = function_exists('get_recent_notifications')
+                            ? get_recent_notifications(null, 5) : [];
+                    ?>
+                        <li class="nav-item dropdown me-2">
+                            <a class="nav-link dropdown-toggle position-relative" href="#" id="notifDropdown"
+                                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-bell"></i>
+                                <?php if ($unreadCount > 0): ?>
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                        id="notifBadge" style="font-size: 0.65rem;">
+                                        <?php echo $unreadCount > 9 ? '9+' : $unreadCount; ?>
+                                    </span>
+                                <?php endif; ?>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" style="width: 350px; max-height: 450px; overflow-y: auto;">
+                                <li class="dropdown-header d-flex justify-content-between align-items-center">
+                                    <strong>Notifications</strong>
+                                    <?php if ($unreadCount > 0): ?>
+                                        <span class="badge bg-danger"><?php echo $unreadCount; ?> new</span>
+                                    <?php endif; ?>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+
+                                <?php if (empty($recentNotifs)): ?>
+                                    <li class="text-center text-muted py-3">
+                                        <i class="fas fa-bell-slash d-block mb-2"></i>
+                                        No notifications
+                                    </li>
+                                <?php else: ?>
+                                    <?php foreach ($recentNotifs as $n):
+                                        $typeColors = [
+                                            'info' => 'primary',
+                                            'success' => 'success',
+                                            'warning' => 'warning',
+                                            'danger' => 'danger'
+                                        ];
+                                        $color = $typeColors[$n['type']] ?? 'secondary';
+                                    ?>
+                                        <li>
+                                            <a class="dropdown-item <?php echo !$n['is_read'] ? 'bg-light' : ''; ?>"
+                                                href="<?php echo $n['link'] ? APP_URL . $n['link'] : APP_URL . '/views/notifications/index.php'; ?>">
+                                                <div class="d-flex">
+                                                    <div class="me-2">
+                                                        <i class="fas fa-<?php echo $n['icon'] ?? 'bell'; ?> text-<?php echo $color; ?>"></i>
+                                                    </div>
+                                                    <div class="flex-grow-1">
+                                                        <div class="small fw-bold"><?php echo htmlspecialchars($n['title']); ?></div>
+                                                        <div class="small text-muted text-truncate" style="max-width: 250px;">
+                                                            <?php echo htmlspecialchars($n['message']); ?>
+                                                        </div>
+                                                        <small class="text-muted">
+                                                            <?php echo date('M d, h:i A', strtotime($n['created_at'])); ?>
+                                                        </small>
+                                                    </div>
+                                                </div>
+                                            </a>
+                                        </li>
+                                    <?php endforeach; ?>
+                                <?php endif; ?>
+
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li>
+                                    <a class="dropdown-item text-center text-primary" href="<?php echo APP_URL; ?>/views/notifications/index.php">
+                                        <i class="fas fa-list me-1"></i>View All Notifications
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
+                    <?php endif; ?>
+
                     <!-- ✅ Dark Mode Toggle — User အားလုံး -->
                     <li class="nav-item me-2">
                         <a class="nav-link" href="#" onclick="toggleDarkModeNavbar(); return false;"
