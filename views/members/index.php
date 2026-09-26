@@ -178,18 +178,29 @@ $(document).ready(function() {
                 }
             },
             { 
-                data: null, 
-                orderable: false, 
-                searchable: false,
-                render: function(d, t, r) {
-                    let html = '<div class="btn-group btn-group-sm">';
-                    html += `<a href="${APP_URL}/views/members/view.php?id=${r.id}" class="btn btn-outline-info" title="View"><i class="fas fa-eye"></i></a>`;
-                    html += `<a href="${APP_URL}/views/members/edit.php?id=${r.id}" class="btn btn-outline-primary" title="Edit"><i class="fas fa-edit"></i></a>`;
-                    html += `<button class="btn btn-outline-danger delete-member" data-id="${r.id}" data-name="${escapeHtml(r.full_name)}" title="Delete"><i class="fas fa-trash"></i></button>`;
-                    html += '</div>';
-                    return html;
-                }
-            }
+    data: null, 
+    orderable: false, 
+    searchable: false,
+    render: function(d, t, r) {
+        let html = '<div class="btn-group btn-group-sm">';
+        
+        // ✅ View — အားလုံး
+        html += `<a href="${APP_URL}/views/members/view.php?id=${r.id}" class="btn btn-outline-info" title="View"><i class="fas fa-eye"></i></a>`;
+        
+        // ✅ Edit — Permission ရှိရင်
+        if (<?php echo has_permission('edit_member') ? 'true' : 'false'; ?>) {
+            html += `<a href="${APP_URL}/views/members/edit.php?id=${r.id}" class="btn btn-outline-primary" title="Edit"><i class="fas fa-edit"></i></a>`;
+        }
+        
+        // ✅ Delete — Permission ရှိရင်
+        if (<?php echo has_permission('delete_member') ? 'true' : 'false'; ?>) {
+            html += `<button class="btn btn-outline-danger delete-member" data-id="${r.id}" data-name="${escapeHtml(r.full_name)}" title="Delete"><i class="fas fa-trash"></i></button>`;
+        }
+        
+        html += '</div>';
+        return html;
+    }
+}
         ],
         pageLength: 25,
         lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],

@@ -192,7 +192,7 @@ hostname -I
 ## Role Permissions
 |   | Feature | Super Admin | Admin | Librarian |
 |---|---------|:-----------:|:-----:|:---------:|
-| 1 |  **User Management** | ✅ | ✅ | ❌ |
+| 1 |  **User Management** | ✅(full) | ✅(full) | ❌(not full) |
 | 2 |  **Delete Member** | ✅ | ✅ | ❌ |
 | 3 |  **Settings Management** | ✅ | ✅ | ❌ |
 | 4 |  **Book Adding** | ✅ | ✅ | ✅ |
