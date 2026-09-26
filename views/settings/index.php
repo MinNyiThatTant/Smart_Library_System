@@ -1,28 +1,23 @@
 <?php
 /**
- * Settings View
+ * Settings View — Admin + User
  */
 $page_title = 'Settings';
 $active_page = 'settings';
 
-// ✅ Add required includes
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
-
-// ✅ Include models
 require_once __DIR__ . '/../../models/Setting.php';
 
-// ✅ Check permission - Only admin and super_admin can access settings
 require_login();
-if (!has_role('admin') && !has_role('super_admin')) {
-    $_SESSION['flash_error'] = 'You do not have permission to access settings.';
-    header('Location: ' . APP_URL . '/views/dashboard/index.php');
-    exit;
-}
+
+// ✅ Admin/Super Admin — Settings အားလုံး
+// ✅ User — Dark Mode ပဲ
+$isAdmin = has_role('admin') || has_role('super_admin');
 
 $settingModel = new Setting();
 
@@ -38,9 +33,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($_POST as $key => $value) {
             if (strpos($key, 'setting_') === 0) {
                 $settingKey = substr($key, 8);
+                
+                // ✅ User — dark_mode ပဲ ပြင်ခွင့်
+                if (!$isAdmin && $settingKey !== 'dark_mode') {
+                    continue;
+                }
+                
                 $settingModel->set($settingKey, $value);
                 
-                // ✅ Handle dark_mode separately
+                // ✅ Handle dark_mode cookie
                 if ($settingKey === 'dark_mode') {
                     if ($value === 'true') {
                         setcookie('dark_mode', 'enabled', time() + (86400 * 365), '/');
@@ -71,13 +72,16 @@ ob_start();
 
 <div class="d-sm-flex align-items-center justify-content-between mb-4">
     <h1 class="h3 mb-0 text-gray-800">
-        <i class="fas fa-cog me-2"></i>System Settings
+        <i class="fas fa-cog me-2"></i>Settings
     </h1>
     <div>
         <button class="btn btn-<?php echo $darkModeEnabled ? 'light' : 'dark'; ?> me-2" onclick="toggleDarkMode()">
             <i class="fas fa-<?php echo $darkModeEnabled ? 'sun' : 'moon'; ?> me-2"></i>
             <?php echo $darkModeEnabled ? 'Light Mode' : 'Dark Mode'; ?>
         </button>
+        <a href="<?php echo APP_URL; ?>/views/dashboard/index.php" class="btn btn-secondary">
+            <i class="fas fa-arrow-left me-2"></i>Back
+        </a>
     </div>
 </div>
 
@@ -95,6 +99,47 @@ ob_start();
     </div>
 <?php endif; ?>
 
+<!-- ✅ User — Dark Mode Card ပဲ ပြ -->
+<?php if (!$isAdmin): ?>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">
+                        <i class="fas fa-palette me-2"></i>Appearance Settings
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="">
+                        <?php echo csrf_field(); ?>
+                        
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Dark Mode</label>
+                            <select name="setting_dark_mode" class="form-select">
+                                <option value="false" <?php echo !$darkModeEnabled ? 'selected' : ''; ?>>Disabled (Light Mode)</option>
+                                <option value="true" <?php echo $darkModeEnabled ? 'selected' : ''; ?>>Enabled (Dark Mode)</option>
+                            </select>
+                            <small class="text-muted">Choose your preferred theme</small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-save me-2"></i>Save Preference
+                        </button>
+                    </form>
+                    
+                    <hr>
+                    
+                    <div class="alert alert-info small mb-0">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Need to change other settings? Contact your administrator.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php else: ?>
+
+<!-- ✅ Admin — Settings အားလုံး -->
 <div class="row">
     <!-- Sidebar Categories -->
     <div class="col-md-3">
@@ -114,61 +159,42 @@ ob_start();
         </div>
         
         <div class="card shadow mb-4">
-    <div class="card-header py-3">
-        <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
-    </div>
-    <div class="card-body">
-
-        <!-- ✅ Positions -->
-<a href="<?php echo APP_URL; ?>/views/settings/positions.php" 
-   class="btn btn-info w-100 mb-2">
-    <i class="fas fa-briefcase me-2"></i>Manage Positions
-</a>
-
-        <!-- ✅ Categories -->
-        <a href="<?php echo APP_URL; ?>/views/settings/categories.php" 
-           class="btn btn-primary w-100 mb-2">
-            <i class="fas fa-tags me-2"></i>Manage Categories
-        </a>
-
-        <!-- ✅ Authors -->
-        <a href="<?php echo APP_URL; ?>/views/settings/authors.php" 
-           class="btn btn-success w-100 mb-2">
-            <i class="fas fa-user-edit me-2"></i>Manage Authors
-        </a>
-
-        <!-- ✅ Publishers -->
-        <a href="<?php echo APP_URL; ?>/views/settings/publishers.php" 
-           class="btn btn-info w-100 mb-2">
-            <i class="fas fa-building me-2"></i>Manage Publishers
-        </a>
-
-        <!-- ✅ Departments Link -->
-        <a href="<?php echo APP_URL; ?>/views/settings/departments.php" 
-           class="btn btn-primary w-100 mb-2">
-            <i class="fas fa-building me-2"></i>Manage Departments
-        </a>
-
-        <!-- ✅ Academic Years — အသစ်ထည့် -->
-        <a href="<?php echo APP_URL; ?>/views/settings/academic_years.php" 
-           class="btn btn-info w-100 mb-2">
-            <i class="fas fa-calendar-alt me-2"></i>Manage Academic Years
-        </a>
-
-        <!-- ✅ Shelves -->
-<a href="<?php echo APP_URL; ?>/views/settings/shelves.php" 
-   class="btn btn-secondary w-100 mb-2">
-    <i class="fas fa-layer-group me-2"></i>Manage Shelves
-</a>
-        
-        <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
-            <i class="fas fa-trash me-2"></i>Clear Cache
-        </button>
-        <button class="btn btn-warning w-100" onclick="backupDatabase()">
-            <i class="fas fa-database me-2"></i>Backup Database
-        </button>
-    </div>
-</div>
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Quick Actions</h6>
+            </div>
+            <div class="card-body">
+                <a href="<?php echo APP_URL; ?>/views/settings/positions.php" class="btn btn-info w-100 mb-2">
+                    <i class="fas fa-briefcase me-2"></i>Manage Positions
+                </a>
+                <a href="<?php echo APP_URL; ?>/views/settings/categories.php" class="btn btn-primary w-100 mb-2">
+                    <i class="fas fa-tags me-2"></i>Manage Categories
+                </a>
+                <a href="<?php echo APP_URL; ?>/views/settings/authors.php" class="btn btn-success w-100 mb-2">
+                    <i class="fas fa-user-edit me-2"></i>Manage Authors
+                </a>
+                <a href="<?php echo APP_URL; ?>/views/settings/publishers.php" class="btn btn-info w-100 mb-2">
+                    <i class="fas fa-building me-2"></i>Manage Publishers
+                </a>
+                <a href="<?php echo APP_URL; ?>/views/settings/departments.php" class="btn btn-primary w-100 mb-2">
+                    <i class="fas fa-building me-2"></i>Manage Departments
+                </a>
+                <a href="<?php echo APP_URL; ?>/views/settings/academic_years.php" class="btn btn-info w-100 mb-2">
+                    <i class="fas fa-calendar-alt me-2"></i>Manage Academic Years
+                </a>
+                <a href="<?php echo APP_URL; ?>/views/settings/shelves.php" class="btn btn-secondary w-100 mb-2">
+                    <i class="fas fa-layer-group me-2"></i>Manage Shelves
+                </a>
+                
+                <hr>
+                
+                <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
+                    <i class="fas fa-trash me-2"></i>Clear Cache
+                </button>
+                <button class="btn btn-warning w-100" onclick="backupDatabase()">
+                    <i class="fas fa-database me-2"></i>Backup Database
+                </button>
+            </div>
+        </div>
     </div>
     
     <!-- Settings Form -->
@@ -239,6 +265,7 @@ ob_start();
         </form>
     </div>
 </div>
+<?php endif; ?>
 
 <script>
 // ============================================
@@ -248,10 +275,7 @@ function toggleDarkMode() {
     const isDark = document.cookie.includes('dark_mode=enabled');
     const newMode = isDark ? 'disabled' : 'enabled';
     
-    // Set cookie
     document.cookie = 'dark_mode=' + newMode + '; path=/; max-age=' + (60 * 60 * 24 * 365);
-    
-    // Reload page to apply changes
     location.reload();
 }
 
@@ -278,7 +302,6 @@ function clearCache() {
                 }
             });
             
-            // Clear browser cache
             if ('caches' in window) {
                 caches.keys().then(function(names) {
                     for (let name of names) {
@@ -287,10 +310,7 @@ function clearCache() {
                 });
             }
             
-            // Clear localStorage
             localStorage.clear();
-            
-            // Clear sessionStorage
             sessionStorage.clear();
             
             setTimeout(function() {
@@ -331,11 +351,9 @@ function backupDatabase() {
                 }
             });
             
-            // Simple backup - export to SQL file
             const timestamp = new Date().toISOString().slice(0,10);
             const filename = 'backup_' + timestamp + '.sql';
             
-            // Redirect to backup endpoint
             window.location.href = APP_URL + '/api/settings/backup?download=1';
             
             setTimeout(function() {
@@ -358,7 +376,7 @@ $(document).ready(function() {
     $('.list-group-item').on('click', function(e) {
         e.preventDefault();
         const target = $(this).attr('href');
-        if (target) {
+        if (target && target.startsWith('#')) {
             $('html, body').animate({
                 scrollTop: $(target).offset().top - 80
             }, 600);

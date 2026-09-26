@@ -144,29 +144,20 @@ require_once __DIR__ . '/../../includes/csrf.php';
             border-radius: 10px;
         }
 
-        .role-badge.super_admin {
-            background: #dc3545;
-            color: white;
+        .role-badge.super_admin { background: #dc3545; color: white; }
+        .role-badge.admin { background: #0d6efd; color: white; }
+        .role-badge.librarian { background: #0dcaf0; color: #000; }
+        .role-badge.teacher { background: #198754; color: white; }
+        .role-badge.student { background: #ffc107; color: #000; }
+
+        /* ✅ Dark Mode Toggle icon */
+        #darkModeToggle {
+            font-size: 1.1rem;
+            transition: transform 0.3s ease;
         }
 
-        .role-badge.admin {
-            background: #0d6efd;
-            color: white;
-        }
-
-        .role-badge.librarian {
-            background: #0dcaf0;
-            color: #000;
-        }
-
-        .role-badge.teacher {
-            background: #198754;
-            color: white;
-        }
-
-        .role-badge.student {
-            background: #ffc107;
-            color: #000;
+        #darkModeToggle:hover {
+            transform: rotate(20deg);
         }
 
         /* DataTables custom styling */
@@ -292,6 +283,14 @@ require_once __DIR__ . '/../../includes/csrf.php';
                 </ul>
 
                 <ul class="navbar-nav">
+                    <!-- ✅ Dark Mode Toggle — User အားလုံး -->
+                    <li class="nav-item me-2">
+                        <a class="nav-link" href="#" onclick="toggleDarkModeNavbar(); return false;"
+                            title="Toggle Dark Mode" id="darkModeToggle">
+                            <i class="fas fa-moon" id="darkModeIcon"></i>
+                        </a>
+                    </li>
+
                     <li class="nav-item me-2">
                         <span class="navbar-text text-white-50">
                             <i class="fas fa-user-circle me-1"></i>
@@ -367,41 +366,68 @@ require_once __DIR__ . '/../../includes/csrf.php';
     <script src="<?php echo APP_URL; ?>/assets/js/dashboard.js"></script>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 5: Resource Check                 -->
+    <!-- ✅ STEP 5: Dark Mode Toggle (NEW)         -->
+    <!-- ========================================== -->
+    <script>
+        // ✅ Toggle Dark Mode — User အားလုံး
+        function toggleDarkModeNavbar() {
+            const isDark = document.cookie.includes('dark_mode=enabled');
+            const newMode = isDark ? 'disabled' : 'enabled';
+
+            // Set cookie — 1 year
+            document.cookie = 'dark_mode=' + newMode + '; path=/; max-age=' + (60 * 60 * 24 * 365);
+
+            // Reload page to apply
+            location.reload();
+        }
+
+        // ✅ Update icon on page load
+        $(document).ready(function() {
+            const isDark = document.cookie.includes('dark_mode=enabled');
+            const icon = $('#darkModeIcon');
+            const toggle = $('#darkModeToggle');
+
+            if (isDark) {
+                icon.removeClass('fa-moon').addClass('fa-sun');
+                toggle.attr('title', 'Switch to Light Mode');
+            } else {
+                icon.removeClass('fa-sun').addClass('fa-moon');
+                toggle.attr('title', 'Switch to Dark Mode');
+            }
+        });
+    </script>
+
+    <!-- ========================================== -->
+    <!-- ✅ STEP 6: Resource Check                 -->
     <!-- ========================================== -->
     <script>
         (function() {
             console.log('🔍 Checking loaded resources...');
 
-            // Check jQuery
             if (typeof jQuery === 'undefined') {
                 console.warn('⚠️ jQuery not loaded!');
             } else {
                 console.log('✅ jQuery loaded (version: ' + jQuery.fn.jquery + ')');
             }
 
-            // Check DataTables
             if (typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable === 'undefined') {
                 console.warn('⚠️ DataTables not loaded!');
             } else if (typeof jQuery !== 'undefined') {
                 console.log('✅ DataTables loaded');
             }
 
-            // Check SweetAlert2
             if (typeof Swal === 'undefined') {
                 console.warn('⚠️ SweetAlert2 not loaded!');
             } else {
                 console.log('✅ SweetAlert2 loaded');
             }
 
-            // Check Bootstrap
             if (typeof bootstrap === 'undefined') {
                 console.warn('⚠️ Bootstrap JS not loaded!');
             } else {
                 console.log('✅ Bootstrap JS loaded');
             }
 
-            // Check Font Awesome
             const faIcons = document.querySelectorAll('.fas, .far, .fab');
             if (faIcons.length > 0) {
                 console.log('✅ Font Awesome icons found:', faIcons.length);
