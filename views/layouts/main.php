@@ -461,6 +461,9 @@ require_once __DIR__ . '/../../includes/notifications.php';
     <!-- SweetAlert2 JS -->
     <script src="<?php echo APP_URL; ?>/assets/js/sweetalert2.min.js"></script>
 
+    <!-- ✅ Barcode Scanner -->
+    <script src="<?php echo APP_URL; ?>/assets/js/barcode-scanner.js"></script>
+
     <!-- Custom JS -->
     <script src="<?php echo APP_URL; ?>/assets/js/main.js"></script>
     <script src="<?php echo APP_URL; ?>/assets/js/dashboard.js"></script>

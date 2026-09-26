@@ -368,7 +368,7 @@ ob_start();
     `);
 
         $.ajax({
-            url: APP_URL + '/api/borrow/search-by-barcode',
+            url: APP_URL + '/api/borrow/search-by-barcode.php',
             method: 'GET',
             data: {
                 barcode: barcode
@@ -546,6 +546,39 @@ method: 'GET',
     const label = status.charAt(0).toUpperCase() + status.slice(1);
     return `<span class="badge bg-${color}">${label}</span>`;
 }
+
+
+// ============================================
+// ✅ BARCODE SCANNER — Return Page
+// ============================================
+
+const returnScanner = new BarcodeScanner('#barcodeScanner', {
+    placeholder: '🔍 Scan book barcode to return...',
+    minLength: 3,
+    onScan: function(value) {
+        console.log('📷 Return scan:', value);
+        searchByBarcode();
+    }
+});
+
+// ✅ F2 shortcut
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'F2') {
+        e.preventDefault();
+        returnScanner.focus();
+        Swal.fire({
+            icon: 'info',
+            title: 'Scan Mode',
+            text: 'Scan book barcode to return',
+            timer: 1000,
+            showConfirmButton: false
+        });
+    }
+});
+
+console.log('✅ Return scanner ready — F2: Scan');
+
+
 </script>
 
 <style>

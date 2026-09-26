@@ -884,6 +884,76 @@ ob_start();
         div.textContent = text;
         return div.innerHTML;
     }
+
+    // ============================================
+// ✅ BARCODE SCANNER — Basic
+// ============================================
+
+// ✅ Member Scanner
+const memberScanner = new BarcodeScanner('#memberScan', {
+    placeholder: '🔍 Scan RFID or enter Member ID...',
+    minLength: 2,
+    onScan: function(value) {
+        console.log('📷 Member scan:', value);
+        findMember();
+    },
+    onError: function(msg) {
+        console.warn('⚠️ Member scan error:', msg);
+    }
+});
+
+// ✅ Book Scanner
+const bookScanner = new BarcodeScanner('#bookScan', {
+    placeholder: '🔍 Scan Barcode or ISBN...',
+    minLength: 3,
+    onScan: function(value) {
+        console.log('📷 Book scan:', value);
+        findBook();
+    },
+    onError: function(msg) {
+        console.warn('⚠️ Book scan error:', msg);
+    }
+});
+
+// ✅ Keyboard shortcuts
+document.addEventListener('keydown', function(e) {
+    // F2 — Focus Member Scanner
+    if (e.key === 'F2') {
+        e.preventDefault();
+        memberScanner.focus();
+        Swal.fire({
+            icon: 'info',
+            title: 'Member Scan Mode',
+            text: 'Scan RFID card or Member ID',
+            timer: 1000,
+            showConfirmButton: false
+        });
+    }
+    
+    // F3 — Focus Book Scanner
+    if (e.key === 'F3') {
+        e.preventDefault();
+        bookScanner.focus();
+        Swal.fire({
+            icon: 'info',
+            title: 'Book Scan Mode',
+            text: 'Scan Barcode or ISBN',
+            timer: 1000,
+            showConfirmButton: false
+        });
+    }
+    
+    // Escape — Clear all
+    if (e.key === 'Escape') {
+        $('#memberScan').val('');
+        $('#bookScan').val('');
+        $('#memberSearch').val('');
+        $('#bookSearch').val('');
+    }
+});
+
+console.log('✅ Barcode scanners ready — F2: Member, F3: Book');
+
 </script>
 
 <?php
