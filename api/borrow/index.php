@@ -1,10 +1,6 @@
 <?php
 /**
  * API: Borrow (GET + POST + PUT)
- * 
- * GET    /api/borrow/{id}    → Get borrowing info
- * POST   /api/borrow         → Issue book
- * PUT    /api/borrow/{id}    → Return book
  */
 header('Content-Type: application/json');
 
@@ -14,6 +10,7 @@ require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
+require_once __DIR__ . '/../../includes/notifications.php';
 require_once __DIR__ . '/../../models/Borrow.php';
 require_once __DIR__ . '/../../models/Member.php';
 require_once __DIR__ . '/../../models/Book.php';
@@ -30,6 +27,7 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 
 $borrowModel = new Borrow();
 $memberModel = new Member();
+$bookModel = new Book();
 $method = $_SERVER['REQUEST_METHOD'];
 
 // ✅ Method Override
@@ -142,24 +140,40 @@ try {
             exit;
         }
         
+        // ✅ Get book info for notification
+        $book = $bookModel->getById($bookId);
+        $bookTitle = $book['title'] ?? 'Unknown Book';
+        
         $borrowDays = $borrowModel->getBorrowDays();
+        $dueDate = date('Y-m-d', strtotime("+$borrowDays days"));
         
         $borrowId = $borrowModel->create([
             'member_id'    => $memberId,
             'book_id'      => $bookId,
             'book_copy_id' => $copyId,
             'borrow_date'  => date('Y-m-d'),
-            'due_date'     => date('Y-m-d', strtotime("+$borrowDays days")),
+            'due_date'     => $dueDate,
             'issued_by'    => get_user_id(),
             'notes'        => $notes
         ]);
+        
+        // ✅ Notify member
+        if (!empty($member['user_id'])) {
+            notify_user(
+                $member['user_id'],
+                'Book Issued',
+                "You have borrowed \"{$bookTitle}\". Due: {$dueDate}",
+                'info',
+                '/views/borrow/my_borrowings.php'
+            );
+        }
         
         echo json_encode([
             'success' => true,
             'message' => 'Book issued successfully',
             'data' => [
                 'borrow_id' => $borrowId,
-                'due_date' => date('Y-m-d', strtotime("+$borrowDays days"))
+                'due_date' => $dueDate
             ]
         ]);
         exit;
@@ -182,7 +196,30 @@ try {
             'returned_by' => get_user_id()
         ];
         
+        // ✅ Get borrowing before return (for notification)
+        $borrowing = $borrowModel->getById($id);
+        
         $result = $borrowModel->returnBook($id, $returnData);
+        
+        // ✅ Notify member
+        if ($borrowing && !empty($borrowing['member_id'])) {
+            $member = $memberModel->getById($borrowing['member_id']);
+            
+            if ($member && !empty($member['user_id'])) {
+                $msg = "Book returned successfully.";
+                if (!empty($result['fine_amount']) && $result['fine_amount'] > 0) {
+                    $msg .= " Fine: " . formatCurrency($result['fine_amount']);
+                }
+                
+                notify_user(
+                    $member['user_id'],
+                    'Book Returned',
+                    $msg,
+                    'success',
+                    '/views/borrow/my_borrowings.php'
+                );
+            }
+        }
         
         echo json_encode([
             'success' => true,

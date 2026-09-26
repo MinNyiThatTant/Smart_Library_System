@@ -1,11 +1,6 @@
 <?php
 /**
  * API: Books (GET + POST + PUT + DELETE)
- * 
- * GET    /api/books/{id}      → Get one book
- * POST   /api/books           → Create book
- * PUT    /api/books/{id}      → Update book
- * DELETE /api/books/{id}      → Delete book
  */
 header('Content-Type: application/json');
 
@@ -15,6 +10,7 @@ require_once __DIR__ . '/../../includes/session.php';
 require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
+require_once __DIR__ . '/../../includes/notifications.php';
 require_once __DIR__ . '/../../models/Book.php';
 
 require_login();
@@ -28,12 +24,12 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 $bookModel = new Book();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override — POST + _method=PUT/DELETE
+// ✅ Method Override
 if ($method === 'POST' && isset($_POST['_method'])) {
     $method = strtoupper($_POST['_method']);
 }
 
-// ✅ Get ID — query string OR URL path OR POST
+// ✅ Get ID
 $id = null;
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -48,7 +44,7 @@ if (isset($_GET['id'])) {
 
 try {
     // ============================================
-    // ✅ GET — Get one book
+    // ✅ GET
     // ============================================
     if ($method === 'GET') {
         if (!$id) {
@@ -70,7 +66,7 @@ try {
     }
     
     // ============================================
-    // ✅ CSRF Verify — POST/PUT/DELETE
+    // ✅ CSRF Verify
     // ============================================
     if (!verify_csrf_token()) {
         http_response_code(403);
@@ -79,7 +75,7 @@ try {
     }
     
     // ============================================
-    // ✅ Handle cover image upload (POST + PUT)
+    // ✅ Handle cover image
     // ============================================
     $coverImage = null;
     if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] === UPLOAD_ERR_OK) {
@@ -145,7 +141,6 @@ try {
             }
         }
         
-        // Create book
         $bookId = $bookModel->create($data);
         
         if (!$bookId) {
@@ -172,6 +167,14 @@ try {
         
         log_activity(get_user_id(), 'add_book', "Added new book: {$data['title']}");
         
+        // ✅ Notify admins
+        notify_admins(
+            'New Book Added',
+            "New book \"{$data['title']}\" added by " . get_user_name(),
+            'info',
+            '/views/books/view.php?id=' . $bookId
+        );
+        
         echo json_encode([
             'success' => true,
             'message' => 'Book created successfully',
@@ -190,7 +193,6 @@ try {
             exit;
         }
         
-        // ✅ Check book exists
         $existingBook = $bookModel->getById($id);
         if (!$existingBook) {
             http_response_code(404);
@@ -234,13 +236,10 @@ try {
             exit;
         }
         
-        // ✅ Duplicate ISBN check (တခြား ID နဲ့)
+        // ✅ Duplicate ISBN check
         if (!empty($data['isbn'])) {
             $db = Database::getInstance()->getConnection();
-            $checkStmt = $db->prepare("
-                SELECT id FROM books 
-                WHERE isbn = ? AND id != ?
-            ");
+            $checkStmt = $db->prepare("SELECT id FROM books WHERE isbn = ? AND id != ?");
             $checkStmt->execute([$data['isbn'], $id]);
             if ($checkStmt->fetch()) {
                 http_response_code(409);
@@ -297,7 +296,6 @@ try {
 } catch (Exception $e) {
     error_log("Book API error: " . $e->getMessage());
     
-    // ✅ User-friendly error
     $message = $e->getMessage();
     if (strpos($message, 'Duplicate entry') !== false) {
         if (strpos($message, 'isbn') !== false) {
@@ -317,7 +315,7 @@ try {
  * ✅ Upload book cover
  */
 function uploadBookCover($file) {
-    $maxSize = 5 * 1024 * 1024; // 5MB
+    $maxSize = 5 * 1024 * 1024;
     if ($file['size'] > $maxSize) {
         return ['success' => false, 'message' => 'Image too large (max 5MB)'];
     }

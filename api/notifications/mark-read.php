@@ -17,7 +17,12 @@ require_once __DIR__ . '/../../models/Notification.php';
 require_login();
 
 try {
-    if (!verify_csrf_token()) {
+    // ✅ CSRF — both ways
+    $csrfToken = $_POST['csrf_token'] 
+              ?? $_SERVER['HTTP_X_CSRF_TOKEN'] 
+              ?? '';
+    
+    if (!verify_csrf_token($csrfToken)) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'Invalid CSRF token']);
         exit;
@@ -48,7 +53,7 @@ try {
     $result = $notifModel->markAsRead($id, $userId);
     
     echo json_encode([
-        'success' => $result,
+        'success' => (bool)$result,
         'message' => $result ? 'Marked as read' : 'Failed to mark'
     ]);
     

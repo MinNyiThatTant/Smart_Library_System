@@ -184,13 +184,24 @@ function verify_csrf() {
  * @param string|null $token — Optional. If null, read from request.
  * @return bool
  */
+/**
+ * ✅ Verify CSRF Token — with token argument
+ */
 function verify_csrf_token($token = null) {
-    $instance = CSRFProtection::getInstance();
-    
-    // Token မပါရင် request ကနေ ယူ
-    if ($token === null || $token === '') {
-        $token = $instance->getTokenFromRequest();
+    if ($token === null) {
+        $token = $_POST[CSRF_TOKEN_NAME] 
+              ?? $_GET[CSRF_TOKEN_NAME] 
+              ?? $_SERVER['HTTP_X_CSRF_TOKEN'] 
+              ?? '';
     }
     
-    return $instance->validateToken($token);
+    if (empty($token)) {
+        return false;
+    }
+    
+    if (empty($_SESSION[CSRF_TOKEN_NAME])) {
+        return false;
+    }
+    
+    return hash_equals($_SESSION[CSRF_TOKEN_NAME], $token);
 }
