@@ -59,54 +59,77 @@ if (!$user) {
 }
 
 // ✅ If member not found, create a default one or redirect
+// ✅ If member not found
 if (!$member) {
-    // Try to create member record
-    try {
-        $memberModel = new Member();
-        $memberData = [
-            'user_id' => $userId,
-            'membership_number' => generateMembershipNumber(),
-            'membership_type' => $user['role'] === 'teacher' ? 'teacher' : 'student',
-            'join_date' => date('Y-m-d'),
-            'expiry_date' => date('Y-m-d', strtotime('+1 year')),
-            'borrow_limit' => $user['role'] === 'teacher' ? 10 : 5,
+    // ✅ Admin/Librarian — Member record မလိုဘူး
+    $isStaff = has_role('admin') || has_role('super_admin') || has_role('librarian');
+    
+    if ($isStaff) {
+        // ✅ Empty member data
+        $member = [
+            'id' => 0,
+            'membership_number' => 'N/A',
+            'membership_type' => $user['role'],
+            'rfid_card_number' => null,
+            'join_date' => $user['created_at'] ?? date('Y-m-d'),
+            'expiry_date' => null,
+            'borrow_limit' => 0,
+            'outstanding_fines' => 0,
             'is_verified' => 1
         ];
-        $memberModel->create($memberData);
-        
-        // Fetch the newly created member
-        $stmt = $db->prepare("SELECT * FROM members WHERE user_id = ?");
-        $stmt->execute([$userId]);
-        $member = $stmt->fetch();
-    } catch (Exception $e) {
-        error_log("Error creating member: " . $e->getMessage());
-        $_SESSION['flash_error'] = 'Member record not found. Please contact librarian.';
-        header('Location: ' . APP_URL . '/views/dashboard/index.php');
-        exit;
+    } else {
+        // ✅ Teacher/Student — Member record ဖန်တီး
+        try {
+            $memberModel = new Member();
+            $memberData = [
+                'user_id' => $userId,
+                'membership_number' => generateMembershipNumber(),
+                'membership_type' => $user['role'] === 'teacher' ? 'teacher' : 'student',
+                'join_date' => date('Y-m-d'),
+                'expiry_date' => date('Y-m-d', strtotime('+1 year')),
+                'borrow_limit' => $user['role'] === 'teacher' ? 10 : 5,
+                'is_verified' => 1
+            ];
+            $memberModel->create($memberData);
+            
+            // Fetch the newly created member
+            $stmt = $db->prepare("SELECT * FROM members WHERE user_id = ?");
+            $stmt->execute([$userId]);
+            $member = $stmt->fetch();
+        } catch (Exception $e) {
+            error_log("Error creating member: " . $e->getMessage());
+            $_SESSION['flash_error'] = 'Member record not found. Please contact librarian.';
+            header('Location: ' . APP_URL . '/views/dashboard/index.php');
+            exit;
+        }
     }
 }
 
 // Get borrow stats
-try {
-    $stmt = $db->prepare("
-        SELECT 
-            COUNT(*) as total_borrowings,
-            SUM(CASE WHEN status IN ('borrowed', 'overdue') THEN 1 ELSE 0 END) as current_borrowings,
-            SUM(CASE WHEN status = 'overdue' THEN 1 ELSE 0 END) as overdue_count,
-            SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) as returned_count
-        FROM borrowings 
-        WHERE member_id = ?
-    ");
-    $stmt->execute([$member['id']]);
-    $borrowStats = $stmt->fetch();
-} catch (Exception $e) {
-    $borrowStats = [
-        'total_borrowings' => 0,
-        'current_borrowings' => 0,
-        'overdue_count' => 0,
-        'returned_count' => 0
-    ];
-    error_log("Error fetching borrow stats: " . $e->getMessage());
+// Get borrow stats
+$borrowStats = [
+    'total_borrowings' => 0,
+    'current_borrowings' => 0,
+    'overdue_count' => 0,
+    'returned_count' => 0
+];
+
+if (!empty($member['id'])) {
+    try {
+        $stmt = $db->prepare("
+            SELECT 
+                COUNT(*) as total_borrowings,
+                SUM(CASE WHEN status IN ('borrowed', 'overdue') THEN 1 ELSE 0 END) as current_borrowings,
+                SUM(CASE WHEN status = 'overdue' THEN 1 ELSE 0 END) as overdue_count,
+                SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) as returned_count
+            FROM borrowings 
+            WHERE member_id = ?
+        ");
+        $stmt->execute([$member['id']]);
+        $borrowStats = $stmt->fetch();
+    } catch (Exception $e) {
+        error_log("Error fetching borrow stats: " . $e->getMessage());
+    }
 }
 
 // Get recent borrowings

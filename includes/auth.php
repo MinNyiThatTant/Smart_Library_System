@@ -20,45 +20,37 @@ class Auth {
     }
 
     public function login($username, $password, $remember = false) {
-        // Validate input
         if (empty($username) || empty($password)) {
             return ['success' => false, 'message' => 'Username and password are required'];
         }
 
-        // Check if account is locked
         if ($this->isAccountLocked($username)) {
             return ['success' => false, 'message' => 'Account is temporarily locked. Please try again later.'];
         }
 
-        // Get user by username or email
         $user = $this->getUserByUsername($username);
         if (!$user) {
             $this->logFailedAttempt($username);
             return ['success' => false, 'message' => 'Invalid username or password'];
         }
 
-        // Check if user is active
         if (!$user['is_active']) {
             return ['success' => false, 'message' => 'Account is deactivated. Please contact administrator.'];
         }
 
-        // Verify password
         if (!password_verify($password, $user['password_hash'])) {
             $this->logFailedAttempt($username);
             return ['success' => false, 'message' => 'Invalid username or password'];
         }
 
-        // Check if password needs rehash
         if (password_needs_rehash($user['password_hash'], PASSWORD_DEFAULT)) {
             $this->updatePasswordHash($user['id'], $password);
         }
 
-        // Login successful
         $this->clearFailedAttempts($username);
         $this->createSession($user, $remember);
         $this->updateLastLogin($user['id']);
 
-        // Log activity
         log_activity($user['id'], 'login', 'User logged in successfully');
 
         return [
@@ -130,7 +122,7 @@ class Auth {
         $this->session->set('user_role', $user['role']);
         $this->session->set('logged_in', true);
         $this->session->set('ip_address', $_SERVER['REMOTE_ADDR']);
-        $this->session->set('user_agent', $_SERVER['HTTP_USER_AGENT']);
+        $this->session->set('user_agent', $_SERVER['HTTP_USER_AGENT'] ?? '');
 
         if ($remember) {
             $this->createRememberToken($user['id']);
@@ -166,8 +158,8 @@ class Auth {
             return ['success' => false, 'message' => 'Current password is incorrect'];
         }
 
-        if (strlen($newPassword) < 8) {
-            return ['success' => false, 'message' => 'New password must be at least 8 characters'];
+        if (strlen($newPassword) < 5) {
+            return ['success' => false, 'message' => 'New password must be at least 5 characters'];
         }
 
         $hash = password_hash($newPassword, PASSWORD_DEFAULT);
@@ -195,7 +187,6 @@ class Auth {
         ");
         $stmt->execute([$user['id'], $token, $expires, $token, $expires]);
 
-        // Send reset email
         $this->sendResetEmail($user['email'], $user['full_name'], $token);
 
         log_activity($user['id'], 'reset_password', 'Password reset requested');
@@ -261,8 +252,7 @@ class Auth {
         $message .= "If you didn't request this, please ignore this email.\n\n";
         $message .= "Regards,\n" . APP_NAME;
 
-        // Send email using mail function or SMTP
-        mail($email, $subject, $message, "From: " . APP_NAME . " <noreply@" . $_SERVER['HTTP_HOST'] . ">");
+        @mail($email, $subject, $message, "From: " . APP_NAME . " <noreply@" . $_SERVER['HTTP_HOST'] . ">");
     }
 
     public function getCurrentUser() {
@@ -273,11 +263,11 @@ class Auth {
     }
 
     // =============================================
-    // ✅ NEW PERMISSION METHODS
+    // ✅ PERMISSION METHODS
     // =============================================
 
     /**
-     * Check if user has a specific permission
+     * ✅ Check if user has a specific permission
      */
     public function hasPermission($permission) {
         if (!$this->session->isAuthenticated()) {
@@ -291,21 +281,28 @@ class Auth {
 
         $role = $user['role'];
         
-        // Super Admin has all permissions
+        // ✅ Super Admin has ALL permissions
         if ($role === ROLE_SUPER_ADMIN) {
             return true;
         }
 
-        // Check if role has this permission
-        $permissions = defined('ROLE_PERMISSIONS') && isset(ROLE_PERMISSIONS[$role]) 
-            ? ROLE_PERMISSIONS[$role] 
-            : [];
-
+        // ✅ Check role permissions
+        if (!defined('ROLE_PERMISSIONS') || !isset(ROLE_PERMISSIONS[$role])) {
+            return false;
+        }
+        
+        $permissions = ROLE_PERMISSIONS[$role];
+        
+        // ✅ Wildcard — all permissions
+        if (in_array('*', $permissions)) {
+            return true;
+        }
+        
         return in_array($permission, $permissions);
     }
 
     /**
-     * Check if user can access admin panel
+     * ✅ Check if user is Admin (Super Admin / Admin / Librarian)
      */
     public function isAdmin() {
         if (!$this->session->isAuthenticated()) {
@@ -316,7 +313,17 @@ class Auth {
     }
 
     /**
-     * Check if user is a normal user (teacher or student)
+     * ✅ Check if user is Super Admin
+     */
+    public function isSuperAdmin() {
+        if (!$this->session->isAuthenticated()) {
+            return false;
+        }
+        return $this->session->getUserRole() === ROLE_SUPER_ADMIN;
+    }
+
+    /**
+     * ✅ Check if user is a normal user (Teacher or Student)
      */
     public function isNormalUser() {
         if (!$this->session->isAuthenticated()) {
@@ -381,9 +388,6 @@ function require_librarian() {
     require_role('librarian');
 }
 
-/**
- * Require specific permission
- */
 function require_permission($permission) {
     require_login();
     if (!auth()->hasPermission($permission)) {
@@ -401,30 +405,22 @@ function require_permission($permission) {
 // PERMISSION CHECK FUNCTIONS (for views)
 // =============================================
 
-/**
- * Check if user has permission (for views)
- */
 function has_permission($permission) {
     return auth()->hasPermission($permission);
 }
 
-/**
- * Check if user is admin (for views)
- */
 function is_admin() {
     return auth()->isAdmin();
 }
 
-/**
- * Check if user is normal user (teacher/student)
- */
+function is_super_admin() {
+    return auth()->isSuperAdmin();
+}
+
 function is_normal_user() {
     return auth()->isNormalUser();
 }
 
-/**
- * Get current user role
- */
 function get_current_role() {
     return auth()->getRole();
 }
