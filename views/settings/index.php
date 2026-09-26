@@ -190,9 +190,10 @@ ob_start();
                 <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
                     <i class="fas fa-trash me-2"></i>Clear Cache
                 </button>
-                <button class="btn btn-warning w-100" onclick="backupDatabase()">
-                    <i class="fas fa-database me-2"></i>Backup Database
-                </button>
+                <a href="<?php echo APP_URL; ?>/views/settings/backup.php" 
+   class="btn btn-warning w-100">
+    <i class="fas fa-database me-2"></i>Backup & Restore
+</a>
             </div>
         </div>
     </div>

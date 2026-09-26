@@ -3869,3 +3869,7 @@ Stack trace:
 [25-Sep-2026 10:24:10 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532700' for key 'isbn'
 [25-Sep-2026 10:24:23 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532700' for key 'isbn'
 [25-Sep-2026 10:24:27 Asia/Yangon] Book API error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry '9780747532700' for key 'isbn'
+[26-Sep-2026 15:37:38 Asia/Yangon] PHP Fatal error:  Uncaught Error: Undefined constant "DB_NAME" in C:\xampp\htdocs\smart-library-system\views\settings\backup.php:171
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\smart-library-system\views\settings\backup.php on line 171
