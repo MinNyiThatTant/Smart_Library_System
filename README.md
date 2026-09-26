@@ -6,13 +6,13 @@
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?logo=bootstrap&logoColor=white)
 ![Raspberry Pi](https://img.shields.io/badge/Raspberry%20Pi-Ready-A22846?logo=raspberry-pi&logoColor=white)
 
-**Library Management System** built with **Pure PHP 8+** and **MySQL/MariaDB**. Designed to run on **XAMPP (Windows)** for development and deploy to **Raspberry Pi** for production with **RFID card** and **Barcode scanner** integration.
+**Digital Library Management System** built with **Pure PHP 8+** and **MySQL/MariaDB**. Designed to run on **XAMPP (Windows)** for development and deploy to **Raspberry Pi** for production with **RFID card** and **Barcode scanner** integration.
 
 
 ## Features
 
 ### User Management
-- Multi-role system: **Admin/Librarian**, **Teacher**, **Student**
+- Multi-role system: **SuperAdmin**, **Admin**, **Librarian**, **Teacher**, **Student**
 - Password reset via self
 - Profile management with photo upload
 - RFID card assignment per member

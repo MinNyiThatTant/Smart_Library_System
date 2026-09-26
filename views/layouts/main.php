@@ -223,7 +223,7 @@ require_once __DIR__ . '/../../includes/csrf.php';
                         <li class="nav-item">
                             <a class="nav-link <?php echo ($active_page ?? '') === 'borrow' ? 'active' : ''; ?>"
                                 href="<?php echo APP_URL; ?>/views/borrow/index.php">
-                                <i class="fas fa-hand-holding me-1"></i>Borrowing Management
+                                <i class="fas fa-hand-holding me-1"></i>Borrowing
                             </a>
                         </li>
                     <?php endif; ?>
