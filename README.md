@@ -189,14 +189,15 @@ hostname -I
 ![User Profile](screenshots/03-my_profile.png)
 ---
 
-## Role permissions
-#	Feature	                        SuperAdmin	        Admin	    Librarian
-1	User Manage                 	    ✅	            ❌	        ❌
-2	Delete Member               	    ✅	            ✅	        ❌
-3	Settings Manage                 	✅	            ✅	        ❌
-4	Book Adding             	        ✅	            ✅	        ✅
-5	Create SuperAdmin	                ✅	            ❌	        ❌
-6	Delete Super Admin	                ✅	            ❌	        ❌
+## Role Permissions
+| # | Feature | Super Admin | Admin | Librarian |
+|---|---------|:-----------:|:-----:|:---------:|
+| 1 |  **User Management** | ✅ | ❌ | ❌ |
+| 2 |  **Delete Member** | ✅ | ✅ | ❌ |
+| 3 |  **Settings Management** | ✅ | ✅ | ❌ |
+| 4 |  **Book Adding** | ✅ | ✅ | ✅ |
+| 5 |  **Create Super Admin** | ✅ | ❌ | ❌ |
+| 6 |  **Delete Super Admin** | ✅ | ❌ | ❌ |
 
 
 ## License
