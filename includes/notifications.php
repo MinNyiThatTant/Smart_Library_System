@@ -9,11 +9,47 @@
 function notify_user($userId, $title, $message, $type = 'info', $link = null, $icon = 'bell') {
     try {
         $db = Database::getInstance()->getConnection();
+        
+        // ✅ Map type
+        if ($type === 'danger') $type = 'error';
+        if (!in_array($type, ['info', 'warning', 'success', 'error'])) {
+            $type = 'info';
+        }
+        
+        // ✅ Insert in-app notification
         $stmt = $db->prepare("
-            INSERT INTO notifications (user_id, type, title, message, link, icon) 
-            VALUES (?, ?, ?, ?, ?, ?)
+            INSERT INTO notifications (user_id, title, message, type, link) 
+            VALUES (?, ?, ?, ?, ?)
         ");
-        return $stmt->execute([$userId, $type, $title, $message, $link, $icon]);
+        $result = $stmt->execute([$userId, $title, $message, $type, $link]);
+        
+        // ✅ Send email (optional — if enabled)
+        if ($result && defined('MAIL_ENABLED') && MAIL_ENABLED) {
+            try {
+                require_once __DIR__ . '/mailer.php';
+                require_once __DIR__ . '/email-templates.php';
+                
+                $userStmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+                $userStmt->execute([$userId]);
+                $user = $userStmt->fetch();
+                
+                if ($user && !empty($user['email'])) {
+                    $emailBody = email_template($title, "<p>{$message}</p>", 
+                        $type === 'error' ? '#e74a3b' : '#4e73df');
+                    
+                    send_email(
+                        $user['email'],
+                        $title . ' - ' . APP_NAME,
+                        $emailBody,
+                        $user['full_name']
+                    );
+                }
+            } catch (Exception $e) {
+                error_log("Notification email error: " . $e->getMessage());
+            }
+        }
+        
+        return $result;
     } catch (Exception $e) {
         error_log("Notify error: " . $e->getMessage());
         return false;

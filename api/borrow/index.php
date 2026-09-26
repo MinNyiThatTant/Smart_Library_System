@@ -140,7 +140,7 @@ try {
             exit;
         }
         
-        // ✅ Get book info for notification
+        // ✅ Get book info
         $book = $bookModel->getById($bookId);
         $bookTitle = $book['title'] ?? 'Unknown Book';
         
@@ -157,7 +157,7 @@ try {
             'notes'        => $notes
         ]);
         
-        // ✅ Notify member
+        // ✅ Notify member (In-app + Email)
         if (!empty($member['user_id'])) {
             notify_user(
                 $member['user_id'],
@@ -166,6 +166,9 @@ try {
                 'info',
                 '/views/borrow/my_borrowings.php'
             );
+            
+            // ✅ Email — Book Issued
+            send_book_issued_email($member['user_id'], $bookTitle, $dueDate);
         }
         
         echo json_encode([
@@ -196,12 +199,10 @@ try {
             'returned_by' => get_user_id()
         ];
         
-        // ✅ Get borrowing before return (for notification)
         $borrowing = $borrowModel->getById($id);
-        
         $result = $borrowModel->returnBook($id, $returnData);
         
-        // ✅ Notify member
+        // ✅ Notify member — Return (In-app + Email)
         if ($borrowing && !empty($borrowing['member_id'])) {
             $member = $memberModel->getById($borrowing['member_id']);
             
@@ -211,6 +212,7 @@ try {
                     $msg .= " Fine: " . formatCurrency($result['fine_amount']);
                 }
                 
+                // In-app
                 notify_user(
                     $member['user_id'],
                     'Book Returned',
@@ -218,6 +220,15 @@ try {
                     'success',
                     '/views/borrow/my_borrowings.php'
                 );
+                
+                // ✅ Email — Return (with fine)
+                if (!empty($result['fine_amount']) && $result['fine_amount'] > 0) {
+                    send_book_returned_email(
+                        $member['user_id'],
+                        $borrowing['book_title'] ?? 'Book',
+                        $result['fine_amount']
+                    );
+                }
             }
         }
         

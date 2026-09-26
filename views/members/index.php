@@ -251,9 +251,13 @@ $(document).ready(function() {
                 });
                 
                 $.ajax({
-                    url: APP_URL + '/api/members/' + id,
-                    method: 'DELETE',
-                    headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
+    url: APP_URL + '/api/members/index.php?id=' + id,
+    method: 'POST',
+    data: { 
+        _method: 'DELETE', 
+        csrf_token: CSRF_TOKEN 
+    },
+    headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
                     success: function(response) {
                         Swal.close();
                         if (response.success) {

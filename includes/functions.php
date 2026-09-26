@@ -730,3 +730,207 @@ function generateReadablePassword($length = 8)
     $word = $words[array_rand($words)];
     return $word . '@' . $numbers;
 }
+
+/**
+ * ✅ Send email using template
+ */
+function send_template_email($to, $toName, $templateFunction, ...$args) {
+    require_once __DIR__ . '/mailer.php';
+    require_once __DIR__ . '/email-templates.php';
+    
+    if (!function_exists($templateFunction)) {
+        return ['success' => false, 'message' => 'Template not found'];
+    }
+    
+    $body = call_user_func_array($templateFunction, $args);
+    $subject = 'Notification from ' . APP_NAME;
+    
+    return send_email($to, $subject, $body, $toName);
+}
+
+/**
+ * ✅ Email notify user
+ */
+function email_notify_user($userId, $templateFunction, ...$args) {
+    try {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        
+        if (!$user || empty($user['email'])) {
+            return ['success' => false, 'message' => 'User email not found'];
+        }
+        
+        return send_template_email(
+            $user['email'],
+            $user['full_name'],
+            $templateFunction,
+            ...$args
+        );
+    } catch (Exception $e) {
+        return ['success' => false, 'message' => $e->getMessage()];
+    }
+}
+/**
+ * ============================================
+ * ✅ EMAIL NOTIFICATION HELPERS
+ * ============================================
+ */
+
+/**
+ * ✅ Welcome Email — New user
+ */
+function send_welcome_email($userId, $username, $password) {
+    try {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        
+        if (!$user || empty($user['email'])) return false;
+        
+        require_once __DIR__ . '/mailer.php';
+        require_once __DIR__ . '/email-templates.php';
+        
+        $body = email_welcome($user['full_name'], $username, $password);
+        return send_email($user['email'], 'Welcome to ' . APP_NAME, $body, $user['full_name']);
+    } catch (Exception $e) {
+        error_log("Welcome email error: " . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * ✅ Password Reset Email
+ */
+function send_password_reset_email($email, $name, $resetLink) {
+    try {
+        require_once __DIR__ . '/mailer.php';
+        require_once __DIR__ . '/email-templates.php';
+        
+        $body = email_password_reset($name, $resetLink);
+        return send_email($email, 'Password Reset - ' . APP_NAME, $body, $name);
+    } catch (Exception $e) {
+        error_log("Password reset email error: " . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * ✅ Book Issued Email — အရေးကြီး
+ */
+function send_book_issued_email($userId, $bookTitle, $dueDate) {
+    try {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        
+        if (!$user || empty($user['email'])) return false;
+        
+        require_once __DIR__ . '/mailer.php';
+        require_once __DIR__ . '/email-templates.php';
+        
+        $body = email_book_issued($user['full_name'], $bookTitle, $dueDate);
+        return send_email($user['email'], '📖 Book Issued - ' . APP_NAME, $body, $user['full_name']);
+    } catch (Exception $e) {
+        error_log("Book issued email error: " . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * ✅ Book Returned Email — fine ရှိရင် ပဲ ပို့
+ */
+function send_book_returned_email($userId, $bookTitle, $fine = 0) {
+    try {
+        // ✅ Only send if fine > 0
+        if ($fine <= 0) return false;
+        
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        
+        if (!$user || empty($user['email'])) return false;
+        
+        require_once __DIR__ . '/mailer.php';
+        require_once __DIR__ . '/email-templates.php';
+        
+        $body = email_book_returned($user['full_name'], $bookTitle, $fine);
+        return send_email($user['email'], '📗 Book Returned - ' . APP_NAME, $body, $user['full_name']);
+    } catch (Exception $e) {
+        error_log("Book returned email error: " . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * ✅ Book Renewed Email
+ */
+function send_book_renewed_email($userId, $bookTitle, $newDueDate, $renewalCount, $maxRenewals) {
+    try {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        
+        if (!$user || empty($user['email'])) return false;
+        
+        require_once __DIR__ . '/mailer.php';
+        require_once __DIR__ . '/email-templates.php';
+        
+        $body = email_book_renewed($user['full_name'], $bookTitle, $newDueDate, $renewalCount, $maxRenewals);
+        return send_email($user['email'], '🔄 Book Renewed - ' . APP_NAME, $body, $user['full_name']);
+    } catch (Exception $e) {
+        error_log("Book renewed email error: " . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * ✅ Overdue Email — အရေးကြီး
+ */
+function send_overdue_email($userId, $bookTitle, $daysOverdue, $fine) {
+    try {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        
+        if (!$user || empty($user['email'])) return false;
+        
+        require_once __DIR__ . '/mailer.php';
+        require_once __DIR__ . '/email-templates.php';
+        
+        $body = email_overdue($user['full_name'], $bookTitle, $daysOverdue, $fine);
+        return send_email($user['email'], '⚠️ Overdue Book - ' . APP_NAME, $body, $user['full_name']);
+    } catch (Exception $e) {
+        error_log("Overdue email error: " . $e->getMessage());
+        return false;
+    }
+}
+
+/**
+ * ✅ Due Soon Email
+ */
+function send_due_soon_email($userId, $bookTitle, $daysLeft, $dueDate) {
+    try {
+        $db = Database::getInstance()->getConnection();
+        $stmt = $db->prepare("SELECT email, full_name FROM users WHERE id = ?");
+        $stmt->execute([$userId]);
+        $user = $stmt->fetch();
+        
+        if (!$user || empty($user['email'])) return false;
+        
+        require_once __DIR__ . '/mailer.php';
+        require_once __DIR__ . '/email-templates.php';
+        
+        $body = email_due_soon($user['full_name'], $bookTitle, $daysLeft, $dueDate);
+        return send_email($user['email'], '⏰ Book Due Soon - ' . APP_NAME, $body, $user['full_name']);
+    } catch (Exception $e) {
+        error_log("Due soon email error: " . $e->getMessage());
+        return false;
+    }
+}

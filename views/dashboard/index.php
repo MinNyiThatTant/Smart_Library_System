@@ -85,6 +85,22 @@ try {
 
 $baseUrl = APP_URL;
 
+
+// ✅ Auto check overdue (once per day)
+require_once __DIR__ . '/../../includes/notifications.php';
+
+$lastCheck = $_SESSION['last_overdue_check'] ?? 0;
+if (time() - $lastCheck > 86400) {  // 24 hours
+    try {
+        check_overdue_notifications();
+        check_due_soon_notifications();
+    } catch (Exception $e) {
+        error_log("Overdue check error: " . $e->getMessage());
+    }
+    $_SESSION['last_overdue_check'] = time();
+}
+
+
 ob_start();
 ?>
 

@@ -5,11 +5,13 @@
 # ------------------------------
 # SECURITY & CREDENTIALS
 # ------------------------------
-config/mail.php
-config/config.local.php
+# ✅ Only .env files — secrets
 .env
 .env.local
 .env.*.local
+
+# ✅ Local config overrides
+config/config.local.php
 
 # Certificates & Keys
 *.pem

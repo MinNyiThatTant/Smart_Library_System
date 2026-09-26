@@ -3873,3 +3873,67 @@ Stack trace:
 Stack trace:
 #0 {main}
   thrown in C:\xampp\htdocs\smart-library-system\views\settings\backup.php on line 171
+[26-Sep-2026 17:19:50 Asia/Yangon] === MEMBER CREATE START ===
+[26-Sep-2026 17:19:50 Asia/Yangon] Data: Array
+(
+    [username] => student5
+    [email] => royalmntt@gmail.com
+    [password] => 12345
+    [full_name] => student5
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 098521254589
+    [address] => dsffsd
+    [gender] => Male
+    [dob] => 2017-01-31
+    [membership_number] => MEM369023
+    [join_date] => 2026-09-26
+    [expiry_date] => 2027-09-26
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID2580769632
+    [academic_year] => 2025-2026
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-30
+    [student_id] => STU00555
+)
+
+[26-Sep-2026 17:19:50 Asia/Yangon] User ID created: 58
+[26-Sep-2026 17:19:50 Asia/Yangon] Member ID created: 0
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_ENABLED already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 8
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_DRIVER already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 9
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_HOST already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 10
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_PORT already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 11
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_USERNAME already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 12
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_PASSWORD already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 13
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_ENCRYPTION already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 14
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_FROM_ADDRESS already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 15
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_FROM_NAME already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 16
+[26-Sep-2026 17:36:47 Asia/Yangon] PHP Warning:  Constant MAIL_DEBUG already defined in C:\xampp\htdocs\smart-library-system\config\mail.php on line 17
+[26-Sep-2026 17:44:07 Asia/Yangon] === MEMBER CREATE START ===
+[26-Sep-2026 17:44:07 Asia/Yangon] Data: Array
+(
+    [username] => student3
+    [email] => student3@gmail.com
+    [password] => 12345
+    [full_name] => student3
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 098888888888
+    [address] => dsfsdf
+    [gender] => Male
+    [dob] => 2004-02-03
+    [membership_number] => MEM168611
+    [join_date] => 2026-09-26
+    [expiry_date] => 2027-09-26
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID8015070054
+    [academic_year] => 2025-2026
+    [class_year] => V-Mech
+    [roll_number] => V-Mech-15
+    [student_id] => STU0111
+)
+
+[26-Sep-2026 17:44:07 Asia/Yangon] User ID created: 59
+[26-Sep-2026 17:44:07 Asia/Yangon] Member ID created: 0

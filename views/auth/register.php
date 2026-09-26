@@ -125,25 +125,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
                     }
 
                     $memberModel = new Member();
-                    try {
-                        $result = $memberModel->create($memberData);
+try {
+    $result = $memberModel->create($memberData);
 
-                        if ($result !== false && is_array($result)) {
-                            $userId = $result['user_id'];
+    if ($result !== false && is_array($result)) {
+    $userId = $result['user_id'];
 
-                            if ($userId) {
-                                log_activity($userId, 'register', 'New member registered (auto password)');
-                            }
+    if ($userId) {
+        log_activity($userId, 'register', 'New member registered (auto password)');
+        
+        // ✅ Send welcome email
+        send_welcome_email($userId, $username, $generatedPassword);
+    }
 
-                            $newMemberName = $fullName;
-                            $success = 'Member registered successfully!';
-                        } else {
-                            $error = 'Failed to create member record. Please check logs.';
-                        }
-                    } catch (Exception $e) {
-                        $error = 'Error: ' . $e->getMessage();
-                        error_log("Member registration error: " . $e->getMessage());
-                    }
+    $newMemberName = $fullName;
+    $success = 'Member registered successfully!';
+} else {
+    $error = 'Failed to create member record. Please check logs.';
+}
+} catch (Exception $e) {
+    $error = 'Error: ' . $e->getMessage();
+    error_log("Member registration error: " . $e->getMessage());
+}
                 }
             }
         }
