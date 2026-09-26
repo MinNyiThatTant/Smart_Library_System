@@ -190,7 +190,7 @@ hostname -I
 ---
 
 ## Role Permissions
-| # | Feature | Super Admin | Admin | Librarian |
+|   | Feature | Super Admin | Admin | Librarian |
 |---|---------|:-----------:|:-----:|:---------:|
 | 1 |  **User Management** | ✅ | ❌ | ❌ |
 | 2 |  **Delete Member** | ✅ | ✅ | ❌ |
