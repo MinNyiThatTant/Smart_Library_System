@@ -3937,3 +3937,30 @@ Stack trace:
 
 [26-Sep-2026 17:44:07 Asia/Yangon] User ID created: 59
 [26-Sep-2026 17:44:07 Asia/Yangon] Member ID created: 0
+[26-Sep-2026 22:36:49 Asia/Yangon] === MEMBER CREATE START ===
+[26-Sep-2026 22:36:49 Asia/Yangon] Data: Array
+(
+    [username] => staff2
+    [email] => mingalarnsp@gmail.com
+    [password] => 12345
+    [full_name] => staff2
+    [membership_type] => teacher
+    [department] => Staff Affair
+    [phone] => 098754258569
+    [address] => sdfd
+    [gender] => Male
+    [dob] => 2016-02-02
+    [membership_number] => MEM806777
+    [join_date] => 2026-09-26
+    [expiry_date] => 2027-09-26
+    [borrow_limit] => 10
+    [is_verified] => 1
+    [rfid_card_number] => RFID1006884871
+    [position] => Manager
+    [staff_id] => 123879
+    [started_date] => 2026-09-01
+)
+
+[26-Sep-2026 22:36:49 Asia/Yangon] User ID created: 60
+[26-Sep-2026 22:36:49 Asia/Yangon] Member ID created: 0
+[26-Sep-2026 22:41:10 Asia/Yangon] PHP Warning:  Undefined array key "my_fines" in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php on line 355

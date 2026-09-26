@@ -57,8 +57,8 @@ ob_start();
                 <select class="form-select" name="membership_type">
                     <option value="">All Types</option>
                     <option value="student">Student</option>
-                    <option value="teacher">Teacher</option>
-                    <option value="staff">Staff</option>
+                    <option value="teacher">Teacher/Staff</option>
+                    <!-- <option value="staff">Staff</option> -->
                 </select>
             </div>
             <div class="col-md-2">

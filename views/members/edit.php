@@ -5,7 +5,6 @@
 $page_title = 'Edit Member';
 $active_page = 'members';
 
-// ✅ Add required includes
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -13,14 +12,13 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 
-// ✅ Include models
 require_once __DIR__ . '/../../models/Member.php';
 require_once __DIR__ . '/../../models/User.php';
+require_once __DIR__ . '/../../models/Position.php';      // ✅ Dynamic
+// require_once __DIR__ . '/../../models/AcademicYear.php'; // ← ရှိရင် သုံး
 
-// ✅ Check login and permission
 require_login();
 
-// ✅ Only admins and librarians can edit members
 if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
     $_SESSION['flash_error'] = 'You do not have permission to edit members.';
     header('Location: ' . APP_URL . '/views/dashboard/index.php');
@@ -36,11 +34,32 @@ if (!$memberId) {
 
 $memberModel = new Member();
 $userModel = new User();
-
-// ✅ Get member data with user info using direct query
+$positionModel = new Position();
 $db = Database::getInstance()->getConnection();
+
+// ✅ Get member data with clean column names
 $stmt = $db->prepare("
-    SELECT m.*, u.* 
+    SELECT 
+        m.*,
+        u.id AS user_id,
+        u.username,
+        u.email,
+        u.full_name,
+        u.role,
+        u.department,
+        u.phone,
+        u.address,
+        u.profile_image,
+        u.is_active,
+        u.gender,
+        u.dob,
+        u.academic_year,
+        u.class_year,
+        u.roll_number,
+        u.student_id,
+        u.position,
+        u.staff_id,
+        u.started_date
     FROM members m
     INNER JOIN users u ON m.user_id = u.id
     WHERE m.id = ?
@@ -54,6 +73,33 @@ if (!$member) {
     exit;
 }
 
+// ✅ Get dynamic data for dropdowns
+$departments = $db->query("
+    SELECT DISTINCT department FROM users 
+    WHERE department IS NOT NULL AND department != '' 
+    ORDER BY department
+")->fetchAll();
+
+// ✅ Positions — teacher + staff
+$allPositions = $positionModel->getAll();
+$positionNames = array_column($allPositions, 'name');
+$positionNames = array_unique($positionNames);
+
+// ✅ Academic Years — from table (if exists)
+$academicYears = [];
+try {
+    $stmt = $db->query("SELECT year_label FROM academic_years WHERE status = 'active' ORDER BY start_year DESC");
+    $academicYears = $stmt->fetchAll();
+} catch (Exception $e) {
+    // Fallback — hardcoded
+    $academicYears = [
+        ['year_label' => '2024-2025'],
+        ['year_label' => '2025-2026'],
+        ['year_label' => '2026-2027'],
+        ['year_label' => '2027-2028'],
+    ];
+}
+
 // Handle form submission
 $error = '';
 $success = '';
@@ -62,42 +108,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf()) {
         $error = 'CSRF token validation failed';
     } else {
-        // ✅ Check if password reset requested
-        // ✅ Check if password reset requested
-$newPassword = trim($_POST['new_password'] ?? '');
-$confirmPassword = trim($_POST['confirm_password'] ?? '');
+        $newPassword = trim($_POST['new_password'] ?? '');
+        $confirmPassword = trim($_POST['confirm_password'] ?? '');
 
-if (!empty($newPassword)) {
-    if (strlen($newPassword) < 5) {
-        $error = 'Password must be at least 5 characters long.';
-    } elseif ($newPassword !== $confirmPassword) {
-        $error = 'Passwords do not match.';
-    } else {
-        try {
-            // ✅ User.php ရဲ့ update() ကို သုံး (password_hash column handle လုပ်ပြီးသား)
-            $pwdResult = $userModel->update($member['user_id'], [
-                'password' => $newPassword
-            ]);
-            
-            if ($pwdResult) {
-                $success = 'Member updated and password reset successfully!';
-                log_activity(get_user_id(), 'reset_password', "Reset password for member: {$member['full_name']}");
+        if (!empty($newPassword)) {
+            if (strlen($newPassword) < 5) {
+                $error = 'Password must be at least 5 characters long.';
+            } elseif ($newPassword !== $confirmPassword) {
+                $error = 'Passwords do not match.';
             } else {
-                $error = 'Failed to reset password.';
+                try {
+                    $pwdResult = $userModel->update($member['user_id'], [
+                        'password' => $newPassword
+                    ]);
+
+                    if ($pwdResult) {
+                        $success = 'Member updated and password reset successfully!';
+                        log_activity(get_user_id(), 'reset_password', "Reset password for member: {$member['full_name']}");
+                    } else {
+                        $error = 'Failed to reset password.';
+                    }
+                } catch (Exception $e) {
+                    $error = 'Password reset error: ' . $e->getMessage();
+                }
             }
-        } catch (Exception $e) {
-            $error = 'Password reset error: ' . $e->getMessage();
-            error_log("Password reset error: " . $e->getMessage());
         }
-    }
-}
-        
-        // ✅ ကျန်တဲ့ member data update (password error မရှိရင်)
+
         if (empty($error)) {
-            // Get RFID from form
             $rfidValue = trim($_POST['rfid_card_number'] ?? '');
-            
-            // Update user data
+
             $userData = [
                 'full_name' => trim($_POST['full_name'] ?? $member['full_name']),
                 'email' => trim($_POST['email'] ?? $member['email']),
@@ -109,7 +148,7 @@ if (!empty($newPassword)) {
                 'is_active' => isset($_POST['is_active']) ? 1 : 0
             ];
 
-            // Student specific fields
+            // Student specific
             if (($member['role'] ?? '') === 'student') {
                 $userData['academic_year'] = trim($_POST['academic_year'] ?? $member['academic_year']);
                 $userData['class_year'] = trim($_POST['class_year'] ?? $member['class_year']);
@@ -117,14 +156,14 @@ if (!empty($newPassword)) {
                 $userData['student_id'] = trim($_POST['student_id'] ?? $member['student_id']);
             }
 
-            // Teacher specific fields
+            // Teacher specific
             if (($member['role'] ?? '') === 'teacher') {
                 $userData['position'] = trim($_POST['position'] ?? $member['position']);
                 $userData['staff_id'] = trim($_POST['staff_id'] ?? $member['staff_id']);
                 $userData['started_date'] = trim($_POST['started_date'] ?? $member['started_date']);
             }
 
-            // ✅ Handle Profile Image Upload
+            // Profile image
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
                 $uploadResult = uploadProfileImage($_FILES['profile_image']);
                 if ($uploadResult['success']) {
@@ -137,7 +176,7 @@ if (!empty($newPassword)) {
                 }
             }
 
-            // ✅ Remove photo if requested
+            // Remove photo
             if (isset($_POST['remove_photo']) && $_POST['remove_photo'] == '1') {
                 if (!empty($member['profile_image']) && file_exists(BASE_PATH . '/' . $member['profile_image'])) {
                     @unlink(BASE_PATH . '/' . $member['profile_image']);
@@ -145,7 +184,6 @@ if (!empty($newPassword)) {
                 $userData['profile_image'] = null;
             }
 
-            // Update member data
             $memberData = [
                 'membership_type' => trim($_POST['membership_type'] ?? $member['membership_type']),
                 'borrow_limit' => (int)($_POST['borrow_limit'] ?? $member['borrow_limit']),
@@ -157,17 +195,17 @@ if (!empty($newPassword)) {
 
             try {
                 $userResult = $userModel->update($member['user_id'], $userData);
-                
-                $memberSql = "UPDATE members SET 
-                    membership_type = ?,
-                    borrow_limit = ?,
-                    is_verified = ?,
-                    rfid_card_number = ?,
-                    expiry_date = ?,
-                    notes = ?
-                    WHERE id = ?";
-                
-                $memberStmt = $db->prepare($memberSql);
+
+                $memberStmt = $db->prepare("
+                    UPDATE members SET 
+                        membership_type = ?,
+                        borrow_limit = ?,
+                        is_verified = ?,
+                        rfid_card_number = ?,
+                        expiry_date = ?,
+                        notes = ?
+                    WHERE id = ?
+                ");
                 $memberResult = $memberStmt->execute([
                     $memberData['membership_type'],
                     $memberData['borrow_limit'],
@@ -183,17 +221,20 @@ if (!empty($newPassword)) {
                         $success = 'Member updated successfully!';
                     }
                     log_activity(get_user_id(), 'edit_member', "Updated member: {$member['full_name']}");
-                    
-                    // ✅ Refresh member data
+
+                    // Refresh
                     $stmt = $db->prepare("
-                        SELECT m.*, u.* 
+                        SELECT m.*, u.id AS user_id, u.username, u.email, u.full_name, u.role,
+                               u.department, u.phone, u.address, u.profile_image, u.is_active,
+                               u.gender, u.dob, u.academic_year, u.class_year, u.roll_number,
+                               u.student_id, u.position, u.staff_id, u.started_date
                         FROM members m
                         INNER JOIN users u ON m.user_id = u.id
                         WHERE m.id = ?
                     ");
                     $stmt->execute([$memberId]);
                     $member = $stmt->fetch();
-                    
+
                     if (get_user_id() == $member['user_id']) {
                         $_SESSION['user_name'] = $userData['full_name'];
                     }
@@ -208,11 +249,6 @@ if (!empty($newPassword)) {
     }
 }
 
-// Get departments for dropdown
-$stmt = $db->query("SELECT DISTINCT department FROM users WHERE department IS NOT NULL AND department != '' ORDER BY department");
-$departments = $stmt->fetchAll();
-
-// ✅ Helper function for photo upload
 function uploadProfileImage($file) {
     if ($file['size'] > 2097152) {
         return ['success' => false, 'message' => 'Image size must be less than 2MB'];
@@ -284,7 +320,7 @@ ob_start();
             
             <div class="row">
                 <div class="col-md-4">
-                    <!-- ✅ Profile Photo Upload -->
+                    <!-- Profile Photo -->
                     <div class="card mb-3">
                         <div class="card-header">
                             <h6 class="m-0 font-weight-bold text-primary">Profile Photo</h6>
@@ -315,7 +351,7 @@ ob_start();
                         </div>
                     </div>
 
-                    <!-- ✅ Password Reset Card -->
+                    <!-- Password Reset -->
                     <div class="card mb-3 border-warning">
                         <div class="card-header bg-warning text-dark">
                             <h6 class="m-0 font-weight-bold">
@@ -443,8 +479,8 @@ ob_start();
                                 <label class="form-label">Membership Type</label>
                                 <select name="membership_type" class="form-select">
                                     <option value="student" <?php echo ($member['membership_type'] ?? '') == 'student' ? 'selected' : ''; ?>>Student</option>
-                                    <option value="teacher" <?php echo ($member['membership_type'] ?? '') == 'teacher' ? 'selected' : ''; ?>>Teacher</option>
-                                    <option value="staff" <?php echo ($member['membership_type'] ?? '') == 'staff' ? 'selected' : ''; ?>>Staff</option>
+                                    <option value="teacher" <?php echo ($member['membership_type'] ?? '') == 'teacher' ? 'selected' : ''; ?>>Teacher/Staff</option>
+                                    <!-- <option value="staff" <?php echo ($member['membership_type'] ?? '') == 'staff' ? 'selected' : ''; ?>>Staff</option> -->
                                 </select>
                             </div>
                             
@@ -511,7 +547,7 @@ ob_start();
                         </div>
                     </div>
 
-                    <!-- Student Specific Fields -->
+                    <!-- ✅ Student Information — Dynamic Academic Years -->
                     <?php if (($member['role'] ?? '') === 'student'): ?>
                         <hr>
                         <h6 class="text-success mb-3">Student Information</h6>
@@ -520,10 +556,12 @@ ob_start();
                                 <label class="form-label">Academic Year</label>
                                 <select name="academic_year" class="form-select">
                                     <option value="">Select Academic Year</option>
-                                    <option value="2024-2025" <?php echo ($member['academic_year'] ?? '') == '2024-2025' ? 'selected' : ''; ?>>2024-2025</option>
-                                    <option value="2025-2026" <?php echo ($member['academic_year'] ?? '') == '2025-2026' ? 'selected' : ''; ?>>2025-2026</option>
-                                    <option value="2026-2027" <?php echo ($member['academic_year'] ?? '') == '2026-2027' ? 'selected' : ''; ?>>2026-2027</option>
-                                    <option value="2027-2028" <?php echo ($member['academic_year'] ?? '') == '2027-2028' ? 'selected' : ''; ?>>2027-2028</option>
+                                    <?php foreach ($academicYears as $year): ?>
+                                        <option value="<?php echo htmlspecialchars($year['year_label']); ?>" 
+                                            <?php echo ($member['academic_year'] ?? '') == $year['year_label'] ? 'selected' : ''; ?>>
+                                            <?php echo htmlspecialchars($year['year_label']); ?>
+                                        </option>
+                                    <?php endforeach; ?>
                                 </select>
                             </div>
                             <div class="col-md-6 mb-3">
@@ -546,23 +584,29 @@ ob_start();
                         </div>
                     <?php endif; ?>
 
-                    <!-- Teacher Specific Fields -->
+                    <!-- ✅ Teacher Information — Dynamic Positions -->
                     <?php if (($member['role'] ?? '') === 'teacher'): ?>
                         <hr>
-                        <h6 class="text-info mb-3">Teacher Information</h6>
+                        <h6 class="text-info mb-3">Teacher/Staff Information</h6>
                         <div class="row">
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Position/Rank</label>
                                 <select name="position" class="form-select">
                                     <option value="">Select Position</option>
-                                    <option value="Lecturer" <?php echo ($member['position'] ?? '') == 'Lecturer' ? 'selected' : ''; ?>>Lecturer</option>
-                                    <option value="Assistant Professor" <?php echo ($member['position'] ?? '') == 'Assistant Professor' ? 'selected' : ''; ?>>Assistant Professor</option>
-                                    <option value="Associate Professor" <?php echo ($member['position'] ?? '') == 'Associate Professor' ? 'selected' : ''; ?>>Associate Professor</option>
-                                    <option value="Professor" <?php echo ($member['position'] ?? '') == 'Professor' ? 'selected' : ''; ?>>Professor</option>
-                                    <option value="Instructor" <?php echo ($member['position'] ?? '') == 'Instructor' ? 'selected' : ''; ?>>Instructor</option>
-                                    <option value="Senior Staff" <?php echo ($member['position'] ?? '') == 'Senior Staff' ? 'selected' : ''; ?>>Senior Staff</option>
-                                    <option value="Staff" <?php echo ($member['position'] ?? '') == 'Staff' ? 'selected' : ''; ?>>Staff</option>
+                                    <?php foreach ($positionNames as $posName): ?>
+                                        <option value="<?php echo htmlspecialchars($posName); ?>" 
+                                            <?php echo ($member['position'] ?? '') == $posName ? 'selected' : ''; ?>>
+                                            <?php echo htmlspecialchars($posName); ?>
+                                        </option>
+                                    <?php endforeach; ?>
                                 </select>
+                                <small class="text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Manage positions in 
+                                    <a href="<?php echo APP_URL; ?>/views/settings/positions.php" target="_blank">
+                                        Settings → Positions
+                                    </a>
+                                </small>
                             </div>
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Staff ID</label>
@@ -594,7 +638,7 @@ ob_start();
 
 <script>
 $(document).ready(function() {
-    // ✅ Preview image before upload
+    // Preview image
     $('#profileImageInput').on('change', function(e) {
         const file = e.target.files[0];
         if (file) {
@@ -611,11 +655,11 @@ $(document).ready(function() {
         }
     });
 
-    // ✅ Remove photo
+    // Remove photo
     window.removePhoto = function() {
         Swal.fire({
             title: 'Remove Photo?',
-            text: 'Are you sure you want to remove this member\'s profile photo?',
+            text: 'Are you sure?',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#d33',
@@ -633,46 +677,27 @@ $(document).ready(function() {
                 const name = '<?php echo strtoupper(substr($member['full_name'] ?? 'U', 0, 1)); ?>';
                 preview.html('<div class="bg-secondary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 150px; height: 150px; font-size: 60px; border: 3px solid #4e73df;">' + name + '</div>');
                 
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Photo will be removed on save',
-                    timer: 1500,
-                    showConfirmButton: false
-                });
+                Swal.fire({ icon: 'success', title: 'Photo will be removed on save', timer: 1500, showConfirmButton: false });
             }
         });
     };
 
-    // RFID Scan
+    // RFID scan
     $('#scanRfidBtn').on('click', function() {
         const rfid = 'RFID' + String(Math.floor(Math.random() * 9999999999)).padStart(10, '0');
         $('#rfidCardInput').val(rfid);
-        Swal.fire({
-            icon: 'info',
-            title: 'RFID Scanned',
-            text: 'RFID Card: ' + rfid,
-            timer: 2000,
-            showConfirmButton: false
-        });
+        Swal.fire({ icon: 'info', title: 'RFID Scanned', text: 'RFID Card: ' + rfid, timer: 2000, showConfirmButton: false });
     });
     
-    // Clear RFID
     $('#clearRfidBtn').on('click', function() {
         $('#rfidCardInput').val('');
-        Swal.fire({
-            icon: 'info',
-            title: 'RFID Cleared',
-            text: 'RFID card number has been cleared.',
-            timer: 1500,
-            showConfirmButton: false
-        });
+        Swal.fire({ icon: 'info', title: 'RFID Cleared', timer: 1500, showConfirmButton: false });
     });
 
-    // ✅ Toggle Password Visibility
+    // Toggle password
     $('.toggle-password').on('click', function() {
         const target = $($(this).data('target'));
         const icon = $(this).find('i');
-        
         if (target.attr('type') === 'password') {
             target.attr('type', 'text');
             icon.removeClass('fa-eye').addClass('fa-eye-slash');
@@ -682,18 +707,14 @@ $(document).ready(function() {
         }
     });
 
-    // ✅ Password Strength Check
+    // Password strength
     $('#newPassword').on('input', function() {
         const password = $(this).val();
         const container = $('#passwordStrengthContainer');
         const bar = $('#passwordStrength');
         const text = $('#passwordStrengthText');
         
-        if (password.length === 0) {
-            container.hide();
-            return;
-        }
-        
+        if (password.length === 0) { container.hide(); return; }
         container.show();
         
         let strength = 0;
@@ -703,80 +724,48 @@ $(document).ready(function() {
         if (/[A-Z]/.test(password)) strength += 15;
         if (/[0-9]/.test(password)) strength += 15;
         if (/[^a-zA-Z0-9]/.test(password)) strength += 15;
-        
         strength = Math.min(strength, 100);
         
         bar.css('width', strength + '%');
-        
         let color, label;
-        if (strength < 40) {
-            color = 'bg-danger'; label = 'Weak';
-        } else if (strength < 70) {
-            color = 'bg-warning'; label = 'Medium';
-        } else {
-            color = 'bg-success'; label = 'Strong';
-        }
-        
+        if (strength < 40) { color = 'bg-danger'; label = 'Weak'; }
+        else if (strength < 70) { color = 'bg-warning'; label = 'Medium'; }
+        else { color = 'bg-success'; label = 'Strong'; }
         bar.removeClass('bg-danger bg-warning bg-success').addClass(color);
         text.text(label + ' (' + strength + '%)');
     });
 
-    // ✅ Generate Strong Password
+    // Generate password
     window.generatePassword = function() {
         const length = 12;
         const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*';
         let password = '';
-        
-        // Ensure at least one of each
         password += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[Math.floor(Math.random() * 26)];
         password += 'abcdefghijklmnopqrstuvwxyz'[Math.floor(Math.random() * 26)];
         password += '0123456789'[Math.floor(Math.random() * 10)];
         password += '!@#$%^&*'[Math.floor(Math.random() * 8)];
-        
-        // Fill rest
         for (let i = password.length; i < length; i++) {
             password += charset[Math.floor(Math.random() * charset.length)];
         }
-        
-        // Shuffle
         password = password.split('').sort(() => Math.random() - 0.5).join('');
-        
         $('#newPassword').val(password).trigger('input');
         $('#confirmPassword').val(password);
-        
-        // Show in Swal
         Swal.fire({
             icon: 'success',
             title: 'Password Generated',
-            html: `
-                <p class="mb-2">Copy this password:</p>
-                <div class="input-group mb-3">
-                    <input type="text" class="form-control" value="${password}" id="generatedPwd" readonly>
-                    <button class="btn btn-primary" onclick="copyPassword()">
-                        <i class="fas fa-copy"></i> Copy
-                    </button>
-                </div>
-                <small class="text-muted">⚠️ Save this password before closing</small>
-            `,
-            showConfirmButton: true,
-            confirmButtonText: 'OK'
+            html: `<div class="input-group"><input type="text" class="form-control" value="${password}" id="generatedPwd" readonly><button class="btn btn-primary" onclick="copyPassword()"><i class="fas fa-copy"></i></button></div>`,
+            showConfirmButton: true
         });
     };
 
-    // ✅ Copy Password
     window.copyPassword = function() {
         const input = document.getElementById('generatedPwd');
         input.select();
         document.execCommand('copy');
-        Swal.fire({
-            icon: 'success',
-            title: 'Copied!',
-            timer: 1000,
-            showConfirmButton: false
-        });
+        Swal.fire({ icon: 'success', title: 'Copied!', timer: 1000, showConfirmButton: false });
     };
 
-    // ✅ Form Submit Validation
+    // Form submit validation
     $('#memberForm').on('submit', function(e) {
         const newPwd = $('#newPassword').val();
         const confirmPwd = $('#confirmPassword').val();
@@ -787,18 +776,15 @@ $(document).ready(function() {
                 Swal.fire('Error', 'Password must be at least 5 characters.', 'error');
                 return false;
             }
-            
             if (newPwd !== confirmPwd) {
                 e.preventDefault();
                 Swal.fire('Error', 'Passwords do not match.', 'error');
                 return false;
             }
-            
-            // ✅ Confirm dialog
             e.preventDefault();
             Swal.fire({
                 title: 'Reset Password?',
-                html: `Are you sure you want to reset <strong>${escapeHtml('<?php echo $member['full_name']; ?>')}</strong>'s password?<br><br><small class="text-muted">The user will need to use the new password on next login.</small>`,
+                html: `Reset password for <strong>${escapeHtml('<?php echo $member['full_name']; ?>')}</strong>?`,
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#ffc107',
@@ -806,7 +792,6 @@ $(document).ready(function() {
                 confirmButtonText: 'Yes, reset it!'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    // Submit form
                     $('#memberForm').off('submit').submit();
                 }
             });
