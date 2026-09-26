@@ -72,3 +72,37 @@ define('HASH_COST', 10); // ✅ bcrypt cost
 // ✅ Load constants.php
 // =============================================
 require_once __DIR__ . '/constants.php';
+
+
+// =============================================
+// ✅ Maintenance Mode Check
+// =============================================
+// Skip check for admin pages, login, logout, and API
+$currentUri = $_SERVER['REQUEST_URI'] ?? '';
+$skipPaths = [
+    '/views/auth/login.php',
+    '/views/auth/logout.php',
+    '/views/maintenance.php',
+    '/api/',
+    '/views/dashboard/'
+];
+
+$skipCheck = false;
+foreach ($skipPaths as $path) {
+    if (strpos($currentUri, $path) !== false) {
+        $skipCheck = true;
+        break;
+    }
+}
+
+if (!$skipCheck && file_exists(__DIR__ . '/../includes/maintenance.php')) {
+    require_once __DIR__ . '/../includes/maintenance.php';
+    
+    // ✅ Only check if logged in
+    if (function_exists('is_logged_in') && is_logged_in()) {
+        if (is_maintenance_mode() && !has_role('super_admin') && !has_role('admin')) {
+            header('Location: ' . APP_URL . '/views/maintenance.php');
+            exit;
+        }
+    }
+}

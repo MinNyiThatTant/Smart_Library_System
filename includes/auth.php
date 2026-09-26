@@ -7,6 +7,7 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/session.php';
 require_once __DIR__ . '/functions.php';
+require_once __DIR__ . '/../includes/maintenance.php';
 
 class Auth {
     private $db;
@@ -423,4 +424,31 @@ function is_normal_user() {
 
 function get_current_role() {
     return auth()->getRole();
+}
+
+// ✅ Load maintenance check
+if (file_exists(__DIR__ . '/maintenance.php')) {
+    require_once __DIR__ . '/maintenance.php';
+}
+
+// ✅ Check maintenance mode
+if (function_exists('is_logged_in') && is_logged_in() 
+    && function_exists('is_maintenance_mode') && is_maintenance_mode() 
+    && !has_role('super_admin') && !has_role('admin')) {
+    
+    $currentUri = $_SERVER['REQUEST_URI'] ?? '';
+    $skipPaths = ['/views/auth/login.php', '/views/auth/logout.php', '/views/maintenance.php', '/api/'];
+    $skip = false;
+    
+    foreach ($skipPaths as $path) {
+        if (strpos($currentUri, $path) !== false) {
+            $skip = true;
+            break;
+        }
+    }
+    
+    if (!$skip) {
+        header('Location: ' . APP_URL . '/views/maintenance.php');
+        exit;
+    }
 }
