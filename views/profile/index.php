@@ -22,11 +22,11 @@ require_once __DIR__ . '/../../models/Borrow.php';
 require_login();
 
 // ✅ Only teachers and students can access this page
-if (!is_normal_user()) {
-    $_SESSION['flash_error'] = 'You do not have permission to access this page.';
-    header('Location: ' . APP_URL . '/views/dashboard/index.php');
-    exit;
-}
+// if (!is_normal_user()) {
+//     $_SESSION['flash_error'] = 'You do not have permission to access this page.';
+//     header('Location: ' . APP_URL . '/views/dashboard/index.php');
+//     exit;
+// }
 
 $userId = get_user_id();
 $db = Database::getInstance()->getConnection();
@@ -698,7 +698,7 @@ $('#editProfileForm').on('submit', function(e) {
     });
     
     $.ajax({
-        url: APP_URL + '/api/profile/update',
+        url: APP_URL + '/api/profile/update.php',
         method: 'POST',
         data: formData,
         processData: false,
@@ -775,7 +775,7 @@ $('#changePasswordForm').on('submit', function(e) {
     });
     
     $.ajax({
-        url: APP_URL + '/api/auth/change-password',
+        url: APP_URL + '/api/auth/change-password.php',
         method: 'POST',
         data: formData,
         headers: {
