@@ -200,6 +200,161 @@ hostname -I
 | 6 |  **Delete Super Admin** | ✅ | ❌ | ❌ |
 
 
+## Raspberry Pi (Hardware) Setup
+# Update
+sudo apt update && sudo apt upgrade -y
+
+# Install LAMP Stack
+sudo apt install apache2 mariadb-server php php-mysql php-mbstring php-curl php-gd php-xml php-zip -y
+
+# Install phpMyAdmin
+sudo apt install phpmyadmin -y
+
+# Install PHP Extensions
+sudo apt install php-intl php-bcmath php-json -y
+
+## Directory Structure
+# Web root
+sudo mkdir -p /var/www/html/smart-library-system
+sudo chown -R pi:www-data /var/www/html/smart-library-system
+sudo chmod -R 755 /var/www/html/smart-library-system
+
+# Uploads
+mkdir -p /var/www/html/smart-library-system/uploads/{books,profiles}
+mkdir -p /var/www/html/smart-library-system/logs
+mkdir -p /var/www/html/smart-library-system/backups
+chmod -R 775 /var/www/html/smart-library-system/uploads
+chmod -R 775 /var/www/html/smart-library-system/logs
+chmod -R 775 /var/www/html/smart-library-system/backups
+
+
+## Pi WIFI Hotspot Setup
+
+# Install NetworkManager
+sudo apt install network-manager -y
+
+# Create Hotspot
+### method -1
+sudo nmcli device wifi hotspot \
+    ssid "LibraryWiFi" \
+    password "library1234" \
+    ifname wlan0
+
+# Auto-start on boot
+sudo nmcli connection modify Hotspot connection.autoconnect yes
+
+### method - 2
+# Install
+sudo apt install hostapd dnsmasq -y
+
+# Configure /etc/hostapd/hostapd.conf
+interface=wlan0
+driver=nl80211
+ssid=LibraryWiFi
+hw_mode=g
+channel=7
+wmm_enabled=0
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=2
+wpa_passphrase=library1234
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
+
+# Enable
+sudo systemctl unmask hostapd
+sudo systemctl enable hostapd
+sudo systemctl start hostapd
+
+
+# /etc/dhcpcd.conf
+interface wlan0
+static ip_address=192.168.4.1/24
+static routers=192.168.4.1
+static domain_name_servers=8.8.8.8 1.1.1.1
+
+
+## Auto open page
+# Install
+sudo apt install nodogsplash -y
+
+# Configure /etc/nodogsplash/nodogsplash.conf
+GatewayInterface wlan0
+GatewayName LibraryWiFi
+RedirectURL http://192.168.4.1/views/auth/login.php
+
+
+## RFID Reader Setup
+# From development machine
+scp -r smart-library-system/* pi@192.168.4.1:/var/www/html/smart-library-system/
+
+# Or Git
+cd /var/www/html/smart-library-system
+git clone https://github.com/your-username/smart-library-system.git .
+
+
+## Apache config
+# Enable modules
+sudo a2enmod rewrite
+sudo a2enmod headers
+sudo a2enmod deflate
+sudo a2enmod expires
+
+# Restart
+sudo systemctl restart apache2
+
+
+## Database Setup
+# MySQL login
+sudo mysql -u root
+
+# Create DB
+CREATE DATABASE smart_library CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER 'library'@'localhost' IDENTIFIED BY 'strong-password';
+GRANT ALL ON smart_library.* TO 'library'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;
+
+# Import
+mysql -u library -p smart_library < /path/to/database/schema.sql
+
+# MySQL Tuning
+/etc/mysql/mariadb.conf.d/50-server.cnf
+[mysqld]
+innodb_buffer_pool_size = 256M
+innodb_log_file_size = 64M
+max_connections = 50
+query_cache_size = 16M
+query_cache_type = 1
+tmp_table_size = 32M
+max_heap_table_size = 32M
+
+# PHP Tuning
+/etc/php/8.2/apache2/php.ini
+memory_limit = 256M
+max_execution_time = 60
+upload_max_filesize = 10M
+post_max_size = 12M
+opcache.enable = 1
+opcache.memory_consumption = 64
+
+
+## Apache Tuning
+/etc/apache2/mods-available/mpm_prefork.conf
+<IfModule mpm_prefork_module>
+    StartServers             2
+    MinSpareServers          2
+    MaxSpareServers          5
+    MaxRequestWorkers        20
+    MaxConnectionsPerChild   500
+</IfModule>
+
+
+
+
+
 ## License
 
 This project is developed for educational and research purposes only.
