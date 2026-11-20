@@ -144,8 +144,8 @@ ob_start();
                                 $isOverdue = $daysLeft < 0;
                                 $renewalCount = (int)($borrow['renewal_count'] ?? 0);
                                 $canRenew = !$isOverdue 
-                                    && $renewalCount < $maxRenewals 
-                                    && $borrow['status'] === 'borrowed';
+    && $renewalCount < $maxRenewals 
+    && in_array($borrow['status'], ['borrowed', 'renewed']);
                                 ?>
                                 <tr>
                                     <td>
@@ -349,7 +349,8 @@ $(document).ready(function() {
                 });
                 
                 $.ajax({
-                    url: APP_URL + '/api/borrow/renew.php?id=' + borrowId + '/renew',
+                    url: APP_URL + '/api/borrow/renew.php?id=' + borrowId,
+                    // url: APP_URL + '/api/borrow/renew.php?id=' + borrowId + '/renew',
                     method: 'POST',
                     data: { _method: 'PUT', csrf_token: CSRF_TOKEN },
                     headers: {
@@ -379,7 +380,7 @@ $(document).ready(function() {
                                 showConfirmButton: true,
                                 confirmButtonText: 'OK'
                             }).then(() => {
-                                location.reload();
+                                location.reload(true);
                             });
                         } else {
                             Swal.fire({

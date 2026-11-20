@@ -192,12 +192,12 @@ hostname -I
 ## Role Permissions
 |   | Feature | Super Admin | Admin | Librarian |
 |---|---------|:-----------:|:-----:|:---------:|
-| 1 |  **User Management** | ✅(full) | ✅(full) | ❌(not full) |
-| 2 |  **Delete Member** | ✅ | ✅ | ❌ |
-| 3 |  **Settings Management** | ✅ | ✅ | ❌ |
-| 4 |  **Book Adding** | ✅ | ✅ | ✅ |
-| 5 |  **Create Super Admin** | ✅ | ❌ | ❌ |
-| 6 |  **Delete Super Admin** | ✅ | ❌ | ❌ |
+| 1 |  **User Management** | Access | Access | Not-Access |
+| 2 |  **Delete Member** | Access | Access | Not-Access |
+| 3 |  **Settings Management** | Access | Access | Not-Access |
+| 4 |  **Book Adding** | Access | Access | Access |
+| 5 |  **Create Super Admin** | Access | Not-Access | Not-Access |
+| 6 |  **Delete Super Admin** | Access | Not-Access | Not-Access |
 
 
 ## Raspberry Pi (Hardware) Setup
@@ -288,6 +288,8 @@ RedirectURL http://192.168.4.1/views/auth/login.php
 
 ## RFID Reader Setup
 # From development machine
+https://www.tp-rfid.com/product/rfid-reader-r10d/
+https://www.sycreader.com/wp-content/uploads/2022/04/R1093-IC-USB-Reader.pdf
 scp -r smart-library-system/* pi@192.168.4.1:/var/www/html/smart-library-system/
 
 # Or Git

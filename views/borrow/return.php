@@ -30,7 +30,8 @@ if ($borrowId) {
     $borrowing = $borrowModel->getById($borrowId);
 }
 
-$activeBorrowings = $borrowModel->getAll(null, null, ['status' => 'borrowed']);
+// Get all active borrowings for the dropdown
+$activeBorrowings = $borrowModel->getActiveBorrowingsList();
 
 ob_start();
 ?>

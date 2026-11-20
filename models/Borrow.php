@@ -49,7 +49,8 @@ class Borrow {
                     )
                 )";
             } elseif ($filters['status'] === 'borrowed') {
-                $sql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
+            // Include renewed as well
+                $sql .= " AND b.status IN ('borrowed', 'renewed')";
             } elseif ($filters['status'] === 'returned') {
                 $sql .= " AND b.status IN ('returned', 'lost', 'damaged')";
             } else {
@@ -100,6 +101,32 @@ class Borrow {
     }
 
     /**
+ * ✅ Get ALL active borrowings for return page
+ * (overdue, borrowed, renewed — အားလုံး)
+ */
+public function getActiveBorrowingsList() {
+    $sql = "SELECT b.*, 
+                   u.full_name as member_name, u.email,
+                   m.membership_number,
+                   bk.title as book_title, bk.isbn,
+                   bc.copy_number, bc.barcode as copy_barcode,
+                   DATEDIFF(CURDATE(), b.due_date) as days_overdue
+            FROM {$this->table} b
+            INNER JOIN members m ON b.member_id = m.id
+            INNER JOIN users u ON m.user_id = u.id
+            INNER JOIN books bk ON b.book_id = bk.id
+            INNER JOIN book_copies bc ON b.book_copy_id = bc.id
+            WHERE b.status IN ('borrowed', 'renewed', 'overdue')
+              AND b.actual_return_date IS NULL
+            ORDER BY b.due_date ASC";
+    
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute();
+    return $stmt->fetchAll();
+}
+
+
+    /**
      * Get borrowings count with filters
      */
     public function getCount($filters = []) {
@@ -121,8 +148,8 @@ class Borrow {
                     )
                 )";
             } elseif ($filters['status'] === 'borrowed') {
-                $sql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
-            } elseif ($filters['status'] === 'returned') {
+    $sql .= " AND b.status IN ('borrowed', 'renewed', 'overdue')";
+} elseif ($filters['status'] === 'returned') {
                 $sql .= " AND b.status IN ('returned', 'lost', 'damaged')";
             } else {
                 $sql .= " AND b.status = ?";
@@ -429,9 +456,13 @@ if ($member && $member['current_borrowed'] > 0) {
             $newDueDate = date('Y-m-d', strtotime($borrowing['due_date'] . ' + ' . $borrowDays . ' days'));
 
             $sql = "UPDATE {$this->table} SET 
-                    due_date = ?,
-                    renewal_count = renewal_count + 1
-                    WHERE id = ?";
+        due_date = ?,
+        renewal_count = renewal_count + 1,
+        status = CASE 
+            WHEN status = 'borrowed' THEN 'renewed' 
+            ELSE status 
+        END
+        WHERE id = ?";
             
             $stmt = $this->db->prepare($sql);
             $result = $stmt->execute([$newDueDate, $id]);
