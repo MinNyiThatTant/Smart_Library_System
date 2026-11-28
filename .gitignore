@@ -20,6 +20,16 @@ config/config.local.php
 *.p12
 *.pfx
 
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+*.save
+*.swp
+*.swo
+*~
+
 # ------------------------------
 # LOGS
 # ------------------------------
