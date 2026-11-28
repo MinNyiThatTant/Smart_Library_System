@@ -22,6 +22,8 @@ config/config.local.php
 
 # Backup files
 *.bak
+*.bak1
+*.bak2
 *.backup
 *.old
 *.orig
