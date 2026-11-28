@@ -24,6 +24,13 @@ $borrowModel = new Borrow();
 $bookModel = new Book();
 $memberModel = new Member();
 
+// ✅ Get fine settings from database
+require_once __DIR__ . '/../../models/Setting.php';
+$settingModel = new Setting();
+$finePerDay = $settingModel->getFinePerDay();
+$gracePeriod = $settingModel->getGracePeriod();
+$maxFineAmount = $settingModel->getMaxFineAmount();
+
 $borrowId = $_GET['id'] ?? 0;
 $borrowing = null;
 if ($borrowId) {
@@ -178,14 +185,19 @@ ob_start();
                             </div>
 
                             <div id="fineInfo" style="display:none;">
-                                <div class="alert alert-warning">
-                                    <i class="fas fa-coins me-2"></i>
-                                    <strong>Fine Amount:</strong>
-                                    <span id="fineAmount" class="h5">Ks 0</span>
-                                    <br>
-                                    <small>Fine is calculated automatically based on overdue days.</small>
-                                </div>
-                            </div>
+    <div class="alert alert-warning">
+        <i class="fas fa-coins me-2"></i>
+        <strong>Fine Amount:</strong>
+        <span id="fineAmount" class="h5">0 ကျပ်</span>  <!-- ✅ "0 ကျပ်" -->
+        <br>
+        <small>
+            Fine is calculated automatically based on overdue days.
+            <?php if ($gracePeriod > 0): ?>
+                <br>Grace period: <?php echo $gracePeriod; ?> day(s)
+            <?php endif; ?>
+        </small>
+    </div>
+</div>
                         </div>
                     </div>
                 </div>
@@ -204,6 +216,20 @@ ob_start();
 </div>
 
 <script>
+
+    // ============================================
+// ✅ Settings (PHP ကနေ ယူ)
+// ============================================
+const FINE_PER_DAY = <?php echo (float)$finePerDay; ?>;
+const GRACE_PERIOD = <?php echo (int)$gracePeriod; ?>;
+const MAX_FINE_AMOUNT = <?php echo (float)$maxFineAmount; ?>;
+
+console.log('💰 Fine settings:', {
+    FINE_PER_DAY,
+    GRACE_PERIOD,
+    MAX_FINE_AMOUNT
+});
+
     // ============================================
     // Global Variables
     // ============================================
@@ -281,12 +307,12 @@ ob_start();
         headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
         dataType: 'json',
         success: function(response) {
-            Swal.close();
-            if (response.success) {
-                let message = response.message || 'Book returned successfully';
-                if (response.data && response.data.fine_amount > 0) {
-                    message += ' Fine: ' + response.data.fine_amount.toLocaleString() + ' Ks';
-                }
+    Swal.close();
+    if (response.success) {
+        let message = response.message || 'Book returned successfully';
+        if (response.data && response.data.fine_amount > 0) {
+            message += ' Fine: ' + response.data.fine_amount.toLocaleString() + ' ကျပ်';  // ✅ "ကျပ်"
+        }
                 Swal.fire({
                     icon: 'success',
                     title: '✅ Returned!',
@@ -464,40 +490,46 @@ method: 'GET',
                 $('#borrowInfo').show();
 
                 // ✅ Dynamic Overdue Check
-                const overdue = data.due_date && isOverdue(data.due_date);
-                
-                if (overdue) {
-                    const days = daysOverdue(data.due_date);
-                    const finePerDay = 1000;
-                    const gracePeriod = 0;
-                    const chargeableDays = Math.max(0, days - gracePeriod);
-                    const fine = chargeableDays * finePerDay;
-                    
-                    // Show fine info
-                    $('#fineInfo').show();
-                    $('#fineAmount').text('Ks ' + fine.toLocaleString());
-                    
-                    // Show overdue alert (if not exists)
-                    if ($('#overdueAlert').length === 0) {
-                        $('#borrowInfo').append(`
-                            <div id="overdueAlert" class="alert alert-danger mt-2">
-                                <i class="fas fa-exclamation-triangle me-2"></i>
-                                This book is <strong>${days} days overdue</strong>.
-                                Fine will be calculated (Ks ${fine.toLocaleString()}).
-                            </div>
-                        `);
-                    } else {
-                        $('#overdueAlert').html(`
-                            <i class="fas fa-exclamation-triangle me-2"></i>
-                            This book is <strong>${days} days overdue</strong>.
-                            Fine will be calculated (Ks ${fine.toLocaleString()}).
-                        `);
-                    }
-                } else {
-                    // ✅ Hide alert if not overdue
-                    $('#fineInfo').hide();
-                    $('#overdueAlert').remove();
-                }
+const overdue = data.due_date && isOverdue(data.due_date);
+
+if (overdue) {
+    const days = daysOverdue(data.due_date);
+    const chargeableDays = Math.max(0, days - GRACE_PERIOD);
+    let fine = chargeableDays * FINE_PER_DAY;
+    
+    // ✅ Max fine ကို မကျော်စေရန်
+    if (fine > MAX_FINE_AMOUNT) {
+        fine = MAX_FINE_AMOUNT;
+    }
+    
+    // ✅ MMK format
+    const fineFormatted = fine.toLocaleString() + ' ကျပ်';
+    
+    // Show fine info
+    $('#fineInfo').show();
+    $('#fineAmount').text(fineFormatted);
+    
+    // Show overdue alert (if not exists)
+    if ($('#overdueAlert').length === 0) {
+        $('#borrowInfo').append(`
+            <div id="overdueAlert" class="alert alert-danger mt-2">
+                <i class="fas fa-exclamation-triangle me-2"></i>
+                This book is <strong>${days} days overdue</strong>.
+                Fine will be calculated (${fineFormatted}).
+            </div>
+        `);
+    } else {
+        $('#overdueAlert').html(`
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            This book is <strong>${days} days overdue</strong>.
+            Fine will be calculated (${fineFormatted}).
+        `);
+    }
+} else {
+    // ✅ Hide alert if not overdue
+    $('#fineInfo').hide();
+    $('#overdueAlert').remove();
+}
             }
         },
         error: function(xhr) {

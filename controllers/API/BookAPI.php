@@ -245,7 +245,7 @@ for ($i = 1; $i <= $total_copies; $i++) {
     $copyData = [
         'book_id' => $bookId,
         'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
-        'barcode' => $copyBarcode,  // ✅ Book barcode ကို အခြေခံ
+        'barcode' => $copyBarcode,  
         'rfid_tag' => generateRFIDTag(),
         'status' => 'available',
         'condition_rating' => 5,
@@ -554,7 +554,7 @@ if (!empty($bookData['barcode']) && $bookData['barcode'] !== $book['barcode']) {
             $headers = array_map('strtolower', $headers);
 
             // Required fields
-            $requiredFields = ['title', 'category', 'author'];
+            $requiredFields = ['title', 'category', 'author', 'barcode'];
 
             // Check required headers
             foreach ($requiredFields as $field) {
@@ -638,12 +638,27 @@ if (!empty($bookData['barcode']) && $bookData['barcode'] !== $book['barcode']) {
                             }
                         }
 
+                        // ✅ Barcode ကို မဖြစ်မနေ စစ်ဆေး (CSV မှာ ပါရမယ်)
+$importBarcode = trim($data['barcode'] ?? '');
+if (empty($importBarcode)) {
+    $failed++;
+    $errors[] = "Row " . ($rowIndex + 2) . ": Barcode is required (CSV must contain 'barcode' column)";
+    continue;
+}
+
+// ✅ Barcode duplicate စစ်ဆေး
+if ($bookModel->barcodeExists($importBarcode)) {
+    $failed++;
+    $errors[] = "Row " . ($rowIndex + 2) . ": Barcode '{$importBarcode}' already exists";
+    continue;
+}
+
                         // Prepare book data
                         $bookData = [
                             'title' => $data['title'] ?? '',
                             'subtitle' => $data['subtitle'] ?? null,
                             'isbn' => $data['isbn'] ?? null,
-                            'barcode' => $data['barcode'] ?? generateBarcode(),
+                            'barcode' => $importBarcode,
                             'call_number' => $data['call_number'] ?? null,
                             'edition' => $data['edition'] ?? null,
                             'volume' => $data['volume'] ?? null,
@@ -684,21 +699,30 @@ if (!empty($bookData['barcode']) && $bookData['barcode'] !== $book['barcode']) {
                         $bookId = $this->db->lastInsertId();
 
                         // Add copies
-                        $totalCopies = $bookData['total_copies'];
-                        for ($i = 1; $i <= $totalCopies; $i++) {
-                            $copyData = [
-                                'book_id' => $bookId,
-                                'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
-                                'barcode' => generateBarcode(),
-                                'rfid_tag' => generateRFIDTag(),
-                                'status' => 'available',
-                                'condition_rating' => 5,
-                                'purchase_date' => $data['purchase_date'] ?? date('Y-m-d'),
-                                'price' => $bookData['price'],
-                                'location' => $data['rack_number'] ?? null
-                            ];
-                            $bookModel->addBookCopy($copyData);
-                        }
+// ✅ Copy barcode = book barcode + copy number (add.php နဲ့ အတူတူ)
+$totalCopies = $bookData['total_copies'];
+for ($i = 1; $i <= $totalCopies; $i++) {
+    $copyBarcode = $importBarcode . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);
+    
+    // ✅ Copy barcode duplicate စစ်ဆေး
+    if ($bookModel->copyBarcodeExists($copyBarcode)) {
+        $errors[] = "Row " . ($rowIndex + 2) . ": Copy barcode '{$copyBarcode}' already exists";
+        continue;
+    }
+    
+    $copyData = [
+        'book_id' => $bookId,
+        'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
+        'barcode' => $copyBarcode, 
+        'rfid_tag' => generateRFIDTag(),
+        'status' => 'available',
+        'condition_rating' => 5,
+        'purchase_date' => $data['purchase_date'] ?? date('Y-m-d'),
+        'price' => $bookData['price'],
+        'location' => $data['rack_number'] ?? null
+    ];
+    $bookModel->addBookCopy($copyData);
+}
 
                         $imported++;
                     } catch (Exception $e) {

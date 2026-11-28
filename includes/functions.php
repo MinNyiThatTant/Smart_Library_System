@@ -444,10 +444,16 @@ function getCurrentUser()
 function formatCurrency($amount, $withSymbol = true)
 {
     $amount = (float)$amount;
-    $formatted = number_format($amount, 2);
+    
+    // ✅ Decimal မပါတဲ့ ကိန်းတွေအတွက် decimal မပြ
+    if ($amount == floor($amount)) {
+        $formatted = number_format($amount, 0);
+    } else {
+        $formatted = number_format($amount, 2);
+    }
 
     if ($withSymbol) {
-        return CURRENCY_SYMBOL . ' ' . $formatted;
+        return $formatted . ' ' . CURRENCY_SYMBOL;
     }
 
     return $formatted;

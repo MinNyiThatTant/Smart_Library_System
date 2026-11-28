@@ -431,7 +431,7 @@ $('#importForm').submit(function(e) {
     $('#importStatus').text('Reading file...');
     
     $.ajax({
-        url: APP_URL + '/api/books/import',
+        url: APP_URL + '/api/books/import.php',
         method: 'POST',
         data: formData,
         processData: false,

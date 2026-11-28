@@ -123,7 +123,7 @@ define('ITEMS_PER_PAGE', 20);
 // =============================================
 // Currency Settings
 // =============================================
-define('CURRENCY_SYMBOL', 'Ks');
+define('CURRENCY_SYMBOL', 'ကျပ်');
 define('CURRENCY_CODE', 'MMK');
 define('CURRENCY_NAME', 'Myanmar Kyat');
 
