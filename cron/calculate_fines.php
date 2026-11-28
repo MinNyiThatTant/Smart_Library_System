@@ -70,11 +70,12 @@ logMessage("========================================");
 
 $db = db();
 
-// Get settings
-$finePerDay = (float) getSetting('fine_per_day', 1.00);
+// ✅ Get settings (MMK)
+$finePerDay = (float) getSetting('fine_per_day', 1000);   // ✅ 1000 MMK
 $graceDays = (int) getSetting('grace_period_days', 3);
+$maxFineAmount = (float) getSetting('max_fine_amount', 50000);  // ✅ Max 50,000 MMK
 
-logMessage("Settings: fine_per_day=$finePerDay, grace_period_days=$graceDays");
+logMessage("Settings: fine_per_day={$finePerDay} MMK, grace_period_days={$graceDays}, max_fine={$maxFineAmount} MMK");
 
 // ============================================
 // STEP 1: Get all overdue borrowings
@@ -118,8 +119,14 @@ foreach ($overdueList as $row) {
         $daysOverdue = (int) $row['days_overdue'];
         
         // Calculate chargeable days (after grace period)
-        $chargeableDays = max(0, $daysOverdue - $graceDays);
-        $fineAmount = $chargeableDays * $finePerDay;
+$chargeableDays = max(0, $daysOverdue - $graceDays);
+$fineAmount = $chargeableDays * $finePerDay;
+
+// ✅ Max fine ကို မကျော်စေရန်
+if ($fineAmount > $maxFineAmount) {
+    $fineAmount = $maxFineAmount;
+    logMessage("  → Fine capped at max: {$maxFineAmount} MMK");
+}
         
         logMessage("Processing borrow #$borrowId: {$row['member_name']} - {$row['book_title']} - $daysOverdue days overdue (chargeable: $chargeableDays)");
         
@@ -159,7 +166,7 @@ foreach ($overdueList as $row) {
                 // Update existing fine
                 $db->prepare("UPDATE fines SET amount = ? WHERE id = ?")
                    ->execute([$fineAmount, $existingFine['id']]);
-                logMessage("  → Updated fine #{$existingFine['id']}: \${$fineAmount}");
+                logMessage("  → Updated fine #{$existingFine['id']}: " . number_format($fineAmount) . " ကျပ်");
             } else {
                 // Create new fine
                 $db->prepare("
@@ -167,7 +174,7 @@ foreach ($overdueList as $row) {
                     VALUES (?, ?, ?, 'Overdue book', 'pending')
                 ")->execute([$memberId, $borrowId, $fineAmount]);
                 $newFines++;
-                logMessage("  → Created new fine: \${$fineAmount}");
+                logMessage("  → Created new fine: " . number_format($fineAmount) . " ကျပ်");
             }
             
             // ✅ STEP 2.3: Update member outstanding_fines
@@ -234,10 +241,9 @@ foreach ($members as $member) {
             continue;
         }
         
-        // Create notification
         $message = "You have {$member['overdue_count']} overdue book(s). ";
-        $message .= "Total fine: \${$member['total_fine']}. ";
-        $message .= "Please return them as soon as possible to avoid additional fines.";
+$message .= "Total fine: " . number_format($member['total_fine']) . " ကျပ်. ";
+$message .= "Please return them as soon as possible to avoid additional fines.";
         
         $db->prepare("
             INSERT INTO notifications 

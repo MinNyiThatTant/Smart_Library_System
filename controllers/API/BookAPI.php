@@ -151,24 +151,34 @@ class BookAPI
             error_log("Create book - Title: $title, ISBN: $isbn, Copies: $total_copies");
 
             // ✅ Validate required fields
-            if (empty($title)) {
-                errorResponse('Book title is required', 400);
-            }
+if (empty($title)) {
+    errorResponse('Book title is required', 400);
+}
 
-            // ✅ Check if ISBN already exists
-            if (!empty($isbn)) {
-                $existing = $this->bookModel->getByISBN($isbn);
-                if ($existing) {
-                    errorResponse('Book with this ISBN already exists', 400);
-                }
-            }
+// ✅ Barcode is REQUIRED (scanner နဲ့ ဖတ်ထားရမယ်)
+if (empty($barcode)) {
+    errorResponse('Barcode is required. Please scan with USB barcode scanner.', 400);
+}
+
+// ✅ Check if barcode already exists
+if ($this->bookModel->barcodeExists($barcode)) {
+    errorResponse("Barcode '{$barcode}' already exists. Please scan a different barcode.", 400);
+}
+
+// ✅ Check if ISBN already exists
+if (!empty($isbn)) {
+    $existing = $this->bookModel->getByISBN($isbn);
+    if ($existing) {
+        errorResponse('Book with this ISBN already exists', 400);
+    }
+}
 
             // ✅ Prepare book data
             $bookData = [
                 'title' => $title,
                 'subtitle' => $subtitle ?: null,
                 'isbn' => $isbn ?: null,
-                'barcode' => $barcode ?: generateBarcode(),
+                'barcode' => $barcode,  
                 'call_number' => $call_number ?: null,
                 'edition' => $edition ?: null,
                 'volume' => $volume ?: null,
@@ -219,21 +229,33 @@ class BookAPI
             error_log("Book created with ID: $bookId");
 
             // ✅ Add book copies
-            for ($i = 1; $i <= $total_copies; $i++) {
-                $copyData = [
-                    'book_id' => $bookId,
-                    'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
-                    'barcode' => generateBarcode(),
-                    'rfid_tag' => generateRFIDTag(),
-                    'status' => 'available',
-                    'condition_rating' => 5,
-                    'purchase_date' => $purchase_date ?? date('Y-m-d'),
-                    'price' => $price,
-                    'location' => $rack_number ?: null,
-                    'notes' => null
-                ];
-                $this->bookModel->addBookCopy($copyData);
-            }
+// Book copy barcode = book barcode + copy number
+// ဥပမာ: book barcode = 9781234567890
+//        copy barcodes = 9781234567890-001, 9781234567890-002, ...
+for ($i = 1; $i <= $total_copies; $i++) {
+    $copyBarcode = $barcode . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);
+    
+    // ✅ Copy barcode duplicate မဖြစ်ကြောင်း စစ်ဆေး
+    if ($this->bookModel->copyBarcodeExists($copyBarcode)) {
+        error_log("⚠️ Copy barcode already exists: $copyBarcode");
+        // Skip or generate unique
+        continue;
+    }
+    
+    $copyData = [
+        'book_id' => $bookId,
+        'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
+        'barcode' => $copyBarcode,  // ✅ Book barcode ကို အခြေခံ
+        'rfid_tag' => generateRFIDTag(),
+        'status' => 'available',
+        'condition_rating' => 5,
+        'purchase_date' => $purchase_date ?? date('Y-m-d'),
+        'price' => $price,
+        'location' => $rack_number ?: null,
+        'notes' => null
+    ];
+    $this->bookModel->addBookCopy($copyData);
+}
 
             log_activity(get_user_id(), 'add_book', "Added book: $title");
 
@@ -316,9 +338,16 @@ class BookAPI
             }
 
             // ✅ Validate
-            if (empty($bookData['title'])) {
-                errorResponse('Book title is required', 400);
-            }
+if (empty($bookData['title'])) {
+    errorResponse('Book title is required', 400);
+}
+
+// ✅ Barcode ပြောင်းထားရင် duplicate စစ်ဆေး
+if (!empty($bookData['barcode']) && $bookData['barcode'] !== $book['barcode']) {
+    if ($this->bookModel->barcodeExists($bookData['barcode'], $id)) {
+        errorResponse("Barcode '{$bookData['barcode']}' already exists.", 400);
+    }
+}
 
             // ✅ Update the book
             $result = $this->bookModel->update($id, $bookData);

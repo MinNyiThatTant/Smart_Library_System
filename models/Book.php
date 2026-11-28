@@ -144,6 +144,43 @@ class Book
         return $stmt->fetch();
     }
 
+
+    /**
+ * ✅ Check if barcode already exists
+ */
+public function barcodeExists($barcode, $excludeId = null)
+{
+    if (empty($barcode)) {
+        return false;
+    }
+    
+    $sql = "SELECT COUNT(*) as count FROM {$this->table} WHERE barcode = ?";
+    $params = [$barcode];
+    
+    if ($excludeId !== null) {
+        $sql .= " AND id != ?";
+        $params[] = $excludeId;
+    }
+    
+    $stmt = $this->db->prepare($sql);
+    $stmt->execute($params);
+    return (int)$stmt->fetch()['count'] > 0;
+}
+
+/**
+ * ✅ Check if book copy barcode exists
+ */
+public function copyBarcodeExists($barcode)
+{
+    if (empty($barcode)) {
+        return false;
+    }
+    
+    $stmt = $this->db->prepare("SELECT COUNT(*) as count FROM book_copies WHERE barcode = ?");
+    $stmt->execute([$barcode]);
+    return (int)$stmt->fetch()['count'] > 0;
+}
+
     /**
      * ✅ Create book — returns new ID
      */

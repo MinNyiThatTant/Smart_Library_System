@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Borrow Model
  */
@@ -6,18 +7,21 @@
 require_once __DIR__ . '/Setting.php';
 
 
-class Borrow {
+class Borrow
+{
     private $db;
     private $table = 'borrowings';
 
-    public function __construct() {
+    public function __construct()
+    {
         $this->db = Database::getInstance()->getConnection();
     }
 
     /**
      * Get all borrowings with filters
      */
-    public function getAll($limit = null, $offset = null, $filters = []) {
+    public function getAll($limit = null, $offset = null, $filters = [])
+    {
         $sql = "SELECT b.*, 
                        u.full_name as member_name, u.email as member_email, u.phone,
                        m.membership_number,
@@ -49,7 +53,7 @@ class Borrow {
                     )
                 )";
             } elseif ($filters['status'] === 'borrowed') {
-            // Include renewed as well
+                // Include renewed as well
                 $sql .= " AND b.status IN ('borrowed', 'renewed')";
             } elseif ($filters['status'] === 'returned') {
                 $sql .= " AND b.status IN ('returned', 'lost', 'damaged')";
@@ -101,11 +105,12 @@ class Borrow {
     }
 
     /**
- * ✅ Get ALL active borrowings for return page
- * (overdue, borrowed, renewed — အားလုံး)
- */
-public function getActiveBorrowingsList() {
-    $sql = "SELECT b.*, 
+     * ✅ Get ALL active borrowings for return page
+     * (overdue, borrowed, renewed — အားလုံး)
+     */
+    public function getActiveBorrowingsList()
+    {
+        $sql = "SELECT b.*, 
                    u.full_name as member_name, u.email,
                    m.membership_number,
                    bk.title as book_title, bk.isbn,
@@ -119,17 +124,18 @@ public function getActiveBorrowingsList() {
             WHERE b.status IN ('borrowed', 'renewed', 'overdue')
               AND b.actual_return_date IS NULL
             ORDER BY b.due_date ASC";
-    
-    $stmt = $this->db->prepare($sql);
-    $stmt->execute();
-    return $stmt->fetchAll();
-}
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll();
+    }
 
 
     /**
      * Get borrowings count with filters
      */
-    public function getCount($filters = []) {
+    public function getCount($filters = [])
+    {
         $sql = "SELECT COUNT(*) as total FROM {$this->table} b
                 INNER JOIN members m ON b.member_id = m.id
                 INNER JOIN users u ON m.user_id = u.id
@@ -148,8 +154,8 @@ public function getActiveBorrowingsList() {
                     )
                 )";
             } elseif ($filters['status'] === 'borrowed') {
-    $sql .= " AND b.status IN ('borrowed', 'renewed', 'overdue')";
-} elseif ($filters['status'] === 'returned') {
+                $sql .= " AND b.status IN ('borrowed', 'renewed', 'overdue')";
+            } elseif ($filters['status'] === 'returned') {
                 $sql .= " AND b.status IN ('returned', 'lost', 'damaged')";
             } else {
                 $sql .= " AND b.status = ?";
@@ -182,7 +188,8 @@ public function getActiveBorrowingsList() {
     /**
      * Get borrowing by ID
      */
-    public function getById($id) {
+    public function getById($id)
+    {
         $stmt = $this->db->prepare("
             SELECT b.*, 
                    u.full_name as member_name, u.email as member_email, u.phone,
@@ -210,7 +217,8 @@ public function getActiveBorrowingsList() {
     /**
      * Get borrowing by borrow number
      */
-    public function getByBorrowNumber($borrowNumber) {
+    public function getByBorrowNumber($borrowNumber)
+    {
         $stmt = $this->db->prepare("SELECT * FROM {$this->table} WHERE borrow_number = ?");
         $stmt->execute([$borrowNumber]);
         return $stmt->fetch();
@@ -219,7 +227,8 @@ public function getActiveBorrowingsList() {
     /**
      * Create new borrowing
      */
-    public function create($data) {
+    public function create($data)
+    {
         $this->db->beginTransaction();
         try {
             $borrowNumber = generateBorrowNumber();
@@ -228,7 +237,7 @@ public function getActiveBorrowingsList() {
                     (borrow_number, member_id, book_id, book_copy_id, borrow_date, 
                      due_date, status, issued_by, notes) 
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-            
+
             $stmt = $this->db->prepare($sql);
             $result = $stmt->execute([
                 $borrowNumber,
@@ -270,7 +279,8 @@ public function getActiveBorrowingsList() {
     /**
      * Return book
      */
-    public function returnBook($id, $returnData) {
+    public function returnBook($id, $returnData)
+    {
         $borrowing = $this->getById($id);
         if (!$borrowing) {
             throw new Exception('Borrowing record not found');
@@ -284,7 +294,7 @@ public function getActiveBorrowingsList() {
         try {
             $actualReturnDate = $returnData['return_date'] ?? date('Y-m-d');
             $condition = $returnData['condition'] ?? 'good';
-            
+
             $newCopyStatus = 'available';
             if ($condition === 'damaged') {
                 $newCopyStatus = 'damaged';
@@ -293,24 +303,32 @@ public function getActiveBorrowingsList() {
             } elseif ($condition === 'poor') {
                 $newCopyStatus = 'available';
             }
-            
+
             $borrowStatus = 'returned';
             if ($newCopyStatus === 'lost') {
                 $borrowStatus = 'lost';
             } elseif ($newCopyStatus === 'damaged') {
                 $borrowStatus = 'damaged';
             }
-            
+
             $fineAmount = 0;
             if (strtotime($actualReturnDate) > strtotime($borrowing['due_date'])) {
                 $daysOverdue = daysBetween($borrowing['due_date'], $actualReturnDate);
                 $gracePeriod = $this->getGracePeriod();
-                
+
                 if ($daysOverdue > $gracePeriod) {
                     $chargeableDays = $daysOverdue - $gracePeriod;
                     $fineAmount = $chargeableDays * $this->getFinePerDay();
+
+                    // ✅ Max fine ကို မကျော်စေရန်
+                    $maxFine = $this->getMaxFineAmount();
+                    if ($fineAmount > $maxFine) {
+                        $fineAmount = $maxFine;
+                    }
                 }
             }
+
+            
 
             $sql = "UPDATE {$this->table} SET 
                     return_date = ?,
@@ -320,7 +338,7 @@ public function getActiveBorrowingsList() {
                     returned_by = ?,
                     notes = COALESCE(?, notes)
                     WHERE id = ?";
-            
+
             $stmt = $this->db->prepare($sql);
             $stmt->execute([
                 $actualReturnDate,
@@ -350,15 +368,15 @@ public function getActiveBorrowingsList() {
             $stmt->execute([$borrowing['book_id']]);
 
             // Member borrow count 
-$memberModel = new Member();
-$member = $memberModel->getById($borrowing['member_id']);
+            $memberModel = new Member();
+            $member = $memberModel->getById($borrowing['member_id']);
 
-if ($member && $member['current_borrowed'] > 0) {
-    $memberModel->updateBorrowCount($borrowing['member_id'], false);
-} else {
-    // ✅ current_borrowed = 0 
-    error_log("⚠️ Member {$borrowing['member_id']} current_borrowed already 0");
-}
+            if ($member && $member['current_borrowed'] > 0) {
+                $memberModel->updateBorrowCount($borrowing['member_id'], false);
+            } else {
+                // ✅ current_borrowed = 0 
+                error_log("⚠️ Member {$borrowing['member_id']} current_borrowed already 0");
+            }
 
             if ($fineAmount > 0) {
                 $fineModel = new Fine();
@@ -369,7 +387,7 @@ if ($member && $member['current_borrowed'] > 0) {
                     'reason' => 'Late return',
                     'status' => 'pending'
                 ]);
-                
+
                 $stmt = $this->db->prepare("
                     UPDATE members 
                     SET outstanding_fines = outstanding_fines + ?, 
@@ -382,8 +400,8 @@ if ($member && $member['current_borrowed'] > 0) {
             $this->db->commit();
 
             log_activity(
-                $returnData['returned_by'], 
-                'return_book', 
+                $returnData['returned_by'],
+                'return_book',
                 "Returned book ID: {$borrowing['book_id']} - Condition: $condition"
             );
 
@@ -399,10 +417,20 @@ if ($member && $member['current_borrowed'] > 0) {
         }
     }
 
+    public function getMaxFineAmount() {
+    try {
+        $settings = new Setting();
+        return floatval($settings->get('max_fine_amount', '50000'));
+    } catch (Exception $e) {
+        return 50000;  // ✅ Default 50,000 MMK
+    }
+}
+
     /**
      * Recalculate book counts from book_copies
      */
-    public function recalculateBookCounts($bookId) {
+    public function recalculateBookCounts($bookId)
+    {
         $sql = "UPDATE books SET 
                     total_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = ?),
                     available_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = ? AND status = 'available'),
@@ -411,10 +439,10 @@ if ($member && $member['current_borrowed'] > 0) {
                     damaged_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = ? AND status IN ('damaged', 'in_repair')),
                     lost_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = ? AND status = 'lost')
                 WHERE id = ?";
-        
+
         $stmt = $this->db->prepare($sql);
         $stmt->execute([$bookId, $bookId, $bookId, $bookId, $bookId, $bookId, $bookId]);
-        
+
         $stmt = $this->db->prepare("
             UPDATE books SET status = CASE
                 WHEN available_copies > 0 THEN 'available'
@@ -431,7 +459,8 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Renew book
      */
-    public function renew($id, $renewData = []) {
+    public function renew($id, $renewData = [])
+    {
         $borrowing = $this->getById($id);
         if (!$borrowing) {
             throw new Exception('Borrowing record not found');
@@ -440,7 +469,7 @@ if ($member && $member['current_borrowed'] > 0) {
         if ($borrowing['status'] === 'returned') {
             throw new Exception('Book already returned');
         }
-        
+
         if ($borrowing['status'] === 'overdue') {
             throw new Exception('Cannot renew overdue book. Please return it first.');
         }
@@ -463,7 +492,7 @@ if ($member && $member['current_borrowed'] > 0) {
             ELSE status 
         END
         WHERE id = ?";
-            
+
             $stmt = $this->db->prepare($sql);
             $result = $stmt->execute([$newDueDate, $id]);
 
@@ -474,8 +503,8 @@ if ($member && $member['current_borrowed'] > 0) {
             $this->db->commit();
 
             log_activity(
-                $renewData['renewed_by'] ?? get_user_id(), 
-                'renew_book', 
+                $renewData['renewed_by'] ?? get_user_id(),
+                'renew_book',
                 "Renewed book ID: {$borrowing['book_id']} - New due: $newDueDate"
             );
 
@@ -492,7 +521,8 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Get active borrowings count
      */
-    public function getActiveBorrowings() {
+    public function getActiveBorrowings()
+    {
         $stmt = $this->db->prepare("
             SELECT COUNT(*) as total 
             FROM {$this->table} 
@@ -505,7 +535,8 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Get overdue borrowings count (dynamic)
      */
-    public function getOverdueBorrowings() {
+    public function getOverdueBorrowings()
+    {
         $stmt = $this->db->prepare("
             SELECT COUNT(*) as total 
             FROM {$this->table} 
@@ -520,7 +551,8 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Get overdue list
      */
-    public function getOverdueList($limit = null) {
+    public function getOverdueList($limit = null)
+    {
         $sql = "SELECT b.*, 
                        u.full_name as member_name, u.email, u.phone,
                        bk.title as book_title,
@@ -533,7 +565,7 @@ if ($member && $member['current_borrowed'] > 0) {
                   AND b.status IN ('borrowed', 'overdue')
                   AND b.actual_return_date IS NULL
                 ORDER BY b.due_date ASC";
-        
+
         if ($limit) {
             $sql .= " LIMIT ?";
             $stmt = $this->db->prepare($sql);
@@ -542,14 +574,15 @@ if ($member && $member['current_borrowed'] > 0) {
             $stmt = $this->db->prepare($sql);
             $stmt->execute();
         }
-        
+
         return $stmt->fetchAll();
     }
 
     /**
      * Get due soon list
      */
-    public function getDueSoon($days = 3) {
+    public function getDueSoon($days = 3)
+    {
         $stmt = $this->db->prepare("
             SELECT b.*, 
                    u.full_name as member_name, u.email,
@@ -570,7 +603,8 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Get borrowing statistics — Dynamic Overdue
      */
-    public function getStatistics($period = 'monthly') {
+    public function getStatistics($period = 'monthly')
+    {
         $sql = "SELECT 
                     COUNT(*) as total_borrowings,
                     SUM(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) as total_returns,
@@ -606,7 +640,8 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Get daily borrowing stats
      */
-    public function getDailyStats($days = 30) {
+    public function getDailyStats($days = 30)
+    {
         $stmt = $this->db->prepare("
             SELECT 
                 DATE(borrow_date) as date,
@@ -624,7 +659,8 @@ if ($member && $member['current_borrowed'] > 0) {
     /**
      * Get member borrowing history
      */
-    public function getMemberBorrowings($memberId, $limit = null) {
+    public function getMemberBorrowings($memberId, $limit = null)
+    {
         $sql = "SELECT b.*, bk.title as book_title, bk.isbn, bk.barcode as book_barcode,
                        bc.copy_number, bc.barcode as copy_barcode,
                        DATEDIFF(CURDATE(), b.due_date) as days_overdue,
@@ -640,7 +676,7 @@ if ($member && $member['current_borrowed'] > 0) {
                 INNER JOIN book_copies bc ON b.book_copy_id = bc.id
                 WHERE b.member_id = ?
                 ORDER BY b.created_at DESC";
-        
+
         if ($limit) {
             $sql .= " LIMIT ?";
             $stmt = $this->db->prepare($sql);
@@ -649,21 +685,22 @@ if ($member && $member['current_borrowed'] > 0) {
             $stmt = $this->db->prepare($sql);
             $stmt->execute([$memberId]);
         }
-        
+
         return $stmt->fetchAll();
     }
 
     /**
      * Get book borrowing history
      */
-    public function getBookBorrowings($bookId, $limit = null) {
+    public function getBookBorrowings($bookId, $limit = null)
+    {
         $sql = "SELECT b.*, u.full_name as member_name, m.membership_number
                 FROM {$this->table} b
                 INNER JOIN members m ON b.member_id = m.id
                 INNER JOIN users u ON m.user_id = u.id
                 WHERE b.book_id = ?
                 ORDER BY b.created_at DESC";
-        
+
         if ($limit) {
             $sql .= " LIMIT ?";
             $stmt = $this->db->prepare($sql);
@@ -672,15 +709,16 @@ if ($member && $member['current_borrowed'] > 0) {
             $stmt = $this->db->prepare($sql);
             $stmt->execute([$bookId]);
         }
-        
+
         return $stmt->fetchAll();
     }
 
     // ============================================
     // Settings
     // ============================================
-    
-    public function getFinePerDay() {
+
+    public function getFinePerDay()
+    {
         try {
             $settings = new Setting();
             return floatval($settings->get('fine_per_day', '1000'));
@@ -689,7 +727,8 @@ if ($member && $member['current_borrowed'] > 0) {
         }
     }
 
-    public function getGracePeriod() {
+    public function getGracePeriod()
+    {
         try {
             $settings = new Setting();
             return intval($settings->get('grace_period_days', '3'));
@@ -698,19 +737,21 @@ if ($member && $member['current_borrowed'] > 0) {
         }
     }
 
-    public function getBorrowDays() {
-    try {
-        if (class_exists('Setting')) {
-            $settings = new Setting();
-            return intval($settings->get('max_borrow_days', '7'));
+    public function getBorrowDays()
+    {
+        try {
+            if (class_exists('Setting')) {
+                $settings = new Setting();
+                return intval($settings->get('max_borrow_days', '7'));
+            }
+            return 7; // Default value if Setting class doesn't exist
+        } catch (Exception $e) {
+            return 7; // Default value on error
         }
-        return 7; // Default value if Setting class doesn't exist
-    } catch (Exception $e) {
-        return 7; // Default value on error
     }
-}
 
-    public function getMaxRenewals() {
+    public function getMaxRenewals()
+    {
         try {
             $settings = new Setting();
             return intval($settings->get('max_renewal_count', '2'));
@@ -719,7 +760,7 @@ if ($member && $member['current_borrowed'] > 0) {
         }
     }
 
-        /**
+    /**
      * DataTable Server-side: Get borrowings
      * ✅ FIXED: Search box + Renewed filter
      */
@@ -746,7 +787,7 @@ if ($member && $member['current_borrowed'] > 0) {
         // ✅ DataTable search box + Filter form search — နှစ်ခုလုံး
         $dtSearch     = $params['search']['value'] ?? '';       // DataTable built-in
         $filterSearch = $params['filters']['search'] ?? '';     // Filter form
-        
+
         // DataTable search က ဦးစားပေး၊ မရှိရင် filter form search ကို သုံး
         $search = !empty($dtSearch) ? $dtSearch : $filterSearch;
 
@@ -762,7 +803,7 @@ if ($member && $member['current_borrowed'] > 0) {
                      INNER JOIN books bk ON b.book_id = bk.id
                      INNER JOIN book_copies bc ON b.book_copy_id = bc.id
                      WHERE 1=1";
-        
+
         // ✅ WHERE conditions
         $whereSql = "";
         $whereParams = [];
