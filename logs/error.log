@@ -3966,3 +3966,30 @@ Stack trace:
 [26-Sep-2026 22:41:10 Asia/Yangon] PHP Warning:  Undefined array key "my_fines" in C:\xampp\htdocs\smart-library-system\views\dashboard\index.php on line 355
 [03-Nov-2026 11:14:58 Asia/Yangon] Email error: SMTP Error: Could not connect to SMTP host. Failed to connect to server SMTP server error: Failed to connect to server Additional SMTP info: php_network_getaddresses: getaddrinfo for smtp.gmail.com failed: No such host is known. 
 [03-Nov-2026 11:15:04 Asia/Yangon] Email error: SMTP Error: Could not connect to SMTP host. Failed to connect to server SMTP server error: Failed to connect to server Additional SMTP info: php_network_getaddresses: getaddrinfo for smtp.gmail.com failed: No such host is known. 
+[28-Nov-2026 14:21:07 Asia/Yangon] === MEMBER CREATE START ===
+[28-Nov-2026 14:21:07 Asia/Yangon] Data: Array
+(
+    [username] => student5
+    [email] => student5@gmail.com
+    [password] => 12345
+    [full_name] => student5
+    [membership_type] => student
+    [department] => Civil
+    [phone] => 094562545856
+    [address] => bdfgvgsdv
+    [gender] => Male
+    [dob] => 2010-06-15
+    [membership_number] => MEM968692
+    [join_date] => 2026-11-28
+    [expiry_date] => 2027-11-28
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => RFID6465928348
+    [academic_year] => 2026-2027
+    [class_year] => V-Civil
+    [roll_number] => V-Civil-15
+    [student_id] => 0214587
+)
+
+[28-Nov-2026 14:21:07 Asia/Yangon] User ID created: 61
+[28-Nov-2026 14:21:07 Asia/Yangon] Member ID created: 0
