@@ -51,3 +51,14 @@ Options -Indexes
     php_value max_execution_time 300
     php_value memory_limit 256M
 </IfModule>
+
+# 
+<FilesMatch "\.(bak|backup|old|orig|save|swp|tmp|log|sql|md|txt|json|lock)$">
+    Require all denied
+</FilesMatch>
+
+# 
+<FilesMatch "\.(bak|swp|swo)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

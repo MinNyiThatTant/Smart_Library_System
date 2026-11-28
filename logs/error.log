@@ -3993,3 +3993,5 @@ Stack trace:
 
 [28-Nov-2026 14:21:07 Asia/Yangon] User ID created: 61
 [28-Nov-2026 14:21:07 Asia/Yangon] Member ID created: 0
+[28-Nov-2026 23:33:32 Asia/Yangon] PHP Warning:  Undefined variable $barcode in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 97
+[28-Nov-2026 23:33:36 Asia/Yangon] PHP Warning:  Undefined variable $barcode in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 97

@@ -319,9 +319,14 @@ $(document).ready(function() {
     }
     
     function formatCurrency(amount) {
-        if (!amount || amount == 0) return '-';
-        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
-    }
+    if (!amount || amount == 0) return '-';
+    const num = parseFloat(amount);
+    if (isNaN(num)) return '-';
+    return new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+    }).format(num) + ' ကျပ်';
+}
     
     function getBorrowStatusBadge(status, row) {
         let displayStatus = status;
