@@ -330,6 +330,19 @@ $(document).ready(function() {
         return badges[status] || `<span class="badge bg-secondary">${status}</span>`;
     }
 });
+
+
+function exportBooks() {
+    const params = new URLSearchParams({
+        search: $('input[name="search"]').val() || '',
+        category_id: $('select[name="category_id"]').val() || '',
+        author_id: $('select[name="author_id"]').val() || '',
+        status: $('select[name="status"]').val() || ''
+    });
+
+    // Backend export endpoint (or) redirect / download trigger 
+    window.location.href = `${APP_URL}/api/books/export.php?${params.toString()}`;
+}
 </script>
 
 <?php
