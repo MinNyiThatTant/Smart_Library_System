@@ -14,8 +14,8 @@ require_once __DIR__ . '/../../includes/csrf.php';
 
 require_once __DIR__ . '/../../models/Member.php';
 require_once __DIR__ . '/../../models/User.php';
-require_once __DIR__ . '/../../models/Position.php';      // ✅ Dynamic
-// require_once __DIR__ . '/../../models/AcademicYear.php'; // ← ရှိရင် သုံး
+require_once __DIR__ . '/../../models/Position.php';      // Dynamic
+// require_once __DIR__ . '/../../models/AcademicYear.php'; 
 
 require_login();
 
@@ -37,7 +37,7 @@ $userModel = new User();
 $positionModel = new Position();
 $db = Database::getInstance()->getConnection();
 
-// ✅ Get member data with clean column names
+// Get member data with clean column names
 $stmt = $db->prepare("
     SELECT 
         m.*,
@@ -73,19 +73,19 @@ if (!$member) {
     exit;
 }
 
-// ✅ Get dynamic data for dropdowns
+// Get dynamic data for dropdowns
 $departments = $db->query("
     SELECT DISTINCT department FROM users 
     WHERE department IS NOT NULL AND department != '' 
     ORDER BY department
 ")->fetchAll();
 
-// ✅ Positions — teacher + staff
+// Positions — teacher + staff
 $allPositions = $positionModel->getAll();
 $positionNames = array_column($allPositions, 'name');
 $positionNames = array_unique($positionNames);
 
-// ✅ Academic Years — from table (if exists)
+// Academic Years — from table (if exists)
 $academicYears = [];
 try {
     $stmt = $db->query("SELECT year_label FROM academic_years WHERE status = 'active' ORDER BY start_year DESC");
@@ -547,7 +547,7 @@ ob_start();
                         </div>
                     </div>
 
-                    <!-- ✅ Student Information — Dynamic Academic Years -->
+                    <!-- Student Information — Dynamic Academic Years -->
                     <?php if (($member['role'] ?? '') === 'student'): ?>
                         <hr>
                         <h6 class="text-success mb-3">Student Information</h6>
@@ -584,7 +584,7 @@ ob_start();
                         </div>
                     <?php endif; ?>
 
-                    <!-- ✅ Teacher Information — Dynamic Positions -->
+                    <!-- Teacher Information — Dynamic Positions -->
                     <?php if (($member['role'] ?? '') === 'teacher'): ?>
                         <hr>
                         <h6 class="text-info mb-3">Teacher/Staff Information</h6>

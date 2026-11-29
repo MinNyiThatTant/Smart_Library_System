@@ -12,7 +12,7 @@ class Notification {
     }
 
     /**
-     * ✅ Create notification
+     * Create notification
      */
     public function create($data) {
         $sql = "INSERT INTO {$this->table} 
@@ -36,7 +36,7 @@ class Notification {
     }
 
     /**
-     * ✅ Create for multiple users
+     * Create for multiple users
      */
     public function createForMultiple($userIds, $data) {
         $count = 0;
@@ -50,7 +50,7 @@ class Notification {
     }
 
     /**
-     * ✅ Create for all admins
+     * Create for all admins
      */
     public function notifyAdmins($data) {
         $stmt = $this->db->query("
@@ -64,7 +64,7 @@ class Notification {
     }
 
     /**
-     * ✅ Get user notifications
+     * Get user notifications
      */
     public function getUserNotifications($userId, $limit = 20, $unreadOnly = false) {
         $sql = "SELECT * FROM {$this->table} 
@@ -82,7 +82,7 @@ class Notification {
     }
 
     /**
-     * ✅ Get unread count
+     * Get unread count
      */
     public function getUnreadCount($userId) {
         $stmt = $this->db->prepare("
@@ -94,7 +94,7 @@ class Notification {
     }
 
     /**
-     * ✅ Mark as read
+     * Mark as read
      */
     public function markAsRead($id, $userId) {
         $stmt = $this->db->prepare("
@@ -107,7 +107,7 @@ class Notification {
     }
 
     /**
-     * ✅ Mark all as read
+     * Mark all as read
      */
     public function markAllAsRead($userId) {
         $stmt = $this->db->prepare("
@@ -120,7 +120,7 @@ class Notification {
     }
 
     /**
-     * ✅ Delete notification
+     * Delete notification
      */
     public function delete($id, $userId) {
         $stmt = $this->db->prepare("
@@ -131,7 +131,7 @@ class Notification {
     }
 
     /**
-     * ✅ Delete all read
+     * Delete all read
      */
     public function deleteAllRead($userId) {
         $stmt = $this->db->prepare("
@@ -143,7 +143,7 @@ class Notification {
     }
 
     /**
-     * ✅ Delete old notifications (30+ days)
+     * Delete old notifications (30+ days)
      */
     public function deleteOld($days = 30) {
         $stmt = $this->db->prepare("

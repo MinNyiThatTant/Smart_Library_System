@@ -219,7 +219,7 @@ class Setting {
     }
 
     // ============================================
-    // ✅ COMMON SETTING GETTERS
+    // COMMON SETTING GETTERS
     // ============================================
     
     public function getLibraryName() {
@@ -239,17 +239,17 @@ class Setting {
     }
 
     /**
- * ✅ Fine per day (MMK)
+ * Fine per day (MMK)
  */
 public function getFinePerDay() {
-    return floatval($this->get('fine_per_day', '1000'));  // ✅ 1000 MMK default
+    return floatval($this->get('fine_per_day', '1000'));  // 1000 MMK default
 }
 
 /**
- * ✅ Max fine amount (MMK)
+ * Max fine amount (MMK)
  */
 public function getMaxFineAmount() {
-    return floatval($this->get('max_fine_amount', '50000'));  // ✅ 50,000 MMK default
+    return floatval($this->get('max_fine_amount', '50000'));  // 50,000 MMK default
 }
 
     public function getMaxBorrowDays() {

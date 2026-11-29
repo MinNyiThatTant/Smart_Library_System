@@ -17,7 +17,7 @@ $active_page = 'my_borrowings';
 
 require_login();
 
-// ✅ Get current user's member record
+// Get current user's member record
 $memberModel = new Member();
 $member = $memberModel->getByUserId($_SESSION['user_id']);
 
@@ -30,11 +30,11 @@ if (!$member) {
 $borrowModel = new Borrow();
 $settingModel = new Setting();
 
-// ✅ Get settings
+// Get settings
 $maxRenewals = $settingModel->getMaxRenewals();
 $borrowDays = $settingModel->getMaxBorrowDays();
 
-// ✅ Get borrowings
+// Get borrowings
 $borrowings = $borrowModel->getMemberBorrowings($member['id']);
 $activeBorrowings = array_filter($borrowings, function($b) {
     return in_array($b['status'], ['borrowed', 'renewed']);
@@ -302,7 +302,7 @@ ob_start();
 
 <script>
 $(document).ready(function() {
-    // ✅ Renew Book
+    // Renew Book
     $('.renew-book-btn').on('click', function() {
         const $btn = $(this);
         const borrowId = $btn.data('id');

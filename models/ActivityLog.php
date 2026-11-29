@@ -145,7 +145,7 @@ class ActivityLog {
     }
 
     /**
-     * ✅ DataTable Server-side — အပြည့်အစုံ
+     * DataTable Server-side
      */
     public function getForDataTable($params = [])
     {
@@ -154,7 +154,7 @@ class ActivityLog {
         $orderColumn = $params['order'][0]['column'] ?? 7;
         $orderDir = strtoupper($params['order'][0]['dir'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
 
-        // ✅ Columns — UI column index → SQL column
+        // Columns — UI column index → SQL column
         $columns = [
             0 => 'al.id',
             1 => 'u.full_name',

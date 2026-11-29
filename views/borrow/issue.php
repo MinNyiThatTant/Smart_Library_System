@@ -209,7 +209,7 @@ ob_start();
 
 <script>
     // ============================================
-    // ✅ API ENDPOINTS — .php တိုက်ရိုက်
+    // API ENDPOINTS
     // ============================================
     const API = {
         memberInfo:     APP_URL + '/api/borrow/member-info.php',
@@ -222,9 +222,9 @@ ob_start();
         issueBook:      APP_URL + '/api/borrow/index.php'
     };
 
-    console.log('✅ APP_URL:', APP_URL);
-    console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
-    console.log('✅ API endpoints:', API);
+    console.log('APP_URL:', APP_URL);
+    console.log('CSRF_TOKEN:', CSRF_TOKEN);
+    console.log('API endpoints:', API);
 
     // Ignore browser extension errors
     (function() {
@@ -254,7 +254,7 @@ ob_start();
     })();
 
     // ============================================
-    // ✅ GLOBAL VARIABLES
+    // GLOBAL VARIABLES
     // ============================================
     let searchTimer;
     let selectedIndex = -1;
@@ -477,7 +477,7 @@ ob_start();
     });
 
     // ============================================
-    // ✅ HIGHLIGHT RESULT (Member)
+    // HIGHLIGHT RESULT (Member)
     // ============================================
     function highlightResult(results) {
         results.removeClass('active');
@@ -490,7 +490,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ HIGHLIGHT RESULT (Book)
+    // HIGHLIGHT RESULT (Book)
     // ============================================
     function highlightBookResult(results) {
         results.removeClass('active');
@@ -503,7 +503,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ FIND MEMBER BY RFID / ID
+    // FIND MEMBER BY RFID / ID
     // ============================================
     function findMember() {
         const input = $('#memberScan').val().trim();
@@ -540,7 +540,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ SEARCH MEMBERS
+    // SEARCH MEMBERS
     // ============================================
     function searchMembers() {
         const query = $('#memberSearch').val().trim();
@@ -587,7 +587,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ SELECT MEMBER FROM SEARCH
+    // SELECT MEMBER FROM SEARCH
     // ============================================
     function selectMemberFromSearch(memberId) {
         Swal.fire({
@@ -615,7 +615,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ SELECT AND DISPLAY MEMBER
+    // SELECT AND DISPLAY MEMBER
     // ============================================
     function selectAndDisplayMember(member, data) {
         const memberId = member.id;
@@ -658,7 +658,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ CLEAR MEMBER SEARCH
+    // CLEAR MEMBER SEARCH
     // ============================================
     function clearMemberSearch() {
         $('#memberSearch').val('');
@@ -668,7 +668,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ CLEAR BOOK SEARCH
+    // CLEAR BOOK SEARCH
     // ============================================
     function clearBookSearch() {
         $('#bookSearch').val('');
@@ -678,7 +678,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ FIND BOOK BY BARCODE / ISBN
+    // FIND BOOK BY BARCODE / ISBN
     // ============================================
     function findBook() {
         const input = $('#bookScan').val().trim();
@@ -715,7 +715,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ SEARCH BOOKS
+    // SEARCH BOOKS
     // ============================================
     function searchBooks() {
         const query = $('#bookSearch').val().trim();
@@ -761,7 +761,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ SELECT BOOK FROM SEARCH
+    // SELECT BOOK FROM SEARCH
     // ============================================
     function selectBookFromSearch(bookId) {
         $.ajax({
@@ -778,7 +778,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ SELECT AND DISPLAY BOOK
+    // SELECT AND DISPLAY BOOK
     // ============================================
     function selectAndDisplayBook(book) {
         $('#bookSelect').val(book.id).trigger('change');
@@ -796,7 +796,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ LOAD MEMBER INFO
+    // LOAD MEMBER INFO
     // ============================================
     function loadMemberInfo(memberId) {
         $.ajax({
@@ -811,7 +811,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ DISPLAY MEMBER INFO
+    // DISPLAY MEMBER INFO
     // ============================================
     function displayMemberInfo(member, data) {
         $('#memberInfo').show();
@@ -830,7 +830,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ LOAD AVAILABLE COPIES
+    // LOAD AVAILABLE COPIES
     // ============================================
     function loadAvailableCopies(bookId) {
         const select = $('#copySelect');
@@ -864,7 +864,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ DISPLAY BOOK INFO
+    // DISPLAY BOOK INFO
     // ============================================
     function displayBookInfo(book) {
         $('#bookInfo').show();
@@ -876,7 +876,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ ESCAPE HTML
+    // ESCAPE HTML
     // ============================================
     function escapeHtml(text) {
         if (!text) return '';
@@ -886,10 +886,10 @@ ob_start();
     }
 
     // ============================================
-// ✅ BARCODE SCANNER — Basic
+// BARCODE SCANNER — Basic
 // ============================================
 
-// ✅ Member Scanner
+// Member Scanner
 const memberScanner = new BarcodeScanner('#memberScan', {
     placeholder: '🔍 Scan RFID or enter Member ID...',
     minLength: 2,
@@ -902,7 +902,7 @@ const memberScanner = new BarcodeScanner('#memberScan', {
     }
 });
 
-// ✅ Book Scanner
+// Book Scanner
 const bookScanner = new BarcodeScanner('#bookScan', {
     placeholder: '🔍 Scan Barcode or ISBN...',
     minLength: 3,
@@ -915,7 +915,7 @@ const bookScanner = new BarcodeScanner('#bookScan', {
     }
 });
 
-// ✅ Keyboard shortcuts
+// Keyboard shortcuts
 document.addEventListener('keydown', function(e) {
     // F2 — Focus Member Scanner
     if (e.key === 'F2') {

@@ -2,7 +2,7 @@
 $page_title = 'Add New Book';
 $active_page = 'books';
 
-// ✅ Load required files
+// Load required files
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -10,14 +10,14 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 
-// ✅ Load models
+// Load models
 require_once __DIR__ . '/../../models/Book.php';
 require_once __DIR__ . '/../../models/Category.php';
 require_once __DIR__ . '/../../models/Author.php';
 require_once __DIR__ . '/../../models/Publisher.php';
 require_once __DIR__ . '/../../models/Shelf.php';
 
-// ✅ Check login and permission
+// Check login and permission
 require_login();
 
 if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
@@ -26,7 +26,7 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
     exit;
 }
 
-// ✅ Get data for dropdowns
+// Get data for dropdowns
 $categoryModel = new Category();
 $authorModel = new Author();
 $publisherModel = new Publisher();
@@ -37,14 +37,14 @@ $authors = $authorModel->getAll();
 $publishers = $publisherModel->getAll();
 $shelves = $shelfModel->getAll();
 
-// ❌ Auto-generate barcode မလုပ်တော့ပါ (USB Scanner နဲ့ ဖတ်မယ်)
+// Auto-generate barcode 
 // $barcode = generateBarcode();
 
 ob_start();
 ?>
 
 <!-- ========================================== -->
-<!-- ✅ JsBarcode Library                       -->
+<!-- JsBarcode Library                       -->
 <!-- ========================================== -->
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 
@@ -88,7 +88,7 @@ ob_start();
                         </div>
                     </div>
 
-                    <!-- ✅ Barcode - USB Scanner Input -->
+                    <!-- Barcode - USB Scanner Input -->
                     <div class="row mb-3">
                         <div class="col-md-6">
                             <label class="form-label fw-bold">Barcode <span class="text-danger">*</span></label>
@@ -352,7 +352,7 @@ ob_start();
                             <button type="button" class="btn btn-success w-100 mb-2" id="generateISBNBtn">
                                 <i class="fas fa-random me-2"></i>Generate ISBN
                             </button>
-                            <!-- ❌ Generate Barcode button ဖျက်လိုက်ပါ (USB Scanner သုံးမယ်) -->
+                            
                         </div>
                     </div>
                 </div>
@@ -373,7 +373,7 @@ ob_start();
 </div>
 
 <!-- ========================================== -->
-<!-- ✅ Print Barcode Modal                    -->
+<!-- Print Barcode Modal                    -->
 <!-- ========================================== -->
 <div class="modal fade" id="barcodePrintModal" tabindex="-1">
     <div class="modal-dialog modal-sm">
@@ -395,7 +395,7 @@ ob_start();
 
 <script>
     // ============================================
-    // ✅ GENERATE BARCODE IMAGE (from input value)
+    // GENERATE BARCODE IMAGE (from input value)
     // ============================================
     function generateBarcode(value) {
         const barcode = value || $('#barcode').val().trim();
@@ -424,7 +424,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ PRINT BARCODE
+    // PRINT BARCODE
     // ============================================
     function printBarcode() {
         const barcode = $('#barcode').val().trim();
@@ -463,7 +463,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ PRINT BARCODE LABEL
+    // PRINT BARCODE LABEL
     // ============================================
     function printBarcodeLabel() {
         const content = $('#barcodePrintContent').html();
@@ -492,13 +492,13 @@ ob_start();
     }
 
     // ============================================
-    // ✅ DOCUMENT READY
+    // DOCUMENT READY
     // ============================================
     $(document).ready(function() {
-        // ✅ Page ဖွင့်တာနဲ့ barcode field ကို focus လုပ်ပါ (USB Scanner အတွက်)
+        // focus on barcode input
         $('#barcode').focus();
 
-        // ✅ USB Scanner နဲ့ ဖတ်တာနဲ့ (input event) barcode image ကို update လုပ်ပါ
+        // update barcode image when scan
         $('#barcode').on('input', function() {
             const barcode = $(this).val().trim();
             if (barcode.length >= 3) {
@@ -508,7 +508,7 @@ ob_start();
             }
         });
 
-        // ✅ Scanner က Enter key auto နှိပ်တာနဲ့ နောက် field (title) ကို focus လုပ်ပါ
+        // field title auto
         $('#barcode').on('keypress', function(e) {
             if (e.which === 13) { // Enter
                 e.preventDefault();
@@ -551,11 +551,11 @@ ob_start();
             });
         });
 
-        // ✅ FORM SUBMIT
+        // FORM SUBMIT
         $('#bookForm').submit(function(e) {
             e.preventDefault();
 
-            // ✅ Barcode ကို မဖြစ်မနေ စစ်ဆေးပါ
+            // check Barcode
             const barcode = $('#barcode').val().trim();
             if (!barcode) {
                 Swal.fire({

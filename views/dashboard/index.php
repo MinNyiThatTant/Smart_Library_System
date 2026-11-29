@@ -86,7 +86,7 @@ try {
 $baseUrl = APP_URL;
 
 
-// ✅ Auto check overdue (once per day)
+// Auto check overdue (once per day)
 require_once __DIR__ . '/../../includes/notifications.php';
 
 $lastCheck = $_SESSION['last_overdue_check'] ?? 0;
@@ -106,7 +106,7 @@ ob_start();
 
 <?php if (is_admin()): ?>
     <!-- ========================================== -->
-    <!-- ✅ Admin Dashboard - 5 Cards in One Row   -->
+    <!-- Admin Dashboard - 5 Cards in One Row   -->
     <!-- ========================================== -->
     <div class="row g-3 mb-4">
         
@@ -194,7 +194,7 @@ ob_start();
             </div>
         </div>
 
-        <!-- ✅ Overdue Books (အပေါ်တန်းမှာ ပါ) -->
+        <!-- Overdue Books -->
         <div class="col-xl col-md-6 col-sm-6">
             <div class="card border-left-danger shadow h-100 py-2">
                 <div class="card-body">
@@ -275,7 +275,7 @@ ob_start();
 
 <?php else: ?>
     <!-- ========================================== -->
-    <!-- ✅ Teacher/Student Dashboard - 4 Cards    -->
+    <!-- Teacher/Student Dashboard - 4 Cards    -->
     <!-- ========================================== -->
     <div class="row g-3 mb-4">
         

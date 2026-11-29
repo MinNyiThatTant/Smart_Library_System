@@ -58,7 +58,7 @@ class Author {
     }
 
     /**
-     * ✅ Get author by name — case-insensitive + trimmed
+     * Get author by name — case-insensitive + trimmed
      */
     public function getByName($name) {
         $stmt = $this->db->prepare("
@@ -85,10 +85,10 @@ class Author {
     }
 
     /**
-     * ✅ Create author — returns new ID
+     * Create author — returns new ID
      */
     public function create($data) {
-        // ✅ Duplicate check — case-insensitive
+        // Duplicate check — case-insensitive
         $name = trim($data['name']);
         $existing = $this->getByName($name);
         if ($existing) {
@@ -116,10 +116,10 @@ class Author {
     }
 
     /**
-     * ✅ Update author — duplicate check
+     * Update author — duplicate check
      */
     public function update($id, $data) {
-        // ✅ Duplicate check
+        // Duplicate check
         if (!empty($data['name'])) {
             $name = trim($data['name']);
             $stmt = $this->db->prepare("
@@ -128,7 +128,7 @@ class Author {
             ");
             $stmt->execute([$name, $id]);
             if ($stmt->fetch()) {
-                return false;   // ✅ Duplicate
+                return false;  
             }
         }
         
@@ -156,7 +156,7 @@ class Author {
     }
 
     /**
-     * ✅ Delete author — books.author_id → NULL အရင်
+     * Delete author — books.author_id → NULL 
      */
     public function delete($id) {
         $stmt = $this->db->prepare("UPDATE books SET author_id = NULL WHERE author_id = ?");

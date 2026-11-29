@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Book Model
  */
@@ -146,43 +147,43 @@ class Book
 
 
     /**
- * ✅ Check if barcode already exists
- */
-public function barcodeExists($barcode, $excludeId = null)
-{
-    if (empty($barcode)) {
-        return false;
-    }
-    
-    $sql = "SELECT COUNT(*) as count FROM {$this->table} WHERE barcode = ?";
-    $params = [$barcode];
-    
-    if ($excludeId !== null) {
-        $sql .= " AND id != ?";
-        $params[] = $excludeId;
-    }
-    
-    $stmt = $this->db->prepare($sql);
-    $stmt->execute($params);
-    return (int)$stmt->fetch()['count'] > 0;
-}
+     * Check if barcode already exists
+     */
+    public function barcodeExists($barcode, $excludeId = null)
+    {
+        if (empty($barcode)) {
+            return false;
+        }
 
-/**
- * ✅ Check if book copy barcode exists
- */
-public function copyBarcodeExists($barcode)
-{
-    if (empty($barcode)) {
-        return false;
+        $sql = "SELECT COUNT(*) as count FROM {$this->table} WHERE barcode = ?";
+        $params = [$barcode];
+
+        if ($excludeId !== null) {
+            $sql .= " AND id != ?";
+            $params[] = $excludeId;
+        }
+
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute($params);
+        return (int)$stmt->fetch()['count'] > 0;
     }
-    
-    $stmt = $this->db->prepare("SELECT COUNT(*) as count FROM book_copies WHERE barcode = ?");
-    $stmt->execute([$barcode]);
-    return (int)$stmt->fetch()['count'] > 0;
-}
 
     /**
-     * ✅ Create book — returns new ID
+     * Check if book copy barcode exists
+     */
+    public function copyBarcodeExists($barcode)
+    {
+        if (empty($barcode)) {
+            return false;
+        }
+
+        $stmt = $this->db->prepare("SELECT COUNT(*) as count FROM book_copies WHERE barcode = ?");
+        $stmt->execute([$barcode]);
+        return (int)$stmt->fetch()['count'] > 0;
+    }
+
+    /**
+     * Create book — returns new ID
      */
     public function create($data)
     {
@@ -231,7 +232,7 @@ public function copyBarcodeExists($barcode)
         ]);
 
         if ($result) {
-            return (int)$this->db->lastInsertId();   // ✅ ID ပြန်
+            return (int)$this->db->lastInsertId();   // ID
         }
         return false;
     }
@@ -242,13 +243,37 @@ public function copyBarcodeExists($barcode)
         $params = [];
 
         $allowedFields = [
-            'title', 'subtitle', 'isbn', 'barcode', 'call_number', 'edition',
-            'volume', 'language', 'pages', 'publication_year', 'description',
-            'cover_image', 'category_id', 'author_id', 'publisher_id', 'shelf_id',
-            'rack_number', 'total_copies', 'available_copies', 'borrowed_copies',
-            'reserved_copies', 'damaged_copies', 'lost_copies', 'status',
-            'accession_number', 'price', 'purchase_date', 'condition_rating',
-            'is_reference', 'is_rare', 'keywords'
+            'title',
+            'subtitle',
+            'isbn',
+            'barcode',
+            'call_number',
+            'edition',
+            'volume',
+            'language',
+            'pages',
+            'publication_year',
+            'description',
+            'cover_image',
+            'category_id',
+            'author_id',
+            'publisher_id',
+            'shelf_id',
+            'rack_number',
+            'total_copies',
+            'available_copies',
+            'borrowed_copies',
+            'reserved_copies',
+            'damaged_copies',
+            'lost_copies',
+            'status',
+            'accession_number',
+            'price',
+            'purchase_date',
+            'condition_rating',
+            'is_reference',
+            'is_rare',
+            'keywords'
         ];
 
         foreach ($allowedFields as $field) {
@@ -259,8 +284,8 @@ public function copyBarcodeExists($barcode)
         }
 
         if (empty($fields)) {
-        return true;
-    }
+            return true;
+        }
 
         $params[] = $id;
         $sql = "UPDATE {$this->table} SET " . implode(', ', $fields) . " WHERE id = ?";
@@ -368,7 +393,7 @@ public function copyBarcodeExists($barcode)
     }
 
     /**
-     * ✅ Add book copy — returns new ID
+     * Add book copy — returns new ID
      */
     public function addBookCopy($data)
     {
@@ -391,7 +416,7 @@ public function copyBarcodeExists($barcode)
         ]);
 
         if ($result) {
-            return (int)$this->db->lastInsertId();   // ✅ ID ပြန်
+            return (int)$this->db->lastInsertId();   // ID
         }
         return false;
     }
@@ -402,8 +427,15 @@ public function copyBarcodeExists($barcode)
         $params = [];
 
         $allowedFields = [
-            'copy_number', 'barcode', 'rfid_tag', 'status',
-            'condition_rating', 'purchase_date', 'price', 'location', 'notes'
+            'copy_number',
+            'barcode',
+            'rfid_tag',
+            'status',
+            'condition_rating',
+            'purchase_date',
+            'price',
+            'location',
+            'notes'
         ];
 
         foreach ($allowedFields as $field) {

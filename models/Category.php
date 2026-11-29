@@ -58,7 +58,7 @@ class Category {
 }
 
     /**
-     * ✅ Create category — returns new ID
+     * Create category — returns new ID
      */
     public function create($data) {
         $sql = "INSERT INTO {$this->table} (name, description, parent_id, status) VALUES (?, ?, ?, ?)";
@@ -71,7 +71,7 @@ class Category {
         ]);
         
         if ($result) {
-            return (int)$this->db->lastInsertId();   // ✅ ID ပြန်
+            return (int)$this->db->lastInsertId();   // ID
         }
         return false;
     }
@@ -104,14 +104,14 @@ class Category {
     }
 
     /**
-     * ✅ Delete category — books.category_id → NULL အရင်
+     * Delete category — books.category_id → NULL 
      */
     public function delete($id) {
-        // ✅ Books ရဲ့ category_id ကို NULL လုပ်ပါ (foreign key safe)
+        // Books' category_id ->NULL (foreign key safe)
         $stmt = $this->db->prepare("UPDATE books SET category_id = NULL WHERE category_id = ?");
         $stmt->execute([$id]);
         
-        // ✅ ပြီးမှ category ဖျက်
+        // delete category
         $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE id = ?");
         return $stmt->execute([$id]);
     }
@@ -151,7 +151,7 @@ class Category {
     }
 
     /**
-     * ✅ Get book count for a category
+     * Get book count for a category
      */
     public function getBookCount($id) {
         $stmt = $this->db->prepare("SELECT COUNT(*) FROM books WHERE category_id = ?");
@@ -160,7 +160,7 @@ class Category {
     }
 
     /**
-     * ✅ Get total count
+     * Get total count
      */
     public function getCount() {
         $stmt = $this->db->query("SELECT COUNT(*) FROM {$this->table} WHERE status = 'active'");

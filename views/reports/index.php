@@ -1,6 +1,6 @@
 <?php
 /**
- * Reports View — အပြည့်အစုံ
+ * Reports View
  */
 $page_title = 'Reports';
 $active_page = 'reports';
@@ -22,7 +22,7 @@ if (!has_permission('view_reports') && !is_admin()) {
 
 $reportModel = new Report();
 
-// ✅ Get all stats
+// Get all stats
 $stats = [
     'borrowing' => $reportModel->getBorrowingStats(),
     'fines' => $reportModel->getFineStats(),
@@ -348,17 +348,17 @@ ob_start();
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 
 <script>
-// ✅ Chart Data
+// Chart Data
 const monthlyData = <?php echo json_encode($monthlyStats); ?>;
 const categoryData = <?php echo json_encode($categoryStats); ?>;
 
-console.log('📊 Monthly:', monthlyData);
-console.log('📊 Category:', categoryData);
+console.log('Monthly:', monthlyData);
+console.log('Category:', categoryData);
 
-// ✅ Init Charts
+// Init Charts
 function initCharts() {
     if (typeof Chart === 'undefined') {
-        console.error('❌ Chart.js not loaded!');
+        console.error('Chart.js not loaded!');
         return;
     }
 
@@ -438,15 +438,15 @@ function initCharts() {
             ctx2.parentElement.innerHTML = '<p class="text-center text-muted mt-5">No data available</p>';
         }
     } catch(e) {
-        console.error('❌ Chart error:', e);
+        console.error('Chart error:', e);
     }
 }
 
-// ✅ Run on load
+// Run on load
 document.addEventListener('DOMContentLoaded', () => setTimeout(initCharts, 300));
 window.addEventListener('load', () => setTimeout(initCharts, 100));
 
-// ✅ Export CSV
+// Export CSV
 function exportToCSV() {
     const rows = [];
     rows.push(['Library Report']);

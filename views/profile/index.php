@@ -5,7 +5,7 @@
 $page_title = 'My Profile';
 $active_page = 'profile';
 
-// ✅ Add required includes
+// required includes
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -13,15 +13,15 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 
-// ✅ Include models
+// Include models
 require_once __DIR__ . '/../../models/User.php';
 require_once __DIR__ . '/../../models/Member.php';
 require_once __DIR__ . '/../../models/Borrow.php';
 
-// ✅ Check login
+// Check login
 require_login();
 
-// ✅ Only teachers and students can access this page
+// Only teachers and students can access this page
 // if (!is_normal_user()) {
 //     $_SESSION['flash_error'] = 'You do not have permission to access this page.';
 //     header('Location: ' . APP_URL . '/views/dashboard/index.php');
@@ -31,7 +31,7 @@ require_login();
 $userId = get_user_id();
 $db = Database::getInstance()->getConnection();
 
-// ✅ Get user info with error handling
+// Get user info with error handling
 try {
     $stmt = $db->prepare("SELECT * FROM users WHERE id = ?");
     $stmt->execute([$userId]);
@@ -41,7 +41,7 @@ try {
     error_log("Error fetching user: " . $e->getMessage());
 }
 
-// ✅ Get member info with error handling
+// Get member info with error handling
 try {
     $stmt = $db->prepare("SELECT * FROM members WHERE user_id = ?");
     $stmt->execute([$userId]);
@@ -51,21 +51,20 @@ try {
     error_log("Error fetching member: " . $e->getMessage());
 }
 
-// ✅ If user not found, redirect
+// If user not found, redirect
 if (!$user) {
     $_SESSION['flash_error'] = 'User not found. Please contact administrator.';
     header('Location: ' . APP_URL . '/views/dashboard/index.php');
     exit;
 }
 
-// ✅ If member not found, create a default one or redirect
-// ✅ If member not found
+// If member not found, create a default one or redirect
 if (!$member) {
-    // ✅ Admin/Librarian — Member record မလိုဘူး
+    // Admin/Librarian — no need Member record
     $isStaff = has_role('admin') || has_role('super_admin') || has_role('librarian');
     
     if ($isStaff) {
-        // ✅ Empty member data
+        // Empty member data
         $member = [
             'id' => 0,
             'membership_number' => 'N/A',
@@ -78,7 +77,7 @@ if (!$member) {
             'is_verified' => 1
         ];
     } else {
-        // ✅ Teacher/Student — Member record ဖန်တီး
+        // Teacher/Student — create Member record 
         try {
             $memberModel = new Member();
             $memberData = [
@@ -105,7 +104,6 @@ if (!$member) {
     }
 }
 
-// Get borrow stats
 // Get borrow stats
 $borrowStats = [
     'total_borrowings' => 0,
@@ -425,7 +423,7 @@ ob_start();
     </div>
 </div>
 
-<!-- ✅ Edit Profile Modal - WITH PHOTO UPLOAD -->
+<!-- Edit Profile Modal - WITH PHOTO UPLOAD -->
 <div class="modal fade" id="editProfileModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
@@ -433,12 +431,12 @@ ob_start();
                 <h5 class="modal-title">Edit Profile</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <!-- ✅ Add enctype="multipart/form-data" for file upload -->
+            <!-- Add enctype="multipart/form-data" for file upload -->
             <form id="editProfileForm" enctype="multipart/form-data">
                 <div class="modal-body">
                     <?php echo csrf_field(); ?>
                     
-                    <!-- ✅ Profile Photo Upload -->
+                    <!-- Profile Photo Upload -->
                     <h6 class="text-primary mb-3">Profile Photo</h6>
                     <div class="row">
                         <div class="col-md-12 mb-3">
@@ -653,7 +651,7 @@ function showChangePassword() {
     $('#changePasswordModal').modal('show');
 }
 
-// ✅ Preview image before upload
+// Preview image before upload
 $('#profileImageInput').on('change', function(e) {
     const file = e.target.files[0];
     if (file) {
@@ -670,7 +668,7 @@ $('#profileImageInput').on('change', function(e) {
     }
 });
 
-// ✅ Remove photo function
+// Remove photo function
 function removePhoto() {
     Swal.fire({
         title: 'Remove Photo?',
@@ -704,7 +702,7 @@ function removePhoto() {
     });
 }
 
-// ✅ Edit Profile Form Submission - WITH FILE UPLOAD
+// Edit Profile Form Submission - WITH FILE UPLOAD
 $('#editProfileForm').on('submit', function(e) {
     e.preventDefault();
     

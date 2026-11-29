@@ -11,7 +11,7 @@ class Report {
     }
 
     /**
-     * ✅ Borrowing Statistics
+     * Borrowing Statistics
      */
     public function getBorrowingStats($period = 'all') {
         $sql = "SELECT 
@@ -49,7 +49,7 @@ class Report {
     }
 
     /**
-     * ✅ Fine Statistics
+     * Fine Statistics
      */
     public function getFineStats() {
         $stmt = $this->db->query("
@@ -71,7 +71,7 @@ class Report {
     }
 
     /**
-     * ✅ Member Statistics
+     * Member Statistics
      */
     public function getMemberStats() {
         $stmt = $this->db->query("
@@ -95,7 +95,7 @@ class Report {
     }
 
     /**
-     * ✅ Book Statistics
+     * Book Statistics
      */
     public function getBookStats() {
         $stmt = $this->db->query("
@@ -119,7 +119,7 @@ class Report {
     }
 
     /**
-     * ✅ Category Distribution (Top 10)
+     * Category Distribution (Top 10)
      */
     public function getCategoryStats($limit = 10) {
         $stmt = $this->db->prepare("
@@ -137,7 +137,7 @@ class Report {
     }
 
     /**
-     * ✅ Monthly Borrowing Trends (12 months)
+     * Monthly Borrowing Trends (12 months)
      */
     public function getMonthlyStats($months = 12) {
         $stmt = $this->db->prepare("
@@ -156,7 +156,7 @@ class Report {
     }
 
     /**
-     * ✅ Top Borrowed Books
+     * Top Borrowed Books
      */
     public function getTopBooks($limit = 10) {
         $stmt = $this->db->prepare("
@@ -178,7 +178,7 @@ class Report {
     }
 
     /**
-     * ✅ Top Active Members
+     * Top Active Members
      */
     public function getTopMembers($limit = 10) {
         $stmt = $this->db->prepare("
@@ -199,7 +199,7 @@ class Report {
     }
 
     /**
-     * ✅ Overdue List
+     * Overdue List
      */
     public function getOverdueList($limit = 50) {
         $stmt = $this->db->prepare("
@@ -227,7 +227,7 @@ class Report {
     }
 
     /**
-     * ✅ Fine Summary by Member
+     * Fine Summary by Member
      */
     public function getFinesByMember($limit = 20) {
         $stmt = $this->db->prepare("
@@ -247,7 +247,7 @@ class Report {
     }
 
     /**
-     * ✅ Full Report — All Stats
+     * Full Report — All Stats
      */
     public function getFullReport($period = 'all') {
         return [
@@ -264,7 +264,7 @@ class Report {
     }
 
     /**
-     * ✅ Dashboard Data — Recent Activities
+     * Dashboard Data — Recent Activities
      */
     public function getRecentActivities($limit = 10) {
         $stmt = $this->db->prepare("

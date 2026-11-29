@@ -28,7 +28,7 @@ $categoryModel = new Category();
 $authorModel = new Author();
 $publisherModel = new Publisher();
 
-// ✅ Filter dropdown အတွက် data ပဲ ဆွဲ
+// download data for filter
 $categories = $categoryModel->getAll();
 $authors = $authorModel->getAll();
 $publishers = $publisherModel->getAll();
@@ -55,7 +55,7 @@ ob_start();
     </div>
 </div>
 
-<!-- ✅ Filters -->
+<!-- Filters -->
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">Filter Books</h6>
@@ -257,13 +257,13 @@ $(document).ready(function() {
         }
     });
     
-    // ✅ Filter form submit
+    // Filter form submit
     $('#filterForm').on('submit', function(e) {
         e.preventDefault();
         table.ajax.reload();
     });
     
-    // ✅ Reset button
+    // Reset button
     $('#resetFilter').on('click', function(e) {
         e.preventDefault();
         $('#filterForm')[0].reset();
@@ -271,7 +271,7 @@ $(document).ready(function() {
         table.ajax.reload();
     });
     
-    // ✅ Delete book (delegated event)
+    // Delete book (delegated event)
     $(document).on('click', '.delete-book', function() {
         const bookId = $(this).data('id');
         const bookTitle = $(this).data('title');
@@ -311,7 +311,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Helper functions
+    // Helper functions
     function escapeHtml(text) {
         if (!text) return '';
         const div = document.createElement('div');

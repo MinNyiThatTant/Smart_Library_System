@@ -20,7 +20,7 @@ $userId = get_user_id();
 $notifications = $notifModel->getUserNotifications($userId, 100);
 $unreadCount = $notifModel->getUnreadCount($userId);
 
-// ✅ Type mappings
+// Type mappings
 $typeColors = [
     'info' => 'primary',
     'success' => 'success',
@@ -130,7 +130,7 @@ ob_start();
 
 <script>
 // ============================================
-// ✅ Mark single notification as read
+// Mark single notification as read
 // ============================================
 function markRead(id, reload) {
     $.ajax({
@@ -151,7 +151,7 @@ function markRead(id, reload) {
 }
 
 // ============================================
-// ✅ Mark all as read
+// Mark all as read
 // ============================================
 function markAllRead() {
     Swal.fire({
@@ -203,7 +203,7 @@ function markAllRead() {
 }
 
 // ============================================
-// ✅ Delete single notification
+// Delete single notification
 // ============================================
 function deleteNotification(id) {
     Swal.fire({
@@ -227,17 +227,17 @@ function deleteNotification(id) {
                 dataType: 'json',
                 success: function(response) {
                     if (response.success) {
-                        // ✅ Remove from UI — no reload
+                        // Remove from UI — no reload
                         $('#notif-' + id).fadeOut(300, function() {
                             $(this).remove();
                             
-                            // ✅ Check if empty
+                            // Check if empty
                             if ($('#notificationList').children().length === 0) {
                                 location.reload();
                             }
                         });
                         
-                        // ✅ Update unread count
+                        // Update unread count
                         updateUnreadCount();
                         
                         Swal.fire({
@@ -259,7 +259,7 @@ function deleteNotification(id) {
 }
 
 // ============================================
-// ✅ Delete all read notifications
+// Delete all read notifications
 // ============================================
 function deleteAllRead() {
     Swal.fire({
@@ -311,7 +311,7 @@ function deleteAllRead() {
 }
 
 // ============================================
-// ✅ Update unread count (helper)
+// Update unread count (helper)
 // ============================================
 function updateUnreadCount() {
     $.ajax({

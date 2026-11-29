@@ -58,7 +58,7 @@ class Publisher {
     }
 
     /**
-     * ✅ Get publisher by name — case-insensitive + trimmed
+     * Get publisher by name — case-insensitive + trimmed
      */
     public function getByName($name) {
         $stmt = $this->db->prepare("
@@ -85,17 +85,17 @@ class Publisher {
     }
 
     /**
-     * ✅ Create publisher — returns new ID
+     * Create publisher — returns new ID
      */
     public function create($data) {
-    // ✅ Duplicate check — case-insensitive
+    // Duplicate check — case-insensitive
     $name = trim($data['name']);
     $existing = $this->getByName($name);
     if ($existing) {
         return (int)$existing['id'];
     }
     
-    // ✅ publishers table column မှန်
+    // publishers table column 
     $sql = "INSERT INTO {$this->table} 
         (name, address, phone, email, website) 
         VALUES (?, ?, ?, ?, ?)";
@@ -115,10 +115,10 @@ $result = $stmt->execute([
 }
 
     /**
-     * ✅ Update publisher — duplicate check
+     * Update publisher — duplicate check
      */
     public function update($id, $data) {
-    // ✅ Duplicate check
+    // Duplicate check
     if (!empty($data['name'])) {
         $name = trim($data['name']);
         $stmt = $this->db->prepare("
@@ -134,7 +134,7 @@ $result = $stmt->execute([
     $fields = [];
     $params = [];
 
-    // ✅ publishers table column တွေ
+    // publishers table columns 
     $allowedFields = ['name', 'address', 'phone', 'email', 'website'];
 
     foreach ($allowedFields as $field) {
@@ -156,7 +156,7 @@ $result = $stmt->execute([
 }
 
     /**
-     * ✅ Delete publisher — books.publisher_id → NULL အရင်
+     * Delete publisher — books.publisher_id → NULL
      */
     public function delete($id) {
         $stmt = $this->db->prepare("UPDATE books SET publisher_id = NULL WHERE publisher_id = ?");

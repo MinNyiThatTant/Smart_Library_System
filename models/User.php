@@ -87,7 +87,7 @@ class User {
     }
 
     /**
-     * ✅ Create new user - Supports all fields
+     * Create new user - Supports all fields
      */
     public function create($data) {
         $sql = "INSERT INTO {$this->table} 
@@ -126,7 +126,7 @@ class User {
     }
 
     /**
-     * ✅ Update user - Complete with ALL fields
+     * Update user - Complete with ALL fields
      */
     public function update($id, $data) {
         $fields = [];
@@ -192,7 +192,7 @@ class User {
     }
 
         /**
-     * ✅ DataTable Server-side — Users
+     * DataTable Server-side — Users
      */
     public function getForDataTable($params = [])
     {

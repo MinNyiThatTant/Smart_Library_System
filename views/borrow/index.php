@@ -23,7 +23,7 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 
 $borrowModel = new Borrow();
 
-// ✅ Only stats for cards (no list query here)
+// Only stats for cards (no list query here)
 $stats = $borrowModel->getStatistics();
 
 $isLibrarian = has_role('librarian') || has_role('admin') || has_role('super_admin');
@@ -259,19 +259,19 @@ $(document).ready(function() {
         }
     });
     
-    // ✅ Filter form submit
+    // Filter form submit
     $('#filterForm').on('submit', function(e) {
         e.preventDefault();
         table.ajax.reload();
     });
     
-    // ✅ Reset button
+    // Reset button
     $('#resetFilter').on('click', function() {
         $('#filterForm')[0].reset();
         table.ajax.reload();
     });
     
-    // ✅ Renew book (delegated event)
+    // Renew book (delegated event)
     $(document).on('click', '.renew-book', function() {
         const id = $(this).data('id');
         Swal.fire({
@@ -310,7 +310,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Helper functions
+    // Helper functions
     function formatDate(d) {
         if (!d) return '-';
         const date = new Date(d);

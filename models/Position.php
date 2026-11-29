@@ -40,7 +40,7 @@ class Position {
     }
 
     /**
-     * ✅ Get position by name — case-insensitive + trimmed
+     * Get position by name — case-insensitive + trimmed
      */
     public function getByName($name) {
         $stmt = $this->db->prepare("
@@ -52,10 +52,10 @@ class Position {
     }
 
     /**
-     * ✅ Create position — returns new ID
+     * Create position — returns new ID
      */
     public function create($data) {
-        // ✅ Duplicate check
+        // Duplicate check
         $name = trim($data['name']);
         $existing = $this->getByName($name);
         if ($existing) {
@@ -81,10 +81,10 @@ class Position {
     }
 
     /**
-     * ✅ Update position — duplicate check
+     * Update position — duplicate check
      */
     public function update($id, $data) {
-        // ✅ Duplicate check
+        // Duplicate check
         if (!empty($data['name'])) {
             $name = trim($data['name']);
             $stmt = $this->db->prepare("
@@ -93,7 +93,7 @@ class Position {
             ");
             $stmt->execute([$name, $id]);
             if ($stmt->fetch()) {
-                return false;   // ✅ Duplicate
+                return false;   // Duplicate
             }
         }
         
@@ -117,17 +117,17 @@ class Position {
     }
 
     /**
-     * ✅ Delete position — users.position → NULL အရင်
+     * Delete position — users.position → NULL
      */
     public function delete($id) {
         $position = $this->getById($id);
         if (!$position) return false;
         
-        // ✅ Users ရဲ့ position ကို NULL လုပ်
+        // NULL - user position
         $stmt = $this->db->prepare("UPDATE users SET position = NULL WHERE position = ?");
         $stmt->execute([$position['name']]);
         
-        // ✅ ပြီးမှ position ဖျက်
+        // delete position
         $stmt = $this->db->prepare("DELETE FROM {$this->table} WHERE id = ?");
         return $stmt->execute([$id]);
     }

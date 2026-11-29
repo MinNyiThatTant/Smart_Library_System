@@ -2,7 +2,7 @@
 $page_title = 'Import Books';
 $active_page = 'books';
 
-// ✅ Load required files
+// Load required files
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -10,13 +10,13 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 
-// ✅ Load models
+// Load models
 require_once __DIR__ . '/../../models/Book.php';
 require_once __DIR__ . '/../../models/Category.php';
 require_once __DIR__ . '/../../models/Author.php';
 require_once __DIR__ . '/../../models/Publisher.php';
 
-// ✅ Check login and permission
+// Check login and permission
 require_login();
 
 if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
@@ -25,7 +25,7 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
     exit;
 }
 
-// ✅ Download sample CSV
+// Download sample CSV
 if (isset($_GET['download_sample'])) {
     header('Content-Type: text/csv');
     header('Content-Disposition: attachment; filename="sample_books_import.csv"');
@@ -73,7 +73,7 @@ ob_start();
 <div class="row">
     <div class="col-lg-10 mx-auto">
         <!-- ========================================== -->
-        <!-- ✅ HOW TO IMPORT - ALWAYS VISIBLE          -->
+        <!-- HOW TO IMPORT - ALWAYS VISIBLE          -->
         <!-- ========================================== -->
         <div class="card shadow mb-4">
             <div class="card-header py-3">
@@ -176,7 +176,7 @@ ob_start();
         </div>
 
         <!-- ========================================== -->
-        <!-- ✅ Column Reference - ALWAYS VISIBLE       -->
+        <!-- Column Reference - ALWAYS VISIBLE       -->
         <!-- ========================================== -->
         <div class="card shadow mb-4">
             <div class="card-header py-3">
@@ -362,7 +362,7 @@ ob_start();
 </div>
 
 <!-- ========================================== -->
-<!-- ✅ Import Progress Modal                   -->
+<!-- Import Progress Modal                   -->
 <!-- ========================================== -->
 <div class="modal fade" id="importProgressModal" tabindex="-1" data-bs-backdrop="static">
     <div class="modal-dialog">
@@ -388,7 +388,7 @@ ob_start();
 </div>
 
 <!-- ========================================== -->
-<!-- ✅ Import Result Modal                     -->
+<!-- Import Result Modal                     -->
 <!-- ========================================== -->
 <div class="modal fade" id="importResultModal" tabindex="-1">
     <div class="modal-dialog">
@@ -412,7 +412,7 @@ ob_start();
 
 <script>
 // ============================================
-// ✅ IMPORT FORM SUBMIT
+// IMPORT FORM SUBMIT
 // ============================================
 $('#importForm').submit(function(e) {
     e.preventDefault();
@@ -517,7 +517,7 @@ $('#importForm').submit(function(e) {
 });
 
 // ============================================
-// ✅ LOAD IMPORT HISTORY
+// LOAD IMPORT HISTORY
 // ============================================
 function loadImportHistory() {
     $.ajax({
@@ -560,7 +560,7 @@ function loadImportHistory() {
 }
 
 // ============================================
-// ✅ FILE VALIDATION
+// FILE VALIDATION
 // ============================================
 $('#csvFile').change(function(e) {
     const file = this.files[0];
@@ -583,7 +583,7 @@ $('#csvFile').change(function(e) {
 });
 
 // ============================================
-// ✅ LOAD IMPORT HISTORY ON PAGE LOAD
+// LOAD IMPORT HISTORY ON PAGE LOAD
 // ============================================
 $(document).ready(function() {
     loadImportHistory();

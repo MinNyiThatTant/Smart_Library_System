@@ -25,12 +25,12 @@ if (is_logged_in()) {
     exit;
 }
 
-// ✅ Define APP_EMAIL if not already defined
+// Define APP_EMAIL if not already defined
 if (!defined('APP_EMAIL')) {
     define('APP_EMAIL', 'library@example.com');
 }
 
-// ✅ Also define APP_PHONE if needed
+// Also define APP_PHONE if needed
 if (!defined('APP_PHONE')) {
     define('APP_PHONE', '09-XXX-XXX-XXX');
 }
@@ -53,7 +53,7 @@ ob_start();
     <!-- Google Fonts - Myanmar -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- ✅ Custom CSS from assets -->
+    <!-- Custom CSS from assets -->
     <link href="<?php echo APP_URL; ?>/assets/css/style.css" rel="stylesheet">
     <?php if (isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled'): ?>
         <link href="<?php echo APP_URL; ?>/assets/css/dark-mode.css" rel="stylesheet">

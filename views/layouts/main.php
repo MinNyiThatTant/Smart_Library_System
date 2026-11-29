@@ -1,5 +1,5 @@
 <?php
-// Make sure required files are loaded
+// required files are loaded
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -28,7 +28,7 @@ require_once __DIR__ . '/../../includes/notifications.php';
     <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 1: Load CSS                       -->
+    <!-- STEP 1: Load CSS                       -->
     <!-- ========================================== -->
 
     <!-- Font Awesome -->
@@ -40,7 +40,7 @@ require_once __DIR__ . '/../../includes/notifications.php';
     <!-- SweetAlert2 CSS -->
     <link rel="stylesheet" href="<?php echo APP_URL; ?>/assets/css/sweetalert2.min.css">
 
-    <!-- ✅ DataTables CSS -->
+    <!-- DataTables CSS -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
 
     <!-- Custom CSS -->
@@ -51,18 +51,18 @@ require_once __DIR__ . '/../../includes/notifications.php';
     <?php endif; ?>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 2: Load JS (Correct Order!)       -->
+    <!-- STEP 2: Load JS (Correct Order!)       -->
     <!-- ========================================== -->
 
-    <!-- ✅ 1. jQuery FIRST (required for DataTables) -->
+    <!-- 1. jQuery FIRST (required for DataTables) -->
     <script src="<?php echo APP_URL; ?>/assets/js/jquery-3.7.0.min.js"></script>
 
-    <!-- ✅ 2. DataTables JS (AFTER jQuery) -->
+    <!-- 2. DataTables JS (AFTER jQuery) -->
     <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
     <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 3: Define Global Variables        -->
+    <!-- STEP 3: Define Global Variables        -->
     <!-- ========================================== -->
     <script>
         const APP_URL = '<?php echo APP_URL; ?>';
@@ -77,10 +77,10 @@ require_once __DIR__ . '/../../includes/notifications.php';
         window.ASSETS_URL = ASSETS_URL;
         window.CSRF_TOKEN = CSRF_TOKEN;
 
-        console.log('✅ APP_URL:', APP_URL);
-        console.log('✅ API_URL:', API_URL);
-        console.log('✅ ASSETS_URL:', ASSETS_URL);
-        console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
+        console.log('APP_URL:', APP_URL);
+        console.log('API_URL:', API_URL);
+        console.log('ASSETS_URL:', ASSETS_URL);
+        console.log('CSRF_TOKEN:', CSRF_TOKEN);
     </script>
 
     <style>
@@ -305,7 +305,7 @@ require_once __DIR__ . '/../../includes/notifications.php';
 
                 <ul class="navbar-nav">
 
-                    <!-- ✅ Notifications Bell -->
+                    <!-- Notifications Bell -->
                     <?php if (is_logged_in()):
                         $unreadCount = function_exists('get_unread_notification_count')
                             ? get_unread_notification_count() : 0;
@@ -383,7 +383,7 @@ require_once __DIR__ . '/../../includes/notifications.php';
                         </li>
                     <?php endif; ?>
 
-                    <!-- ✅ Dark Mode Toggle — User အားလုံး -->
+                    <!-- Dark Mode Toggle — for all users-->
                     <li class="nav-item me-2">
                         <a class="nav-link" href="#" onclick="toggleDarkModeNavbar(); return false;"
                             title="Toggle Dark Mode" id="darkModeToggle">
@@ -452,7 +452,7 @@ require_once __DIR__ . '/../../includes/notifications.php';
     </footer>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 4: Load Remaining JS              -->
+    <!-- STEP 4: Load Remaining JS              -->
     <!-- ========================================== -->
 
     <!-- Bootstrap 5 JS -->
@@ -461,7 +461,7 @@ require_once __DIR__ . '/../../includes/notifications.php';
     <!-- SweetAlert2 JS -->
     <script src="<?php echo APP_URL; ?>/assets/js/sweetalert2.min.js"></script>
 
-    <!-- ✅ Barcode Scanner -->
+    <!-- Barcode Scanner -->
     <script src="<?php echo APP_URL; ?>/assets/js/barcode-scanner.js"></script>
 
     <!-- Custom JS -->
@@ -469,10 +469,10 @@ require_once __DIR__ . '/../../includes/notifications.php';
     <script src="<?php echo APP_URL; ?>/assets/js/dashboard.js"></script>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 5: Dark Mode Toggle (NEW)         -->
+    <!-- STEP 5: Dark Mode Toggle (NEW)         -->
     <!-- ========================================== -->
     <script>
-        // ✅ Toggle Dark Mode — User အားလုံး
+        // Toggle Dark Mode — Users
         function toggleDarkModeNavbar() {
             const isDark = document.cookie.includes('dark_mode=enabled');
             const newMode = isDark ? 'disabled' : 'enabled';
@@ -484,7 +484,7 @@ require_once __DIR__ . '/../../includes/notifications.php';
             location.reload();
         }
 
-        // ✅ Update icon on page load
+        // Update icon on page load
         $(document).ready(function() {
             const isDark = document.cookie.includes('dark_mode=enabled');
             const icon = $('#darkModeIcon');
@@ -501,44 +501,44 @@ require_once __DIR__ . '/../../includes/notifications.php';
     </script>
 
     <!-- ========================================== -->
-    <!-- ✅ STEP 6: Resource Check                 -->
+    <!-- STEP 6: Resource Check                 -->
     <!-- ========================================== -->
     <script>
         (function() {
             console.log('🔍 Checking loaded resources...');
 
             if (typeof jQuery === 'undefined') {
-                console.warn('⚠️ jQuery not loaded!');
+                console.warn('jQuery not loaded!');
             } else {
-                console.log('✅ jQuery loaded (version: ' + jQuery.fn.jquery + ')');
+                console.log('jQuery loaded (version: ' + jQuery.fn.jquery + ')');
             }
 
             if (typeof jQuery !== 'undefined' && typeof jQuery.fn.DataTable === 'undefined') {
-                console.warn('⚠️ DataTables not loaded!');
+                console.warn('DataTables not loaded!');
             } else if (typeof jQuery !== 'undefined') {
-                console.log('✅ DataTables loaded');
+                console.log('DataTables loaded');
             }
 
             if (typeof Swal === 'undefined') {
-                console.warn('⚠️ SweetAlert2 not loaded!');
+                console.warn('SweetAlert2 not loaded!');
             } else {
-                console.log('✅ SweetAlert2 loaded');
+                console.log('SweetAlert2 loaded');
             }
 
             if (typeof bootstrap === 'undefined') {
-                console.warn('⚠️ Bootstrap JS not loaded!');
+                console.warn('Bootstrap JS not loaded!');
             } else {
-                console.log('✅ Bootstrap JS loaded');
+                console.log('Bootstrap JS loaded');
             }
 
             const faIcons = document.querySelectorAll('.fas, .far, .fab');
             if (faIcons.length > 0) {
-                console.log('✅ Font Awesome icons found:', faIcons.length);
+                console.log('Font Awesome icons found:', faIcons.length);
             } else {
-                console.warn('⚠️ No Font Awesome icons found');
+                console.warn('No Font Awesome icons found');
             }
 
-            console.log('✅ Resource check complete');
+            console.log('Resource check complete');
         })();
     </script>
 </body>

@@ -134,11 +134,11 @@ $(document).ready(function() {
         },
         columns: [
             { 
-        data: null,                  // ✅ data မလိုဘူး
-        orderable: false,            // ✅ Sort မလုပ်နိုင်
-        searchable: false,           // ✅ Search မလုပ်နိုင်
+        data: null,                  
+        orderable: false,            
+        searchable: false,           
         render: function(data, type, row, meta) {
-            // ✅ Row number — current page + offset
+            // Row number — current page + offset
             return meta.row + meta.settings._iDisplayStart + 1;
         }
     },
@@ -184,15 +184,15 @@ $(document).ready(function() {
     render: function(d, t, r) {
         let html = '<div class="btn-group btn-group-sm">';
         
-        // ✅ View — အားလုံး
+        // View 
         html += `<a href="${APP_URL}/views/members/view.php?id=${r.id}" class="btn btn-outline-info" title="View"><i class="fas fa-eye"></i></a>`;
         
-        // ✅ Edit — Permission ရှိရင်
+        // Edit — if Permission 
         if (<?php echo has_permission('edit_member') ? 'true' : 'false'; ?>) {
             html += `<a href="${APP_URL}/views/members/edit.php?id=${r.id}" class="btn btn-outline-primary" title="Edit"><i class="fas fa-edit"></i></a>`;
         }
         
-        // ✅ Delete — Permission ရှိရင်
+        // Delete — if Permission 
         if (<?php echo has_permission('delete_member') ? 'true' : 'false'; ?>) {
             html += `<button class="btn btn-outline-danger delete-member" data-id="${r.id}" data-name="${escapeHtml(r.full_name)}" title="Delete"><i class="fas fa-trash"></i></button>`;
         }
@@ -216,19 +216,19 @@ $(document).ready(function() {
         }
     });
     
-    // ✅ Filter form submit
+    // Filter form submit
     $('#filterForm').on('submit', function(e) {
         e.preventDefault();
         table.ajax.reload();
     });
     
-    // ✅ Reset button
+    // Reset button
     $('#resetFilter').on('click', function() {
         $('#filterForm')[0].reset();
         table.ajax.reload();
     });
     
-    // ✅ Delete member (delegated event)
+    // Delete member (delegated event)
     $(document).on('click', '.delete-member', function() {
         const id = $(this).data('id');
         const name = $(this).data('name');
@@ -287,7 +287,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Helper functions
+    // Helper functions
     function capitalize(s) { 
         return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; 
     }

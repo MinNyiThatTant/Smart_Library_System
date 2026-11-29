@@ -2,7 +2,7 @@
 $page_title = 'Edit Book';
 $active_page = 'books';
 
-// ✅ Add required includes
+// required includes
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -10,14 +10,14 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 
-// ✅ Include models
+// Include models
 require_once __DIR__ . '/../../models/Book.php';
 require_once __DIR__ . '/../../models/Category.php';
 require_once __DIR__ . '/../../models/Author.php';
 require_once __DIR__ . '/../../models/Publisher.php';
 require_once __DIR__ . '/../../models/Shelf.php';
 
-// ✅ Check permission
+// Check permission
 require_login();
 if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
     $_SESSION['flash_error'] = 'You do not have permission to edit books.';
@@ -68,7 +68,7 @@ ob_start();
         </h6>
     </div>
     <div class="card-body">
-        <!-- ✅ FORM - Use POST with _method=PUT -->
+        <!-- FORM - Use POST with _method=PUT -->
         <form id="bookForm" enctype="multipart/form-data">
             <?php echo csrf_field(); ?>
             <input type="hidden" name="_method" value="PUT">
@@ -358,10 +358,10 @@ ob_start();
 
 <script>
 // ============================================
-// ✅ Check APP_URL and CSRF_TOKEN
+// Check APP_URL and CSRF_TOKEN
 // ============================================
-console.log('✅ APP_URL:', APP_URL);
-console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
+console.log('APP_URL:', APP_URL);
+console.log('CSRF_TOKEN:', CSRF_TOKEN);
 
 $(document).ready(function() {
     // Preview cover image
@@ -374,7 +374,7 @@ $(document).ready(function() {
     });
     
     // ============================================
-    // ✅ DELETE BOOK
+    // DELETE BOOK
     // ============================================
     $('#deleteBook').click(function() {
         Swal.fire({
@@ -425,17 +425,17 @@ $(document).ready(function() {
     });
     
     // ============================================
-    // ✅ FORM SUBMIT - FIXED
+    // FORM SUBMIT
     // ============================================
     $('#bookForm').submit(function(e) {
         e.preventDefault();
         
         const formData = new FormData(this);
         
-        // ✅ Get the book ID
+        // Get the book ID
         const bookId = $('input[name="id"]').val();
         
-        // ✅ Show loading
+        // Show loading
         Swal.fire({
             title: 'Updating...',
             text: 'Please wait while we update the book.',
@@ -445,7 +445,7 @@ $(document).ready(function() {
             }
         });
         
-        // ✅ Debug - log form data
+        // Debug - log form data
         console.log('📤 Updating book ID:', bookId);
         for (let [key, value] of formData.entries()) {
             console.log(key + ': ' + value);
@@ -453,7 +453,7 @@ $(document).ready(function() {
         
         $.ajax({
             url: APP_URL + '/api/books/index.php?id=' + bookId,
-            method: 'POST',  // ✅ Use POST with _method=PUT
+            method: 'POST',  // Use POST with _method=PUT
             data: formData,
             processData: false,
             contentType: false,

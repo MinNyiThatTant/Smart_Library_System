@@ -3,7 +3,7 @@
  * Issue Book - Simple & Fast
  */
 
-// ✅ Start with absolute path from root
+// Start with absolute path from root
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -17,10 +17,10 @@ require_once __DIR__ . '/../../models/Member.php';
 $page_title = 'Issue Book';
 $active_page = 'borrow';
 
-// ✅ Check login
+// Check login
 require_login();
 
-// ✅ Check permission
+// Check permission
 if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
     $_SESSION['flash_error'] = 'Access Denied. Only librarians can issue books.';
     header('Location: ' . APP_URL . '/views/dashboard/index.php');
@@ -178,7 +178,7 @@ ob_start();
 
 <script>
 // ============================================
-// ✅ Use PHP constants in JavaScript
+// Use PHP constants in JavaScript
 // ============================================
 const APP_URL = '<?php echo APP_URL; ?>';
 const CSRF_TOKEN = '<?php echo csrf_token(); ?>';
@@ -220,7 +220,7 @@ $(document).ready(function() {
 });
 
 // ============================================
-// ✅ Find Member
+// Find Member
 // ============================================
 function findMember() {
     const input = $('#memberScan').val().trim();
@@ -264,7 +264,7 @@ function findMember() {
 }
 
 // ============================================
-// ✅ Find Book
+// Find Book
 // ============================================
 function findBook() {
     const input = $('#bookScan').val().trim();
@@ -306,7 +306,7 @@ function findBook() {
 }
 
 // ============================================
-// ✅ Display Functions
+// Display Functions
 // ============================================
 function loadMemberInfo(memberId) {
     $.ajax({
@@ -380,7 +380,7 @@ function loadAvailableCopies(bookId) {
 }
 
 // ============================================
-// ✅ Form Submit
+// Form Submit
 // ============================================
 $('#issueForm').on('submit', function(e) {
     e.preventDefault();

@@ -17,7 +17,7 @@ if (!has_role('admin') && !has_role('super_admin')) {
 
 $db = db();
 
-// Mismatched counts ရှာ
+// search Mismatched counts 
 $stmt = $db->query("
     SELECT 
         b.id,
@@ -44,7 +44,7 @@ $mismatched = $stmt->fetchAll();
     <h2>Sync Book Counts</h2>
     
     <?php if (empty($mismatched)): ?>
-        <div class="alert alert-success">✅ All counts are correct!</div>
+        <div class="alert alert-success">All counts are correct!</div>
     <?php else: ?>
         <div class="alert alert-warning">
             ⚠️ <?php echo count($mismatched); ?> books with mismatched counts
@@ -93,7 +93,7 @@ $mismatched = $stmt->fetchAll();
                         damaged_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = b.id AND status IN ('damaged', 'in_repair')),
                         lost_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = b.id AND status = 'lost')";
             $db->exec($sql);
-            echo "<div class='alert alert-success mt-3'>✅ Synced! <a href=''>Refresh</a></div>";
+            echo "<div class='alert alert-success mt-3'>Synced! <a href=''>Refresh</a></div>";
         }
         ?>
     <?php endif; ?>

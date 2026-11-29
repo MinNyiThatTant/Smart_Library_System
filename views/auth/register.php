@@ -24,15 +24,15 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 
 $db = Database::getInstance()->getConnection();
 
-// ✅ Get departments from new table
+// Get departments from new table
 $stmt = $db->query("SELECT id, name, code FROM departments WHERE status = 'active' ORDER BY name");
 $departments = $stmt->fetchAll();
 
-// ✅ Get academic years from table
+// Get academic years from table
 $stmt = $db->query("SELECT id, year_label, is_current FROM academic_years WHERE status = 'active' ORDER BY start_year DESC");
 $academicYears = $stmt->fetchAll();
 
-// ✅ Get positions from table
+// Get positions from table
 $positionModel = new Position();
 $teacherPositions = $positionModel->getAll('teacher');
 $staffPositions = $positionModel->getAll('staff');
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
         $gender = trim($_POST['gender'] ?? '');
         $dob = trim($_POST['dob'] ?? '');
 
-        // ✅ Validate
+        // Validate
         if (empty($username) || empty($email) || empty($fullName)) {
             $error = 'All required fields must be filled.';
         } elseif (strlen($username) < 3) {
@@ -79,7 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
                 if ($stmt->fetch()) {
                     $error = 'Email already registered.';
                 } else {
-                    // ✅ Get department name
+                    // Get department name
                     $departmentName = null;
                     if ($departmentId) {
                         $stmt = $db->prepare("SELECT name FROM departments WHERE id = ?");
@@ -88,14 +88,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['direct_submit'])) {
                         $departmentName = $dept ? $dept['name'] : null;
                     }
 
-                    // ✅ Default password — အားလုံး 12345
+                    // Default password — အားလုံး 12345
                     $generatedPassword = '12345';
 
-                    // ✅ Prepare member data
+                    // Prepare member data
                     $memberData = [
                         'username' => $username,
                         'email' => $email,
-                        'password' => $generatedPassword,  // ✅ Auto-generated
+                        'password' => $generatedPassword,  // Auto-generated
                         'full_name' => $fullName,
                         'membership_type' => $membershipType,
                         'department' => $departmentName,
@@ -134,7 +134,7 @@ try {
     if ($userId) {
         log_activity($userId, 'register', 'New member registered (auto password)');
         
-        // ✅ Send welcome email
+        // Send welcome email
         send_welcome_email($userId, $username, $generatedPassword);
     }
 
@@ -338,7 +338,7 @@ ob_start();
                                         <select name="position" class="form-select">
                                             <option value="">Select Position</option>
                                             <?php
-                                            // ✅ Teacher + Staff positions ပေါင်း
+                                            // Teacher + Staff positions
                                             $allPositions = array_merge($teacherPositions, $staffPositions);
                                             $seen = [];
                                             foreach ($allPositions as $pos):
@@ -392,7 +392,7 @@ ob_start();
                                 </div>
                             </div>
 
-                            <!-- ✅ Password Notice -->
+                            <!-- Password Notice -->
                             <div class="alert alert-info">
                                 <i class="fas fa-info-circle me-2"></i>
                                 <strong>Password will be auto-generated.</strong>

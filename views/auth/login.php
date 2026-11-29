@@ -194,22 +194,6 @@ $csrfToken = generateCSRFToken();
                         </form>
                         
                         <hr>
-                        
-                        <!-- <div class="demo-accounts">
-                            <p class="text-center fw-bold mb-2">Demo Accounts</p>
-                            <div class="row g-1 small">
-                                <div class="col-6"><strong>Super Admin:</strong></div>
-                                <div class="col-6">superadmin / SuperAdmin@2026</div>
-                                <div class="col-6"><strong>Admin:</strong></div>
-                                <div class="col-6">admin / admin123</div>
-                                <div class="col-6"><strong>Librarian:</strong></div>
-                                <div class="col-6">librarian / admin123</div>
-                                <div class="col-6"><strong>Teacher:</strong></div>
-                                <div class="col-6">teacher1 / admin123</div>
-                                <div class="col-6"><strong>Student:</strong></div>
-                                <div class="col-6">student1 / admin123</div>
-                            </div>
-                        </div> -->
                     </div>
                 </div>
                 <div class="text-center mt-3 text-white-50 small">

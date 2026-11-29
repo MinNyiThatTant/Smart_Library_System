@@ -52,7 +52,7 @@ class Shelf {
     }
 
     /**
-     * ✅ Get by name — case-insensitive
+     * Get by name — case-insensitive
      */
     public function getByName($name) {
         $stmt = $this->db->prepare("
@@ -64,7 +64,7 @@ class Shelf {
     }
 
     /**
-     * ✅ Create shelf — table column တွေနဲ့ ကိုက်
+     * Create shelf — check table column 
      */
     public function create($data) {
         // Duplicate check
@@ -93,7 +93,7 @@ class Shelf {
     }
 
     /**
-     * ✅ Update shelf — duplicate check
+     * Update shelf — duplicate check
      */
     public function update($id, $data) {
         // Duplicate check
@@ -112,7 +112,7 @@ class Shelf {
         $fields = [];
         $params = [];
 
-        // ✅ Table column တွေနဲ့ ကိုက်
+        // Table column
         $allowedFields = ['name', 'location', 'rack_number', 'capacity', 'status'];
 
         foreach ($allowedFields as $field) {
@@ -132,7 +132,7 @@ class Shelf {
     }
 
     /**
-     * ✅ Delete shelf — books.shelf_id → NULL အရင်
+     * Delete shelf — books.shelf_id → NULL
      */
     public function delete($id) {
         $stmt = $this->db->prepare("UPDATE books SET shelf_id = NULL WHERE shelf_id = ?");

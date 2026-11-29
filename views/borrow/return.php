@@ -24,7 +24,7 @@ $borrowModel = new Borrow();
 $bookModel = new Book();
 $memberModel = new Member();
 
-// ✅ Get fine settings from database
+// Get fine settings from database
 require_once __DIR__ . '/../../models/Setting.php';
 $settingModel = new Setting();
 $finePerDay = $settingModel->getFinePerDay();
@@ -185,19 +185,19 @@ ob_start();
                             </div>
 
                             <div id="fineInfo" style="display:none;">
-    <div class="alert alert-warning">
-        <i class="fas fa-coins me-2"></i>
-        <strong>Fine Amount:</strong>
-        <span id="fineAmount" class="h5">0 ကျပ်</span>  <!-- ✅ "0 ကျပ်" -->
-        <br>
-        <small>
-            Fine is calculated automatically based on overdue days.
-            <?php if ($gracePeriod > 0): ?>
-                <br>Grace period: <?php echo $gracePeriod; ?> day(s)
-            <?php endif; ?>
-        </small>
-    </div>
-</div>
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-coins me-2"></i>
+                                    <strong>Fine Amount:</strong>
+                                    <span id="fineAmount" class="h5">0 ကျပ်</span>
+                                    <br>
+                                    <small>
+                                        Fine is calculated automatically based on overdue days.
+                                        <?php if ($gracePeriod > 0): ?>
+                                            <br>Grace period: <?php echo $gracePeriod; ?> day(s)
+                                        <?php endif; ?>
+                                    </small>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -216,25 +216,24 @@ ob_start();
 </div>
 
 <script>
-
     // ============================================
-// ✅ Settings (PHP ကနေ ယူ)
-// ============================================
-const FINE_PER_DAY = <?php echo (float)$finePerDay; ?>;
-const GRACE_PERIOD = <?php echo (int)$gracePeriod; ?>;
-const MAX_FINE_AMOUNT = <?php echo (float)$maxFineAmount; ?>;
+    // Settings
+    // ============================================
+    const FINE_PER_DAY = <?php echo (float)$finePerDay; ?>;
+    const GRACE_PERIOD = <?php echo (int)$gracePeriod; ?>;
+    const MAX_FINE_AMOUNT = <?php echo (float)$maxFineAmount; ?>;
 
-console.log('💰 Fine settings:', {
-    FINE_PER_DAY,
-    GRACE_PERIOD,
-    MAX_FINE_AMOUNT
-});
+    console.log('Fine settings:', {
+        FINE_PER_DAY,
+        GRACE_PERIOD,
+        MAX_FINE_AMOUNT
+    });
 
     // ============================================
     // Global Variables
     // ============================================
-    console.log('✅ APP_URL:', APP_URL);
-    console.log('✅ CSRF_TOKEN:', CSRF_TOKEN);
+    console.log('APP_URL:', APP_URL);
+    console.log('CSRF_TOKEN:', CSRF_TOKEN);
 
     // Prevent duplicate search
     let isSearchingBarcode = false;
@@ -249,7 +248,7 @@ console.log('💰 Fine settings:', {
         // ==========================================
         // BARCODE SCANNER - Enter key ONLY
         // ==========================================
-        // USB Scanner က barcode ရိုက်ပြီး Enter key ကို auto-send လုပ်တယ်
+        // auto send key
         $('#barcodeScanner').on('keypress', function(e) {
             if (e.which === 13) {
                 e.preventDefault();
@@ -257,7 +256,7 @@ console.log('💰 Fine settings:', {
             }
         });
 
-        // ❌ input auto-search ကို ဖျက် (scanner ရဲ့ Enter key ကို သုံး)
+        // delete input auto-search, use key
 
         // ==========================================
         // BORROW SELECTION
@@ -278,65 +277,67 @@ console.log('💰 Fine settings:', {
         // FORM SUBMISSION
         // ==========================================
         $('#returnForm').on('submit', function(e) {
-    e.preventDefault();
+            e.preventDefault();
 
-    const id = $('#borrowId').val();
-    if (!id) {
-        Swal.fire('Error', 'Please select a borrowing record', 'error');
-        return;
-    }
-
-    // ✅ FormData သုံး
-    const formData = new FormData(this);
-    formData.append('_method', 'PUT');
-    formData.append('csrf_token', CSRF_TOKEN);
-
-    Swal.fire({
-        title: 'Processing Return...',
-        text: 'Please wait...',
-        allowOutsideClick: false,
-        didOpen: () => Swal.showLoading()
-    });
-
-    $.ajax({
-        url: APP_URL + '/api/borrow/index.php?id=' + id,
-        method: 'POST',
-        data: formData,
-        processData: false,
-        contentType: false,
-        headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
-        dataType: 'json',
-        success: function(response) {
-    Swal.close();
-    if (response.success) {
-        let message = response.message || 'Book returned successfully';
-        if (response.data && response.data.fine_amount > 0) {
-            message += ' Fine: ' + response.data.fine_amount.toLocaleString() + ' ကျပ်';  // ✅ "ကျပ်"
-        }
-                Swal.fire({
-                    icon: 'success',
-                    title: '✅ Returned!',
-                    text: message,
-                    timer: 3000,
-                    showConfirmButton: false
-                }).then(() => {
-                    window.location.href = APP_URL + '/views/borrow/index.php';
-                });
-            } else {
-                Swal.fire('Error', response.message, 'error');
+            const id = $('#borrowId').val();
+            if (!id) {
+                Swal.fire('Error', 'Please select a borrowing record', 'error');
+                return;
             }
-        },
-        error: function(xhr) {
-            Swal.close();
-            let message = 'Failed to return book';
-            try {
-                const response = JSON.parse(xhr.responseText);
-                if (response.message) message = response.message;
-            } catch (e) {}
-            Swal.fire('Error (' + xhr.status + ')', message, 'error');
-        }
-    });
-});
+
+            // use formData
+            const formData = new FormData(this);
+            formData.append('_method', 'PUT');
+            formData.append('csrf_token', CSRF_TOKEN);
+
+            Swal.fire({
+                title: 'Processing Return...',
+                text: 'Please wait...',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            $.ajax({
+                url: APP_URL + '/api/borrow/index.php?id=' + id,
+                method: 'POST',
+                data: formData,
+                processData: false,
+                contentType: false,
+                headers: {
+                    'X-CSRF-TOKEN': CSRF_TOKEN
+                },
+                dataType: 'json',
+                success: function(response) {
+                    Swal.close();
+                    if (response.success) {
+                        let message = response.message || 'Book returned successfully';
+                        if (response.data && response.data.fine_amount > 0) {
+                            message += ' Fine: ' + response.data.fine_amount.toLocaleString() + ' ကျပ်'; // ✅ "ကျပ်"
+                        }
+                        Swal.fire({
+                            icon: 'success',
+                            title: '✅ Returned!',
+                            text: message,
+                            timer: 3000,
+                            showConfirmButton: false
+                        }).then(() => {
+                            window.location.href = APP_URL + '/views/borrow/index.php';
+                        });
+                    } else {
+                        Swal.fire('Error', response.message, 'error');
+                    }
+                },
+                error: function(xhr) {
+                    Swal.close();
+                    let message = 'Failed to return book';
+                    try {
+                        const response = JSON.parse(xhr.responseText);
+                        if (response.message) message = response.message;
+                    } catch (e) {}
+                    Swal.fire('Error (' + xhr.status + ')', message, 'error');
+                }
+            });
+        });
 
         // ==========================================
         // RESET BUTTON
@@ -381,7 +382,7 @@ console.log('💰 Fine settings:', {
         }
 
         if (isSearchingBarcode) {
-            console.log('⏭️ Already searching, skipping');
+            console.log('⏭Already searching, skipping');
             return;
         }
 
@@ -408,7 +409,7 @@ console.log('💰 Fine settings:', {
                 if (response.success && response.data) {
                     const record = response.data;
 
-                    // ✅ Show success status
+                    // Show success status
                     $('#barcodeStatus').html(`
                     <div class="alert alert-success py-2 mb-0">
                         <i class="fas fa-check-circle me-1"></i>
@@ -420,10 +421,10 @@ console.log('💰 Fine settings:', {
                     </div>
                 `);
 
-                    // ✅ Auto-select
+                    // Auto-select
                     $('#borrowSelect').val(record.id).trigger('change');
 
-                    // ✅ Clear input ONLY after success
+                    // Clear input only after success
                     $('#barcodeScanner').val('').focus();
 
                 } else {
@@ -440,7 +441,7 @@ console.log('💰 Fine settings:', {
                         $('#barcodeScanner').removeClass('is-invalid');
                     }, 10000);
 
-                    // ✅ Clear input on failure too
+                    // Clear input on failure 
                     $('#barcodeScanner').val('').focus();
                 }
             },
@@ -470,73 +471,73 @@ console.log('💰 Fine settings:', {
     // LOAD BORROWING INFO
     // ============================================
     function loadBorrowingInfo(id) {
-    $.ajax({
-        url: APP_URL + '/api/borrow/index.php?id=' + id,
-method: 'GET',
-        dataType: 'json',
-        success: function(response) {
-            if (response.success) {
-                const data = response.data;
-                
-                // ✅ Display book info
-                $('#infoBook').text(data.book_title || '-');
-                $('#infoCopy').text(data.copy_number || data.copy_barcode || '-');
-                $('#infoMember').text(data.member_name || '-');
-                $('#infoDueDate').text(formatDate(data.due_date));
-                
-                // ✅ Status — Dynamic (overdue check ပါ)
-                $('#infoStatus').html(getStatusBadgeHtml(data.status, data.due_date));
-                
-                $('#borrowInfo').show();
+        $.ajax({
+            url: APP_URL + '/api/borrow/index.php?id=' + id,
+            method: 'GET',
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    const data = response.data;
 
-                // ✅ Dynamic Overdue Check
-const overdue = data.due_date && isOverdue(data.due_date);
+                    // Display book info
+                    $('#infoBook').text(data.book_title || '-');
+                    $('#infoCopy').text(data.copy_number || data.copy_barcode || '-');
+                    $('#infoMember').text(data.member_name || '-');
+                    $('#infoDueDate').text(formatDate(data.due_date));
 
-if (overdue) {
-    const days = daysOverdue(data.due_date);
-    const chargeableDays = Math.max(0, days - GRACE_PERIOD);
-    let fine = chargeableDays * FINE_PER_DAY;
-    
-    // ✅ Max fine ကို မကျော်စေရန်
-    if (fine > MAX_FINE_AMOUNT) {
-        fine = MAX_FINE_AMOUNT;
-    }
-    
-    // ✅ MMK format
-    const fineFormatted = fine.toLocaleString() + ' ကျပ်';
-    
-    // Show fine info
-    $('#fineInfo').show();
-    $('#fineAmount').text(fineFormatted);
-    
-    // Show overdue alert (if not exists)
-    if ($('#overdueAlert').length === 0) {
-        $('#borrowInfo').append(`
+                    // Status — Dynamic, check overdue
+                    $('#infoStatus').html(getStatusBadgeHtml(data.status, data.due_date));
+
+                    $('#borrowInfo').show();
+
+                    // Dynamic Overdue Check
+                    const overdue = data.due_date && isOverdue(data.due_date);
+
+                    if (overdue) {
+                        const days = daysOverdue(data.due_date);
+                        const chargeableDays = Math.max(0, days - GRACE_PERIOD);
+                        let fine = chargeableDays * FINE_PER_DAY;
+
+                        // check maxfine
+                        if (fine > MAX_FINE_AMOUNT) {
+                            fine = MAX_FINE_AMOUNT;
+                        }
+
+                        // MMK format
+                        const fineFormatted = fine.toLocaleString() + ' ကျပ်';
+
+                        // Show fine info
+                        $('#fineInfo').show();
+                        $('#fineAmount').text(fineFormatted);
+
+                        // Show overdue alert (if not exists)
+                        if ($('#overdueAlert').length === 0) {
+                            $('#borrowInfo').append(`
             <div id="overdueAlert" class="alert alert-danger mt-2">
                 <i class="fas fa-exclamation-triangle me-2"></i>
                 This book is <strong>${days} days overdue</strong>.
                 Fine will be calculated (${fineFormatted}).
             </div>
         `);
-    } else {
-        $('#overdueAlert').html(`
+                        } else {
+                            $('#overdueAlert').html(`
             <i class="fas fa-exclamation-triangle me-2"></i>
             This book is <strong>${days} days overdue</strong>.
             Fine will be calculated (${fineFormatted}).
         `);
-    }
-} else {
-    // ✅ Hide alert if not overdue
-    $('#fineInfo').hide();
-    $('#overdueAlert').remove();
-}
+                        }
+                    } else {
+                        // Hide alert if not overdue
+                        $('#fineInfo').hide();
+                        $('#overdueAlert').remove();
+                    }
+                }
+            },
+            error: function(xhr) {
+                console.error('❌ Error loading borrow info:', xhr);
             }
-        },
-        error: function(xhr) {
-            console.error('❌ Error loading borrow info:', xhr);
-        }
-    });
-}
+        });
+    }
 
     // ============================================
     // HELPER FUNCTIONS
@@ -561,57 +562,55 @@ if (overdue) {
     }
 
     function getStatusBadgeHtml(status, dueDate = null) {
-    // ✅ Dynamic Overdue Check
-    // status = 'borrowed' ဖြစ်ပေမဲ့ due_date အတိတ်ရက် ဖြစ်ရင် 'overdue' ပြ
-    if (status === 'borrowed' && dueDate && isOverdue(dueDate)) {
-        status = 'overdue';
+        // Dynamic Overdue Check
+        // show overdue if borrowed over
+        if (status === 'borrowed' && dueDate && isOverdue(dueDate)) {
+            status = 'overdue';
+        }
+
+        const colors = {
+            'borrowed': 'warning',
+            'returned': 'success',
+            'overdue': 'danger',
+            'lost': 'dark',
+            'damaged': 'danger',
+            'renewed': 'info'
+        };
+        const color = colors[status] || 'secondary';
+        const label = status.charAt(0).toUpperCase() + status.slice(1);
+        return `<span class="badge bg-${color}">${label}</span>`;
     }
-    
-    const colors = {
-        'borrowed': 'warning',
-        'returned': 'success',
-        'overdue': 'danger',
-        'lost': 'dark',
-        'damaged': 'danger',
-        'renewed': 'info'
-    };
-    const color = colors[status] || 'secondary';
-    const label = status.charAt(0).toUpperCase() + status.slice(1);
-    return `<span class="badge bg-${color}">${label}</span>`;
-}
 
 
-// ============================================
-// ✅ BARCODE SCANNER — Return Page
-// ============================================
+    // ============================================
+    // BARCODE SCANNER — Return Page
+    // ============================================
 
-const returnScanner = new BarcodeScanner('#barcodeScanner', {
-    placeholder: '🔍 Scan book barcode to return...',
-    minLength: 3,
-    onScan: function(value) {
-        console.log('📷 Return scan:', value);
-        searchByBarcode();
-    }
-});
+    const returnScanner = new BarcodeScanner('#barcodeScanner', {
+        placeholder: '🔍 Scan book barcode to return...',
+        minLength: 3,
+        onScan: function(value) {
+            console.log('📷 Return scan:', value);
+            searchByBarcode();
+        }
+    });
 
-// ✅ F2 shortcut
-document.addEventListener('keydown', function(e) {
-    if (e.key === 'F2') {
-        e.preventDefault();
-        returnScanner.focus();
-        Swal.fire({
-            icon: 'info',
-            title: 'Scan Mode',
-            text: 'Scan book barcode to return',
-            timer: 1000,
-            showConfirmButton: false
-        });
-    }
-});
+    // F2 shortcut
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'F2') {
+            e.preventDefault();
+            returnScanner.focus();
+            Swal.fire({
+                icon: 'info',
+                title: 'Scan Mode',
+                text: 'Scan book barcode to return',
+                timer: 1000,
+                showConfirmButton: false
+            });
+        }
+    });
 
-console.log('✅ Return scanner ready — F2: Scan');
-
-
+    console.log('Return scanner ready — F2: Scan');
 </script>
 
 <style>

@@ -5,7 +5,7 @@
 $page_title = 'Change Password';
 $active_page = 'change-password';
 
-// ✅ Add required includes
+// Add required includes
 require_once __DIR__ . '/../../config/config.php';
 require_once __DIR__ . '/../../config/database.php';
 require_once __DIR__ . '/../../includes/session.php';
@@ -13,7 +13,7 @@ require_once __DIR__ . '/../../includes/functions.php';
 require_once __DIR__ . '/../../includes/auth.php';
 require_once __DIR__ . '/../../includes/csrf.php';
 
-// ✅ Check login
+// Check login
 require_login();
 
 $userId = get_user_id();
@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $success = 'Password changed successfully! Please login again.';
                     log_activity($userId, 'change_password', 'Password changed successfully');
                     
-                    // ✅ Optional: Auto logout after password change
+                    // Optional: Auto logout after password change
                     // session_destroy();
                     // header('Location: ' . APP_URL . '/views/auth/login.php');
                     // exit;

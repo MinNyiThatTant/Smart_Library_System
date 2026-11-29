@@ -15,7 +15,7 @@ class Member
     }
 
     /**
-     * Get all members with filters - FIXED SEARCH
+     * Get all members with filters - SEARCH
      */
     public function getAll($limit = null, $offset = null, $filters = [])
     {
@@ -76,7 +76,7 @@ class Member
     }
 
     /**
-     * Get member count with filters - FIXED SEARCH
+     * Get member count with filters - SEARCH
      */
     public function getCount($filters = [])
     {
@@ -311,7 +311,7 @@ class Member
     }
 
     /**
-     * ✅ Create new member with user account
+     * Create new member with user account
      * Returns: array with member_id and user_id on success, false on failure
      */
     public function create($data)
@@ -321,14 +321,14 @@ class Member
 
         $this->db->beginTransaction();
         try {
-            // ✅ Create user first using User model
+            // Create user first using User model
             $userModel = new User();
             
-            // ✅ Prepare user data
+            // Prepare user data
             $userData = [
                 'username' => $data['username'],
                 'email' => $data['email'],
-                'password' => $data['password'], // Will be hashed in User model
+                'password' => $data['password'], // hashed in User model
                 'full_name' => $data['full_name'],
                 'role' => $data['membership_type'] === 'teacher' ? 'teacher' : 'student',
                 'department' => $data['department'] ?? null,
@@ -344,31 +344,31 @@ class Member
                 'is_active' => 1
             ];
 
-            // Add student specific fields
+            // student specific fields
             if (($data['membership_type'] ?? '') === 'student') {
                 $userData['academic_year'] = $data['academic_year'] ?? null;
                 $userData['class_year'] = $data['class_year'] ?? null;
                 $userData['roll_number'] = $data['roll_number'] ?? null;
             }
 
-            // Add teacher specific fields
+            // teacher specific fields
             if (($data['membership_type'] ?? '') === 'teacher') {
                 $userData['position'] = $data['position'] ?? null;
                 $userData['staff_id'] = $data['staff_id'] ?? null;
                 $userData['started_date'] = $data['started_date'] ?? null;
             }
 
-            // ✅ Create user
+            // Create user
             $userCreated = $userModel->create($userData);
             if (!$userCreated) {
                 throw new Exception('Failed to create user account');
             }
 
-            // ✅ Get the user ID
+            // Get the user ID
             $userId = $this->db->lastInsertId();
             error_log("User ID created: " . $userId);
 
-            // ✅ Create member record
+            // Create member record
             $sql = "INSERT INTO {$this->table} 
                 (user_id, membership_number, membership_type, join_date, expiry_date, 
                  borrow_limit, current_borrowed, total_borrowed, total_fines, 
@@ -407,7 +407,7 @@ class Member
             $memberId = $this->db->lastInsertId();
             error_log("Member ID created: " . $memberId);
 
-            // ✅ Return both IDs
+            // Return both IDs
             return [
                 'member_id' => $memberId,
                 'user_id' => $userId
@@ -528,8 +528,8 @@ class Member
      */
     public function updateBorrowCount($memberId, $increment = true)
 {
-    // ✅ Increment — total_borrowed ပါ တိုး
-    // ✅ Decrement — current_borrowed ကို 0 အောက် မကျ
+    // Increment — total_borrowed increase  
+    // Decrement — current_borrowed !< 0
     if ($increment) {
         $sql = "UPDATE {$this->table} SET 
                 current_borrowed = current_borrowed + 1,
@@ -538,7 +538,7 @@ class Member
         $stmt = $this->db->prepare($sql);
         return $stmt->execute([$memberId]);
     } else {
-        // ✅ GREATEST(0, current_borrowed - 1) — negative မဖြစ်
+        // GREATEST(0, current_borrowed - 1) — non negative 
         $sql = "UPDATE {$this->table} SET 
                 current_borrowed = GREATEST(0, current_borrowed - 1)
                 WHERE id = ?";
@@ -624,7 +624,7 @@ public function getForDataTable($params = [])
             WHERE 1=1";
     $whereParams = [];
 
-    // ✅ Global search
+    // Global search
     if (!empty($search)) {
         $s = '%' . $search . '%';
         $sql .= " AND (u.full_name LIKE ? OR u.email LIKE ? 
@@ -633,7 +633,7 @@ public function getForDataTable($params = [])
         $whereParams = array_merge($whereParams, [$s, $s, $s, $s, $s, $s]);
     }
 
-    // ✅ Custom filters
+    // Custom filters
     if (!empty($params['filters']['search'])) {
         $s = '%' . $params['filters']['search'] . '%';
         $sql .= " AND (u.full_name LIKE ? OR u.email LIKE ? 
@@ -653,7 +653,7 @@ public function getForDataTable($params = [])
         $whereParams[] = $params['filters']['department'];
     }
 
-    // ✅ Counts
+    // Counts
     $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM {$this->table}");
     $stmtCount->execute();
     $recordsTotal = $stmtCount->fetchColumn();
@@ -664,7 +664,7 @@ public function getForDataTable($params = [])
     $stmtFiltered->execute($whereParams);
     $recordsFiltered = $stmtFiltered->fetchColumn();
 
-    // ✅ Order + Limit
+    // Order + Limit
     $sql .= " ORDER BY $orderBy $orderDir";
     if ($length != -1) {
         $sql .= " LIMIT ? OFFSET ?";

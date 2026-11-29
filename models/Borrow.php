@@ -105,8 +105,8 @@ class Borrow
     }
 
     /**
-     * ✅ Get ALL active borrowings for return page
-     * (overdue, borrowed, renewed — အားလုံး)
+     * Get ALL active borrowings for return page
+     * (overdue, borrowed, renewed)
      */
     public function getActiveBorrowingsList()
     {
@@ -320,7 +320,7 @@ class Borrow
                     $chargeableDays = $daysOverdue - $gracePeriod;
                     $fineAmount = $chargeableDays * $this->getFinePerDay();
 
-                    // ✅ Max fine ကို မကျော်စေရန်
+                    // Max fine
                     $maxFine = $this->getMaxFineAmount();
                     if ($fineAmount > $maxFine) {
                         $fineAmount = $maxFine;
@@ -328,7 +328,7 @@ class Borrow
                 }
             }
 
-            
+
 
             $sql = "UPDATE {$this->table} SET 
                     return_date = ?,
@@ -374,7 +374,7 @@ class Borrow
             if ($member && $member['current_borrowed'] > 0) {
                 $memberModel->updateBorrowCount($borrowing['member_id'], false);
             } else {
-                // ✅ current_borrowed = 0 
+                // current_borrowed = 0 
                 error_log("⚠️ Member {$borrowing['member_id']} current_borrowed already 0");
             }
 
@@ -417,14 +417,15 @@ class Borrow
         }
     }
 
-    public function getMaxFineAmount() {
-    try {
-        $settings = new Setting();
-        return floatval($settings->get('max_fine_amount', '50000'));
-    } catch (Exception $e) {
-        return 50000;  // ✅ Default 50,000 MMK
+    public function getMaxFineAmount()
+    {
+        try {
+            $settings = new Setting();
+            return floatval($settings->get('max_fine_amount', '50000'));
+        } catch (Exception $e) {
+            return 50000;  // Default 50,000 MMK
+        }
     }
-}
 
     /**
      * Recalculate book counts from book_copies
@@ -762,7 +763,7 @@ class Borrow
 
     /**
      * DataTable Server-side: Get borrowings
-     * ✅ FIXED: Search box + Renewed filter
+     * Search box + Renewed filter
      */
     public function getForDataTable($params = [])
     {
@@ -784,19 +785,19 @@ class Borrow
         ];
         $orderBy = $columns[$orderColumn] ?? 'b.id';
 
-        // ✅ DataTable search box + Filter form search — နှစ်ခုလုံး
+        // DataTable search box + Filter form search
         $dtSearch     = $params['search']['value'] ?? '';       // DataTable built-in
         $filterSearch = $params['filters']['search'] ?? '';     // Filter form
 
-        // DataTable search က ဦးစားပေး၊ မရှိရင် filter form search ကို သုံး
+        // DataTable search use filter form search 
         $search = !empty($dtSearch) ? $dtSearch : $filterSearch;
 
-        // ✅ recordsTotal — borrowings table ရဲ့ စုစုပေါင်း
+        // recordsTotal — borrowings table total
         $stmtCount = $this->db->prepare("SELECT COUNT(*) FROM {$this->table}");
         $stmtCount->execute();
         $recordsTotal = (int)$stmtCount->fetchColumn();
 
-        // ✅ Base FROM + JOIN
+        // Base FROM + JOIN
         $baseFrom = "FROM {$this->table} b
                      INNER JOIN members m ON b.member_id = m.id
                      INNER JOIN users u ON m.user_id = u.id
@@ -804,11 +805,11 @@ class Borrow
                      INNER JOIN book_copies bc ON b.book_copy_id = bc.id
                      WHERE 1=1";
 
-        // ✅ WHERE conditions
+        // WHERE conditions
         $whereSql = "";
         $whereParams = [];
 
-        // ✅ Search — DataTable ဒါမှမဟုတ် Filter form
+        // Search — DataTable (or) Filter form
         if (!empty($search)) {
             $s = '%' . $search . '%';
             $whereSql .= " AND (u.full_name LIKE ? OR bk.title LIKE ? 
@@ -816,7 +817,7 @@ class Borrow
             $whereParams = array_merge($whereParams, [$s, $s, $s, $s]);
         }
 
-        // ✅ Status filter — renewed အပါအဝင်
+        // Status filter — renewed 
         if (!empty($params['filters']['status'])) {
             $status = $params['filters']['status'];
             if ($status === 'overdue') {
@@ -827,7 +828,7 @@ class Borrow
             } elseif ($status === 'returned') {
                 $whereSql .= " AND b.status IN ('returned', 'lost', 'damaged')";
             } elseif ($status === 'renewed') {
-                // ✅ Renewed — renewal_count > 0
+                // Renewed — renewal_count > 0
                 $whereSql .= " AND b.renewal_count > 0";
             } else {
                 $whereSql .= " AND b.status = ?";
@@ -847,7 +848,7 @@ class Borrow
             $whereParams[] = $params['filters']['date_to'];
         }
 
-        // ✅ recordsFiltered — သီးသန့် count query
+        // recordsFiltered — only count query
         $countSql = "SELECT COUNT(*) FROM {$this->table} b WHERE 1=1";
         $countParams = [];
 
@@ -873,7 +874,7 @@ class Borrow
             } elseif ($status === 'returned') {
                 $countSql .= " AND b.status IN ('returned', 'lost', 'damaged')";
             } elseif ($status === 'renewed') {
-                // ✅ Renewed — renewal_count > 0
+                // Renewed — renewal_count > 0
                 $countSql .= " AND b.renewal_count > 0";
             } else {
                 $countSql .= " AND b.status = ?";
@@ -897,7 +898,7 @@ class Borrow
         $stmtFiltered->execute($countParams);
         $recordsFiltered = (int)$stmtFiltered->fetchColumn();
 
-        // ✅ Data query
+        // Data query
         $sql = "SELECT b.*, 
                        u.full_name as member_name, u.email as member_email,
                        m.membership_number,
