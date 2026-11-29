@@ -277,7 +277,7 @@ $(document).on('click', '.delete-publisher', function() {
     
     let warningText = `Delete publisher "<strong>${name}</strong>"?`;
     if (bookCount > 0) {
-        warningText += `<br><br><span class="text-danger">⚠️ This publisher has ${bookCount} book(s).</span><br>Books will not be deleted but will become "Unknown Publisher".`;
+        warningText += `<br><br><span class="text-danger">This publisher has ${bookCount} book(s).</span><br>Books will not be deleted but will become "Unknown Publisher".`;
     }
     
     Swal.fire({

@@ -22,7 +22,7 @@ if (!has_role('admin') && !has_role('super_admin')) {
 
 $isSuperAdmin = has_role('super_admin');
 
-// ✅ Get existing backups
+// Get existing backups
 $backupDir = BASE_PATH . '/backups/';
 $backups = [];
 
@@ -54,7 +54,7 @@ ob_start();
 </div>
 
 <div class="row">
-    <!-- ✅ Backup Section -->
+    <!-- Backup Section -->
     <div class="col-md-6">
         <div class="card shadow mb-4">
             <div class="card-header py-3 bg-success text-white">
@@ -79,7 +79,7 @@ ob_start();
         </div>
     </div>
 
-    <!-- ✅ Restore Section — Super Admin Only -->
+    <!-- Restore Section — Super Admin Only -->
     <div class="col-md-6">
         <div class="card shadow mb-4">
             <div class="card-header py-3 bg-warning text-dark">
@@ -121,7 +121,7 @@ ob_start();
     </div>
 </div>
 
-<!-- ✅ Existing Backups -->
+<!-- Existing Backups -->
 <?php if (!empty($backups)): ?>
 <div class="card shadow mb-4">
     <div class="card-header py-3 d-flex justify-content-between align-items-center">
@@ -157,7 +157,7 @@ ob_start();
 </div>
 <?php endif; ?>
 
-<!-- ✅ System Info -->
+<!-- System Info -->
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">
@@ -198,7 +198,7 @@ ob_start();
 </div>
 
 <script>
-// ✅ Download Backup
+// Download Backup
 function downloadBackup() {
     Swal.fire({
         title: 'Create Backup?',
@@ -233,7 +233,7 @@ function downloadBackup() {
     });
 }
 
-// ✅ Restore Form
+// Restore Form
 $('#restoreForm').on('submit', function(e) {
     e.preventDefault();
     

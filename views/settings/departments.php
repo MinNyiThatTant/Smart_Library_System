@@ -18,7 +18,7 @@ require_role('admin');
 $db = Database::getInstance()->getConnection();
 
 // ============================================
-// ✅ Handle Add
+// Handle Add
 // ============================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_department'])) {
     if (verify_csrf()) {
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_department'])) {
         
         if (!empty($name)) {
             try {
-                // ✅ Duplicate check — case-insensitive
+                // Duplicate check — case-insensitive
                 $checkStmt = $db->prepare("
                     SELECT id, name FROM departments 
                     WHERE LOWER(TRIM(name)) = LOWER(TRIM(?))
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_department'])) {
 }
 
 // ============================================
-// ✅ Handle Edit
+// Handle Edit
 // ============================================
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_department'])) {
     if (verify_csrf()) {
@@ -72,7 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_department'])) {
         
         if ($id && !empty($name)) {
             try {
-                // ✅ Duplicate check (တခြား ID နဲ့)
+                // Duplicate check
                 $checkStmt = $db->prepare("
                     SELECT id FROM departments 
                     WHERE LOWER(TRIM(name)) = LOWER(TRIM(?)) AND id != ?
@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_department'])) {
                 if ($checkStmt->fetch()) {
                     $_SESSION['flash_error'] = "Department \"{$name}\" already exists.";
                 } else {
-                    // ✅ မူရင်း name ကို ယူ (users ရဲ့ department update အတွက်)
+                    // take original name for user and department
                     $oldStmt = $db->prepare("SELECT name FROM departments WHERE id = ?");
                     $oldStmt->execute([$id]);
                     $oldDept = $oldStmt->fetch();
@@ -94,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_department'])) {
                     ");
                     $stmt->execute([$name, $code, $description, $status, $id]);
                     
-                    // ✅ Users ရဲ့ department ကို update
+                    // update user's department
                     if ($oldDept && $oldDept['name'] !== $name) {
                         $stmt = $db->prepare("UPDATE users SET department = ? WHERE department = ?");
                         $stmt->execute([$name, $oldDept['name']]);
@@ -115,24 +115,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['edit_department'])) {
 }
 
 // ============================================
-// ✅ Handle Delete
+// Handle Delete
 // ============================================
 if (isset($_GET['delete'])) {
     $id = (int)$_GET['delete'];
     
     if ($id) {
         try {
-            // ✅ Department ရဲ့ name ကို အရင်ယူ
+            // take department name
             $stmt = $db->prepare("SELECT name FROM departments WHERE id = ?");
             $stmt->execute([$id]);
             $dept = $stmt->fetch();
             
             if ($dept) {
-                // ✅ Users ရဲ့ department ကို NULL လုပ်
+                // NULL user department
                 $stmt = $db->prepare("UPDATE users SET department = NULL WHERE department = ?");
                 $stmt->execute([$dept['name']]);
                 
-                // ✅ ပြီးမှ department ဖျက်
+                // delete department
                 $stmt = $db->prepare("DELETE FROM departments WHERE id = ?");
                 $stmt->execute([$id]);
                 
@@ -150,7 +150,7 @@ if (isset($_GET['delete'])) {
 }
 
 // ============================================
-// ✅ Get all departments
+// Get all departments
 // ============================================
 $stmt = $db->query("SELECT * FROM departments ORDER BY name");
 $departments = $stmt->fetchAll();
@@ -258,7 +258,7 @@ ob_start();
                                             </td>
                                             <td>
                                                 <div class="btn-group btn-group-sm">
-                                                    <!-- ✅ Edit Button -->
+                                                    <!-- Edit Button -->
                                                     <button class="btn btn-primary edit-dept-btn"
                                                         data-id="<?php echo $dept['id']; ?>"
                                                         data-name="<?php echo htmlspecialchars($dept['name'], ENT_QUOTES); ?>"
@@ -270,7 +270,7 @@ ob_start();
                                                         title="Edit">
                                                         <i class="fas fa-edit"></i>
                                                     </button>
-                                                    <!-- ✅ Delete Button -->
+                                                    <!-- Delete Button -->
                                                     <a href="?delete=<?php echo $dept['id']; ?>" 
                                                        class="btn btn-danger"
                                                        onclick="return confirm('Delete department <?php echo htmlspecialchars($dept['name'], ENT_QUOTES); ?>?\n\nUsers with this department will have it cleared.');"
@@ -299,7 +299,7 @@ ob_start();
 </div>
 
 <!-- ========================================== -->
-<!-- ✅ Edit Department Modal                   -->
+<!-- Edit Department Modal                   -->
 <!-- ========================================== -->
 <div class="modal fade" id="editDepartmentModal" tabindex="-1">
     <div class="modal-dialog">
@@ -349,7 +349,7 @@ ob_start();
 
 <script>
 $(document).ready(function() {
-    // ✅ DataTable
+    // DataTable
     if ($.fn.DataTable) {
         $('#departmentsTable').DataTable({
             pageLength: 25,
@@ -363,7 +363,7 @@ $(document).ready(function() {
         });
     }
 
-    // ✅ Edit button
+    // Edit button
     $(document).on('click', '.edit-dept-btn', function() {
         $('#editDeptId').val($(this).data('id'));
         $('#editDeptName').val($(this).data('name'));

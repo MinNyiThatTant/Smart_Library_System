@@ -17,8 +17,8 @@ require_once __DIR__ . '/../../includes/maintenance.php';
 
 require_login();
 
-// ✅ Admin/Super Admin — Settings အားလုံး
-// ✅ User — Dark Mode ပဲ
+// Admin/Super Admin — all Settings 
+// User — Dark Mode 
 $isAdmin = has_role('admin') || has_role('super_admin');
 
 $settingModel = new Setting();
@@ -36,14 +36,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (strpos($key, 'setting_') === 0) {
                 $settingKey = substr($key, 8);
 
-                // ✅ User — dark_mode ပဲ ပြင်ခွင့်
+                // User — dark_mode 
                 if (!$isAdmin && $settingKey !== 'dark_mode') {
                     continue;
                 }
 
                 $settingModel->set($settingKey, $value);
 
-                // ✅ Handle dark_mode cookie
+                // Handle dark_mode cookie
                 if ($settingKey === 'dark_mode') {
                     if ($value === 'true') {
                         setcookie('dark_mode', 'enabled', time() + (86400 * 365), '/');
@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $settings = $settingModel->getAll();
 $categories = $settingModel->getCategories();
 
-// ✅ Check dark mode cookie
+// Check dark mode cookie
 $darkModeEnabled = isset($_COOKIE['dark_mode']) && $_COOKIE['dark_mode'] === 'enabled';
 
 ob_start();
@@ -103,7 +103,7 @@ ob_start();
     </div>
 <?php endif; ?>
 
-<!-- ✅ User — Dark Mode Card ပဲ ပြ -->
+<!-- User — show only Dark Mode Card -->
 <?php if (!$isAdmin): ?>
     <div class="row justify-content-center">
         <div class="col-md-6">
@@ -143,7 +143,7 @@ ob_start();
     </div>
 <?php else: ?>
 
-    <!-- ✅ Admin — Settings အားလုံး -->
+    <!-- Admin — all Settings -->
     <div class="row">
         <!-- Sidebar Categories -->
         <div class="col-md-3">
@@ -191,12 +191,12 @@ ob_start();
 
                     <hr>
 
-<!-- ✅ Maintenance Mode Toggle -->
-<button class="btn btn-<?php echo is_maintenance_mode() ? 'success' : 'secondary'; ?> w-100 mb-2" 
-        onclick="toggleMaintenance()">
-    <i class="fas fa-tools me-2"></i>
-    <?php echo is_maintenance_mode() ? 'Disable Maintenance' : 'Enable Maintenance'; ?>
-</button>
+                    <!-- Maintenance Mode Toggle -->
+                    <button class="btn btn-<?php echo is_maintenance_mode() ? 'success' : 'secondary'; ?> w-100 mb-2"
+                        onclick="toggleMaintenance()">
+                        <i class="fas fa-tools me-2"></i>
+                        <?php echo is_maintenance_mode() ? 'Disable Maintenance' : 'Enable Maintenance'; ?>
+                    </button>
 
                     <button class="btn btn-danger w-100 mb-2" onclick="clearCache()">
                         <i class="fas fa-trash me-2"></i>Clear Cache
@@ -282,7 +282,7 @@ ob_start();
 
 <script>
     // ============================================
-    // ✅ TOGGLE DARK MODE
+    // TOGGLE DARK MODE
     // ============================================
     function toggleDarkMode() {
         const isDark = document.cookie.includes('dark_mode=enabled');
@@ -293,7 +293,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ CLEAR CACHE
+    // CLEAR CACHE
     // ============================================
     function clearCache() {
         Swal.fire({
@@ -342,7 +342,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ BACKUP DATABASE
+    // BACKUP DATABASE
     // ============================================
     function backupDatabase() {
         Swal.fire({
@@ -383,7 +383,7 @@ ob_start();
     }
 
     // ============================================
-    // ✅ SMOOTH SCROLLING
+    // SMOOTH SCROLLING
     // ============================================
     $(document).ready(function() {
         $('.list-group-item').on('click', function(e) {
@@ -399,86 +399,93 @@ ob_start();
 
 
     // ============================================
-// ✅ TOGGLE MAINTENANCE MODE
-// ============================================
-function toggleMaintenance() {
-    const isEnabled = <?php echo is_maintenance_mode() ? 'true' : 'false'; ?>;
-    
-    if (isEnabled) {
-        // ✅ Disable
-        Swal.fire({
-            title: 'Disable Maintenance?',
-            text: 'Users will be able to access the system again.',
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: 'Yes, disable!',
-            confirmButtonColor: '#28a745'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: APP_URL + '/api/settings/maintenance.php',
-                    method: 'POST',
-                    data: { action: 'disable', csrf_token: CSRF_TOKEN },
-                    headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
-                    dataType: 'json',
-                    success: function(response) {
-                        if (response.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Disabled!',
-                                text: response.message,
-                                timer: 1500,
-                                showConfirmButton: false
-                            }).then(() => location.reload());
+    // TOGGLE MAINTENANCE MODE
+    // ============================================
+    function toggleMaintenance() {
+        const isEnabled = <?php echo is_maintenance_mode() ? 'true' : 'false'; ?>;
+
+        if (isEnabled) {
+            // Disable
+            Swal.fire({
+                title: 'Disable Maintenance?',
+                text: 'Users will be able to access the system again.',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, disable!',
+                confirmButtonColor: '#28a745'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: APP_URL + '/api/settings/maintenance.php',
+                        method: 'POST',
+                        data: {
+                            action: 'disable',
+                            csrf_token: CSRF_TOKEN
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': CSRF_TOKEN
+                        },
+                        dataType: 'json',
+                        success: function(response) {
+                            if (response.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Disabled!',
+                                    text: response.message,
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                }).then(() => location.reload());
+                            }
                         }
-                    }
-                });
-            }
-        });
-    } else {
-        // ✅ Enable — Get message
-        Swal.fire({
-            title: 'Enable Maintenance?',
-            html: `
+                    });
+                }
+            });
+        } else {
+            // Enable — Get message
+            Swal.fire({
+                title: 'Enable Maintenance?',
+                html: `
                 <p class="text-warning">⚠️ Users will not be able to access the system.</p>
                 <textarea id="maintenanceMessage" class="form-control mt-3" rows="3" 
                           placeholder="Enter maintenance message...">System is under maintenance. Please try again later.</textarea>
             `,
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonText: 'Yes, enable!',
-            confirmButtonColor: '#d33',
-            preConfirm: () => {
-                return document.getElementById('maintenanceMessage').value;
-            }
-        }).then((result) => {
-            if (result.isConfirmed) {
-                $.ajax({
-                    url: APP_URL + '/api/settings/maintenance.php',
-                    method: 'POST',
-                    data: {
-                        action: 'enable',
-                        message: result.value,
-                        csrf_token: CSRF_TOKEN
-                    },
-                    headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
-                    dataType: 'json',
-                    success: function(response) {
-                        if (response.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Enabled!',
-                                text: response.message,
-                                timer: 1500,
-                                showConfirmButton: false
-                            }).then(() => location.reload());
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, enable!',
+                confirmButtonColor: '#d33',
+                preConfirm: () => {
+                    return document.getElementById('maintenanceMessage').value;
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: APP_URL + '/api/settings/maintenance.php',
+                        method: 'POST',
+                        data: {
+                            action: 'enable',
+                            message: result.value,
+                            csrf_token: CSRF_TOKEN
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': CSRF_TOKEN
+                        },
+                        dataType: 'json',
+                        success: function(response) {
+                            if (response.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Enabled!',
+                                    text: response.message,
+                                    timer: 1500,
+                                    showConfirmButton: false
+                                }).then(() => location.reload());
+                            }
                         }
-                    }
-                });
-            }
-        });
+                    });
+                }
+            });
+        }
     }
-}
 </script>
 
 <?php

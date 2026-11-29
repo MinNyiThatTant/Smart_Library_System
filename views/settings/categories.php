@@ -25,7 +25,7 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 $categoryModel = new Category();
 $categories = $categoryModel->getAll();
 
-// ✅ Get book count per category
+// Get book count per category
 $db = Database::getInstance()->getConnection();
 $stmt = $db->query("
     SELECT c.id, COUNT(b.id) as book_count 
@@ -160,7 +160,7 @@ ob_start();
 
 <script>
     $(document).ready(function() {
-        // ✅ DataTable
+        // DataTable
         $('#categoriesTable').DataTable({
             pageLength: 25,
             order: [
@@ -178,7 +178,7 @@ ob_start();
         });
     });
 
-    // ✅ Show Add Category Modal
+    // Show Add Category Modal
     function showAddCategory() {
         $('#categoryId').val('');
         $('#categoryName').val('');
@@ -187,7 +187,7 @@ ob_start();
         $('#categoryModal').modal('show');
     }
 
-    // ✅ Edit Category
+    // Edit Category
     $(document).on('click', '.edit-category', function() {
         const id = $(this).data('id');
         const name = $(this).data('name');
@@ -200,7 +200,7 @@ ob_start();
         $('#categoryModal').modal('show');
     });
 
-    // ✅ Save Category (Add/Edit)
+    // Save Category (Add/Edit)
     function saveCategory() {
         const id = $('#categoryId').val();
         const name = $('#categoryName').val().trim();
@@ -260,7 +260,7 @@ ob_start();
         });
     }
 
-    // ✅ Delete Category
+    // Delete Category
     $(document).on('click', '.delete-category', function() {
         const id = $(this).data('id');
         const name = $(this).data('name');
@@ -289,7 +289,7 @@ ob_start();
 
                 $.ajax({
                     url: APP_URL + '/api/categories/' + id,
-                    method: 'POST', // ✅ POST
+                    method: 'POST', // POST
                     data: {
                         _method: 'DELETE',
                         csrf_token: CSRF_TOKEN

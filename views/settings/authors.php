@@ -187,7 +187,7 @@ $(document).ready(function() {
     });
 });
 
-// ✅ Show Add Modal
+// Show Add Modal
 function showAddAuthor() {
     $('#authorId').val('');
     $('#authorName').val('');
@@ -201,7 +201,7 @@ function showAddAuthor() {
     $('#authorModal').modal('show');
 }
 
-// ✅ Edit
+// Edit
 $(document).on('click', '.edit-author', function() {
     $('#authorId').val($(this).data('id'));
     $('#authorName').val($(this).data('name'));
@@ -215,7 +215,7 @@ $(document).on('click', '.edit-author', function() {
     $('#authorModal').modal('show');
 });
 
-// ✅ Save
+// Save
 function saveAuthor() {
     const id = $('#authorId').val();
     const name = $('#authorName').val().trim();
@@ -283,7 +283,7 @@ function saveAuthor() {
     });
 }
 
-// ✅ Delete
+// Delete
 $(document).on('click', '.delete-author', function() {
     const id = $(this).data('id');
     const name = $(this).data('name');

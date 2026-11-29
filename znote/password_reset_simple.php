@@ -1,7 +1,7 @@
 <?php
 /**
- * Simple Password Reset - Local Development Only!
- * WARNING: Remove this file after use!
+ * Password Reset - Local Development Only!
+ * Remove this file after use!
  */
 
 require_once __DIR__ . '/config/database.php';
@@ -107,7 +107,7 @@ $users = $db->query("SELECT username, full_name, role FROM users ORDER BY userna
             <a href="<?= APP_URL ?>/views/auth/login.php" style="margin-left: 10px;">← Back to Login</a>
         </form>
         
-        <h3>📋 Users List</h3>
+        <h3>Users List</h3>
         <table>
             <thead>
                 <tr>
@@ -132,7 +132,7 @@ $users = $db->query("SELECT username, full_name, role FROM users ORDER BY userna
         </table>
         
         <div class="warning">
-            ⚠️ <strong>Security Notice:</strong> Delete this file (<code>password_reset_simple.php</code>) after use!
+            <strong>Security Notice:</strong> Delete this file (<code>password_reset_simple.php</code>) after use!
         </div>
     </div>
 </body>

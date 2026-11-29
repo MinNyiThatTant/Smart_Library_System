@@ -46,7 +46,7 @@ ob_start();
     </div>
 </div>
 
-<!-- ✅ Statistics Cards -->
+<!-- Statistics Cards -->
 <div class="row g-3 mb-4">
     <?php 
     $totalUsers = 0;
@@ -385,7 +385,7 @@ ob_start();
 
 <script>
 $(document).ready(function() {
-    // ✅ DataTable
+    // DataTable
     const table = $('#usersTable').DataTable({
         processing: true,
         serverSide: true,
@@ -556,20 +556,20 @@ $(document).ready(function() {
         }
     });
     
-    // ✅ Filter form
+    // Filter form
     $('#filterForm').on('submit', function(e) {
         e.preventDefault();
         table.ajax.reload();
     });
     
-    // ✅ Reset filter
+    // Reset filter
     $('#resetFilter').on('click', function() {
         $('#filterForm')[0].reset();
         table.search('').draw();
         table.ajax.reload();
     });
     
-    // ✅ Role change — show/hide fields
+    // Role change — show/hide fields
     $('#userRole').on('change', function() {
         const role = $(this).val();
         $('#studentFields').hide();
@@ -582,7 +582,7 @@ $(document).ready(function() {
         }
     });
     
-    // ✅ Form submit
+    // Form submit
     $('#userForm').on('submit', function(e) {
         e.preventDefault();
         
@@ -673,7 +673,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Reset password form
+    // Reset password form
     $('#resetPasswordForm').on('submit', function(e) {
         e.preventDefault();
         
@@ -729,7 +729,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Edit user
+    // Edit user
     $(document).on('click', '.edit-user', function() {
         const id = $(this).data('id');
         
@@ -785,7 +785,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Reset password button
+    // Reset password button
     $(document).on('click', '.reset-password-btn', function() {
         $('#resetUserId').val($(this).data('id'));
         $('#resetUserName').text($(this).data('name'));
@@ -793,7 +793,7 @@ $(document).ready(function() {
         $('#resetPasswordModal').modal('show');
     });
     
-    // ✅ Toggle active
+    // Toggle active
     $(document).on('click', '.toggle-active', function() {
         const id = $(this).data('id');
         const isActive = $(this).data('active');
@@ -845,7 +845,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Delete user
+    // Delete user
     $(document).on('click', '.delete-user', function() {
         const id = $(this).data('id');
         const name = $(this).data('name');
@@ -902,7 +902,7 @@ $(document).ready(function() {
         });
     });
     
-    // ✅ Helper functions
+    // Helper functions
     function escapeHtml(text) {
         if (!text) return '';
         const div = document.createElement('div');
@@ -911,7 +911,7 @@ $(document).ready(function() {
     }
 });
 
-// ✅ Show Add User
+// Show Add User
 function showAddUser() {
     $('#userId').val('');
     $('#userUsername').val('').prop('readonly', false);
@@ -944,7 +944,7 @@ function showAddUser() {
     $('#userModal').modal('show');
 }
 
-// ✅ Generate random password
+// Generate random password
 function generatePassword() {
     const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
     let password = '';

@@ -46,7 +46,7 @@ $smtpTest = test_email_connection();
             </div>
             <div class="card-body">
                 
-                <!-- ✅ Config Info -->
+                <!-- Config Info -->
                 <h6 class="text-primary">Configuration</h6>
                 <table class="table table-sm">
                     <tr><th width="200">Driver</th><td><code><?php echo MAIL_DRIVER; ?></code></td></tr>
@@ -62,7 +62,7 @@ $smtpTest = test_email_connection();
                 
                 <hr>
                 
-                <!-- ✅ SMTP Test -->
+                <!-- SMTP Test -->
                 <h6 class="text-primary">🔌 SMTP Connection</h6>
                 <div class="alert alert-<?php echo $smtpTest['success'] ? 'success' : 'danger'; ?>">
                     <?php if ($smtpTest['success']): ?>
@@ -74,7 +74,7 @@ $smtpTest = test_email_connection();
                 
                 <hr>
                 
-                <!-- ✅ Test Send -->
+                <!-- Test Send -->
                 <h6 class="text-primary">Send Test Email</h6>
                 <form method="POST">
                     <div class="mb-3">
@@ -101,7 +101,7 @@ $smtpTest = test_email_connection();
                 
                 <hr>
                 
-                <!-- ✅ Preview -->
+                <!-- Preview -->
                 <h6 class="text-primary">Email Preview</h6>
                 <div class="border rounded p-3" style="max-height: 400px; overflow-y: auto;">
                     <?php echo email_welcome('Test User', 'testuser', '12345'); ?>

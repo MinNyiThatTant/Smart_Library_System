@@ -97,20 +97,6 @@ new BarcodeScanner('#barcodeScanner', ...)
 
 The class exists in `assets/js/barcode-scanner.js`, but the final layout must be checked to ensure that file is loaded before the return page script. This is a browser/runtime check, not only a PHP syntax check.
 
-## Recommended deployment architecture
-
-```text
-Students / Teachers
-        |
-     Wi-Fi router
-        |
-Raspberry Pi 3 B server
-Apache + PHP + MariaDB
-        |
-LAN port for admin/librarian
-        |
-USB RFID reader + USB/wireless barcode scanner
-```
 
 Students and teachers can use the system over Wi-Fi using a browser. Admins and librarians can use Ethernet LAN or Wi-Fi. The database should remain on the Raspberry Pi and should not be exposed to Wi-Fi clients directly; only Apache/PHP should be reachable.
 

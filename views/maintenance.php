@@ -12,13 +12,13 @@ require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/maintenance.php';
 
-// ✅ If not in maintenance mode — redirect
+// If not in maintenance mode — redirect
 if (!is_maintenance_mode()) {
     header('Location: ' . APP_URL . '/views/dashboard/index.php');
     exit;
 }
 
-// ✅ Get maintenance message
+// Get maintenance message
 $message = get_maintenance_message();
 ?>
 <!DOCTYPE html>

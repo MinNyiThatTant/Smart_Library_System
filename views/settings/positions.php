@@ -166,7 +166,7 @@ $(document).ready(function() {
     });
 });
 
-// ✅ Show Add Modal
+// Show Add Modal
 function showAddPosition() {
     $('#positionId').val('');
     $('#positionName').val('');
@@ -177,7 +177,7 @@ function showAddPosition() {
     $('#positionModal').modal('show');
 }
 
-// ✅ Edit
+// Edit
 $(document).on('click', '.edit-position', function() {
     $('#positionId').val($(this).data('id'));
     $('#positionName').val($(this).data('name'));
@@ -188,7 +188,7 @@ $(document).on('click', '.edit-position', function() {
     $('#positionModal').modal('show');
 });
 
-// ✅ Save
+// Save
 function savePosition() {
     const id = $('#positionId').val();
     const name = $('#positionName').val().trim();
@@ -238,7 +238,7 @@ function savePosition() {
             showConfirmButton: false
         }).then(() => location.reload());
     } else {
-        // ✅ Duplicate error
+        // Duplicate error
         Swal.fire({
             icon: 'warning',
             title: 'Already Exists',
@@ -259,7 +259,7 @@ function savePosition() {
     });
 }
 
-// ✅ Delete
+// Delete
 $(document).on('click', '.delete-position', function() {
     const id = $(this).data('id');
     const name = $(this).data('name');

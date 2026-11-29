@@ -5,12 +5,12 @@
 # ------------------------------
 # SECURITY & CREDENTIALS
 # ------------------------------
-# ✅ Only .env files — secrets
+# Only .env files — secrets
 .env
 .env.local
 .env.*.local
 
-# ✅ Local config overrides
+# Local config overrides
 config/config.local.php
 
 # Certificates & Keys
@@ -136,7 +136,7 @@ smtp.log
 .htpasswd
 
 # ============================================
-# ✅ FILES THAT SHOULD BE INCLUDED IN GIT
+# FILES THAT SHOULD BE INCLUDED IN GIT
 # (Explicitly NOT ignored)
 # ============================================
 
@@ -146,7 +146,7 @@ smtp.log
 !LICENSE
 !.htaccess
 
-# ✅ Assets — CSS, JS, Images (ALL included)
+# Assets — CSS, JS, Images (ALL included)
 !assets/
 !assets/css/
 !assets/css/**/*.css
@@ -163,12 +163,12 @@ smtp.log
 !assets/fonts/
 !assets/fonts/**/*
 
-# ✅ Public images (for Firebase/Static sites)
+# Public images (for Firebase/Static sites)
 !public/
 !public/images/
 !public/images/**/*
 
-# ✅ PDFs (for courses)
+# PDFs (for courses)
 !pdfs/
 !pdfs/**/*.pdf
 

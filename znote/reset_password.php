@@ -1,13 +1,13 @@
 <?php
 /**
  * Password Reset Script
- * Warning: Delete this file after use!
+ * Delete this file after use!
  */
 
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/config/database.php';
 require_once __DIR__ . '/includes/session.php';
-require_once __DIR__ . '/includes/auth.php';  // ဒါကို ထည့်ပါ
+require_once __DIR__ . '/includes/auth.php';  
 require_once __DIR__ . '/includes/functions.php';
 
 // Check if user is logged in and is super admin
