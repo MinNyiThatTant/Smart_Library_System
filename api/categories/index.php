@@ -4,7 +4,7 @@
  */
 header('Content-Type: application/json');
 
-// ✅ Debug log
+// Debug log
 $logFile = __DIR__ . '/../../debug_categories.log';
 file_put_contents($logFile, "\n=== " . date('Y-m-d H:i:s') . " ===\n", FILE_APPEND);
 file_put_contents($logFile, "Method: " . ($_SERVER['REQUEST_METHOD'] ?? '') . "\n", FILE_APPEND);
@@ -33,12 +33,12 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 $categoryModel = new Category();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override
+// Method Override
 if ($method === 'POST' && isset($_POST['_method'])) {
     $method = strtoupper($_POST['_method']);
 }
 
-// ✅ Get ID
+// Get ID
 $id = null;
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -51,7 +51,7 @@ if (isset($_GET['id'])) {
     }
 }
 
-// ✅ Input reader
+// Input reader
 function getRequestInput() {
     $input = [];
     if (!empty($_POST)) $input = $_POST;
@@ -90,7 +90,7 @@ try {
         exit;
     }
     
-    // ✅ CSRF Token — အားလုံးနည်းလမ်းနဲ့ ရှာ
+    // search CSRF Token method
     $input = getRequestInput();
     $csrfToken = '';
     
@@ -112,10 +112,10 @@ try {
         }
     }
     
-    // ✅ Debug
+    // Debug
     file_put_contents($logFile, "CSRF Token: " . $csrfToken . "\n", FILE_APPEND);
     
-    // ✅ CSRF Verify — function signature check
+    // CSRF Verify — function signature check
     $csrfValid = false;
     if (function_exists('verify_csrf_token')) {
         $reflection = new ReflectionFunction('verify_csrf_token');

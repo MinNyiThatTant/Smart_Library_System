@@ -5,7 +5,7 @@
 
 require_once __DIR__ . '/../config/mail.php';
 
-// ✅ Load PHPMailer — try multiple paths
+// Load PHPMailer — try multiple paths
 $phpmailerPaths = [
     __DIR__ . '/../libs/PHPMailer/src/',
     __DIR__ . '/../vendor/phpmailer/phpmailer/src/',
@@ -32,15 +32,15 @@ use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
 /**
- * ✅ Send Email
+ * Send Email
  */
 function send_email($to, $subject, $body, $toName = '') {
-    // ✅ Check enabled
+    // Check enabled
     if (!defined('MAIL_ENABLED') || !MAIL_ENABLED) {
         return ['success' => false, 'message' => 'Email disabled'];
     }
     
-    // ✅ Check PHPMailer
+    // Check PHPMailer
     if (!class_exists('PHPMailer\PHPMailer\PHPMailer')) {
         return ['success' => false, 'message' => 'PHPMailer not loaded'];
     }
@@ -48,7 +48,7 @@ function send_email($to, $subject, $body, $toName = '') {
     $mail = new PHPMailer(true);
     
     try {
-        // ✅ SMTP
+        // SMTP
         if (MAIL_DRIVER === 'smtp') {
             $mail->isSMTP();
             $mail->Host       = MAIL_HOST;
@@ -59,7 +59,7 @@ function send_email($to, $subject, $body, $toName = '') {
             $mail->Port       = MAIL_PORT;
             $mail->SMTPDebug  = MAIL_DEBUG;
             
-            // ✅ For localhost SSL
+            // For localhost SSL
             $mail->SMTPOptions = [
                 'ssl' => [
                     'verify_peer' => false,
@@ -71,22 +71,22 @@ function send_email($to, $subject, $body, $toName = '') {
             $mail->isMail();
         }
         
-        // ✅ Encoding
+        // Encoding
         $mail->CharSet = 'UTF-8';
         
-        // ✅ From
+        // From
         $mail->setFrom(MAIL_FROM_ADDRESS, MAIL_FROM_NAME);
         
-        // ✅ To
+        // To
         $mail->addAddress($to, $toName);
         
-        // ✅ Content
+        // Content
         $mail->isHTML(true);
         $mail->Subject = $subject;
         $mail->Body    = $body;
         $mail->AltBody = strip_tags($body);
         
-        // ✅ Send
+        // Send
         $mail->send();
         
         return ['success' => true, 'message' => 'Email sent'];
@@ -98,7 +98,7 @@ function send_email($to, $subject, $body, $toName = '') {
 }
 
 /**
- * ✅ Send to multiple
+ * Send to multiple
  */
 function send_email_multiple($recipients, $subject, $body) {
     $results = ['sent' => 0, 'failed' => 0];
@@ -117,7 +117,7 @@ function send_email_multiple($recipients, $subject, $body) {
 }
 
 /**
- * ✅ Test SMTP
+ * Test SMTP
  */
 function test_email_connection() {
     if (!class_exists('PHPMailer\PHPMailer\PHPMailer')) {

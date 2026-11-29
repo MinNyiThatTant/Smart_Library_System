@@ -19,14 +19,14 @@ if (!has_role('admin') && !has_role('super_admin')) {
 try {
     $db = Database::getInstance()->getConnection();
     
-    // ✅ Get all tables
+    // Get all tables
     $tables = [];
     $stmt = $db->query("SHOW TABLES");
     while ($row = $stmt->fetch(PDO::FETCH_NUM)) {
         $tables[] = $row[0];
     }
     
-    // ✅ Generate SQL dump
+    // Generate SQL dump
     $sql = "-- ============================================\n";
     $sql .= "-- Database Backup\n";
     $sql .= "-- Database: " . (defined('DB_NAME') ? DB_NAME : 'smart_library') . "\n";
@@ -39,7 +39,7 @@ try {
     $sql .= "SET time_zone = '+06:30';\n\n";
     
     foreach ($tables as $table) {
-        // ✅ Table structure
+        // Table structure
         $stmt = $db->query("SHOW CREATE TABLE `$table`");
         $row = $stmt->fetch(PDO::FETCH_NUM);
         
@@ -49,7 +49,7 @@ try {
         $sql .= "DROP TABLE IF EXISTS `$table`;\n";
         $sql .= $row[1] . ";\n\n";
         
-        // ✅ Table data
+        // Table data
         $stmt = $db->query("SELECT * FROM `$table`");
         $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
         
@@ -78,10 +78,10 @@ try {
     $sql .= "SET FOREIGN_KEY_CHECKS = 1;\n";
     $sql .= "-- Backup complete\n";
     
-    // ✅ Log activity
+    // Log activity
     log_activity(get_user_id(), 'backup_database', 'Downloaded database backup');
     
-    // ✅ Download
+    // Download
     $filename = 'library_backup_' . date('Y-m-d_His') . '.sql';
     
     header('Content-Type: application/sql');

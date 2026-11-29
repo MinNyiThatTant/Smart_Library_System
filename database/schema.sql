@@ -1,6 +1,6 @@
 -- ============================================
 -- SMART AI LIBRARY MANAGEMENT SYSTEM
--- Complete Database Schema
+-- Database Schema
 -- MySQL 5.7+ / 8.0+ Compatible
 -- ============================================
 
@@ -636,7 +636,7 @@ SELECT * FROM book_copies WHERE book_id = 11 AND status = 'available';
 
 
 
--- ဒီ query ကို run ပြီး borrowings ကိုစစ်ပါ
+-- check DB for borrowing table
 SELECT 
     b.id,
     b.borrow_number,
@@ -657,7 +657,7 @@ ORDER BY b.id DESC
 LIMIT 10;
 
 
--- ဒီ query ကို run ပါ
+-- check member 
 SELECT 
     m.id as member_id,
     m.membership_number,
@@ -671,10 +671,10 @@ INNER JOIN users u ON m.user_id = u.id
 WHERE u.full_name LIKE '%ဆရာမ%' OR u.full_name LIKE '%teacher%';
 
 
--- ပထမဆုံး member_id 21 ရှိမရှိ စစ်ပါ
+-- query member ID 21
 SELECT * FROM members WHERE id = 21;
 
--- မရှိရင် ဒီ query ကို run ပါ
+-- insert member 21
 INSERT INTO members (
     id, 
     user_id, 
@@ -693,13 +693,13 @@ INSERT INTO members (
     updated_at
 ) VALUES (
     21,  -- member_id
-    21,  -- user_id (ဒါက sdfsdf ရဲ့ user_id ပါ)
-    'MEM000104',  -- membership_number (အသစ်ထုတ်ပါ)
+    21,  -- user_id 
+    'MEM000104',  -- membership_number 
     'student',  -- membership_type
     CURDATE(),  -- join_date
     DATE_ADD(CURDATE(), INTERVAL 1 YEAR),  -- expiry_date
     5,  -- borrow_limit
-    5,  -- current_borrowed (အခု borrow 5 အုပ်ရှိတယ်)
+    5,  -- current_borrowed 
     5,  -- total_borrowed
     0,  -- total_fines
     0,  -- outstanding_fines

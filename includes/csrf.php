@@ -95,7 +95,7 @@ class CSRFProtection {
     }
 
     /**
-     * ✅ Get CSRF token from request (header, POST, GET)
+     * Get CSRF token from request (header, POST, GET)
      */
     public function getTokenFromRequest() {
         $token = '';
@@ -147,7 +147,7 @@ class CSRFProtection {
 }
 
 // ============================================
-// ✅ Helper Functions
+// Helper Functions
 // ============================================
 
 /**
@@ -179,13 +179,13 @@ function verify_csrf() {
 }
 
 /**
- * ✅ Verify CSRF token — returns bool (for API use)
+ * Verify CSRF token — returns bool (for API use)
  * 
  * @param string|null $token — Optional. If null, read from request.
  * @return bool
  */
 /**
- * ✅ Verify CSRF Token — with token argument
+ * Verify CSRF Token — with token argument
  */
 function verify_csrf_token($token = null) {
     if ($token === null) {

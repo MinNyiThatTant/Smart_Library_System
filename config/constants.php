@@ -1,9 +1,6 @@
 <?php
 /**
  * Application Constants
- * 
- * ⚠️ config.php က ဒီဖိုင်ကို require လုပ်တယ်
- * ဒါကြောင့် config.php ကို ပြန် require မလုပ်ပါနဲ့
  */
 
 // =============================================
@@ -35,11 +32,11 @@ define('PERMISSION_LEVEL', [
 ]);
 
 // =============================================
-// ✅ ROLE_PERMISSIONS
-// ✅ Super Admin — '*' = ALL permissions
+// ROLE_PERMISSIONS
+// Super Admin 
 // =============================================
 define('ROLE_PERMISSIONS', [
-    ROLE_SUPER_ADMIN => ['*'],   // ✅ All permissions (hasPermission() မှာ check)
+    ROLE_SUPER_ADMIN => ['*'],   // All permissions (hasPermission() မှာ check)
     
     ROLE_ADMIN => [
         'view_all_books', 'add_book', 'edit_book', 'delete_book',

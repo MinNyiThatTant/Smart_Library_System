@@ -53,11 +53,11 @@ class CategoryAPI
 
             $result = $this->categoryModel->create($data);
             if ($result) {
-                $categoryId = $this->db->lastInsertId();  // ✅ Get the ID
+                $categoryId = $this->db->lastInsertId();  // Get the ID
                 jsonResponse([
                     'success' => true,
                     'message' => 'Category added successfully',
-                    'data' => ['id' => $categoryId]  // ✅ Return ID
+                    'data' => ['id' => $categoryId]  // Return ID
                 ]);
             }
         } catch (Exception $e) {

@@ -25,12 +25,12 @@ $borrowModel = new Borrow();
 $memberModel = new Member();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override — POST + _method=PUT
+// Method Override — POST + _method=PUT
 if ($method === 'POST' && isset($_POST['_method'])) {
     $method = strtoupper($_POST['_method']);
 }
 
-// ✅ Get ID — query string OR POST OR URL path
+// Get ID — query string OR POST OR URL path
 $id = null;
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -44,7 +44,7 @@ if (isset($_GET['id'])) {
 }
 
 try {
-    // ✅ CSRF Verify
+    // CSRF Verify
     if (!verify_csrf_token()) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'Invalid CSRF token']);
@@ -57,7 +57,7 @@ try {
         exit;
     }
     
-    // ✅ Get borrowing record
+    // Get borrowing record
     $borrowing = $borrowModel->getById($id);
     if (!$borrowing) {
         http_response_code(404);
@@ -65,11 +65,11 @@ try {
         exit;
     }
     
-    // ✅ Permission Check
+    // Permission Check
     $isStaff = has_role('librarian') || has_role('admin') || has_role('super_admin');
     
     if (!$isStaff) {
-        // ✅ User — ကိုယ်တိုင် ငှားထားတဲ့ book ပဲ renew လုပ်ခွင့်
+        // Renew book -> user borrowed book
         $member = $memberModel->getByUserId(get_user_id());
         
         if (!$member) {
@@ -91,7 +91,7 @@ try {
         }
     }
     
-    // ✅ Renew
+    // Renew
     $result = $borrowModel->renew($id, [
         'renewed_by' => get_user_id()
     ]);

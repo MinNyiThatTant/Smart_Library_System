@@ -34,8 +34,8 @@ require_once __DIR__ . '/../controllers/API/RecommendationAPI.php';
 require_once __DIR__ . '/../controllers/API/NotificationAPI.php';
 require_once __DIR__ . '/../controllers/API/ProfileAPI.php';
 require_once __DIR__ . '/../controllers/API/MemberAPI.php';
-require_once __DIR__ . '/../controllers/API/AuthorAPI.php';      // ✅ ADD THIS
-require_once __DIR__ . '/../controllers/API/PublisherAPI.php';   // ✅ ADD THIS
+require_once __DIR__ . '/../controllers/API/AuthorAPI.php';      
+require_once __DIR__ . '/../controllers/API/PublisherAPI.php';   
 
 
 // Parse request
@@ -153,7 +153,7 @@ try {
             }
             break;
         case 'POST':
-            // ✅ Check if it's an update (with _method=PUT)
+            // Check if it's an update (with _method=PUT)
             if ($id && isset($_POST['_method']) && $_POST['_method'] === 'PUT') {
                 $controller->updateBook($id);
             } elseif ($id === 'import') {
@@ -182,7 +182,7 @@ try {
     break;
 
         // ============================================
-        // AUTHORS ENDPOINTS - ✅ ADD THIS
+        // AUTHORS ENDPOINTS
         // ============================================
         case 'authors':
             if (!class_exists('AuthorAPI')) {
@@ -216,7 +216,7 @@ try {
             break;
 
         // ============================================
-        // PUBLISHERS ENDPOINTS - ✅ ADD THIS
+        // PUBLISHERS ENDPOINTS
         // ============================================
         case 'publishers':
             if (!class_exists('PublisherAPI')) {
@@ -265,7 +265,7 @@ try {
                             $controller->getMemberInfo();
                         } elseif ($id === 'available-copies') {
                             $controller->getAvailableCopies();
-                        } elseif ($id === 'search-by-barcode') {        // ✅ ဒါကို ထည့်
+                        } elseif ($id === 'search-by-barcode') {        
                             $controller->searchByBarcode();
                         } elseif ($id === 'overdue') {
                             $controller->getOverdue();
@@ -402,7 +402,7 @@ try {
             break;
 
         // ============================================
-        // CATEGORIES ENDPOINTS - ✅ ADD THIS
+        // CATEGORIES ENDPOINTS
         // ============================================
         case 'categories':
             if (!class_exists('CategoryAPI')) {
@@ -447,7 +447,7 @@ try {
                 errorResponse('Member ID required', 400);
             }
             break;
-        case 'DELETE':  // ✅ ADD THIS
+        case 'DELETE':  
             if ($id) {
                 $controller->delete($id);
             } else {

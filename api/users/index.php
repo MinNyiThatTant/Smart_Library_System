@@ -44,7 +44,7 @@ if (isset($_GET['id'])) {
 
 try {
     // ============================================
-    // ✅ GET — Get one user
+    // GET — Get one user
     // ============================================
     if ($method === 'GET') {
         if (!$id) {
@@ -60,13 +60,13 @@ try {
             exit;
         }
         
-        unset($user['password_hash']); // ✅ Security
+        unset($user['password_hash']); // Security
         echo json_encode(['success' => true, 'data' => $user]);
         exit;
     }
     
     // ============================================
-    // ✅ CSRF Verify
+    // CSRF Verify
     // ============================================
     if (!verify_csrf_token()) {
         http_response_code(403);
@@ -75,7 +75,7 @@ try {
     }
     
     // ============================================
-    // ✅ POST — Create user
+    // POST — Create user
     // ============================================
     if ($method === 'POST') {
         $username = trim($_POST['username'] ?? '');
@@ -165,7 +165,7 @@ try {
     }
     
     // ============================================
-    // ✅ PUT — Update user
+    // PUT — Update user
     // ============================================
     if ($method === 'PUT') {
         if (!$id) {
@@ -240,7 +240,7 @@ try {
     }
     
     // ============================================
-    // ✅ DELETE — Delete user
+    // DELETE — Delete user
     // ============================================
     if ($method === 'DELETE') {
         if (!$id) {
@@ -249,7 +249,7 @@ try {
             exit;
         }
         
-        // ✅ Cannot delete self
+        // Cannot delete self
         if ($id == get_user_id()) {
             http_response_code(400);
             echo json_encode(['success' => false, 'message' => 'You cannot delete your own account']);
@@ -263,7 +263,7 @@ try {
             exit;
         }
         
-        // ✅ Cannot delete super_admin (unless you're super_admin)
+        // Cannot delete super_admin (unless you're super_admin)
         if ($user['role'] === 'super_admin' && !has_role('super_admin')) {
             http_response_code(403);
             echo json_encode(['success' => false, 'message' => 'Cannot delete super admin']);

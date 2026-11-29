@@ -29,7 +29,7 @@ try {
     
     $db = Database::getInstance()->getConnection();
     
-    // ✅ Find active borrowing by copy barcode
+    // Find active borrowing by copy barcode
     $stmt = $db->prepare("
         SELECT b.*, 
                u.full_name as member_name, 

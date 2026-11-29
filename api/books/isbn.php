@@ -32,7 +32,7 @@ try {
         exit;
     }
     
-    // ✅ Get full book info with author, category
+    // Get full book info with author, category
     $fullBook = $bookModel->getById($book['id']);
     
     echo json_encode(['success' => true, 'data' => $fullBook]);

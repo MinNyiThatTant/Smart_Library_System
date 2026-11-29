@@ -29,7 +29,7 @@ try {
     
     $db = Database::getInstance()->getConnection();
     
-    // ✅ Get available copies
+    // Get available copies
     $stmt = $db->prepare("
         SELECT id, copy_number, barcode, status, condition_rating
         FROM book_copies 

@@ -250,12 +250,12 @@ function arrayExcept($array, $keys)
  */
 function log_activity($userId, $action, $description = '', $severity = 'info')
 {
-    // ✅ If userId is 0 or null or invalid, use NULL instead
+    // If userId is 0 or null or invalid, use NULL instead
     if (empty($userId) || $userId == 0) {
         $userId = null;
     }
 
-    // ✅ If userId is not null, verify it exists in users table
+    // If userId is not null, verify it exists in users table
     if ($userId !== null) {
         try {
             $db = db();
@@ -445,7 +445,7 @@ function formatCurrency($amount, $withSymbol = true)
 {
     $amount = (float)$amount;
     
-    // ✅ Decimal မပါတဲ့ ကိန်းတွေအတွက် decimal မပြ
+    // Decimal
     if ($amount == floor($amount)) {
         $formatted = number_format($amount, 0);
     } else {
@@ -699,7 +699,7 @@ function getSetting($key, $default = null)
 }
 
 // =============================================
-// ✅ Password Generation Functions
+// Password Generation Functions
 // =============================================
 
 /**
@@ -738,7 +738,7 @@ function generateReadablePassword($length = 8)
 }
 
 /**
- * ✅ Send email using template
+ * Send email using template
  */
 function send_template_email($to, $toName, $templateFunction, ...$args) {
     require_once __DIR__ . '/mailer.php';
@@ -755,7 +755,7 @@ function send_template_email($to, $toName, $templateFunction, ...$args) {
 }
 
 /**
- * ✅ Email notify user
+ * Email notify user
  */
 function email_notify_user($userId, $templateFunction, ...$args) {
     try {
@@ -780,12 +780,12 @@ function email_notify_user($userId, $templateFunction, ...$args) {
 }
 /**
  * ============================================
- * ✅ EMAIL NOTIFICATION HELPERS
+ * EMAIL NOTIFICATION HELPERS
  * ============================================
  */
 
 /**
- * ✅ Welcome Email — New user
+ * Welcome Email — New user
  */
 function send_welcome_email($userId, $username, $password) {
     try {
@@ -808,7 +808,7 @@ function send_welcome_email($userId, $username, $password) {
 }
 
 /**
- * ✅ Password Reset Email
+ * Password Reset Email
  */
 function send_password_reset_email($email, $name, $resetLink) {
     try {
@@ -824,7 +824,7 @@ function send_password_reset_email($email, $name, $resetLink) {
 }
 
 /**
- * ✅ Book Issued Email — အရေးကြီး
+ * Book Issued Email
  */
 function send_book_issued_email($userId, $bookTitle, $dueDate) {
     try {
@@ -839,7 +839,7 @@ function send_book_issued_email($userId, $bookTitle, $dueDate) {
         require_once __DIR__ . '/email-templates.php';
         
         $body = email_book_issued($user['full_name'], $bookTitle, $dueDate);
-        return send_email($user['email'], '📖 Book Issued - ' . APP_NAME, $body, $user['full_name']);
+        return send_email($user['email'], 'Book Issued - ' . APP_NAME, $body, $user['full_name']);
     } catch (Exception $e) {
         error_log("Book issued email error: " . $e->getMessage());
         return false;
@@ -847,11 +847,11 @@ function send_book_issued_email($userId, $bookTitle, $dueDate) {
 }
 
 /**
- * ✅ Book Returned Email — fine ရှိရင် ပဲ ပို့
+ * Book Returned Email — fine 
  */
 function send_book_returned_email($userId, $bookTitle, $fine = 0) {
     try {
-        // ✅ Only send if fine > 0
+        // Only send if fine > 0
         if ($fine <= 0) return false;
         
         $db = Database::getInstance()->getConnection();
@@ -865,7 +865,7 @@ function send_book_returned_email($userId, $bookTitle, $fine = 0) {
         require_once __DIR__ . '/email-templates.php';
         
         $body = email_book_returned($user['full_name'], $bookTitle, $fine);
-        return send_email($user['email'], '📗 Book Returned - ' . APP_NAME, $body, $user['full_name']);
+        return send_email($user['email'], 'Book Returned - ' . APP_NAME, $body, $user['full_name']);
     } catch (Exception $e) {
         error_log("Book returned email error: " . $e->getMessage());
         return false;
@@ -873,7 +873,7 @@ function send_book_returned_email($userId, $bookTitle, $fine = 0) {
 }
 
 /**
- * ✅ Book Renewed Email
+ * Book Renewed Email
  */
 function send_book_renewed_email($userId, $bookTitle, $newDueDate, $renewalCount, $maxRenewals) {
     try {
@@ -896,7 +896,7 @@ function send_book_renewed_email($userId, $bookTitle, $newDueDate, $renewalCount
 }
 
 /**
- * ✅ Overdue Email — အရေးကြီး
+ * Overdue Email
  */
 function send_overdue_email($userId, $bookTitle, $daysOverdue, $fine) {
     try {
@@ -911,7 +911,7 @@ function send_overdue_email($userId, $bookTitle, $daysOverdue, $fine) {
         require_once __DIR__ . '/email-templates.php';
         
         $body = email_overdue($user['full_name'], $bookTitle, $daysOverdue, $fine);
-        return send_email($user['email'], '⚠️ Overdue Book - ' . APP_NAME, $body, $user['full_name']);
+        return send_email($user['email'], 'Overdue Book - ' . APP_NAME, $body, $user['full_name']);
     } catch (Exception $e) {
         error_log("Overdue email error: " . $e->getMessage());
         return false;
@@ -919,7 +919,7 @@ function send_overdue_email($userId, $bookTitle, $daysOverdue, $fine) {
 }
 
 /**
- * ✅ Due Soon Email
+ * Due Soon Email
  */
 function send_due_soon_email($userId, $bookTitle, $daysLeft, $dueDate) {
     try {

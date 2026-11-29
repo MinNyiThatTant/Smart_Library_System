@@ -17,7 +17,7 @@ require_once __DIR__ . '/../../models/Notification.php';
 require_login();
 
 try {
-    // ✅ CSRF — both ways
+    // CSRF — both ways
     $csrfToken = $_POST['csrf_token'] 
               ?? $_SERVER['HTTP_X_CSRF_TOKEN'] 
               ?? '';
@@ -31,7 +31,7 @@ try {
     $userId = get_user_id();
     $notifModel = new Notification();
     
-    // ✅ Mark all
+    // Mark all
     if (isset($_POST['all']) && $_POST['all'] == '1') {
         $count = $notifModel->markAllAsRead($userId);
         echo json_encode([
@@ -42,7 +42,7 @@ try {
         exit;
     }
     
-    // ✅ Mark one
+    // Mark one
     $id = (int)($_POST['id'] ?? 0);
     if (!$id) {
         http_response_code(400);

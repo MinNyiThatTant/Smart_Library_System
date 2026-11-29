@@ -22,7 +22,7 @@ if (!has_role('admin') && !has_role('super_admin')) {
 }
 
 try {
-    // ✅ CSRF verify
+    // CSRF verify
     if (!verify_csrf_token()) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'Invalid CSRF token']);

@@ -30,7 +30,7 @@ try {
         exit;
     }
     
-    // ✅ Build query
+    // Build query
     if ($memberId) {
         $stmt = $db->prepare("
             SELECT m.*, u.full_name, u.email, u.phone, u.department, u.profile_image, u.is_active
@@ -57,7 +57,7 @@ try {
         exit;
     }
     
-    // ✅ Check if member can borrow
+    // Check if member can borrow
     $canBorrow = true;
     $reasons = [];
     

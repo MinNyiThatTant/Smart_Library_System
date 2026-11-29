@@ -264,11 +264,11 @@ class Auth {
     }
 
     // =============================================
-    // ✅ PERMISSION METHODS
+    // PERMISSION METHODS
     // =============================================
 
     /**
-     * ✅ Check if user has a specific permission
+     * Check if user has a specific permission
      */
     public function hasPermission($permission) {
         if (!$this->session->isAuthenticated()) {
@@ -282,19 +282,19 @@ class Auth {
 
         $role = $user['role'];
         
-        // ✅ Super Admin has ALL permissions
+        // Super Admin has ALL permissions
         if ($role === ROLE_SUPER_ADMIN) {
             return true;
         }
 
-        // ✅ Check role permissions
+        // Check role permissions
         if (!defined('ROLE_PERMISSIONS') || !isset(ROLE_PERMISSIONS[$role])) {
             return false;
         }
         
         $permissions = ROLE_PERMISSIONS[$role];
         
-        // ✅ Wildcard — all permissions
+        // Wildcard — all permissions
         if (in_array('*', $permissions)) {
             return true;
         }
@@ -303,7 +303,7 @@ class Auth {
     }
 
     /**
-     * ✅ Check if user is Admin (Super Admin / Admin / Librarian)
+     * Check if user is Admin (Super Admin / Admin / Librarian)
      */
     public function isAdmin() {
         if (!$this->session->isAuthenticated()) {
@@ -314,7 +314,7 @@ class Auth {
     }
 
     /**
-     * ✅ Check if user is Super Admin
+     * Check if user is Super Admin
      */
     public function isSuperAdmin() {
         if (!$this->session->isAuthenticated()) {
@@ -324,7 +324,7 @@ class Auth {
     }
 
     /**
-     * ✅ Check if user is a normal user (Teacher or Student)
+     * Check if user is a normal user (Teacher or Student)
      */
     public function isNormalUser() {
         if (!$this->session->isAuthenticated()) {
@@ -426,12 +426,12 @@ function get_current_role() {
     return auth()->getRole();
 }
 
-// ✅ Load maintenance check
+// Load maintenance check
 if (file_exists(__DIR__ . '/maintenance.php')) {
     require_once __DIR__ . '/maintenance.php';
 }
 
-// ✅ Check maintenance mode
+// Check maintenance mode
 if (function_exists('is_logged_in') && is_logged_in() 
     && function_exists('is_maintenance_mode') && is_maintenance_mode() 
     && !has_role('super_admin') && !has_role('admin')) {

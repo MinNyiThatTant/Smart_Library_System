@@ -126,16 +126,16 @@ class BorrowAPI
     }
 
     try {
-        // ✅ Data အားလုံး ကို သတ်မှတ်
+        // marked all date
         $memberId = $_POST['member_id'] ?? '';
         $bookId = $_POST['book_id'] ?? '';
         $copyId = $_POST['copy_id'] ?? '';
-        $notes = $_POST['notes'] ?? '';   // ✅ ဒါကို ထည့်ပါ
+        $notes = $_POST['notes'] ?? '';   
 
-        // ✅ အရင် member_id နဲ့ ရှာ
+        // search member ID
         $member = $this->memberModel->getById($memberId);
         if (!$member) {
-            // မရရင် user_id နဲ့ ရှာ
+            // search user ID
             $member = $this->memberModel->getByUserId($memberId);
         }
 
@@ -143,11 +143,9 @@ class BorrowAPI
             errorResponse('Member not found. Please check member ID.', 404);
         }
 
-        // ✅ member_id ကို သုံး
+        // use member ID
         $actualMemberId = $member['id'];
-        error_log("✅ Found member: member_id=$actualMemberId, user_id={$member['user_id']}");
-
-        // ... ကျန်တာ အတိုင်း ...
+        error_log("Found member: member_id=$actualMemberId, user_id={$member['user_id']}");
 
             // Check if member can borrow
             if (!$this->memberModel->canBorrow($actualMemberId)) {
@@ -175,9 +173,9 @@ class BorrowAPI
             $borrowDays = $settings->getMaxBorrowDays();
             $dueDate = date('Y-m-d', strtotime("+$borrowDays days"));
 
-            // ✅ Create borrowing with actual member ID
+            // Create borrowing with actual member ID
             $borrowData = [
-                'member_id' => $actualMemberId,  // ✅ This is 31 (valid)
+                'member_id' => $actualMemberId,  
                 'book_id' => $bookId,
                 'book_copy_id' => $copyId,
                 'due_date' => $dueDate,
@@ -194,7 +192,7 @@ class BorrowAPI
                 errorResponse('Failed to create borrowing record', 500);
             }
 
-            error_log("✅ Borrow created successfully: $result");
+            error_log("Borrow created successfully: $result");
 
             jsonResponse([
                 'success' => true,
@@ -221,7 +219,7 @@ class BorrowAPI
         require_role('librarian');
 
         if (!verify_csrf()) {
-            error_log("⚠️ CSRF validation failed but continuing");
+            error_log("CSRF validation failed but continuing");
         }
 
         try {
@@ -289,18 +287,18 @@ class BorrowAPI
      * Renew book
      * PUT /api/borrow/{id}/renew
      * 
-     * ✅ Permission:
+     * Permission:
      *   - Librarian/Admin → any borrowing
      *   - User (student/teacher) → own borrowing only
      */
     public function renewBook($id)
     {
-        // ✅ Allow both PUT and POST
+        // Allow both PUT and POST
         if ($_SERVER['REQUEST_METHOD'] !== 'PUT' && $_SERVER['REQUEST_METHOD'] !== 'POST') {
             errorResponse('Method not allowed. Use PUT or POST.', 405);
         }
 
-        // ✅ Any logged-in user (not just librarian)
+        // Any logged-in user (not just librarian)
         require_login();
 
         if (!verify_csrf()) {
@@ -315,13 +313,13 @@ class BorrowAPI
                 $putData = $_POST;
             }
 
-            // ✅ Get borrowing record
+            // Get borrowing record
             $borrowing = $this->borrowModel->getById($id);
             if (!$borrowing) {
                 errorResponse('Borrowing record not found', 404);
             }
 
-            // ✅ Permission check
+            // Permission check
             $isStaff = has_role('librarian') || has_role('admin') || has_role('super_admin');
             
             if (!$isStaff) {
@@ -337,7 +335,7 @@ class BorrowAPI
                 }
             }
 
-            // ✅ Check borrowing status
+            // Check borrowing status
             if ($borrowing['status'] === 'returned') {
                 errorResponse('This book has already been returned', 400);
             }
@@ -350,7 +348,7 @@ class BorrowAPI
                 errorResponse('Cannot renew this book (status: ' . $borrowing['status'] . ')', 400);
             }
 
-            // ✅ Check max renewals
+            // Check max renewals
             $maxRenewals = $this->borrowModel->getMaxRenewals();
             if ((int)$borrowing['renewal_count'] >= $maxRenewals) {
                 errorResponse(
@@ -359,7 +357,7 @@ class BorrowAPI
                 );
             }
 
-            // ✅ Check if book has pending reservations (optional)
+            // Check if book has pending reservations (optional)
             $stmt = $this->db->prepare("
                 SELECT COUNT(*) as count 
                 FROM reservations 
@@ -375,14 +373,14 @@ class BorrowAPI
                 );
             }
 
-            // ✅ Renew the book
+            // Renew the book
             $renewData = [
                 'renewed_by' => get_user_id()
             ];
 
             $result = $this->borrowModel->renew($id, $renewData);
 
-            // ✅ Create notification
+            // Create notification
             $member = $this->memberModel->getById($borrowing['member_id']);
             $book = $this->bookModel->getById($borrowing['book_id']);
 
@@ -398,7 +396,7 @@ class BorrowAPI
                 ]);
             }
 
-            // ✅ Log activity
+            // Log activity
             log_activity(
                 get_user_id(),
                 'renew_book',
@@ -496,7 +494,7 @@ class BorrowAPI
     }
 
     // ============================================
-    // ✅ GET MEMBER INFO - FIXED
+    // GET MEMBER INFO
     // ============================================
     /**
      * Get member info by RFID or member ID
@@ -520,29 +518,29 @@ class BorrowAPI
         if (!empty($rfid)) {
             $member = $this->memberModel->getByRFID($rfid);
         } else {
-            // ✅ အရင် member_id နဲ့ ရှာ
+            // search member ID
             $member = $this->memberModel->getById($memberId);
             if (!$member) {
-                // မရရင် user_id နဲ့ ရှာ (fallback)
+                // search user ID (fallback)
                 $member = $this->memberModel->getByUserId($memberId);
             }
         }
 
         if (!$member) {
-            error_log("❌ Member not found for ID: " . $memberId);
+            error_log("Member not found for ID: " . $memberId);
             errorResponse('Member not found', 404);
         }
 
         $canBorrow = $this->memberModel->canBorrow($member['id']);
         $currentBorrowings = $this->memberModel->getCurrentBorrowings($member['id']);
 
-        // ✅ ရှင်းရှင်းလင်းလင်း member_id နဲ့ user_id ကို ပြ
+        // show member ID and user ID
         jsonResponse([
             'success' => true,
             'data' => [
                 'member' => [
-                    'id' => (int)$member['id'],              // ✅ member_id (31)
-                    'user_id' => (int)$member['user_id'],    // ✅ user_id (44)
+                    'id' => (int)$member['id'],              
+                    'user_id' => (int)$member['user_id'],    
                     'full_name' => $member['full_name'],
                     'membership_number' => $member['membership_number'],
                     'membership_type' => $member['membership_type'],
@@ -565,7 +563,7 @@ class BorrowAPI
 }
 
     // ============================================
-    // ✅ GET AVAILABLE COPIES
+    // GET AVAILABLE COPIES
     // ============================================
     /**
      * Get available copies for a book
@@ -607,7 +605,7 @@ class BorrowAPI
     }
 
     // ============================================
-    // ✅ SEARCH BY BARCODE
+    // SEARCH BY BARCODE
     // ============================================
     /**
      * Search borrowing by barcode

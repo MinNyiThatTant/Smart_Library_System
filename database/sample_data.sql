@@ -1,5 +1,3 @@
-    -- Sample Data for Smart AI Library Management System
-
 -- ============================================
 -- CATEGORIES
 -- ============================================

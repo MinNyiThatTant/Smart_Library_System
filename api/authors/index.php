@@ -29,12 +29,12 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 $authorModel = new Author();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override
+// Method Override
 if ($method === 'POST' && isset($_POST['_method'])) {
     $method = strtoupper($_POST['_method']);
 }
 
-// ✅ Get ID
+// Get ID
 $id = null;
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -48,7 +48,7 @@ if (isset($_GET['id'])) {
 }
 
 /**
- * ✅ Input reader
+ * Input reader
  */
 function getRequestInput() {
     $input = [];
@@ -148,7 +148,7 @@ try {
     }
     
     // ============================================
-    // ✅ PUT — Update
+    // PUT — Update
     // ============================================
     if ($method === 'PUT') {
         if (!$id) {
@@ -182,7 +182,7 @@ try {
     }
     
     // ============================================
-    // ✅ DELETE
+    // DELETE
     // ============================================
     if ($method === 'DELETE') {
         if (!$id) {

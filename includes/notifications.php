@@ -4,26 +4,26 @@
  */
 
 /**
- * ✅ Send notification to user
+ * Send notification to user
  */
 function notify_user($userId, $title, $message, $type = 'info', $link = null, $icon = 'bell') {
     try {
         $db = Database::getInstance()->getConnection();
         
-        // ✅ Map type
+        // Map type
         if ($type === 'danger') $type = 'error';
         if (!in_array($type, ['info', 'warning', 'success', 'error'])) {
             $type = 'info';
         }
         
-        // ✅ Insert in-app notification
+        // Insert in-app notification
         $stmt = $db->prepare("
             INSERT INTO notifications (user_id, title, message, type, link) 
             VALUES (?, ?, ?, ?, ?)
         ");
         $result = $stmt->execute([$userId, $title, $message, $type, $link]);
         
-        // ✅ Send email (optional — if enabled)
+        // Send email (optional — if enabled)
         if ($result && defined('MAIL_ENABLED') && MAIL_ENABLED) {
             try {
                 require_once __DIR__ . '/mailer.php';
@@ -57,7 +57,7 @@ function notify_user($userId, $title, $message, $type = 'info', $link = null, $i
 }
 
 /**
- * ✅ Notify all admins
+ * Notify all admins
  */
 function notify_admins($title, $message, $type = 'info', $link = null) {
     try {
@@ -83,7 +83,7 @@ function notify_admins($title, $message, $type = 'info', $link = null) {
 }
 
 /**
- * ✅ Notify all members
+ * Notify all members
  */
 function notify_members($title, $message, $type = 'info', $link = null) {
     try {
@@ -108,7 +108,7 @@ function notify_members($title, $message, $type = 'info', $link = null) {
 }
 
 /**
- * ✅ Get unread count for current user
+ * Get unread count for current user
  */
 function get_unread_notification_count($userId = null) {
     if ($userId === null) {
@@ -131,7 +131,7 @@ function get_unread_notification_count($userId = null) {
 }
 
 /**
- * ✅ Get recent notifications
+ * Get recent notifications
  */
 function get_recent_notifications($userId = null, $limit = 10) {
     if ($userId === null) {
@@ -156,13 +156,13 @@ function get_recent_notifications($userId = null, $limit = 10) {
 }
 
 /**
- * ✅ Auto notification for overdue books
+ * Auto notification for overdue books
  */
 function check_overdue_notifications() {
     try {
         $db = Database::getInstance()->getConnection();
         
-        // ✅ Get overdue borrowings (not notified recently)
+        // Get overdue borrowings (not notified recently)
         $stmt = $db->query("
             SELECT br.id, br.member_id, br.due_date,
                    DATEDIFF(CURDATE(), br.due_date) as days_overdue,
@@ -201,7 +201,7 @@ function check_overdue_notifications() {
 }
 
 /**
- * ✅ Auto notification for due soon
+ * Auto notification for due soon
  */
 function check_due_soon_notifications() {
     try {

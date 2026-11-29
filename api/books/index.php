@@ -24,12 +24,12 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 $bookModel = new Book();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override
+// Method Override
 if ($method === 'POST' && isset($_POST['_method'])) {
     $method = strtoupper($_POST['_method']);
 }
 
-// ✅ Get ID
+// Get ID
 $id = null;
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -44,7 +44,7 @@ if (isset($_GET['id'])) {
 
 try {
     // ============================================
-    // ✅ GET
+    // GET
     // ============================================
     if ($method === 'GET') {
         if (!$id) {
@@ -66,7 +66,7 @@ try {
     }
     
     // ============================================
-    // ✅ CSRF Verify
+    // CSRF Verify
     // ============================================
     if (!verify_csrf_token()) {
         http_response_code(403);
@@ -75,7 +75,7 @@ try {
     }
     
     // ============================================
-    // ✅ Handle cover image
+    // Handle cover image
     // ============================================
     $coverImage = null;
     if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] === UPLOAD_ERR_OK) {
@@ -90,7 +90,7 @@ try {
     }
     
     // ============================================
-    // ✅ POST — Create book
+    // POST — Create book
     // ============================================
     if ($method === 'POST') {
         $data = [
@@ -128,7 +128,7 @@ try {
             exit;
         }
         
-        // ✅ Duplicate ISBN check
+        // Duplicate ISBN check
         if (!empty($data['isbn'])) {
             $existing = $bookModel->getByISBN($data['isbn']);
             if ($existing) {
@@ -149,7 +149,7 @@ try {
             exit;
         }
         
-        // ✅ Create book copies
+        // Create book copies
         $totalCopies = $data['total_copies'];
         for ($i = 1; $i <= $totalCopies; $i++) {
             $copyData = [
@@ -167,7 +167,7 @@ try {
         
         log_activity(get_user_id(), 'add_book', "Added new book: {$data['title']}");
         
-        // ✅ Notify admins
+        // Notify admins
         notify_admins(
             'New Book Added',
             "New book \"{$data['title']}\" added by " . get_user_name(),
@@ -184,7 +184,7 @@ try {
     }
     
     // ============================================
-    // ✅ PUT — Update book
+    // PUT — Update book
     // ============================================
     if ($method === 'PUT') {
         if (!$id) {
@@ -236,7 +236,7 @@ try {
             exit;
         }
         
-        // ✅ Duplicate ISBN check
+        // Duplicate ISBN check
         if (!empty($data['isbn'])) {
             $db = Database::getInstance()->getConnection();
             $checkStmt = $db->prepare("SELECT id FROM books WHERE isbn = ? AND id != ?");
@@ -263,7 +263,7 @@ try {
     }
     
     // ============================================
-    // ✅ DELETE — Delete book
+    // DELETE — Delete book
     // ============================================
     if ($method === 'DELETE') {
         if (!$id) {
@@ -312,7 +312,7 @@ try {
 }
 
 /**
- * ✅ Upload book cover
+ * Upload book cover
  */
 function uploadBookCover($file) {
     $maxSize = 5 * 1024 * 1024;

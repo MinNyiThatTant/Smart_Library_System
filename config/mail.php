@@ -2,12 +2,12 @@
 /**
  * Email Configuration — From .env
  * 
- * ✅ Use defined() to prevent duplicate constants
+ * Use defined() to prevent duplicate constants
  */
 
 require_once __DIR__ . '/env.php';
 
-// ✅ Only define if not already defined
+// Only define if not already defined
 if (!defined('MAIL_ENABLED')) {
     define('MAIL_ENABLED', Env::get('MAIL_ENABLED', false));
 }

@@ -2,8 +2,8 @@
 /**
  * Environment Loader
  * 
- * ✅ Load .env into $_ENV and getenv()
- * ⚠️ Does NOT define() constants — to avoid conflicts
+ * Load .env into $_ENV and getenv()
+ * Does NOT define() constants — to avoid conflicts
  */
 
 class Env {
@@ -37,24 +37,24 @@ class Env {
                 $key = trim($key);
                 $value = trim($value);
                 
-                // ✅ Remove quotes
+                // Remove quotes
                 if (preg_match('/^"(.*)"$/', $value, $m)) {
                     $value = $m[1];
                 } elseif (preg_match("/^'(.*)'$/", $value, $m)) {
                     $value = $m[1];
                 }
                 
-                // ✅ Convert booleans
+                // Convert booleans
                 if (strtolower($value) === 'true') $value = true;
                 elseif (strtolower($value) === 'false') $value = false;
                 elseif (strtolower($value) === 'null') $value = null;
                 
-                // ✅ Store
+                // Store
                 self::$vars[$key] = $value;
                 $_ENV[$key] = $value;
                 $_SERVER[$key] = $value;
                 
-                // ⚠️ Do NOT define() — let caller decide
+                // Do NOT define() — let caller decide
                 // if (!defined($key)) define($key, $value);
                 
                 putenv("$key=$value");

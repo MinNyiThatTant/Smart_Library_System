@@ -6,38 +6,38 @@
     RewriteEngine On
     RewriteBase /smart-library-system/api/
     
-    # ✅ /api/categories/16 → /api/categories/index.php?id=16
+    # /api/categories/16 → /api/categories/index.php?id=16
     RewriteRule ^categories/([0-9]+)/?$ categories/index.php?id=$1 [QSA,L]
     RewriteRule ^categories/?$ categories/index.php [QSA,L]
     
-    # ✅ /api/authors/16 → /api/authors/index.php?id=16
+    # /api/authors/16 → /api/authors/index.php?id=16
     RewriteRule ^authors/([0-9]+)/?$ authors/index.php?id=$1 [QSA,L]
     RewriteRule ^authors/?$ authors/index.php [QSA,L]
     
-    # ✅ /api/publishers/16 → /api/publishers/index.php?id=16
+    # /api/publishers/16 → /api/publishers/index.php?id=16
     RewriteRule ^publishers/([0-9]+)/?$ publishers/index.php?id=$1 [QSA,L]
     RewriteRule ^publishers/?$ publishers/index.php [QSA,L]
     
-    # ✅ /api/books/datatable → /api/books/datatable.php
+    # /api/books/datatable → /api/books/datatable.php
     RewriteRule ^books/datatable/?$ books/datatable.php [QSA,L]
     
-    # ✅ /api/books/22 → /api/books/index.php?id=22
+    # /api/books/22 → /api/books/index.php?id=22
     RewriteRule ^books/([0-9]+)/?$ books/index.php?id=$1 [QSA,L]
     RewriteRule ^books/?$ books/index.php [QSA,L]
     
-    # ✅ /api/members/datatable → /api/members/datatable.php
+    # /api/members/datatable → /api/members/datatable.php
     RewriteRule ^members/datatable/?$ members/datatable.php [QSA,L]
     RewriteRule ^members/([0-9]+)/?$ members/index.php?id=$1 [QSA,L]
     RewriteRule ^members/?$ members/index.php [QSA,L]
     
-    # ✅ /api/borrow/datatable → /api/borrow/datatable.php
+    # /api/borrow/datatable → /api/borrow/datatable.php
     RewriteRule ^borrow/datatable/?$ borrow/datatable.php [QSA,L]
     RewriteRule ^borrow/([0-9]+)/renew/?$ borrow/renew.php?id=$1 [QSA,L]
     RewriteRule ^borrow/([0-9]+)/?$ borrow/index.php?id=$1 [QSA,L]
     RewriteRule ^borrow/?$ borrow/index.php [QSA,L]
 </IfModule>
 
-# ✅ Allow all methods
+# Allow all methods
 <LimitExcept GET POST PUT DELETE OPTIONS PATCH HEAD>
     Require all denied
 </LimitExcept>
@@ -64,7 +64,7 @@
     RewriteRule ^(.*)$ $1 [R=200,L]
 </IfModule>
 
-# ✅ Borrow
+# Borrow
 RewriteRule ^borrow/member-info/?$ borrow/member-info.php [QSA,L]
 RewriteRule ^borrow/available-copies/?$ borrow/available-copies.php [QSA,L]
 RewriteRule ^borrow/datatable/?$ borrow/datatable.php [QSA,L]
@@ -72,7 +72,7 @@ RewriteRule ^borrow/([0-9]+)/renew/?$ borrow/renew.php?id=$1 [QSA,L]
 RewriteRule ^borrow/([0-9]+)/?$ borrow/index.php?id=$1 [QSA,L]
 RewriteRule ^borrow/?$ borrow/index.php [QSA,L]
 
-# ✅ Books
+# Books
 RewriteRule ^books/search/?$ books/search.php [QSA,L]
 RewriteRule ^books/barcode/?$ books/barcode.php [QSA,L]
 RewriteRule ^books/isbn/?$ books/isbn.php [QSA,L]
@@ -80,7 +80,7 @@ RewriteRule ^books/datatable/?$ books/datatable.php [QSA,L]
 RewriteRule ^books/([0-9]+)/?$ books/index.php?id=$1 [QSA,L]
 RewriteRule ^books/?$ books/index.php [QSA,L]
 
-# ✅ Members
+# Members
 RewriteRule ^members/search/?$ members/search.php [QSA,L]
 RewriteRule ^members/datatable/?$ members/datatable.php [QSA,L]
 RewriteRule ^members/([0-9]+)/?$ members/index.php?id=$1 [QSA,L]

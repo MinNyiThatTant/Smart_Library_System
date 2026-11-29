@@ -1,6 +1,6 @@
 <?php
 /**
- * API: Change Password (User ကိုယ်တိုင်)
+ * API: Change Password (Userself)
  */
 header('Content-Type: application/json');
 
@@ -42,7 +42,7 @@ try {
         exit;
     }
     
-    // ✅ Use Auth class
+    // Use Auth class
     $auth = auth();
     $result = $auth->changePassword(get_user_id(), $currentPassword, $newPassword);
     

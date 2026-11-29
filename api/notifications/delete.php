@@ -12,7 +12,7 @@ require_once __DIR__ . '/../../models/Notification.php';
 require_login();
 
 try {
-    // ✅ CSRF — both ways
+    // CSRF — both ways
     $csrfToken = $_POST['csrf_token'] 
               ?? $_SERVER['HTTP_X_CSRF_TOKEN'] 
               ?? '';
@@ -26,7 +26,7 @@ try {
     $userId = get_user_id();
     $notifModel = new Notification();
     
-    // ✅ Delete all read
+    // Delete all read
     if (isset($_POST['all_read']) && $_POST['all_read'] == '1') {
         $count = $notifModel->deleteAllRead($userId);
         echo json_encode([
@@ -36,7 +36,7 @@ try {
         exit;
     }
     
-    // ✅ Delete one
+    // Delete one
     $id = (int)($_POST['id'] ?? 0);
     if (!$id) {
         http_response_code(400);

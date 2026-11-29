@@ -10,9 +10,9 @@ ini_set('display_errors', 1);
 
 
 // =============================================
-// ✅ Error Reporting — Environment Based
+// Error Reporting — Environment Based
 // =============================================
-$isProduction = false; // ✅ Change to true in production
+$isProduction = false; // Change to true in production
 
 if ($isProduction) {
     error_reporting(0);
@@ -27,27 +27,27 @@ ini_set('log_errors', 1);
 ini_set('error_log', __DIR__ . '/../logs/error.log');
 
 // =============================================
-// ✅ Timezone
+// Timezone
 // =============================================
 date_default_timezone_set('Asia/Yangon');
 
 // =============================================
-// ✅ Session Configuration
+// Session Configuration
 // =============================================
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.cookie_httponly', 1);
     ini_set('session.use_only_cookies', 1);
-    ini_set('session.cookie_secure', 0); // ✅ 1 if HTTPS
+    ini_set('session.cookie_secure', 0); // 1 if HTTPS
     ini_set('session.gc_maxlifetime', 3600);
 }
 
 // =============================================
-// ✅ Dynamic APP_URL
+// Dynamic APP_URL
 // =============================================
 $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
 $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 
-// ✅ Auto-detect project path
+// Auto-detect project path
 $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
 $projectPath = '';
 
@@ -62,7 +62,7 @@ define('APP_URL', $protocol . '://' . $host . $projectPath);
 define('API_URL', APP_URL . '/api');
 
 // =============================================
-// ✅ Application Constants
+// Application Constants
 // =============================================
 define('APP_NAME', 'Digital Library Management System');
 define('APP_VERSION', '1.0.0');
@@ -70,18 +70,18 @@ define('BASE_PATH', dirname(__DIR__));
 define('UPLOAD_PATH', BASE_PATH . '/uploads/');
 define('LOG_PATH', BASE_PATH . '/logs/');
 
-// ✅ Security
+// Security
 define('SALT', 'secret-salt-here-change-in-production');
-define('HASH_COST', 10); // ✅ bcrypt cost
+define('HASH_COST', 10); // bcrypt cost
 
 // =============================================
-// ✅ Load constants.php
+// Load constants.php
 // =============================================
 require_once __DIR__ . '/constants.php';
 
 
 // =============================================
-// ✅ Maintenance Mode Check
+// Maintenance Mode Check
 // =============================================
 // Skip check for admin pages, login, logout, and API
 $currentUri = $_SERVER['REQUEST_URI'] ?? '';
@@ -104,7 +104,7 @@ foreach ($skipPaths as $path) {
 if (!$skipCheck && file_exists(__DIR__ . '/../includes/maintenance.php')) {
     require_once __DIR__ . '/../includes/maintenance.php';
     
-    // ✅ Only check if logged in
+    // Only check if logged in
     if (function_exists('is_logged_in') && is_logged_in()) {
         if (is_maintenance_mode() && !has_role('super_admin') && !has_role('admin')) {
             header('Location: ' . APP_URL . '/views/maintenance.php');

@@ -4,7 +4,7 @@
  */
 
 /**
- * ✅ Check if maintenance mode is enabled
+ * Check if maintenance mode is enabled
  */
 function is_maintenance_mode() {
     try {
@@ -21,7 +21,7 @@ function is_maintenance_mode() {
 }
 
 /**
- * ✅ Get maintenance message
+ * Get maintenance message
  */
 function get_maintenance_message() {
     try {
@@ -37,26 +37,26 @@ function get_maintenance_message() {
 }
 
 /**
- * ✅ Check maintenance — Redirect if enabled
+ * Check maintenance — Redirect if enabled
  * 
  * Usage: Call this after require_login() in protected pages
  */
 function check_maintenance() {
     if (!is_maintenance_mode()) {
-        return; // ✅ Not in maintenance
+        return; // Not in maintenance
     }
     
-    // ✅ Super Admin can bypass
+    // Super Admin can bypass
     if (has_role('super_admin')) {
         return;
     }
     
-    // ✅ Admin can bypass (optional)
+    // Admin can bypass (optional)
     if (has_role('admin')) {
         return;
     }
     
-    // ✅ Allow access to specific pages
+    // Allow access to specific pages
     $currentUri = $_SERVER['REQUEST_URI'] ?? '';
     $allowedPaths = [
         '/views/auth/login.php',
@@ -70,13 +70,13 @@ function check_maintenance() {
         }
     }
     
-    // ✅ Redirect to maintenance page
+    // Redirect to maintenance page
     header('Location: ' . APP_URL . '/views/maintenance.php');
     exit;
 }
 
 /**
- * ✅ Enable maintenance mode
+ * Enable maintenance mode
  */
 function enable_maintenance_mode($message = null) {
     try {
@@ -106,7 +106,7 @@ function enable_maintenance_mode($message = null) {
 }
 
 /**
- * ✅ Disable maintenance mode
+ * Disable maintenance mode
  */
 function disable_maintenance_mode() {
     try {

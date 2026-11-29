@@ -1,6 +1,6 @@
 <?php
 /**
- * API: Update User Profile (User ကိုယ်တိုင်)
+ * API: Update User Profile
  * POST /api/profile/update.php
  */
 header('Content-Type: application/json');
@@ -19,14 +19,14 @@ $userId = get_user_id();
 $userModel = new User();
 
 try {
-    // ✅ CSRF Verify
+    // CSRF Verify
     if (!verify_csrf_token()) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'Invalid CSRF token']);
         exit;
     }
     
-    // ✅ Get user
+    // Get user
     $user = $userModel->getById($userId);
     if (!$user) {
         http_response_code(404);
@@ -34,10 +34,10 @@ try {
         exit;
     }
     
-    // ✅ Prepare update data
+    // Prepare update data
     $updateData = [];
     
-    // ✅ Basic fields — User ကိုယ်တိုင် ပြင်ခွင့်
+    // Basic fields — edit userself
     if (isset($_POST['full_name'])) {
         $updateData['full_name'] = trim($_POST['full_name']);
     }
@@ -57,7 +57,7 @@ try {
         $updateData['dob'] = !empty($_POST['dob']) ? $_POST['dob'] : null;
     }
     
-    // ✅ Student-specific fields
+    // Student-specific fields
     if ($user['role'] === 'student') {
         if (isset($_POST['academic_year'])) {
             $updateData['academic_year'] = trim($_POST['academic_year']) ?: null;
@@ -73,7 +73,7 @@ try {
         }
     }
     
-    // ✅ Teacher-specific fields
+    // Teacher-specific fields
     if ($user['role'] === 'teacher') {
         if (isset($_POST['position'])) {
             $updateData['position'] = trim($_POST['position']) ?: null;
@@ -86,11 +86,11 @@ try {
         }
     }
     
-    // ✅ Handle Profile Image Upload
+    // Handle Profile Image Upload
     if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
         $uploadResult = uploadProfileImage($_FILES['profile_image']);
         if ($uploadResult['success']) {
-            // ✅ Delete old image
+            // Delete old image
             if (!empty($user['profile_image']) && file_exists(BASE_PATH . '/' . $user['profile_image'])) {
                 @unlink(BASE_PATH . '/' . $user['profile_image']);
             }
@@ -102,7 +102,7 @@ try {
         }
     }
     
-    // ✅ Remove photo
+    // Remove photo
     if (isset($_POST['remove_photo']) && $_POST['remove_photo'] == '1') {
         if (!empty($user['profile_image']) && file_exists(BASE_PATH . '/' . $user['profile_image'])) {
             @unlink(BASE_PATH . '/' . $user['profile_image']);
@@ -110,14 +110,14 @@ try {
         $updateData['profile_image'] = null;
     }
     
-    // ✅ Validate full_name
+    // Validate full_name
     if (isset($updateData['full_name']) && empty($updateData['full_name'])) {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => 'Full name is required']);
         exit;
     }
     
-    // ✅ Update
+    // Update
     if (empty($updateData)) {
         echo json_encode(['success' => true, 'message' => 'No changes to update']);
         exit;
@@ -126,7 +126,7 @@ try {
     $updated = $userModel->update($userId, $updateData);
     
     if ($updated) {
-        // ✅ Update session name
+        // Update session name
         if (isset($updateData['full_name'])) {
             $_SESSION['user_name'] = $updateData['full_name'];
         }
@@ -149,7 +149,7 @@ try {
 }
 
 /**
- * ✅ Upload profile image
+ * Upload profile image
  */
 function uploadProfileImage($file) {
     if ($file['size'] > 2097152) {

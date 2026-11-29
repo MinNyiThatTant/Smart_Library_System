@@ -21,14 +21,14 @@ if (!has_role('super_admin')) {
 }
 
 try {
-    // ✅ CSRF verify
+    // CSRF verify
     if (!verify_csrf_token()) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'Invalid CSRF token']);
         exit;
     }
     
-    // ✅ Check file upload
+    // Check file upload
     if (!isset($_FILES['backup_file']) || $_FILES['backup_file']['error'] !== UPLOAD_ERR_OK) {
         http_response_code(400);
         echo json_encode(['success' => false, 'message' => 'No file uploaded']);
@@ -37,7 +37,7 @@ try {
     
     $file = $_FILES['backup_file'];
     
-    // ✅ Validate file
+    // Validate file
     $extension = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
     if ($extension !== 'sql') {
         http_response_code(400);
@@ -51,7 +51,7 @@ try {
         exit;
     }
     
-    // ✅ Read SQL
+    // Read SQL
     $sql = file_get_contents($file['tmp_name']);
     if (empty($sql)) {
         http_response_code(400);
@@ -61,14 +61,14 @@ try {
     
     $db = Database::getInstance()->getConnection();
     
-    // ✅ Backup current database first
+    // Backup current database first
     $backupFile = BASE_PATH . '/backups/pre_restore_' . date('Y-m-d_His') . '.sql';
     $backupDir = dirname($backupFile);
     if (!is_dir($backupDir)) {
         mkdir($backupDir, 0777, true);
     }
     
-    // ✅ Execute SQL
+    // Execute SQL
     $db->exec("SET FOREIGN_KEY_CHECKS = 0");
     
     // Split by ; and execute

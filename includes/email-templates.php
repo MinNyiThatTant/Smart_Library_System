@@ -4,7 +4,7 @@
  */
 
 /**
- * ✅ Base Template
+ * Base Template
  */
 function email_template($title, $content, $color = '#4e73df') {
     $appName = defined('APP_NAME') ? APP_NAME : 'Library System';
@@ -31,6 +31,7 @@ function email_template($title, $content, $color = '#4e73df') {
             .info-box strong { color: #333; }
             code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace; }
         </style>
+        
     </head>
     <body>
         <div class='wrapper'>
@@ -55,7 +56,7 @@ function email_template($title, $content, $color = '#4e73df') {
 }
 
 /**
- * ✅ Welcome Email
+ * Welcome Email
  */
 function email_welcome($name, $username, $password) {
     $loginUrl = APP_URL . '/views/auth/login.php';
@@ -77,14 +78,14 @@ function email_welcome($name, $username, $password) {
 }
 
 /**
- * ✅ Password Reset
+ * Password Reset
  */
 function email_password_reset($name, $resetLink) {
     $content = "
         <p>Hello <strong>" . htmlspecialchars($name) . "</strong>,</p>
         <p>You requested to reset your password. Click the button below:</p>
         
-        <a href='{$resetLink}' class='btn'>🔑 Reset Password</a>
+        <a href='{$resetLink}' class='btn'>Reset Password</a>
         
         <p>This link will expire in <strong>1 hour</strong>.</p>
         <p>If you didn't request this, please ignore this email.</p>
@@ -93,7 +94,7 @@ function email_password_reset($name, $resetLink) {
 }
 
 /**
- * ✅ Overdue Reminder
+ * Overdue Reminder
  */
 function email_overdue($name, $bookTitle, $daysOverdue, $fine) {
     $link = APP_URL . '/views/borrow/my_borrowings.php';
@@ -115,7 +116,7 @@ function email_overdue($name, $bookTitle, $daysOverdue, $fine) {
 }
 
 /**
- * ✅ Due Soon Reminder
+ * Due Soon Reminder
  */
 function email_due_soon($name, $bookTitle, $daysLeft, $dueDate) {
     $link = APP_URL . '/views/borrow/my_borrowings.php';
@@ -137,13 +138,13 @@ function email_due_soon($name, $bookTitle, $daysLeft, $dueDate) {
 }
 
 /**
- * ✅ Book Issued
+ * Book Issued
  */
 function email_book_issued($name, $bookTitle, $dueDate) {
     $link = APP_URL . '/views/borrow/my_borrowings.php';
     $content = "
         <p>Hello <strong>" . htmlspecialchars($name) . "</strong>,</p>
-        <p>✅ You have successfully borrowed:</p>
+        <p>You have successfully borrowed:</p>
         
         <div class='info-box'>
             <strong>Book:</strong> " . htmlspecialchars($bookTitle) . "<br>
@@ -158,12 +159,12 @@ function email_book_issued($name, $bookTitle, $dueDate) {
 }
 
 /**
- * ✅ Book Returned
+ * Book Returned
  */
 function email_book_returned($name, $bookTitle, $fine = 0) {
     $content = "
         <p>Hello <strong>" . htmlspecialchars($name) . "</strong>,</p>
-        <p>✅ You have successfully returned:</p>
+        <p>You have successfully returned:</p>
         
         <div class='info-box'>
             <strong>Book:</strong> " . htmlspecialchars($bookTitle) . "
@@ -172,11 +173,11 @@ function email_book_returned($name, $bookTitle, $fine = 0) {
         
         <p>Thank you for returning the book.</p>
     ";
-    return email_template('📗 Book Returned', $content, '#1cc88a');
+    return email_template('Book Returned', $content, '#1cc88a');
 }
 
 /**
- * ✅ Book Renewed
+ * Book Renewed
  */
 function email_book_renewed($name, $bookTitle, $newDueDate, $renewalCount, $maxRenewals) {
     $link = APP_URL . '/views/borrow/my_borrowings.php';
@@ -190,13 +191,13 @@ function email_book_renewed($name, $bookTitle, $newDueDate, $renewalCount, $maxR
             <strong>Renewals:</strong> {$renewalCount} / {$maxRenewals}
         </div>
         
-        <a href='{$link}' class='btn'>📚 View My Borrowings</a>
+        <a href='{$link}' class='btn'>View My Borrowings</a>
     ";
-    return email_template('🔄 Book Renewed', $content, '#4e73df');
+    return email_template('Book Renewed', $content, '#4e73df');
 }
 
 /**
- * ✅ New Member Welcome (Admin notification)
+ * New Member Welcome (Admin notification)
  */
 function email_new_member($adminName, $memberName, $membershipNumber) {
     $link = APP_URL . '/views/members/index.php';

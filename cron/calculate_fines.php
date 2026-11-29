@@ -3,8 +3,6 @@
  * ============================================
  * CRON JOB: Auto Calculate Overdue Fines
  * ============================================
- * 
- * Run daily at 1:00 AM:
  * Crontab: 0 1 * * * /usr/bin/php /path/to/cron/calculate_fines.php
  * 
  * Or via systemd timer (recommended for Raspberry Pi)
@@ -17,7 +15,7 @@
  * 5. Update member outstanding_fines
  * 6. Send notifications
  * 
- * @author Smart Library System
+ * @author minnyithattant
  */
 
 // Prevent direct web access
@@ -70,10 +68,10 @@ logMessage("========================================");
 
 $db = db();
 
-// ✅ Get settings (MMK)
-$finePerDay = (float) getSetting('fine_per_day', 1000);   // ✅ 1000 MMK
+// Get settings (MMK)
+$finePerDay = (float) getSetting('fine_per_day', 1000);   // 1000 MMK
 $graceDays = (int) getSetting('grace_period_days', 3);
-$maxFineAmount = (float) getSetting('max_fine_amount', 50000);  // ✅ Max 50,000 MMK
+$maxFineAmount = (float) getSetting('max_fine_amount', 50000);  // Max 50,000 MMK
 
 logMessage("Settings: fine_per_day={$finePerDay} MMK, grace_period_days={$graceDays}, max_fine={$maxFineAmount} MMK");
 
@@ -122,7 +120,7 @@ foreach ($overdueList as $row) {
 $chargeableDays = max(0, $daysOverdue - $graceDays);
 $fineAmount = $chargeableDays * $finePerDay;
 
-// ✅ Max fine ကို မကျော်စေရန်
+// check Max fine 
 if ($fineAmount > $maxFineAmount) {
     $fineAmount = $maxFineAmount;
     logMessage("  → Fine capped at max: {$maxFineAmount} MMK");
@@ -144,7 +142,7 @@ if ($fineAmount > $maxFineAmount) {
         $db->beginTransaction();
         
         try {
-            // ✅ STEP 2.1: Update borrowing status to overdue
+            // STEP 2.1: Update borrowing status to overdue
             $stmt = $db->prepare("
                 UPDATE borrowings 
                 SET status = 'overdue',
@@ -154,7 +152,7 @@ if ($fineAmount > $maxFineAmount) {
             ");
             $stmt->execute([$fineAmount, $borrowId]);
             
-            // ✅ STEP 2.2: Check if fine record exists
+            // STEP 2.2: Check if fine record exists
             $stmt = $db->prepare("
                 SELECT id, amount FROM fines 
                 WHERE borrowing_id = ? AND status = 'pending'
@@ -177,7 +175,7 @@ if ($fineAmount > $maxFineAmount) {
                 logMessage("  → Created new fine: " . number_format($fineAmount) . " ကျပ်");
             }
             
-            // ✅ STEP 2.3: Update member outstanding_fines
+            // STEP 2.3: Update member outstanding_fines
             $db->prepare("
                 UPDATE members 
                 SET outstanding_fines = (
@@ -267,7 +265,7 @@ $message .= "Please return them as soon as possible to avoid additional fines.";
 logMessage("Notifications sent: $notified");
 
 // ============================================
-// STEP 4: Summary
+// STEP 4: print logmessage
 // ============================================
 logMessage("========================================");
 logMessage("Fine Calculation Completed");

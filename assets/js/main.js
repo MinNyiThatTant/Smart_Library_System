@@ -2,7 +2,7 @@
  * Smart AI Library Management System - Main JavaScript
  */
 
-// ✅ Use window.APP_URL (set in layout)
+// Use window.APP_URL (set in layout)
 $(document).ready(function() {
     // Initialize tooltips
     var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
@@ -100,7 +100,7 @@ $(document).ready(function() {
 });
 
 // =============================================
-// ✅ ALL FUNCTIONS USE window.APP_URL
+// ALL FUNCTIONS USE window.APP_URL
 // =============================================
 
 /**

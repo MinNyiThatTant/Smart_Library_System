@@ -109,7 +109,7 @@ class BookAPI
      */
     public function createBook()
     {
-        // ✅ Check permission
+        // Check permission
         if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
             errorResponse('Permission denied. Only librarians can add books.', 403);
         }
@@ -123,7 +123,7 @@ class BookAPI
         }
 
         try {
-            // ✅ Get POST data
+            // Get POST data
             $title = trim($_POST['title'] ?? '');
             $subtitle = trim($_POST['subtitle'] ?? '');
             $isbn = trim($_POST['isbn'] ?? '');
@@ -147,38 +147,38 @@ class BookAPI
             $is_reference = isset($_POST['is_reference']) ? 1 : 0;
             $is_rare = isset($_POST['is_rare']) ? 1 : 0;
 
-            // ✅ Log the data
+            // Log the data
             error_log("Create book - Title: $title, ISBN: $isbn, Copies: $total_copies");
 
-            // ✅ Validate required fields
-if (empty($title)) {
-    errorResponse('Book title is required', 400);
-}
+            // Validate required fields
+            if (empty($title)) {
+                errorResponse('Book title is required', 400);
+            }
 
-// ✅ Barcode is REQUIRED (scanner နဲ့ ဖတ်ထားရမယ်)
-if (empty($barcode)) {
-    errorResponse('Barcode is required. Please scan with USB barcode scanner.', 400);
-}
+            // Barcode is REQUIRED to scan
+            if (empty($barcode)) {
+                errorResponse('Barcode is required. Please scan with USB barcode scanner.', 400);
+            }
 
-// ✅ Check if barcode already exists
-if ($this->bookModel->barcodeExists($barcode)) {
-    errorResponse("Barcode '{$barcode}' already exists. Please scan a different barcode.", 400);
-}
+            // Check if barcode already exists
+            if ($this->bookModel->barcodeExists($barcode)) {
+                errorResponse("Barcode '{$barcode}' already exists. Please scan a different barcode.", 400);
+            }
 
-// ✅ Check if ISBN already exists
-if (!empty($isbn)) {
-    $existing = $this->bookModel->getByISBN($isbn);
-    if ($existing) {
-        errorResponse('Book with this ISBN already exists', 400);
-    }
-}
+            // Check if ISBN already exists
+            if (!empty($isbn)) {
+                $existing = $this->bookModel->getByISBN($isbn);
+                if ($existing) {
+                    errorResponse('Book with this ISBN already exists', 400);
+                }
+            }
 
-            // ✅ Prepare book data
+            // Prepare book data
             $bookData = [
                 'title' => $title,
                 'subtitle' => $subtitle ?: null,
                 'isbn' => $isbn ?: null,
-                'barcode' => $barcode,  
+                'barcode' => $barcode,
                 'call_number' => $call_number ?: null,
                 'edition' => $edition ?: null,
                 'volume' => $volume ?: null,
@@ -208,7 +208,7 @@ if (!empty($isbn)) {
                 'keywords' => $keywords ?: null
             ];
 
-            // ✅ Handle cover image upload
+            // Handle cover image upload
             if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] === UPLOAD_ERR_OK) {
                 $uploadResult = uploadFile($_FILES['cover_image'], UPLOAD_PATH . 'books/', ['jpg', 'jpeg', 'png', 'gif']);
                 if ($uploadResult['success']) {
@@ -216,7 +216,7 @@ if (!empty($isbn)) {
                 }
             }
 
-            // ✅ Create book
+            // Create book
             $result = $this->bookModel->create($bookData);
 
             if (!$result) {
@@ -224,38 +224,38 @@ if (!empty($isbn)) {
                 errorResponse('Failed to add book', 500);
             }
 
-            // ✅ Get the book ID
+            // Get the book ID
             $bookId = $this->db->lastInsertId();
             error_log("Book created with ID: $bookId");
 
-            // ✅ Add book copies
-// Book copy barcode = book barcode + copy number
-// ဥပမာ: book barcode = 9781234567890
-//        copy barcodes = 9781234567890-001, 9781234567890-002, ...
-for ($i = 1; $i <= $total_copies; $i++) {
-    $copyBarcode = $barcode . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);
-    
-    // ✅ Copy barcode duplicate မဖြစ်ကြောင်း စစ်ဆေး
-    if ($this->bookModel->copyBarcodeExists($copyBarcode)) {
-        error_log("⚠️ Copy barcode already exists: $copyBarcode");
-        // Skip or generate unique
-        continue;
-    }
-    
-    $copyData = [
-        'book_id' => $bookId,
-        'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
-        'barcode' => $copyBarcode,  
-        'rfid_tag' => generateRFIDTag(),
-        'status' => 'available',
-        'condition_rating' => 5,
-        'purchase_date' => $purchase_date ?? date('Y-m-d'),
-        'price' => $price,
-        'location' => $rack_number ?: null,
-        'notes' => null
-    ];
-    $this->bookModel->addBookCopy($copyData);
-}
+            // Add book copies
+            // Book copy barcode = book barcode + copy number
+            // eg: book barcode = 9781234567890
+            //        copy barcodes = 9781234567890-001, 9781234567890-002, ...
+            for ($i = 1; $i <= $total_copies; $i++) {
+                $copyBarcode = $barcode . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);
+
+                // Copy barcode (check duplicate)
+                if ($this->bookModel->copyBarcodeExists($copyBarcode)) {
+                    error_log("Copy barcode already exists: $copyBarcode");
+                    // Skip or generate unique
+                    continue;
+                }
+
+                $copyData = [
+                    'book_id' => $bookId,
+                    'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
+                    'barcode' => $copyBarcode,
+                    'rfid_tag' => generateRFIDTag(),
+                    'status' => 'available',
+                    'condition_rating' => 5,
+                    'purchase_date' => $purchase_date ?? date('Y-m-d'),
+                    'price' => $price,
+                    'location' => $rack_number ?: null,
+                    'notes' => null
+                ];
+                $this->bookModel->addBookCopy($copyData);
+            }
 
             log_activity(get_user_id(), 'add_book', "Added book: $title");
 
@@ -277,27 +277,27 @@ for ($i = 1; $i <= $total_copies; $i++) {
      */
     public function updateBook($id)
     {
-        // ✅ Check permission
+        // Check permission
         if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
             errorResponse('Permission denied. Only librarians can update books.', 403);
         }
 
-        // ✅ Check CSRF
+        // Check CSRF
         if (!verify_csrf()) {
             errorResponse('CSRF token validation failed', 403);
         }
 
         try {
-            // ✅ Check if book exists
+            // Check if book exists
             $book = $this->bookModel->getById($id);
             if (!$book) {
                 errorResponse('Book not found', 404);
             }
 
-            error_log("📝 Updating book ID: $id");
-            error_log("📝 POST data: " . print_r($_POST, true));
+            error_log("Updating book ID: $id");
+            error_log("POST data: " . print_r($_POST, true));
 
-            // ✅ Get data from POST
+            // Get data from POST
             $bookData = [
                 'title' => trim($_POST['title'] ?? $book['title']),
                 'subtitle' => trim($_POST['subtitle'] ?? $book['subtitle']),
@@ -326,7 +326,7 @@ for ($i = 1; $i <= $total_copies; $i++) {
                 'notes' => trim($_POST['notes'] ?? $book['notes'])
             ];
 
-            // ✅ Handle cover image upload
+            // Handle cover image upload
             if (isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] === UPLOAD_ERR_OK) {
                 $uploadResult = uploadFile($_FILES['cover_image'], UPLOAD_PATH . 'books/', ['jpg', 'jpeg', 'png', 'gif']);
                 if ($uploadResult['success']) {
@@ -337,25 +337,25 @@ for ($i = 1; $i <= $total_copies; $i++) {
                 }
             }
 
-            // ✅ Validate
-if (empty($bookData['title'])) {
-    errorResponse('Book title is required', 400);
-}
+            // Validate
+            if (empty($bookData['title'])) {
+                errorResponse('Book title is required', 400);
+            }
 
-// ✅ Barcode ပြောင်းထားရင် duplicate စစ်ဆေး
-if (!empty($bookData['barcode']) && $bookData['barcode'] !== $book['barcode']) {
-    if ($this->bookModel->barcodeExists($bookData['barcode'], $id)) {
-        errorResponse("Barcode '{$bookData['barcode']}' already exists.", 400);
-    }
-}
+            // check duplicate if changed barcode
+            if (!empty($bookData['barcode']) && $bookData['barcode'] !== $book['barcode']) {
+                if ($this->bookModel->barcodeExists($bookData['barcode'], $id)) {
+                    errorResponse("Barcode '{$bookData['barcode']}' already exists.", 400);
+                }
+            }
 
-            // ✅ Update the book
+            // Update the book
             $result = $this->bookModel->update($id, $bookData);
 
             error_log("📝 Update result: " . ($result ? 'true' : 'false'));
 
             if ($result) {
-                // ✅ Update available_copies if total_copies changed
+                // Update available_copies if total_copies changed
                 if (isset($_POST['total_copies']) && $_POST['total_copies'] != $book['total_copies']) {
                     $diff = (int)$_POST['total_copies'] - $book['total_copies'];
                     $newAvailable = $book['available_copies'] + $diff;
@@ -638,20 +638,20 @@ if (!empty($bookData['barcode']) && $bookData['barcode'] !== $book['barcode']) {
                             }
                         }
 
-                        // ✅ Barcode ကို မဖြစ်မနေ စစ်ဆေး (CSV မှာ ပါရမယ်)
-$importBarcode = trim($data['barcode'] ?? '');
-if (empty($importBarcode)) {
-    $failed++;
-    $errors[] = "Row " . ($rowIndex + 2) . ": Barcode is required (CSV must contain 'barcode' column)";
-    continue;
-}
 
-// ✅ Barcode duplicate စစ်ဆေး
-if ($bookModel->barcodeExists($importBarcode)) {
-    $failed++;
-    $errors[] = "Row " . ($rowIndex + 2) . ": Barcode '{$importBarcode}' already exists";
-    continue;
-}
+                        $importBarcode = trim($data['barcode'] ?? '');
+                        if (empty($importBarcode)) {
+                            $failed++;
+                            $errors[] = "Row " . ($rowIndex + 2) . ": Barcode is required (CSV must contain 'barcode' column)";
+                            continue;
+                        }
+
+                        // check Barcode duplicate 
+                        if ($bookModel->barcodeExists($importBarcode)) {
+                            $failed++;
+                            $errors[] = "Row " . ($rowIndex + 2) . ": Barcode '{$importBarcode}' already exists";
+                            continue;
+                        }
 
                         // Prepare book data
                         $bookData = [
@@ -699,30 +699,30 @@ if ($bookModel->barcodeExists($importBarcode)) {
                         $bookId = $this->db->lastInsertId();
 
                         // Add copies
-// ✅ Copy barcode = book barcode + copy number (add.php နဲ့ အတူတူ)
-$totalCopies = $bookData['total_copies'];
-for ($i = 1; $i <= $totalCopies; $i++) {
-    $copyBarcode = $importBarcode . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);
-    
-    // ✅ Copy barcode duplicate စစ်ဆေး
-    if ($bookModel->copyBarcodeExists($copyBarcode)) {
-        $errors[] = "Row " . ($rowIndex + 2) . ": Copy barcode '{$copyBarcode}' already exists";
-        continue;
-    }
-    
-    $copyData = [
-        'book_id' => $bookId,
-        'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
-        'barcode' => $copyBarcode, 
-        'rfid_tag' => generateRFIDTag(),
-        'status' => 'available',
-        'condition_rating' => 5,
-        'purchase_date' => $data['purchase_date'] ?? date('Y-m-d'),
-        'price' => $bookData['price'],
-        'location' => $data['rack_number'] ?? null
-    ];
-    $bookModel->addBookCopy($copyData);
-}
+                        // Copy barcode = book barcode + copy number (same add.php)
+                        $totalCopies = $bookData['total_copies'];
+                        for ($i = 1; $i <= $totalCopies; $i++) {
+                            $copyBarcode = $importBarcode . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);
+
+                            // check Copy barcode duplicate 
+                            if ($bookModel->copyBarcodeExists($copyBarcode)) {
+                                $errors[] = "Row " . ($rowIndex + 2) . ": Copy barcode '{$copyBarcode}' already exists";
+                                continue;
+                            }
+
+                            $copyData = [
+                                'book_id' => $bookId,
+                                'copy_number' => "COPY-" . str_pad($i, 3, '0', STR_PAD_LEFT),
+                                'barcode' => $copyBarcode,
+                                'rfid_tag' => generateRFIDTag(),
+                                'status' => 'available',
+                                'condition_rating' => 5,
+                                'purchase_date' => $data['purchase_date'] ?? date('Y-m-d'),
+                                'price' => $bookData['price'],
+                                'location' => $data['rack_number'] ?? null
+                            ];
+                            $bookModel->addBookCopy($copyData);
+                        }
 
                         $imported++;
                     } catch (Exception $e) {
@@ -756,93 +756,115 @@ for ($i = 1; $i <= $totalCopies; $i++) {
 
 
     /**
- * Export books to CSV
- * GET /api/books/export
- */
-public function exportBooks()
-{
-    if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
-        errorResponse('Permission denied', 403);
-    }
-
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-        errorResponse('Method not allowed. Use GET.', 405);
-    }
-
-    try {
-        // Get filters
-        $filters = [
-            'search' => $_GET['search'] ?? '',
-            'category_id' => $_GET['category_id'] ?? '',
-            'status' => $_GET['status'] ?? ''
-        ];
-
-        // Get books
-        $books = $this->bookModel->getAll(null, null, $filters);
-
-        // Set CSV headers
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="books_export_' . date('Y-m-d') . '.csv"');
-        header('Cache-Control: max-age=0');
-
-        $output = fopen('php://output', 'w');
-        
-        // Add UTF-8 BOM for Excel compatibility
-        fwrite($output, "\xEF\xBB\xBF");
-        
-        // Headers
-        fputcsv($output, [
-            'ID', 'Title', 'Subtitle', 'ISBN', 'Barcode', 'Call Number',
-            'Edition', 'Volume', 'Language', 'Pages', 'Publication Year',
-            'Category', 'Author', 'Publisher', 'Shelf', 'Rack Number',
-            'Total Copies', 'Available Copies', 'Borrowed Copies',
-            'Status', 'Price', 'Purchase Date', 'Accession Number',
-            'Reference Book', 'Rare Book', 'Views', 'Borrow Count',
-            'Rating', 'Created At', 'Updated At'
-        ]);
-
-        // Data rows
-        foreach ($books as $book) {
-            fputcsv($output, [
-                $book['id'],
-                $book['title'],
-                $book['subtitle'] ?? '',
-                $book['isbn'] ?? '',
-                $book['barcode'] ?? '',
-                $book['call_number'] ?? '',
-                $book['edition'] ?? '',
-                $book['volume'] ?? '',
-                $book['language'] ?? 'English',
-                $book['pages'] ?? '',
-                $book['publication_year'] ?? '',
-                $book['category_name'] ?? '',
-                $book['author_name'] ?? '',
-                $book['publisher_name'] ?? '',
-                $book['shelf_name'] ?? '',
-                $book['rack_number'] ?? '',
-                $book['total_copies'] ?? 0,
-                $book['available_copies'] ?? 0,
-                $book['borrowed_copies'] ?? 0,
-                $book['status'] ?? '',
-                $book['price'] ?? '',
-                $book['purchase_date'] ?? '',
-                $book['accession_number'] ?? '',
-                $book['is_reference'] ? 'Yes' : 'No',
-                $book['is_rare'] ? 'Yes' : 'No',
-                $book['views_count'] ?? 0,
-                $book['borrow_count'] ?? 0,
-                $book['rating_avg'] ?? 0,
-                $book['created_at'] ?? '',
-                $book['updated_at'] ?? ''
-            ]);
+     * Export books to CSV
+     * GET /api/books/export
+     */
+    public function exportBooks()
+    {
+        if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
+            errorResponse('Permission denied', 403);
         }
 
-        fclose($output);
-        exit;
-        
-    } catch (Exception $e) {
-        error_log("Export books error: " . $e->getMessage());
-        errorResponse($e->getMessage(), 500);
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            errorResponse('Method not allowed. Use GET.', 405);
+        }
+
+        try {
+            // Get filters
+            $filters = [
+                'search' => $_GET['search'] ?? '',
+                'category_id' => $_GET['category_id'] ?? '',
+                'status' => $_GET['status'] ?? ''
+            ];
+
+            // Get books
+            $books = $this->bookModel->getAll(null, null, $filters);
+
+            // Set CSV headers
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="books_export_' . date('Y-m-d') . '.csv"');
+            header('Cache-Control: max-age=0');
+
+            $output = fopen('php://output', 'w');
+
+            // Add UTF-8 BOM for Excel compatibility
+            fwrite($output, "\xEF\xBB\xBF");
+
+            // Headers
+            fputcsv($output, [
+                'ID',
+                'Title',
+                'Subtitle',
+                'ISBN',
+                'Barcode',
+                'Call Number',
+                'Edition',
+                'Volume',
+                'Language',
+                'Pages',
+                'Publication Year',
+                'Category',
+                'Author',
+                'Publisher',
+                'Shelf',
+                'Rack Number',
+                'Total Copies',
+                'Available Copies',
+                'Borrowed Copies',
+                'Status',
+                'Price',
+                'Purchase Date',
+                'Accession Number',
+                'Reference Book',
+                'Rare Book',
+                'Views',
+                'Borrow Count',
+                'Rating',
+                'Created At',
+                'Updated At'
+            ]);
+
+            // Data rows
+            foreach ($books as $book) {
+                fputcsv($output, [
+                    $book['id'],
+                    $book['title'],
+                    $book['subtitle'] ?? '',
+                    $book['isbn'] ?? '',
+                    $book['barcode'] ?? '',
+                    $book['call_number'] ?? '',
+                    $book['edition'] ?? '',
+                    $book['volume'] ?? '',
+                    $book['language'] ?? 'English',
+                    $book['pages'] ?? '',
+                    $book['publication_year'] ?? '',
+                    $book['category_name'] ?? '',
+                    $book['author_name'] ?? '',
+                    $book['publisher_name'] ?? '',
+                    $book['shelf_name'] ?? '',
+                    $book['rack_number'] ?? '',
+                    $book['total_copies'] ?? 0,
+                    $book['available_copies'] ?? 0,
+                    $book['borrowed_copies'] ?? 0,
+                    $book['status'] ?? '',
+                    $book['price'] ?? '',
+                    $book['purchase_date'] ?? '',
+                    $book['accession_number'] ?? '',
+                    $book['is_reference'] ? 'Yes' : 'No',
+                    $book['is_rare'] ? 'Yes' : 'No',
+                    $book['views_count'] ?? 0,
+                    $book['borrow_count'] ?? 0,
+                    $book['rating_avg'] ?? 0,
+                    $book['created_at'] ?? '',
+                    $book['updated_at'] ?? ''
+                ]);
+            }
+
+            fclose($output);
+            exit;
+        } catch (Exception $e) {
+            error_log("Export books error: " . $e->getMessage());
+            errorResponse($e->getMessage(), 500);
+        }
     }
-}
 }

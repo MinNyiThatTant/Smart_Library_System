@@ -68,7 +68,7 @@ try {
     $headers = array_map('trim', $headers);
     $headers = array_map('strtolower', $headers);
 
-    // ✅ Required fields — barcode ပါ ထည့်
+    // Required fields — barcode
     $requiredFields = ['title', 'category', 'author', 'barcode'];
     foreach ($requiredFields as $field) {
         if (!in_array($field, $headers)) {
@@ -89,7 +89,7 @@ try {
                 $data = array_combine($headers, $row);
                 $data = array_map('trim', $data);
 
-                // ✅ Barcode ကို မဖြစ်မနေ စစ်ဆေး
+                // Check Barcode
                 $importBarcode = trim($data['barcode'] ?? '');
                 if (empty($importBarcode)) {
                     $failed++;
@@ -97,7 +97,7 @@ try {
                     continue;
                 }
 
-                // ✅ Barcode duplicate စစ်ဆေး
+                // Check Barcode duplicate
                 if ($bookModel->barcodeExists($importBarcode)) {
                     $failed++;
                     $errors[] = "Row " . ($rowIndex + 2) . ": Barcode '{$importBarcode}' already exists";
@@ -189,7 +189,7 @@ try {
 
                 $bookId = $db->lastInsertId();
 
-                // ✅ Copy barcode = book barcode + copy number
+                // Copy barcode = book barcode + copy number
                 $totalCopies = $bookData['total_copies'];
                 for ($i = 1; $i <= $totalCopies; $i++) {
                     $copyBarcode = $importBarcode . '-' . str_pad($i, 3, '0', STR_PAD_LEFT);

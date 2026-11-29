@@ -23,12 +23,12 @@ if (!has_role('librarian') && !has_role('admin') && !has_role('super_admin')) {
 $positionModel = new Position();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override
+// Method Override
 if ($method === 'POST' && isset($_POST['_method'])) {
     $method = strtoupper($_POST['_method']);
 }
 
-// ✅ Get ID
+// Get ID
 $id = null;
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -62,7 +62,7 @@ function getRequestInput() {
 }
 
 try {
-    // ✅ GET
+    // GET
     if ($method === 'GET') {
         if ($id) {
             $position = $positionModel->getById($id);
@@ -79,7 +79,7 @@ try {
         exit;
     }
     
-    // ✅ CSRF Verify
+    // CSRF Verify
     $input = getRequestInput();
     if (!verify_csrf_token()) {
         http_response_code(403);
@@ -87,7 +87,7 @@ try {
         exit;
     }
     
-    // ✅ POST — Create
+    // POST — Create
         if ($method === 'POST') {
     $name = trim($input['name'] ?? '');
     if (empty($name)) {
@@ -96,10 +96,10 @@ try {
         exit;
     }
     
-    // ✅ Duplicate check — case-insensitive
+    // Duplicate check — case-insensitive
     $existing = $positionModel->getByName($name);
     if ($existing) {
-        http_response_code(409);  // ✅ 409 Conflict
+        http_response_code(409);  // 409 Conflict
         echo json_encode([
             'success' => false,
             'message' => "Position \"{$existing['name']}\" already exists",
@@ -128,7 +128,7 @@ try {
         exit;
     }
     
-    // ✅ PUT — Update
+    // PUT — Update
     if ($method === 'PUT') {
         if (!$id) {
             http_response_code(400);
@@ -157,7 +157,7 @@ try {
         exit;
     }
     
-    // ✅ DELETE
+    // DELETE
     if ($method === 'DELETE') {
         if (!$id) {
             http_response_code(400);

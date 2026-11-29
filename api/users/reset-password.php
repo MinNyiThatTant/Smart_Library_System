@@ -51,7 +51,7 @@ try {
         exit;
     }
     
-    // ✅ Update password
+    // Update password
     $updated = $userModel->update($userId, ['password' => $newPassword]);
     
     if ($updated) {

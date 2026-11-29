@@ -85,7 +85,7 @@ class ProfileAPI {
             }
 
             // =============================================
-            // ✅ Update all user fields (EXCEPT RFID)
+            // Update all user fields (EXCEPT RFID)
             // =============================================
             
             // Personal Information
@@ -114,7 +114,7 @@ class ProfileAPI {
             }
 
             // =============================================
-            // ✅ Handle Profile Image Upload
+            // Handle Profile Image Upload
             // =============================================
             if (isset($_FILES['profile_image']) && $_FILES['profile_image']['error'] === UPLOAD_ERR_OK) {
                 $uploadResult = $this->uploadProfileImage($_FILES['profile_image']);
@@ -129,7 +129,7 @@ class ProfileAPI {
                 }
             }
 
-            // ✅ Remove photo if requested
+            // Remove photo if requested
             if (isset($input['remove_photo']) && $input['remove_photo'] == '1') {
                 if (!empty($user['profile_image']) && file_exists(BASE_PATH . '/' . $user['profile_image'])) {
                     @unlink(BASE_PATH . '/' . $user['profile_image']);
@@ -156,7 +156,7 @@ class ProfileAPI {
             $result = $this->userModel->update($userId, $userData);
 
             if ($result) {
-                // ✅ IMPORTANT: Update session name if changed
+                // Update session name if changed
                 if (isset($userData['full_name']) && !empty($userData['full_name'])) {
                     $_SESSION['user_name'] = $userData['full_name'];
                 }

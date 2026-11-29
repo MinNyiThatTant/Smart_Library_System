@@ -102,7 +102,7 @@ class MemberAPI {
         }
         
         try {
-            // ✅ Required fields စစ်
+            // Required fields 
             $required = ['username', 'email', 'password', 'full_name', 'membership_type'];
             foreach ($required as $field) {
                 if (empty($_POST[$field])) {
@@ -110,7 +110,7 @@ class MemberAPI {
                 }
             }
             
-            // ✅ Username/Email ရှိပြီးသားလား စစ်
+            // Username/Email
             if ($this->userModel->getByUsername($_POST['username'])) {
                 errorResponse('Username already taken', 400);
             }
@@ -118,7 +118,7 @@ class MemberAPI {
                 errorResponse('Email already registered', 400);
             }
             
-            // ✅ Validation
+            // Validation
             if (strlen($_POST['password']) < 8) {
                 errorResponse('Password must be at least 8 characters', 400);
             }
@@ -127,7 +127,7 @@ class MemberAPI {
                 errorResponse('Invalid email format', 400);
             }
             
-            // ✅ Member data ပြင်ဆင်
+            // Member data
             $memberData = [
                 'username' => trim($_POST['username']),
                 'email' => trim($_POST['email']),
@@ -151,28 +151,28 @@ class MemberAPI {
                 'is_verified' => isset($_POST['is_verified']) ? (int)$_POST['is_verified'] : 1
             ];
             
-            // ✅ Student-specific fields
+            // Student-specific fields
             if ($_POST['membership_type'] === 'student') {
                 $memberData['academic_year'] = $_POST['academic_year'] ?? null;
                 $memberData['class_year'] = $_POST['class_year'] ?? null;
                 $memberData['roll_number'] = $_POST['roll_number'] ?? null;
             }
             
-            // ✅ Teacher-specific fields
+            // Teacher-specific fields
             if ($_POST['membership_type'] === 'teacher') {
                 $memberData['position'] = $_POST['position'] ?? null;
                 $memberData['staff_id'] = $_POST['staff_id'] ?? null;
                 $memberData['started_date'] = $_POST['started_date'] ?? null;
             }
             
-            // ✅ Member ဖန်တီး
+            // Member
             $result = $this->memberModel->create($memberData);
             
             if (!$result || !is_array($result)) {
                 errorResponse('Failed to create member', 500);
             }
             
-            // ✅ Activity log
+            // Activity log
             log_activity(
                 get_user_id(), 
                 'add_member', 
@@ -212,19 +212,19 @@ class MemberAPI {
         }
         
         try {
-            // ✅ PUT data ကို parse
+            // parse PUT data 
             if ($_SERVER['REQUEST_METHOD'] === 'PUT') {
                 parse_str(file_get_contents('php://input'), $putData);
                 $_POST = array_merge($_POST, $putData);
             }
             
-            // ✅ Member ရှိမရှိ စစ်
+            // check member
             $member = $this->memberModel->getById($id);
             if (!$member) {
                 errorResponse('Member not found', 404);
             }
             
-            // ✅ Member data ပြင်ဆင် (allowed fields)
+            // Member data (allowed fields)
             $memberData = [];
             $allowedMemberFields = [
                 'membership_type', 'expiry_date', 'borrow_limit',
@@ -238,7 +238,7 @@ class MemberAPI {
                 }
             }
             
-            // ✅ User data ပြင်ဆင် (allowed fields)
+            // User data (allowed fields)
             $userData = [];
             $allowedUserFields = [
                 'full_name', 'email', 'phone', 'address', 'department',
@@ -253,7 +253,7 @@ class MemberAPI {
                 }
             }
             
-            // ✅ Email uniqueness check (အကယ်၍ email ပြောင်းရင်)
+            // Email uniqueness check (if changed email)
             if (!empty($userData['email']) && $userData['email'] !== $member['email']) {
                 $existing = $this->userModel->getByEmail($userData['email']);
                 if ($existing && $existing['id'] != $member['user_id']) {
@@ -261,7 +261,7 @@ class MemberAPI {
                 }
             }
             
-            // ✅ Password ပြောင်းချင်ရင်
+            // changed password
             if (!empty($_POST['password'])) {
                 if (strlen($_POST['password']) < 8) {
                     errorResponse('Password must be at least 8 characters', 400);
@@ -327,7 +327,7 @@ class MemberAPI {
                 errorResponse('Member not found', 404);
             }
             
-            // ✅ Active borrowings စစ်
+            // check Active borrowings 
             $stmt = $this->db->prepare("
                 SELECT COUNT(*) as count 
                 FROM borrowings 

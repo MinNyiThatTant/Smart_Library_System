@@ -1,5 +1,5 @@
 -- ============================================
--- COMPLETE USER DATA - RUN AFTER SCHEMA
+-- USER DATA - RUN AFTER SCHEMA
 -- ============================================
 
 USE smart_library;

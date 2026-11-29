@@ -179,7 +179,7 @@ class AuthAPI {
     }
 
     // =============================================
-    // ✅ ADD THIS METHOD - Change Password
+    // ADD THIS METHOD - Change Password
     // =============================================
 
     /**

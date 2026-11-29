@@ -30,12 +30,12 @@ $memberModel = new Member();
 $bookModel = new Book();
 $method = $_SERVER['REQUEST_METHOD'];
 
-// ✅ Method Override
+// Method Override
 if ($method === 'POST' && isset($_POST['_method'])) {
     $method = strtoupper($_POST['_method']);
 }
 
-// ✅ Get ID
+// Get ID
 $id = null;
 if (isset($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -70,7 +70,7 @@ function getRequestInput() {
 
 try {
     // ============================================
-    // ✅ GET — Get borrowing info
+    // GET — Get borrowing info
     // ============================================
     if ($method === 'GET') {
         if (!$id) {
@@ -92,7 +92,7 @@ try {
     }
     
     // ============================================
-    // ✅ CSRF Verify — POST/PUT
+    // CSRF Verify — POST/PUT
     // ============================================
     $input = getRequestInput();
     if (!verify_csrf_token()) {
@@ -102,7 +102,7 @@ try {
     }
     
     // ============================================
-    // ✅ POST — Issue Book
+    // POST — Issue Book
     // ============================================
     if ($method === 'POST') {
         $memberId = (int)($input['member_id'] ?? 0);
@@ -140,7 +140,7 @@ try {
             exit;
         }
         
-        // ✅ Get book info
+        // Get book info
         $book = $bookModel->getById($bookId);
         $bookTitle = $book['title'] ?? 'Unknown Book';
         
@@ -157,7 +157,7 @@ try {
             'notes'        => $notes
         ]);
         
-        // ✅ Notify member (In-app + Email)
+        // Notify member (In-app + Email)
         if (!empty($member['user_id'])) {
             notify_user(
                 $member['user_id'],
@@ -167,7 +167,7 @@ try {
                 '/views/borrow/my_borrowings.php'
             );
             
-            // ✅ Email — Book Issued
+            // Email — Book Issued
             send_book_issued_email($member['user_id'], $bookTitle, $dueDate);
         }
         
@@ -183,7 +183,7 @@ try {
     }
     
     // ============================================
-    // ✅ PUT — Return Book
+    // PUT — Return Book
     // ============================================
     if ($method === 'PUT') {
         if (!$id) {
@@ -202,7 +202,7 @@ try {
         $borrowing = $borrowModel->getById($id);
         $result = $borrowModel->returnBook($id, $returnData);
         
-        // ✅ Notify member — Return (In-app + Email)
+        // Notify member — Return (In-app + Email)
         if ($borrowing && !empty($borrowing['member_id'])) {
             $member = $memberModel->getById($borrowing['member_id']);
             
@@ -221,7 +221,7 @@ try {
                     '/views/borrow/my_borrowings.php'
                 );
                 
-                // ✅ Email — Return (with fine)
+                // Email — Return (with fine)
                 if (!empty($result['fine_amount']) && $result['fine_amount'] > 0) {
                     send_book_returned_email(
                         $member['user_id'],

@@ -45,7 +45,7 @@ if (isset($_GET['id'])) {
 
 try {
     // ============================================
-    // ✅ GET
+    // GET
     // ============================================
     if ($method === 'GET') {
         if (!$id) {
@@ -66,7 +66,7 @@ try {
     }
     
     // ============================================
-    // ✅ CSRF Verify
+    // CSRF Verify
     // ============================================
     if (!verify_csrf_token()) {
         http_response_code(403);
@@ -75,7 +75,7 @@ try {
     }
     
     // ============================================
-    // ✅ DELETE
+    // DELETE
     // ============================================
     if ($method === 'DELETE') {
         if (!$id) {
@@ -84,7 +84,7 @@ try {
             exit;
         }
         
-        // ✅ Permission check
+        // Permission check
         if (!has_permission('delete_member')) {
             http_response_code(403);
             echo json_encode(['success' => false, 'message' => 'You do not have permission to delete members']);
@@ -98,14 +98,14 @@ try {
             exit;
         }
         
-        // ✅ Cannot delete self
+        // Cannot delete self
         if ($member['user_id'] == get_user_id()) {
             http_response_code(400);
             echo json_encode(['success' => false, 'message' => 'You cannot delete your own account']);
             exit;
         }
         
-        // ✅ Cannot delete admin/super_admin (unless super_admin)
+        // Cannot delete admin/super_admin (unless super_admin)
         if (in_array($member['role'] ?? '', ['admin', 'super_admin'])) {
             if (!has_role('super_admin')) {
                 http_response_code(403);
@@ -127,7 +127,7 @@ try {
     }
     
     // ============================================
-    // ✅ PUT — Update
+    // PUT — Update
     // ============================================
     if ($method === 'PUT') {
         if (!$id) {
@@ -136,13 +136,13 @@ try {
             exit;
         }
         
-        // ✅ Update logic (edit.php မှာ handle လုပ်ပြီးသား)
+        // Update logic (already handle in edit.php)
         echo json_encode(['success' => false, 'message' => 'Use edit.php for updates']);
         exit;
     }
     
     // ============================================
-    // ✅ POST — Create (register.php handle)
+    // POST — Create (register.php handle)
     // ============================================
     if ($method === 'POST') {
         echo json_encode(['success' => false, 'message' => 'Use register.php for new members']);
