@@ -1,7 +1,8 @@
 <?php
 /**
- * API: Get Book by Barcode
+ * API: Get Book by Barcode or RFID
  * GET /api/books/barcode.php?barcode={barcode}
+ * GET /api/books/barcode.php?rfid={rfid_tag}
  */
 header('Content-Type: application/json');
 
@@ -15,16 +16,31 @@ require_once __DIR__ . '/../../models/Book.php';
 require_login();
 
 try {
+    // ✅ barcode သို့မဟုတ် rfid နှစ်မျိုးလုံး လက်ခံ
     $barcode = trim($_GET['barcode'] ?? '');
+    $rfid    = trim($_GET['rfid'] ?? '');
     
-    if (!$barcode) {
+    if (!$barcode && !$rfid) {
         http_response_code(400);
-        echo json_encode(['success' => false, 'message' => 'Barcode required']);
+        echo json_encode(['success' => false, 'message' => 'Barcode or RFID required']);
         exit;
     }
     
     $bookModel = new Book();
-    $book = $bookModel->getByBarcode($barcode);
+    $book = null;
+    
+    // ✅ ရှာဖွေခြင်း
+    if ($barcode) {
+        // ပထမ - စာအုပ်ရဲ့ barcode နဲ့ ရှာ
+        $book = $bookModel->getByBarcode($barcode);
+        // မရရင် - စာအုပ်ကော်ပီရဲ့ barcode နဲ့ ရှာ
+        if (!$book) {
+            $book = $bookModel->getBookCopyByBarcode($barcode);
+        }
+    } elseif ($rfid) {
+        // ✅ RFID နဲ့ ရှာ (စာအုပ်ကော်ပီရဲ့ rfid_tag)
+        $book = $bookModel->getBookCopyByRFID($rfid);
+    }
     
     if (!$book) {
         http_response_code(404);
@@ -32,8 +48,8 @@ try {
         exit;
     }
     
-    // Get full book info with author, category
-    $fullBook = $bookModel->getById($book['id']);
+    // ✅ စာအုပ်အပြည့်အစုံကို ယူ
+    $fullBook = $bookModel->getById($book['book_id'] ?? $book['id']);
     
     echo json_encode(['success' => true, 'data' => $fullBook]);
     
