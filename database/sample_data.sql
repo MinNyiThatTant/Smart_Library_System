@@ -1,228 +1,1557 @@
--- ============================================
--- CATEGORIES
--- ============================================
-INSERT INTO categories (name, description) VALUES
-('Fiction', 'Fictional books including novels, short stories, and poetry'),
-('Non-Fiction', 'Factual books including biographies, history, and science'),
-('Science', 'Scientific books covering physics, chemistry, biology, and more'),
-('Technology', 'Books about computers, programming, and IT'),
-('Mathematics', 'Mathematical books covering algebra, calculus, geometry, etc.'),
-('History', 'Historical books about past events and civilizations'),
-('Philosophy', 'Philosophical works and critical thinking'),
-('Psychology', 'Books about human psychology and behavior'),
-('Business', 'Business, management, and economics books'),
-('Art', 'Art, design, and architecture books'),
-('Music', 'Music theory, history, and instruction books'),
-('Sports', 'Sports and fitness related books'),
-('Health', 'Health, wellness, and medical books'),
-('Travel', 'Travel guides and exploration books'),
-('Cooking', 'Cookbooks and culinary arts'),
-('Children', 'Children''s books and young adult fiction'),
-('Reference', 'Reference books including dictionaries and encyclopedias'),
-('Religious', 'Religious and spiritual books'),
-('Science Fiction', 'Science fiction and fantasy books'),
-('Mystery', 'Mystery and crime fiction');
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1:3307 //3306 in pi
+-- Generation Time: Nov 30, 2026 at 08:52 AM
+-- Server version: 11.5.2-MariaDB
+-- PHP Version: 8.2.12
 
--- ============================================
--- AUTHORS
--- ============================================
-INSERT INTO authors (name, nationality, biography) VALUES
-('J.K. Rowling', 'British', 'British author best known for the Harry Potter series'),
-('George R.R. Martin', 'American', 'American novelist and short story writer, author of A Song of Ice and Fire'),
-('J.R.R. Tolkien', 'British', 'English writer, poet, philologist, and university professor'),
-('Agatha Christie', 'British', 'English writer known for her 66 detective novels'),
-('Stephen King', 'American', 'American author of horror, supernatural fiction, suspense, crime, science-fiction, and fantasy'),
-('Isaac Asimov', 'American', 'American writer and professor of biochemistry, known for his science fiction works'),
-('Arthur C. Clarke', 'British', 'British science fiction writer, inventor, and futurist'),
-('Robert A. Heinlein', 'American', 'American science fiction author and aeronautical engineer'),
-('Douglas Adams', 'British', 'English author, screenwriter, essayist, humorist, satirist and dramatist'),
-('Neil Gaiman', 'British', 'English author of short fiction, novels, comic books, graphic novels, audio theatre, and films'),
-('Terry Pratchett', 'British', 'English author of fantasy novels, comedic and satirical'),
-('Margaret Atwood', 'Canadian', 'Canadian poet, novelist, literary critic, essayist, teacher, environmental activist, and inventor'),
-('Toni Morrison', 'American', 'American novelist, essayist, editor, teacher, and professor emerita at Princeton University'),
-('Ernest Hemingway', 'American', 'American novelist, short-story writer, journalist, and sportsman'),
-('F. Scott Fitzgerald', 'American', 'American novelist and short story writer, widely regarded as one of the greatest American writers of the 20th century'),
-('Mark Twain', 'American', 'American writer, humorist, entrepreneur, publisher, and lecturer'),
-('Charles Dickens', 'British', 'English writer and social critic, created some of the world''s best-known fictional characters'),
-('Jane Austen', 'British', 'English novelist known primarily for her six major novels'),
-('William Shakespeare', 'British', 'English poet, playwright, and actor, widely regarded as the greatest writer in the English language'),
-('Leo Tolstoy', 'Russian', 'Russian writer who is regarded as one of the greatest authors of all time');
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
--- ============================================
--- PUBLISHERS
--- ============================================
-INSERT INTO publishers (name, address, phone, email, website) VALUES
-('Penguin Random House', '1745 Broadway, New York, NY 10019', '+1-212-782-9000', 'info@penguinrandomhouse.com', 'https://www.penguinrandomhouse.com'),
-('HarperCollins', '195 Broadway, New York, NY 10007', '+1-212-207-7000', 'info@harpercollins.com', 'https://www.harpercollins.com'),
-('Simon & Schuster', '1230 Avenue of the Americas, New York, NY 10020', '+1-212-698-7000', 'info@simonandschuster.com', 'https://www.simonandschuster.com'),
-('Hachette Livre', '1290 Avenue of the Americas, New York, NY 10104', '+1-212-364-1100', 'contact@hachettebookgroup.com', 'https://www.hachettebookgroup.com'),
-('Macmillan Publishers', '120 Broadway, New York, NY 10271', '+1-212-576-9400', 'info@macmillan.com', 'https://www.macmillan.com'),
-('Scholastic', '557 Broadway, New York, NY 10012', '+1-212-343-6100', 'info@scholastic.com', 'https://www.scholastic.com'),
-('Oxford University Press', 'Great Clarendon Street, Oxford OX2 6DP, UK', '+44-1865-556767', 'info@oup.com', 'https://global.oup.com'),
-('Cambridge University Press', 'University Printing House, Cambridge CB2 8BS, UK', '+44-1223-358331', 'info@cambridge.org', 'https://www.cambridge.org'),
-('Elsevier', 'Radarweg 29, 1043 NX Amsterdam, Netherlands', '+31-20-485-3911', 'info@elsevier.com', 'https://www.elsevier.com'),
-('Springer Nature', 'Heidelberger Platz 3, 14197 Berlin, Germany', '+49-30-82787-0', 'info@springernature.com', 'https://www.springernature.com'),
-('Wiley', '111 River Street, Hoboken, NJ 07030', '+1-201-748-6000', 'info@wiley.com', 'https://www.wiley.com'),
-('Taylor & Francis', '2-4 Park Square, Milton Park, Abingdon OX14 4RN, UK', '+44-1235-400-400', 'info@taylorandfrancis.com', 'https://www.taylorandfrancis.com'),
-('SAGE Publications', '2455 Teller Road, Thousand Oaks, CA 91320', '+1-805-410-7000', 'info@sagepub.com', 'https://www.sagepub.com'),
-('Pearson Education', '221 River Street, Hoboken, NJ 07030', '+1-877-964-4380', 'info@pearson.com', 'https://www.pearson.com'),
-('McGraw-Hill Education', '1325 Avenue of the Americas, New York, NY 10019', '+1-212-904-2000', 'info@mheducation.com', 'https://www.mheducation.com');
 
--- ============================================
--- SHELVES
--- ============================================
-INSERT INTO shelves (name, location, rack_number, capacity) VALUES
-('Fiction A', 'Floor 1, Section A', 'A-001', 200),
-('Fiction B', 'Floor 1, Section B', 'A-002', 200),
-('Non-Fiction A', 'Floor 2, Section A', 'B-001', 150),
-('Non-Fiction B', 'Floor 2, Section B', 'B-002', 150),
-('Science & Tech', 'Floor 3, Section A', 'C-001', 100),
-('Mathematics', 'Floor 3, Section B', 'C-002', 100),
-('History & Phil', 'Floor 4, Section A', 'D-001', 100),
-('Arts & Music', 'Floor 4, Section B', 'D-002', 100),
-('Business & Law', 'Floor 5, Section A', 'E-001', 100),
-('Reference', 'Floor 5, Section B', 'E-002', 150),
-('Children''s', 'Floor 1, Section C', 'F-001', 150),
-('Periodicals', 'Floor 2, Section C', 'F-002', 80),
-('Rare Books', 'Floor 5, Section D', 'G-001', 50),
-('Reserved', 'Floor 3, Section D', 'G-002', 100);
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
 
--- ============================================
--- BOOKS
--- ============================================
-INSERT INTO books (title, isbn, barcode, call_number, edition, language, pages, publication_year, description, category_id, author_id, publisher_id, shelf_id, rack_number, total_copies, available_copies, price, purchase_date, status) VALUES
-('Harry Potter and the Philosopher''s Stone', '9780747532699', 'BAR000001', 'FIC-ROW-001', '1st', 'English', 223, 1997, 'The first novel in the Harry Potter series', 1, 1, 1, 1, 'A-001-01', 5, 5, 19.99, '2023-01-15', 'available'),
-('Harry Potter and the Chamber of Secrets', '9780747538493', 'BAR000002', 'FIC-ROW-002', '1st', 'English', 251, 1998, 'The second novel in the Harry Potter series', 1, 1, 1, 1, 'A-001-02', 5, 5, 19.99, '2023-01-15', 'available'),
-('Harry Potter and the Prisoner of Azkaban', '9780747542155', 'BAR000003', 'FIC-ROW-003', '1st', 'English', 317, 1999, 'The third novel in the Harry Potter series', 1, 1, 1, 1, 'A-001-03', 5, 5, 19.99, '2023-01-15', 'available'),
-('A Game of Thrones', '9780553103540', 'BAR000004', 'FIC-MAR-001', '1st', 'English', 694, 1996, 'First novel in the A Song of Ice and Fire series', 19, 2, 2, 1, 'A-001-04', 3, 3, 29.99, '2023-02-01', 'available'),
-('The Fellowship of the Ring', '9780261102354', 'BAR000005', 'FIC-TOL-001', '1st', 'English', 423, 1954, 'First volume of The Lord of the Rings', 19, 3, 3, 1, 'A-001-05', 4, 4, 24.99, '2023-02-01', 'available'),
-('The Two Towers', '9780261102361', 'BAR000006', 'FIC-TOL-002', '1st', 'English', 352, 1954, 'Second volume of The Lord of the Rings', 19, 3, 3, 1, 'A-001-06', 4, 4, 24.99, '2023-02-01', 'available'),
-('The Return of the King', '9780261102378', 'BAR000007', 'FIC-TOL-003', '1st', 'English', 416, 1955, 'Third volume of The Lord of the Rings', 19, 3, 3, 1, 'A-001-07', 4, 4, 24.99, '2023-02-01', 'available'),
-('Murder on the Orient Express', '9780062693662', 'BAR000008', 'FIC-CHR-001', '1st', 'English', 256, 1934, 'A Hercule Poirot mystery', 20, 4, 2, 1, 'A-001-08', 3, 3, 15.99, '2023-02-15', 'available'),
-('The Shining', '9780307743657', 'BAR000009', 'FIC-KIN-001', '1st', 'English', 447, 1977, 'Horror novel by Stephen King', 1, 5, 3, 1, 'A-001-09', 3, 3, 18.99, '2023-02-15', 'available'),
-('Foundation', '9780553293357', 'BAR000010', 'SCI-ASI-001', '1st', 'English', 244, 1951, 'First book in the Foundation series', 19, 6, 3, 5, 'C-001-01', 3, 3, 16.99, '2023-03-01', 'available'),
-('2001: A Space Odyssey', '9780451457998', 'BAR000011', 'SCI-CLA-001', '1st', 'English', 221, 1968, 'Science fiction novel by Arthur C. Clarke', 19, 7, 3, 5, 'C-001-02', 3, 3, 14.99, '2023-03-01', 'available'),
-('Stranger in a Strange Land', '9780441788385', 'BAR000012', 'SCI-HEI-001', '1st', 'English', 528, 1961, 'Science fiction novel by Robert A. Heinlein', 19, 8, 3, 5, 'C-001-03', 2, 2, 15.99, '2023-03-01', 'available'),
-('The Hitchhiker''s Guide to the Galaxy', '9780345391803', 'BAR000013', 'SCI-ADA-001', '1st', 'English', 224, 1979, 'Comedy science fiction series', 19, 9, 3, 5, 'C-001-04', 4, 4, 12.99, '2023-03-15', 'available'),
-('American Gods', '9780380789030', 'BAR000014', 'FIC-GAI-001', '1st', 'English', 465, 2001, 'Fantasy novel by Neil Gaiman', 19, 10, 2, 1, 'A-001-10', 3, 3, 17.99, '2023-03-15', 'available'),
-('The Color of Magic', '9780062225672', 'BAR000015', 'FIC-PRA-001', '1st', 'English', 285, 1983, 'First Discworld novel', 19, 11, 2, 1, 'A-001-11', 3, 3, 14.99, '2023-03-15', 'available'),
-('The Handmaid''s Tale', '9780385490818', 'BAR000016', 'FIC-ATW-001', '1st', 'English', 311, 1985, 'Dystopian novel by Margaret Atwood', 19, 12, 3, 1, 'A-001-12', 4, 4, 16.99, '2023-04-01', 'available'),
-('Beloved', '9781400033416', 'BAR000017', 'FIC-MOR-001', '1st', 'English', 324, 1987, 'Novel by Toni Morrison', 1, 13, 3, 1, 'A-001-13', 3, 3, 15.99, '2023-04-01', 'available'),
-('The Old Man and the Sea', '9780684801223', 'BAR000018', 'FIC-HEM-001', '1st', 'English', 127, 1952, 'Novella by Ernest Hemingway', 1, 14, 3, 1, 'A-001-14', 3, 3, 12.99, '2023-04-01', 'available'),
-('The Great Gatsby', '9780743273565', 'BAR000019', 'FIC-FIT-001', '1st', 'English', 180, 1925, 'Novel by F. Scott Fitzgerald', 1, 15, 3, 1, 'A-001-15', 5, 5, 10.99, '2023-04-15', 'available'),
-('Adventures of Huckleberry Finn', '9780142437179', 'BAR000020', 'FIC-TWA-001', '1st', 'English', 327, 1884, 'Novel by Mark Twain', 1, 16, 4, 1, 'A-001-16', 4, 4, 11.99, '2023-04-15', 'available');
+--
+-- Database: `smart_library`
+--
 
--- ============================================
--- BOOK COPIES
--- ============================================
-INSERT INTO book_copies (book_id, copy_number, barcode, rfid_tag, status, condition_rating, purchase_date, price)
-SELECT 
-    b.id,
-    CONCAT('COPY-', LPAD(ROW_NUMBER() OVER (PARTITION BY book_id ORDER BY copy_number), 3, '0')),
-    CONCAT('BAR', LPAD(id, 7, '0')),
-    CONCAT('RFID', LPAD(id, 10, '0')),
-    'available',
-    5,
-    b.purchase_date,
-    b.price
-FROM books b
-CROSS JOIN (SELECT 1 AS copy_number UNION SELECT 2 UNION SELECT 3 UNION SELECT 4 UNION SELECT 5) copies
-WHERE copies.copy_number <= b.total_copies
-ORDER BY b.id, copy_number;
+-- --------------------------------------------------------
 
--- ============================================
--- SAMPLE MEMBERS (Users + Members)
--- ============================================
--- Password for all sample users: Password123
--- Insert Users
-INSERT INTO users (username, email, password_hash, full_name, role, department, major, student_id, phone, is_active) VALUES
-('admin', 'admin@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Admin User', 'admin', 'Administration', 'Library Science', 'ADM001', '+1234567891', TRUE),
-('librarian', 'librarian@library.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Librarian User', 'librarian', 'Library', 'Library Science', 'LIB001', '+1234567892', TRUE),
-('teacher1', 'teacher1@school.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'John Smith', 'teacher', 'Science', 'Physics', 'TCH001', '+1234567893', TRUE),
-('teacher2', 'teacher2@school.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Mary Johnson', 'teacher', 'Mathematics', 'Pure Mathematics', 'TCH002', '+1234567894', TRUE),
-('student1', 'student1@school.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Alice Wonderland', 'student', 'Science', 'Computer Science', 'STU001', '+1234567895', TRUE),
-('student2', 'student2@school.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Bob Builder', 'student', 'Science', 'Engineering', 'STU002', '+1234567896', TRUE),
-('student3', 'student3@school.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Charlie Brown', 'student', 'Arts', 'Literature', 'STU003', '+1234567897', TRUE),
-('student4', 'student4@school.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Diana Prince', 'student', 'Science', 'Biology', 'STU004', '+1234567898', TRUE),
-('student5', 'student5@school.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Edward Norton', 'student', 'Business', 'Economics', 'STU005', '+1234567899', TRUE);
+--
+-- Table structure for table `academic_years`
+--
 
--- Insert Members
-INSERT INTO members (user_id, membership_number, membership_type, join_date, expiry_date, borrow_limit, is_verified, rfid_card_number) VALUES
-(2, 'MEM000002', 'staff', '2024-01-01', '2025-12-31', 10, TRUE, 'RFID000001'),
-(3, 'MEM000003', 'staff', '2024-01-01', '2025-12-31', 10, TRUE, 'RFID000002'),
-(4, 'MEM000004', 'teacher', '2024-01-15', '2025-12-31', 15, TRUE, 'RFID000003'),
-(5, 'MEM000005', 'teacher', '2024-01-15', '2025-12-31', 15, TRUE, 'RFID000004'),
-(6, 'MEM000006', 'student', '2024-02-01', '2025-01-31', 5, TRUE, 'RFID000005'),
-(7, 'MEM000007', 'student', '2024-02-01', '2025-01-31', 5, TRUE, 'RFID000006'),
-(8, 'MEM000008', 'student', '2024-02-01', '2025-01-31', 5, TRUE, 'RFID000007'),
-(9, 'MEM000009', 'student', '2024-02-01', '2025-01-31', 5, TRUE, 'RFID000008'),
-(10, 'MEM000010', 'student', '2024-02-01', '2025-01-31', 5, TRUE, 'RFID000009');
+CREATE TABLE `academic_years` (
+  `id` int(11) NOT NULL,
+  `year_label` varchar(20) NOT NULL,
+  `start_year` year(4) NOT NULL,
+  `end_year` year(4) NOT NULL,
+  `status` enum('active','inactive') DEFAULT 'active',
+  `is_current` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
 
--- ============================================
--- SAMPLE BORROWINGS
--- ============================================
-INSERT INTO borrowings (member_id, book_id, book_copy_id, borrow_date, due_date, return_date, actual_return_date, status, issued_by, notes) VALUES
-(6, 1, 1, '2024-01-15', '2024-01-29', '2024-01-28', '2024-01-28', 'returned', 3, 'On-time return'),
-(6, 2, 6, '2024-02-01', '2024-02-15', '2024-02-14', '2024-02-14', 'returned', 3, 'Returned early'),
-(7, 3, 11, '2024-02-15', '2024-02-29', '2024-02-28', '2024-02-28', 'returned', 3, 'On-time return'),
-(7, 4, 16, '2024-03-01', '2024-03-15', '2024-03-20', '2024-03-20', 'returned', 3, 'Late return - fine applicable'),
-(8, 5, 19, '2024-03-15', '2024-03-29', '2024-03-28', '2024-03-28', 'returned', 3, 'On-time return'),
-(8, 6, 22, '2024-04-01', '2024-04-15', NULL, NULL, 'borrowed', 3, 'Currently borrowed'),
-(9, 7, 25, '2024-04-05', '2024-04-19', NULL, NULL, 'borrowed', 3, 'Currently borrowed'),
-(9, 8, 28, '2024-04-10', '2024-04-24', NULL, NULL, 'borrowed', 3, 'Currently borrowed'),
-(10, 9, 31, '2024-04-12', '2024-04-26', NULL, NULL, 'borrowed', 3, 'Currently borrowed'),
-(10, 10, 33, '2024-04-15', '2024-04-29', NULL, NULL, 'borrowed', 3, 'Currently borrowed'),
-(6, 11, 36, '2024-04-01', '2024-04-15', NULL, NULL, 'overdue', 3, 'Overdue - needs follow-up'),
-(7, 12, 38, '2024-03-20', '2024-04-03', NULL, NULL, 'overdue', 3, 'Overdue - needs follow-up');
+--
+-- Dumping data for table `academic_years`
+--
 
--- ============================================
--- SAMPLE FINES
--- ============================================
-INSERT INTO fines (member_id, borrowing_id, amount, reason, status, paid_date) VALUES
-(7, 4, 5.00, 'Late return - 5 days overdue', 'paid', '2024-03-21'),
-(6, 11, 15.00, 'Overdue - currently overdue', 'pending', NULL),
-(7, 12, 12.00, 'Overdue - currently overdue', 'pending', NULL);
+INSERT INTO `academic_years` (`id`, `year_label`, `start_year`, `end_year`, `status`, `is_current`, `created_at`, `updated_at`) VALUES
+(1, '2024-2025', '2024', '2025', 'active', 0, '2026-09-23 13:25:26', '2026-09-23 13:25:26'),
+(2, '2025-2026', '2025', '2026', 'active', 0, '2026-09-23 13:25:26', '2026-09-23 13:25:26'),
+(3, '2026-2027', '2026', '2027', 'active', 1, '2026-09-23 13:25:26', '2026-09-23 13:37:17'),
+(4, '2027-2028', '2027', '2028', 'active', 0, '2026-09-23 13:25:26', '2026-09-23 13:37:17'),
+(5, '2028-2029', '2028', '2029', 'active', 0, '2026-09-23 13:25:26', '2026-09-23 13:25:26'),
+(6, '2029-2030', '2029', '2030', 'active', 0, '2026-09-23 13:25:26', '2026-09-23 13:25:26'),
+(7, '2030-2031', '2030', '2031', 'active', 0, '2026-09-23 13:25:26', '2026-09-23 13:25:26'),
+(9, '2032-2033', '2032', '2033', 'active', 0, '2026-09-23 13:37:49', '2026-09-23 13:37:49');
 
--- ============================================
--- SAMPLE NOTIFICATIONS
--- ============================================
-INSERT INTO notifications (user_id, title, message, type, is_read, created_at) VALUES
-(6, 'Welcome to the Library', 'Welcome Alice! Your library account has been created successfully.', 'success', TRUE, '2024-02-01 09:00:00'),
-(7, 'Welcome to the Library', 'Welcome Bob! Your library account has been created successfully.', 'success', TRUE, '2024-02-01 09:30:00'),
-(8, 'Welcome to the Library', 'Welcome Charlie! Your library account has been created successfully.', 'success', TRUE, '2024-02-01 10:00:00'),
-(6, 'Book Due Reminder', 'Harry Potter and the Philosopher''s Stone is due in 3 days.', 'warning', FALSE, '2024-01-26 08:00:00'),
-(7, 'Book Overdue', 'A Game of Thrones is now overdue. Please return it or pay the fine.', 'error', FALSE, '2024-03-16 09:00:00'),
-(4, 'Welcome Teacher', 'Welcome Mr. Smith! Your teacher account has been created.', 'success', TRUE, '2024-01-15 08:00:00'),
-(5, 'Welcome Teacher', 'Welcome Ms. Johnson! Your teacher account has been created.', 'success', TRUE, '2024-01-15 08:30:00');
+-- --------------------------------------------------------
 
--- ============================================
--- SAMPLE ACTIVITY LOGS
--- ============================================
-INSERT INTO activity_logs (user_id, action, description, ip_address, severity, created_at) VALUES
-(1, 'login', 'User logged in from IP 192.168.1.1', '192.168.1.1', 'info', '2024-04-16 08:00:00'),
-(1, 'add_book', 'Added Harry Potter and the Philosopher''s Stone', '192.168.1.1', 'info', '2024-04-16 08:30:00'),
-(2, 'login', 'Admin user logged in', '192.168.1.2', 'info', '2024-04-16 09:00:00'),
-(3, 'issue_book', 'Issued book "Harry Potter" to Alice', '192.168.1.3', 'info', '2024-04-16 09:30:00'),
-(3, 'return_book', 'Book "A Game of Thrones" returned by Bob', '192.168.1.3', 'info', '2024-04-16 10:00:00'),
-(3, 'generate_report', 'Generated monthly borrow report', '192.168.1.3', 'info', '2024-04-16 10:30:00'),
-(4, 'login', 'Teacher login attempt', '192.168.1.4', 'info', '2024-04-16 11:00:00'),
-(5, 'search', 'Searched for "mathematics"', '192.168.1.5', 'info', '2024-04-16 11:30:00'),
-(6, 'borrow', 'Alice borrowed "The Fellowship of the Ring"', '192.168.1.6', 'info', '2024-04-16 13:00:00'),
-(6, 'borrow', 'Alice borrowed "The Two Towers"', '192.168.1.6', 'info', '2024-04-16 13:05:00');
+--
+-- Table structure for table `activity_logs`
+--
 
--- ============================================
--- SAMPLE AI RECOMMENDATIONS
--- ============================================
-INSERT INTO ai_recommendations (member_id, book_id, score, recommendation_type, generated_date) VALUES
-(6, 3, 0.8750, 'collaborative', '2024-04-15'),
-(6, 4, 0.8234, 'content_based', '2024-04-15'),
-(6, 5, 0.7890, 'popular', '2024-04-15'),
-(7, 2, 0.8567, 'collaborative', '2024-04-15'),
-(7, 6, 0.8123, 'frequently_together', '2024-04-15'),
-(7, 7, 0.7678, 'recent', '2024-04-15'),
-(8, 8, 0.8901, 'collaborative', '2024-04-15'),
-(8, 9, 0.8456, 'content_based', '2024-04-15'),
-(8, 10, 0.8012, 'popular', '2024-04-15'),
-(9, 11, 0.8678, 'cold_start', '2024-04-15'),
-(9, 12, 0.8234, 'cold_start', '2024-04-15'),
-(10, 13, 0.8123, 'cold_start', '2024-04-15');
+CREATE TABLE `activity_logs` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `action` varchar(255) NOT NULL,
+  `description` text DEFAULT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `user_agent` varchar(255) DEFAULT NULL,
+  `request_method` varchar(10) DEFAULT NULL,
+  `request_url` varchar(255) DEFAULT NULL,
+  `status_code` int(11) DEFAULT NULL,
+  `severity` enum('info','warning','error','critical') DEFAULT 'info',
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `activity_logs`
+--
+
+INSERT INTO `activity_logs` (`id`, `user_id`, `action`, `description`, `ip_address`, `user_agent`, `request_method`, `request_url`, `status_code`, `severity`, `created_at`) VALUES
+(620, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:01:12'),
+(621, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:01:12'),
+(622, 21, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:05:39'),
+(623, 21, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:05:39'),
+(624, 57, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:06:02'),
+(625, 57, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:06:02'),
+(626, 59, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:06:49'),
+(627, 59, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:06:49'),
+(628, 57, 'renew_book', 'Renewed book ID: 25 - New due: 2026-09-28', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/renew.php?id=154/renew', NULL, 'info', '2026-11-02 08:09:40'),
+(629, 57, 'renew_book', 'Renewed book ID: 25 - New due: 2026-09-29', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/renew.php?id=154/renew', NULL, 'info', '2026-11-02 08:09:59'),
+(630, 2, 'issue_book', 'Issued book to member ID: 43', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/api/borrow/index.php', NULL, 'info', '2026-11-02 08:28:44'),
+(631, 21, 'logout', 'User \'ဆရာမ မမ\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-02 08:29:08'),
+(632, 56, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:30:21'),
+(633, 56, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-02 08:30:21'),
+(634, 56, 'renew_book', 'Renewed book ID: 25 - New due: 2026-11-04', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/renew.php?id=156', NULL, 'info', '2026-11-02 08:30:29'),
+(635, 56, 'renew_book', 'Renewed book ID: 25 - New due: 2026-11-05', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/renew.php?id=156', NULL, 'info', '2026-11-02 08:30:46'),
+(636, 2, 'return_book', 'Returned book ID: 25 - Condition: excellent', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/api/borrow/index.php?id=156', NULL, 'info', '2026-11-02 08:39:39'),
+(637, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-03 04:36:04'),
+(638, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-03 04:36:04'),
+(639, 21, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-03 04:36:25'),
+(640, 21, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-03 04:36:25'),
+(641, 2, 'logout', 'User \'Admin User\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-03 04:38:37'),
+(642, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-03 04:41:10'),
+(643, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-03 04:41:10'),
+(644, 2, 'return_book', 'Returned book ID: 25 - Condition: good', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/api/borrow/index.php?id=154', NULL, 'info', '2026-11-03 04:44:46'),
+(645, 2, 'return_book', 'Returned book ID: 30 - Condition: good', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0', 'POST', '/smart-library-system/api/borrow/index.php?id=155', NULL, 'info', '2026-11-03 04:45:04'),
+(646, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-20 12:32:28'),
+(647, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-20 12:32:28'),
+(648, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 06:31:41'),
+(649, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 06:31:41'),
+(650, 2, 'logout', 'User \'Admin User\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-28 06:42:09'),
+(651, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 06:55:12'),
+(652, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 06:55:12'),
+(653, 2, 'add_book', 'Added new book: book one', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/books/index.php', NULL, 'info', '2026-11-28 07:01:15'),
+(654, 2, 'edit_book', 'Updated book: book one (ID: 32)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/books/index.php?id=32', NULL, 'info', '2026-11-28 07:02:08'),
+(655, 2, 'issue_book', 'Issued book to member ID: 43', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/index.php', NULL, 'info', '2026-11-28 07:22:59'),
+(656, 2, 'renew_book', 'Renewed book ID: 32 - New due: 2026-11-30', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/renew.php?id=157', NULL, 'info', '2026-11-28 07:23:53'),
+(657, 59, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:25:28'),
+(658, 59, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:25:28'),
+(659, 59, 'logout', 'User \'student3\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-28 07:36:00'),
+(660, 56, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:36:09'),
+(661, 56, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:36:09'),
+(662, 56, 'logout', 'User \'teacher2\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-28 07:36:14'),
+(663, 56, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:37:43'),
+(664, 56, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:37:43'),
+(665, 56, 'renew_book', 'Renewed book ID: 32 - New due: 2026-12-01', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/renew.php?id=157', NULL, 'info', '2026-11-28 07:38:43'),
+(666, 2, 'logout', 'User \'Admin User\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-28 07:46:22'),
+(667, 3, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:46:36'),
+(668, 3, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:46:36'),
+(669, 3, 'logout', 'User \'Librarian User\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-28 07:47:52'),
+(670, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:48:33'),
+(671, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:48:33'),
+(672, 61, 'register', 'New member registered (auto password)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/register.php', NULL, 'info', '2026-11-28 07:51:07'),
+(673, 56, 'logout', 'User \'teacher2\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-28 07:54:46'),
+(674, 61, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:54:53'),
+(675, 61, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 07:54:53'),
+(676, 2, 'clear_logs', 'Cleared 299 old log entries (older than 90 days)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/logs/clear-old.php', NULL, 'info', '2026-11-28 07:59:06'),
+(677, 2, 'clear_logs', 'Cleared 0 old log entries (older than 365 days)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/logs/clear-old.php', NULL, 'info', '2026-11-28 07:59:25'),
+(678, 2, 'clear_logs', 'Cleared 319 old log entries (older than 30 days)', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/logs/clear-old.php', NULL, 'info', '2026-11-28 07:59:31'),
+(679, 2, 'maintenance_on', 'Enabled maintenance mode', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/settings/maintenance.php', NULL, 'info', '2026-11-28 08:03:43'),
+(680, 2, 'maintenance_off', 'Disabled maintenance mode', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/settings/maintenance.php', NULL, 'info', '2026-11-28 08:04:10'),
+(681, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 16:56:24'),
+(682, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 16:56:24'),
+(683, 2, 'issue_book', 'Issued book to member ID: 43', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/index.php', NULL, 'info', '2026-11-28 17:41:06'),
+(684, 61, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 18:23:13'),
+(685, 61, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-28 18:23:13'),
+(686, 2, 'issue_book', 'Issued book to member ID: 48', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/borrow/index.php', NULL, 'info', '2026-11-28 18:23:50'),
+(687, 2, 'import_books', 'Imported 2 books, 0 failed', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/api/books/import.php', NULL, 'info', '2026-11-28 19:03:37'),
+(688, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-29 14:25:14'),
+(689, 2, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-29 14:25:14'),
+(690, 2, 'logout', 'User \'Admin User\' logged out', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'GET', '/smart-library-system/views/auth/logout.php', NULL, 'info', '2026-11-29 14:44:47'),
+(691, 1, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-29 14:44:55'),
+(692, 1, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-29 14:44:55'),
+(693, 3, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-30 04:30:01'),
+(694, 3, 'login', 'User logged in successfully', '::1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36', 'POST', '/smart-library-system/views/auth/login.php', NULL, 'info', '2026-11-30 04:30:01');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `ai_predictions`
+--
+
+CREATE TABLE `ai_predictions` (
+  `id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `book_id` int(11) DEFAULT NULL,
+  `prediction_type` enum('overdue_risk','inactive_risk','damaged_trend','purchase_recommendation','inventory_shortage') NOT NULL,
+  `confidence_score` decimal(5,4) NOT NULL,
+  `predicted_date` date DEFAULT NULL,
+  `actual_occurred` tinyint(1) DEFAULT 0,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `ai_recommendations`
+--
+
+CREATE TABLE `ai_recommendations` (
+  `id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `book_id` int(11) NOT NULL,
+  `score` decimal(5,4) NOT NULL,
+  `recommendation_type` enum('collaborative','content_based','popular','recent','frequently_together','cold_start') NOT NULL,
+  `is_clicked` tinyint(1) DEFAULT 0,
+  `is_borrowed` tinyint(1) DEFAULT 0,
+  `generated_date` date NOT NULL,
+  `expires_date` date DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `authors`
+--
+
+CREATE TABLE `authors` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `biography` text DEFAULT NULL,
+  `birth_date` date DEFAULT NULL,
+  `death_date` date DEFAULT NULL,
+  `nationality` varchar(50) DEFAULT NULL,
+  `website` varchar(255) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `authors`
+--
+
+INSERT INTO `authors` (`id`, `name`, `biography`, `birth_date`, `death_date`, `nationality`, `website`, `email`, `created_at`, `updated_at`) VALUES
+(3, 'J.R.R. Tolkien', NULL, NULL, NULL, 'British', NULL, NULL, '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(5, 'Stephen King', NULL, NULL, NULL, 'American', NULL, NULL, '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(7, 'George R.R. Martin', NULL, NULL, NULL, 'American', NULL, NULL, '2026-07-29 18:19:29', '2026-07-29 18:19:29'),
+(9, 'Agatha Christie', NULL, NULL, NULL, 'British', NULL, NULL, '2026-07-29 18:19:29', '2026-07-29 18:19:29'),
+(11, 'မင်းညီသက်တံ့', 'ဟေး', NULL, NULL, 'မြန်မာ', NULL, NULL, '2026-08-28 14:40:38', '2026-08-28 14:40:38'),
+(17, 'J.K. Rowling', NULL, NULL, NULL, NULL, NULL, NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `backup_logs`
+--
+
+CREATE TABLE `backup_logs` (
+  `id` int(11) NOT NULL,
+  `backup_type` enum('database','files','full') NOT NULL,
+  `filename` varchar(255) NOT NULL,
+  `filesize` bigint(20) DEFAULT NULL,
+  `status` enum('success','failed','running') DEFAULT 'running',
+  `error_message` text DEFAULT NULL,
+  `created_by` int(11) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `completed_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `books`
+--
+
+CREATE TABLE `books` (
+  `id` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `subtitle` varchar(255) DEFAULT NULL,
+  `isbn` varchar(20) DEFAULT NULL,
+  `barcode` varchar(50) DEFAULT NULL,
+  `call_number` varchar(50) DEFAULT NULL,
+  `edition` varchar(50) DEFAULT NULL,
+  `volume` varchar(50) DEFAULT NULL,
+  `language` varchar(50) DEFAULT 'English',
+  `pages` int(11) DEFAULT NULL,
+  `publication_year` year(4) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `cover_image` varchar(255) DEFAULT NULL,
+  `category_id` int(11) DEFAULT NULL,
+  `author_id` int(11) DEFAULT NULL,
+  `publisher_id` int(11) DEFAULT NULL,
+  `shelf_id` int(11) DEFAULT NULL,
+  `rack_number` varchar(50) DEFAULT NULL,
+  `total_copies` int(11) DEFAULT 1,
+  `available_copies` int(11) DEFAULT 1,
+  `borrowed_copies` int(11) DEFAULT 0,
+  `reserved_copies` int(11) DEFAULT 0,
+  `damaged_copies` int(11) DEFAULT 0,
+  `lost_copies` int(11) DEFAULT 0,
+  `status` enum('available','borrowed','reserved','maintenance','lost','damaged') DEFAULT 'available',
+  `accession_number` varchar(50) DEFAULT NULL,
+  `price` decimal(10,2) DEFAULT NULL,
+  `purchase_date` date DEFAULT NULL,
+  `condition_rating` int(11) DEFAULT 5,
+  `views_count` int(11) DEFAULT 0,
+  `borrow_count` int(11) DEFAULT 0,
+  `rating_avg` decimal(3,2) DEFAULT 0.00,
+  `is_reference` tinyint(1) DEFAULT 0,
+  `is_rare` tinyint(1) DEFAULT 0,
+  `keywords` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `books`
+--
+
+INSERT INTO `books` (`id`, `title`, `subtitle`, `isbn`, `barcode`, `call_number`, `edition`, `volume`, `language`, `pages`, `publication_year`, `description`, `cover_image`, `category_id`, `author_id`, `publisher_id`, `shelf_id`, `rack_number`, `total_copies`, `available_copies`, `borrowed_copies`, `reserved_copies`, `damaged_copies`, `lost_copies`, `status`, `accession_number`, `price`, `purchase_date`, `condition_rating`, `views_count`, `borrow_count`, `rating_avg`, `is_reference`, `is_rare`, `keywords`, `created_at`, `updated_at`) VALUES
+(12, 'The Fellowship of the Ring', NULL, NULL, 'BAR000004', 'FIC-TOL-001', '1st', NULL, 'English', 423, '1954', 'First volume of The Lord of the Rings', NULL, 1, 3, 3, 1, NULL, 4, 4, 0, 0, 0, 0, 'available', NULL, 24.99, NULL, 5, 2, 4, 0.00, 0, 0, NULL, '2026-07-29 18:19:29', '2026-09-23 14:32:37'),
+(14, 'The Shining', NULL, '9780307743657', 'BAR000006', 'FIC-KIN-001', '1st', NULL, 'English', 447, '1977', 'Horror novel by Stephen King', NULL, 1, 5, 3, 1, NULL, 3, 3, 0, 0, 0, 0, 'available', NULL, 18.99, NULL, 5, 0, 1, 0.00, 0, 0, NULL, '2026-07-29 18:19:29', '2026-09-23 08:26:52'),
+(17, 'sdfsdf', 'sdf', '9780747532700', 'BAR27989175080', '', '1st', '1', 'English', 300, '2026', '', 'uploads/books/book_6ab5f246853cc.png', 14, 11, 1, 2, '', 3, 3, 0, 0, 0, 0, 'available', 'ACC20267928', 5000.00, '2026-08-05', 5, 2, 2, 0.00, 0, 0, '', '2026-08-28 14:41:19', '2026-09-25 04:02:14'),
+(22, 'hello', '', '4254856254512', 'BAR8184899', 'FIC-ROW-001', '3rd', '3', 'English', 223, '1997', 'The first novel in the Harry Potter series', 'uploads/books/6a91b347d0cf2.jpg', 14, 11, 1, NULL, 'A-01', 4, 4, 0, 0, 0, 0, 'available', 'ACC20262446', 90000.00, '2026-08-05', 5, 14, 17, 0.00, 0, 0, 'fantasy, magic, adventure', '2026-08-28 15:02:01', '2026-09-26 16:38:00'),
+(25, 'မင်္ဂလာပါ', '', '9784334152253', 'BAR07506562459', '', 'ပထမအကြိမ်', 'Vol 1', 'Myanmar', 300, '2026', 'good book', 'uploads/books/book_6ab5ed04c5d57.jpeg', 15, 11, 13, 1, 'A-03', 3, 3, 0, 0, 0, 0, 'available', 'ACC20265295', 30000.00, '2026-09-10', 5, 2, 7, 0.00, 1, 1, 'fantasy, magic, adventure', '2026-09-25 03:39:48', '2026-11-03 04:44:46'),
+(30, 'good book', '', '9780747532789', 'BAR3005502', '', '1', '1', 'English', 500, '2026', '', NULL, 17, 9, 9, 2, '123', 1, 1, 0, 0, 0, 0, 'available', 'ACC20267608', 50000.00, NULL, 5, 2, 1, 0.00, 0, 0, '', '2026-09-25 05:05:28', '2026-11-03 04:45:04'),
+(32, 'book one', 'knowledge book', '9787390977884', 'BAR49035554385', '', 'ပထမအကြိမ်', 'Vol 1', 'English', 300, '2026', 'dhjhdfhdfhfhf', 'uploads/books/book_6b0a7c3b071e2.PNG', 14, 11, 7, 3, 'A-01', 3, 0, 3, 0, 0, 0, 'borrowed', 'ACC20261271', 5000.00, '2026-11-11', 4, 5, 0, 0.00, 0, 0, 'fantasy, magic, adventure', '2026-11-28 07:01:15', '2026-11-30 04:32:02'),
+(33, 'Harry Potter and the Philosopher\'s Stone', '', '9780747532699', 'BAR000001', 'FIC-ROW-001', '1st', '1', 'English', 223, '1997', 'The first novel in the Harry Potter series', NULL, 1, 17, 1, NULL, 'A-01', 5, 5, 0, 0, 0, 0, 'available', 'ACC20261370', 19.99, '2024-01-15', 5, 0, 0, 0.00, 0, 0, 'fantasy, magic, adventure', '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(34, 'A Game of Thrones', '', '9780553103540', 'BAR000002', 'FIC-MAR-001', '1st', '1', 'English', 694, '1996', 'First novel in the A Song of Ice and Fire series', NULL, 1, 7, 1, NULL, 'B-02', 3, 3, 0, 0, 0, 0, 'available', 'ACC20265504', 29.99, '2024-01-15', 5, 0, 0, 0.00, 0, 0, 'fantasy, epic, medieval', '2026-11-28 19:03:37', '2026-11-28 19:03:37');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `book_copies`
+--
+
+CREATE TABLE `book_copies` (
+  `id` int(11) NOT NULL,
+  `book_id` int(11) NOT NULL,
+  `copy_number` varchar(20) NOT NULL,
+  `barcode` varchar(50) DEFAULT NULL,
+  `rfid_tag` varchar(50) DEFAULT NULL,
+  `status` enum('available','borrowed','reserved','damaged','lost','in_repair') DEFAULT 'available',
+  `condition_rating` int(11) DEFAULT 5,
+  `purchase_date` date DEFAULT NULL,
+  `price` decimal(10,2) DEFAULT NULL,
+  `location` varchar(255) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `book_copies`
+--
+
+INSERT INTO `book_copies` (`id`, `book_id`, `copy_number`, `barcode`, `rfid_tag`, `status`, `condition_rating`, `purchase_date`, `price`, `location`, `notes`, `created_at`, `updated_at`) VALUES
+(14, 12, 'COPY-001', 'BAR0001201', 'RFID0000001201', 'available', 5, '2026-07-30', 24.99, NULL, NULL, '2026-07-29 18:19:29', '2026-09-23 08:26:52'),
+(15, 12, 'COPY-002', 'BAR0001202', 'RFID0000001202', 'available', 5, '2026-07-30', 24.99, NULL, NULL, '2026-07-29 18:19:29', '2026-09-23 08:26:52'),
+(16, 12, 'COPY-003', 'BAR0001203', 'RFID0000001203', 'available', 5, '2026-07-30', 24.99, NULL, NULL, '2026-07-29 18:19:29', '2026-09-23 08:26:52'),
+(17, 12, 'COPY-004', 'BAR0001204', 'RFID0000001204', 'available', 5, '2026-07-30', 24.99, NULL, NULL, '2026-07-29 18:19:29', '2026-09-23 08:26:52'),
+(21, 14, 'COPY-001', 'BAR0001401', 'RFID0000001401', 'available', 5, '2026-07-30', 18.99, NULL, NULL, '2026-07-29 18:19:29', '2026-09-23 08:20:23'),
+(22, 14, 'COPY-002', 'BAR0001402', 'RFID0000001402', 'available', 5, '2026-07-30', 18.99, NULL, NULL, '2026-07-29 18:19:29', '2026-09-23 08:26:52'),
+(23, 14, 'COPY-003', 'BAR0001403', 'RFID0000001403', 'available', 5, '2026-07-30', 18.99, NULL, NULL, '2026-07-29 18:19:29', '2026-07-29 18:19:29'),
+(24, 17, 'COPY-001', 'BAR5965691', 'RFID6227547488', 'available', 5, '2026-08-05', 5000.00, NULL, NULL, '2026-08-28 14:41:19', '2026-09-23 08:26:52'),
+(25, 17, 'COPY-002', 'BAR0520886', 'RFID1622129296', 'available', 5, '2026-08-05', 5000.00, NULL, NULL, '2026-08-28 14:41:19', '2026-09-23 08:26:52'),
+(26, 17, 'COPY-003', 'BAR5500803', 'RFID5084496377', 'available', 5, '2026-08-05', 5000.00, NULL, NULL, '2026-08-28 14:41:19', '2026-09-23 08:26:52'),
+(35, 22, 'COPY-001', 'BAR3148479', 'RFID5550693350', 'available', 5, '2026-08-28', 80000.00, 'A-01', NULL, '2026-08-28 15:02:01', '2026-09-23 19:24:36'),
+(36, 22, 'COPY-002', 'BAR8337009', 'RFID3338296329', 'available', 5, '2026-08-28', 80000.00, 'A-01', NULL, '2026-08-28 15:02:01', '2026-09-23 19:24:40'),
+(37, 22, 'COPY-003', 'BAR1903370', 'RFID7093003856', 'available', 5, '2026-08-28', 80000.00, 'A-01', NULL, '2026-08-28 15:02:01', '2026-09-23 08:26:52'),
+(39, 22, 'COPY-005', 'BAR0814636', 'RFID1618616411', 'available', 5, '2026-08-28', 80000.00, 'A-01', NULL, '2026-08-28 15:02:01', '2026-09-23 19:24:32'),
+(41, 25, 'COPY-001', 'BAR2015412', 'RFID6529324332', 'available', 5, '2026-09-10', 30000.00, NULL, NULL, '2026-09-25 03:39:48', '2026-11-02 08:39:39'),
+(42, 25, 'COPY-002', 'BAR3665274', 'RFID4385039513', 'available', 5, '2026-09-10', 30000.00, NULL, NULL, '2026-09-25 03:39:48', '2026-09-26 16:42:14'),
+(43, 25, 'COPY-003', 'BAR4112232', 'RFID1749016101', 'available', 5, '2026-09-10', 30000.00, NULL, NULL, '2026-09-25 03:39:48', '2026-11-03 04:44:46'),
+(44, 30, 'COPY-001', 'BAR1438900', 'RFID0146983023', 'available', 5, '2026-09-25', 50000.00, NULL, NULL, '2026-09-25 05:05:28', '2026-11-03 04:45:04'),
+(46, 32, 'COPY-001', 'BAR0137366', 'RFID0616003145', 'borrowed', 5, '2026-11-11', 5000.00, NULL, NULL, '2026-11-28 07:01:15', '2026-11-28 07:22:59'),
+(47, 32, 'COPY-002', 'BAR5699326', 'RFID3094373488', 'borrowed', 5, '2026-11-11', 5000.00, NULL, NULL, '2026-11-28 07:01:15', '2026-11-28 17:41:06'),
+(48, 32, 'COPY-003', 'BAR7230333', 'RFID4544704412', 'borrowed', 5, '2026-11-11', 5000.00, NULL, NULL, '2026-11-28 07:01:15', '2026-11-28 18:23:50'),
+(49, 33, 'COPY-001', 'BAR000001-001', 'RFID6048252204', 'available', 5, '2024-01-15', 19.99, 'A-01', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(50, 33, 'COPY-002', 'BAR000001-002', 'RFID3594773105', 'available', 5, '2024-01-15', 19.99, 'A-01', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(51, 33, 'COPY-003', 'BAR000001-003', 'RFID0384426079', 'available', 5, '2024-01-15', 19.99, 'A-01', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(52, 33, 'COPY-004', 'BAR000001-004', 'RFID6749972553', 'available', 5, '2024-01-15', 19.99, 'A-01', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(53, 33, 'COPY-005', 'BAR000001-005', 'RFID6450766187', 'available', 5, '2024-01-15', 19.99, 'A-01', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(54, 34, 'COPY-001', 'BAR000002-001', 'RFID7660543600', 'available', 5, '2024-01-15', 29.99, 'B-02', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(55, 34, 'COPY-002', 'BAR000002-002', 'RFID9490657670', 'available', 5, '2024-01-15', 29.99, 'B-02', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37'),
+(56, 34, 'COPY-003', 'BAR000002-003', 'RFID2650131186', 'available', 5, '2024-01-15', 29.99, 'B-02', NULL, '2026-11-28 19:03:37', '2026-11-28 19:03:37');
+
+--
+-- Triggers `book_copies`
+--
+DELIMITER $$
+CREATE TRIGGER `book_copies_after_change` AFTER UPDATE ON `book_copies` FOR EACH ROW BEGIN
+    -- Counts ပြန် update
+    UPDATE books 
+    SET 
+        total_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id),
+        available_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id AND status = 'available'),
+        borrowed_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id AND status = 'borrowed'),
+        reserved_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id AND status = 'reserved'),
+        damaged_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id AND status IN ('damaged', 'in_repair')),
+        lost_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id AND status = 'lost')
+    WHERE id = NEW.book_id;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `book_copies_after_delete` AFTER DELETE ON `book_copies` FOR EACH ROW BEGIN
+    UPDATE books 
+    SET 
+        total_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = OLD.book_id),
+        available_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = OLD.book_id AND status = 'available')
+    WHERE id = OLD.book_id;
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `book_copies_after_insert` AFTER INSERT ON `book_copies` FOR EACH ROW BEGIN
+    UPDATE books 
+    SET 
+        total_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id),
+        available_copies = (SELECT COUNT(*) FROM book_copies WHERE book_id = NEW.book_id AND status = 'available')
+    WHERE id = NEW.book_id;
+END
+$$
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `borrowings`
+--
+
+CREATE TABLE `borrowings` (
+  `id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `book_id` int(11) NOT NULL,
+  `book_copy_id` int(11) NOT NULL,
+  `borrow_date` date NOT NULL,
+  `due_date` date NOT NULL,
+  `return_date` date DEFAULT NULL,
+  `actual_return_date` date DEFAULT NULL,
+  `status` enum('borrowed','returned','overdue','lost','damaged','renewed') DEFAULT 'borrowed',
+  `renewal_count` int(11) DEFAULT 0,
+  `fine_amount` decimal(10,2) DEFAULT 0.00,
+  `paid_amount` decimal(10,2) DEFAULT 0.00,
+  `is_paid` tinyint(1) DEFAULT 0,
+  `issued_by` int(11) DEFAULT NULL,
+  `returned_by` int(11) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `borrow_number` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `borrowings`
+--
+
+INSERT INTO `borrowings` (`id`, `member_id`, `book_id`, `book_copy_id`, `borrow_date`, `due_date`, `return_date`, `actual_return_date`, `status`, `renewal_count`, `fine_amount`, `paid_amount`, `is_paid`, `issued_by`, `returned_by`, `notes`, `created_at`, `updated_at`, `borrow_number`) VALUES
+(147, 21, 22, 39, '2026-09-24', '2026-09-25', '2026-09-24', '2026-09-24', 'returned', 0, 0.00, 0.00, 0, 2, 2, '', '2026-09-23 19:13:46', '2026-09-23 19:24:32', 'BRW20260002'),
+(148, 21, 22, 36, '2026-09-24', '2026-09-25', '2026-09-24', '2026-09-24', 'returned', 0, 0.00, 0.00, 0, 2, 2, '', '2026-09-23 19:14:20', '2026-09-23 19:24:40', 'BRW20260003'),
+(149, 44, 25, 41, '2026-09-25', '2026-09-28', '2026-09-25', '2026-09-25', 'returned', 2, 0.00, 0.00, 0, 2, 2, '', '2026-09-25 04:33:10', '2026-09-25 04:41:21', 'BRW20260004'),
+(150, 44, 25, 41, '2026-09-25', '2026-09-27', '2026-09-26', '2026-09-26', 'returned', 1, 0.00, 0.00, 0, 2, 3, 'sdfsdf', '2026-09-25 04:42:12', '2026-09-26 16:13:59', 'BRW20260005'),
+(151, 44, 25, 42, '2026-09-25', '2026-09-26', '2026-09-25', '2026-09-25', 'returned', 0, 0.00, 0.00, 0, 2, 2, '', '2026-09-25 05:04:15', '2026-09-25 05:09:10', 'BRW20260006'),
+(153, 46, 25, 42, '2026-09-26', '2026-09-27', '2026-09-26', '2026-09-26', 'returned', 0, 0.00, 0.00, 0, 1, 1, 'dfd', '2026-09-26 11:14:55', '2026-09-26 16:42:14', 'BRW20260007'),
+(154, 44, 25, 43, '2026-09-26', '2026-09-29', '2026-11-03', '2026-11-03', 'returned', 2, 34000.00, 0.00, 0, 1, 2, '', '2026-09-26 16:12:48', '2026-11-03 04:44:46', 'BRW20260008'),
+(155, 46, 30, 44, '2026-09-26', '2026-09-27', '2026-11-03', '2026-11-03', 'returned', 0, 36000.00, 0.00, 0, 1, 2, '', '2026-09-26 16:35:10', '2026-11-03 04:45:04', 'BRW20260009'),
+(156, 43, 25, 41, '2026-11-02', '2026-11-05', '2026-11-02', '2026-11-02', 'returned', 2, 0.00, 0.00, 0, 2, 2, 'dfsdf', '2026-11-02 08:28:44', '2026-11-02 08:39:39', 'BRW20260010'),
+(157, 43, 32, 46, '2026-11-28', '2026-12-01', NULL, NULL, 'renewed', 2, 0.00, 0.00, 0, 2, NULL, '', '2026-11-28 07:22:59', '2026-11-28 07:38:43', 'BRW20260011'),
+(158, 43, 32, 47, '2026-11-29', '2026-12-02', NULL, NULL, 'borrowed', 0, 0.00, 0.00, 0, 2, NULL, '', '2026-11-28 17:41:06', '2026-11-28 17:41:06', 'BRW20260012'),
+(159, 48, 32, 48, '2026-11-29', '2026-12-02', NULL, NULL, 'borrowed', 0, 0.00, 0.00, 0, 2, NULL, '', '2026-11-28 18:23:50', '2026-11-28 18:23:50', 'BRW20260013');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `categories`
+--
+
+CREATE TABLE `categories` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text DEFAULT NULL,
+  `parent_id` int(11) DEFAULT NULL,
+  `status` enum('active','inactive') DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `categories`
+--
+
+INSERT INTO `categories` (`id`, `name`, `description`, `parent_id`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'Fiction', 'Fictional books including novels, short stories, and poetry', NULL, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(2, 'Non-Fiction', 'Factual books including biographies, history, and science', NULL, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(3, 'Science', 'Scientific books covering physics, chemistry, biology, and more', NULL, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(4, 'Technology', 'Books about computers, programming, and IT', NULL, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(5, 'Mathematics', 'Mathematical books covering algebra, calculus, geometry, etc.', NULL, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(6, 'History', 'Historical books about past events and civilizations', NULL, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(14, 'သုတ', 'သုတစာပေ', NULL, 'active', '2026-08-28 14:13:13', '2026-08-28 14:13:13'),
+(15, 'ရသ', 'ရသစာပေ', NULL, 'active', '2026-08-28 14:19:59', '2026-08-28 14:19:59'),
+(17, 'computer', 'ict', NULL, 'active', '2026-09-01 09:44:58', '2026-09-01 09:44:58');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `departments`
+--
+
+CREATE TABLE `departments` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(20) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `status` enum('active','inactive') DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `departments`
+--
+
+INSERT INTO `departments` (`id`, `name`, `code`, `description`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'CEIT', 'CEIT', 'Computer Engineering and Information Technology', 'active', '2026-09-23 08:44:45', '2026-09-23 08:44:45'),
+(10, 'Library', 'LIB', 'Library Department', 'active', '2026-09-23 08:44:45', '2026-09-23 08:44:45'),
+(12, 'Rector Office', 'RECT', 'Rector Office', 'active', '2026-09-23 08:44:45', '2026-09-23 08:44:45'),
+(13, 'Other', 'OTHER', 'Other Department', 'active', '2026-09-23 08:44:45', '2026-09-23 08:44:45'),
+(14, 'Civil', 'Civil', '', 'active', '2026-09-23 08:53:11', '2026-09-23 08:53:11'),
+(15, 'EC', 'EC', '', 'active', '2026-09-23 08:53:18', '2026-09-23 08:53:18'),
+(16, 'EP', 'EP', '', 'active', '2026-09-23 08:53:23', '2026-09-23 08:53:23'),
+(17, 'Mechanical', 'Mech', '', 'active', '2026-09-23 08:53:28', '2026-09-23 08:53:28'),
+(18, 'MC', 'MC', '', 'active', '2026-09-23 08:53:31', '2026-09-23 08:53:31'),
+(19, 'Academic Affair', 'AA', '', 'active', '2026-09-23 08:53:42', '2026-09-23 08:53:42'),
+(20, 'Staff Affair', 'SA', '', 'active', '2026-09-23 08:54:08', '2026-09-23 08:54:08'),
+(21, 'Finance', 'FE', '', 'active', '2026-09-23 08:54:27', '2026-09-23 08:54:27'),
+(22, 'Estate', 'ES', '', 'active', '2026-09-23 08:54:37', '2026-09-23 08:54:37');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `fines`
+--
+
+CREATE TABLE `fines` (
+  `id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `borrowing_id` int(11) DEFAULT NULL,
+  `amount` decimal(10,2) NOT NULL,
+  `reason` varchar(255) DEFAULT NULL,
+  `status` enum('pending','paid','waived') DEFAULT 'pending',
+  `paid_date` date DEFAULT NULL,
+  `paid_by` int(11) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `fines`
+--
+
+INSERT INTO `fines` (`id`, `member_id`, `borrowing_id`, `amount`, `reason`, `status`, `paid_date`, `paid_by`, `notes`, `created_at`, `updated_at`) VALUES
+(1, 44, 154, 34000.00, 'Late return', 'pending', NULL, NULL, NULL, '2026-11-03 04:44:46', '2026-11-03 04:44:46'),
+(2, 46, 155, 36000.00, 'Late return', 'pending', NULL, NULL, NULL, '2026-11-03 04:45:04', '2026-11-03 04:45:04');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `login_attempts`
+--
+
+CREATE TABLE `login_attempts` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `ip_address` varchar(45) DEFAULT NULL,
+  `attempt_time` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `login_attempts`
+--
+
+INSERT INTO `login_attempts` (`id`, `username`, `ip_address`, `attempt_time`) VALUES
+(4, 'admin@gmail.com', '::1', '2026-08-20 11:48:50'),
+(13, 'teacher5', '::1', '2026-08-25 11:48:38'),
+(20, 'student1', '::1', '2026-09-23 11:58:29'),
+(21, 'student1', '::1', '2026-09-23 12:09:35'),
+(29, 'student2', '::1', '2026-09-24 01:23:45'),
+(33, 'testuser', '::1', '2026-09-26 17:06:11'),
+(40, 'staff', '::1', '2026-11-02 14:35:56'),
+(41, 'student1', '::1', '2026-11-02 14:36:38'),
+(49, 'admin@smartlibrary.com', '::1', '2026-11-28 14:18:04'),
+(50, 'admin@smartlibrary.com', '::1', '2026-11-28 14:18:07'),
+(51, 'admin@smartlibrary.com', '::1', '2026-11-28 14:18:12');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `members`
+--
+
+CREATE TABLE `members` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `membership_number` varchar(50) NOT NULL,
+  `membership_type` enum('student','teacher','staff','guest') NOT NULL DEFAULT 'student',
+  `join_date` date NOT NULL,
+  `expiry_date` date DEFAULT NULL,
+  `borrow_limit` int(11) DEFAULT 5,
+  `current_borrowed` int(11) DEFAULT 0,
+  `total_borrowed` int(11) DEFAULT 0,
+  `total_fines` decimal(10,2) DEFAULT 0.00,
+  `outstanding_fines` decimal(10,2) DEFAULT 0.00,
+  `is_verified` tinyint(1) DEFAULT 0,
+  `rfid_card_number` varchar(50) DEFAULT NULL,
+  `emergency_contact` varchar(100) DEFAULT NULL,
+  `emergency_phone` varchar(20) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `members`
+--
+
+INSERT INTO `members` (`id`, `user_id`, `membership_number`, `membership_type`, `join_date`, `expiry_date`, `borrow_limit`, `current_borrowed`, `total_borrowed`, `total_fines`, `outstanding_fines`, `is_verified`, `rfid_card_number`, `emergency_contact`, `emergency_phone`, `notes`, `created_at`, `updated_at`) VALUES
+(1, 1, 'MEM000001', 'staff', '2026-07-28', NULL, 10, 0, 0, 0.00, 0.00, 1, NULL, NULL, NULL, NULL, '2026-07-28 13:13:51', '2026-07-28 13:13:51'),
+(2, 2, 'MEM000002', 'staff', '2026-07-28', '2027-07-28', 10, 0, 0, 0.00, 0.00, 1, NULL, NULL, NULL, NULL, '2026-07-28 13:16:11', '2026-07-28 13:16:11'),
+(3, 3, 'MEM000003', 'staff', '2026-07-28', '2027-07-28', 10, 0, 0, 0.00, 0.00, 1, NULL, NULL, NULL, NULL, '2026-07-28 13:16:11', '2026-07-28 13:16:11'),
+(21, 21, 'MEM000105', 'teacher', '2026-08-28', '2027-08-28', 10, 0, 4, 0.00, 0.00, 1, 'RFID4062476772', NULL, NULL, '', '2026-08-27 21:32:40', '2026-09-23 19:24:40'),
+(43, 56, 'MEM225003', 'teacher', '2026-09-24', '2027-09-24', 10, 2, 3, 0.00, 0.00, 1, 'RFID3174476114', NULL, NULL, '', '2026-09-23 18:38:20', '2026-11-28 17:41:06'),
+(44, 57, 'MEM708027', 'teacher', '2026-09-25', '2027-09-25', 10, 0, 4, 68000.00, 68000.00, 1, 'RFID1128688764', NULL, NULL, '', '2026-09-25 02:40:43', '2026-11-03 04:44:46'),
+(46, 59, 'MEM168611', 'student', '2026-09-26', '2027-09-26', 5, 0, 2, 72000.00, 72000.00, 1, 'RFID8015070054', NULL, NULL, '', '2026-09-26 11:14:07', '2026-11-03 04:45:04'),
+(48, 61, 'MEM968692', 'student', '2026-11-28', '2027-11-28', 5, 1, 1, 0.00, 0.00, 1, 'RFID6465928348', NULL, NULL, NULL, '2026-11-28 07:51:07', '2026-11-28 18:23:50');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `notifications`
+--
+
+CREATE TABLE `notifications` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) DEFAULT NULL,
+  `member_id` int(11) DEFAULT NULL,
+  `title` varchar(255) NOT NULL,
+  `message` text NOT NULL,
+  `type` enum('info','warning','success','error') DEFAULT 'info',
+  `priority` enum('low','medium','high') DEFAULT 'medium',
+  `is_read` tinyint(1) DEFAULT 0,
+  `read_at` datetime DEFAULT NULL,
+  `sent_email` tinyint(1) DEFAULT 0,
+  `sent_sms` tinyint(1) DEFAULT 0,
+  `link` varchar(255) DEFAULT NULL,
+  `icon` varchar(50) DEFAULT 'bell',
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `notifications`
+--
+
+INSERT INTO `notifications` (`id`, `user_id`, `member_id`, `title`, `message`, `type`, `priority`, `is_read`, `read_at`, `sent_email`, `sent_sms`, `link`, `icon`, `created_at`) VALUES
+(60, 57, NULL, 'Book Due Soon', 'Your book \"မင်္ဂလာပါ\" is due in 1 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-09-26 16:42:38'),
+(62, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 36 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:01:12'),
+(64, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 36 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:05:39'),
+(66, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 36 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:06:02'),
+(68, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 36 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:06:49'),
+(70, 56, NULL, 'Book Issued', 'You have borrowed \"မင်္ဂလာပါ\". Due: 2026-11-03', 'info', 'medium', 1, '2026-11-28 14:11:52', 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:28:44'),
+(71, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 34 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:30:21'),
+(72, 59, NULL, 'Overdue Book', 'Your book \"good book\" is 36 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:30:21'),
+(73, 56, NULL, 'Book Due Soon', 'Your book \"မင်္ဂလာပါ\" is due in 1 days.', 'warning', 'medium', 1, '2026-11-28 14:11:52', 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:30:21'),
+(74, 56, NULL, 'Book Returned', 'Book returned successfully.', 'success', 'medium', 1, '2026-11-28 14:11:52', 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-02 08:39:39'),
+(75, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 35 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:36:04'),
+(76, 59, NULL, 'Overdue Book', 'Your book \"good book\" is 37 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:36:04'),
+(77, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 35 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:36:25'),
+(78, 59, NULL, 'Overdue Book', 'Your book \"good book\" is 37 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:36:25'),
+(79, 57, NULL, 'Overdue Book', 'Your book \"မင်္ဂလာပါ\" is 35 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:41:11'),
+(80, 59, NULL, 'Overdue Book', 'Your book \"good book\" is 37 days overdue. Please return it soon.', 'error', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:41:11'),
+(81, 57, NULL, 'Book Returned', 'Book returned successfully. Fine: Ks 34,000.00', 'success', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:44:46'),
+(82, 59, NULL, 'Book Returned', 'Book returned successfully. Fine: Ks 36,000.00', 'success', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-03 04:45:04'),
+(83, 1, NULL, 'New Book Added', 'New book \"book one\" added by Admin User', 'info', 'medium', 1, '2026-11-29 21:15:06', 0, 0, '/views/books/view.php?id=32', 'bell', '2026-11-28 07:01:15'),
+(84, 2, NULL, 'New Book Added', 'New book \"book one\" added by Admin User', 'info', 'medium', 1, '2026-11-28 13:32:51', 0, 0, '/views/books/view.php?id=32', 'bell', '2026-11-28 07:01:15'),
+(85, 3, NULL, 'New Book Added', 'New book \"book one\" added by Admin User', 'info', 'medium', 1, '2026-11-30 11:02:09', 0, 0, '/views/books/view.php?id=32', 'bell', '2026-11-28 07:01:15'),
+(86, 56, NULL, 'Book Issued', 'You have borrowed \"book one\". Due: 2026-11-29', 'info', 'medium', 1, '2026-11-28 14:11:52', 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-28 07:22:59'),
+(87, 56, NULL, 'Book Issued', 'You have borrowed \"book one\". Due: 2026-12-02', 'info', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-28 17:41:06'),
+(88, 56, NULL, 'Book Due Soon', 'Your book \"book one\" is due in 3 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-28 18:23:13'),
+(89, 61, NULL, 'Book Issued', 'You have borrowed \"book one\". Due: 2026-12-02', 'info', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-28 18:23:50'),
+(90, 56, NULL, 'Book Due Soon', 'Your book \"book one\" is due in 3 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-29 14:25:14'),
+(91, 61, NULL, 'Book Due Soon', 'Your book \"book one\" is due in 3 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-29 14:25:14'),
+(92, 56, NULL, 'Book Due Soon', 'Your book \"book one\" is due in 3 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-29 14:44:55'),
+(93, 61, NULL, 'Book Due Soon', 'Your book \"book one\" is due in 3 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-29 14:44:55'),
+(94, 56, NULL, 'Book Due Soon', 'Your book \"book one\" is due in 2 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-30 04:30:01'),
+(95, 61, NULL, 'Book Due Soon', 'Your book \"book one\" is due in 2 days.', 'warning', 'medium', 0, NULL, 0, 0, '/views/borrow/my_borrowings.php', 'bell', '2026-11-30 04:30:01');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `password_resets`
+--
+
+CREATE TABLE `password_resets` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `used` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `positions`
+--
+
+CREATE TABLE `positions` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `description` text DEFAULT NULL,
+  `for_role` enum('teacher','staff','both') DEFAULT 'both',
+  `sort_order` int(11) DEFAULT 0,
+  `status` enum('active','inactive') DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Dumping data for table `positions`
+--
+
+INSERT INTO `positions` (`id`, `name`, `description`, `for_role`, `sort_order`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'Lecturer', NULL, 'teacher', 1, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(2, 'Assistant Professor', NULL, 'teacher', 2, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(3, 'Associate Professor', NULL, 'teacher', 3, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(4, 'Professor', NULL, 'teacher', 4, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(5, 'Instructor', NULL, 'teacher', 5, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(6, 'Senior Staff', NULL, 'staff', 6, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(7, 'Staff', NULL, 'staff', 7, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(8, 'Administrator', NULL, 'staff', 8, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(9, 'Manager', NULL, 'staff', 9, 'active', '2026-09-23 18:41:15', '2026-09-23 18:41:15'),
+(55, 'Clark', '', 'staff', 10, 'active', '2026-09-24 08:39:06', '2026-09-24 08:39:06'),
+(59, 'worker', 'this is refer to workers.', 'staff', 15, 'active', '2026-11-28 08:09:59', '2026-11-28 08:09:59');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `publishers`
+--
+
+CREATE TABLE `publishers` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address` text DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `email` varchar(100) DEFAULT NULL,
+  `website` varchar(255) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `publishers`
+--
+
+INSERT INTO `publishers` (`id`, `name`, `address`, `phone`, `email`, `website`, `created_at`, `updated_at`) VALUES
+(1, 'Penguin Random House', NULL, NULL, NULL, NULL, '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(3, 'Simon & Schuster', NULL, NULL, NULL, NULL, '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(7, 'HarperCollins', NULL, NULL, NULL, NULL, '2026-07-29 18:19:29', '2026-07-29 18:19:29'),
+(9, 'Hachette Livre', NULL, NULL, NULL, NULL, '2026-07-29 18:19:29', '2026-07-29 18:19:29'),
+(10, 'Macmillan Publishers', NULL, NULL, NULL, NULL, '2026-07-29 18:19:29', '2026-07-29 18:19:29'),
+(13, 'Myanmar NSP Co.ltd', 'sdfjkdj', '098756325689', 'mntt@gmail.com', 'sdkjfkj', '2026-09-25 03:02:11', '2026-09-25 03:02:11');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `remember_tokens`
+--
+
+CREATE TABLE `remember_tokens` (
+  `id` int(11) NOT NULL,
+  `user_id` int(11) NOT NULL,
+  `token` varchar(255) NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `remember_tokens`
+--
+
+INSERT INTO `remember_tokens` (`id`, `user_id`, `token`, `expires_at`, `created_at`) VALUES
+(1, 2, 'bf2a880c88542439003b08247104d8d3d2b088b95c071c22b073bcaacf0d9372', '2026-09-23 10:12:27', '2026-08-24 03:42:27');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `reservations`
+--
+
+CREATE TABLE `reservations` (
+  `id` int(11) NOT NULL,
+  `member_id` int(11) NOT NULL,
+  `book_id` int(11) NOT NULL,
+  `reserve_date` date NOT NULL,
+  `expiry_date` date NOT NULL,
+  `status` enum('active','fulfilled','expired','cancelled') DEFAULT 'active',
+  `priority` int(11) DEFAULT 0,
+  `notification_sent` tinyint(1) DEFAULT 0,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `rfid_logs`
+--
+
+CREATE TABLE `rfid_logs` (
+  `id` int(11) NOT NULL,
+  `uid` varchar(50) NOT NULL,
+  `action` varchar(50) NOT NULL,
+  `status` varchar(50) DEFAULT NULL,
+  `member_id` int(11) DEFAULT NULL,
+  `book_id` int(11) DEFAULT NULL,
+  `reader_ip` varchar(45) DEFAULT NULL,
+  `notes` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `settings`
+--
+
+CREATE TABLE `settings` (
+  `id` int(11) NOT NULL,
+  `setting_key` varchar(100) NOT NULL,
+  `setting_value` text DEFAULT NULL,
+  `setting_type` enum('string','integer','boolean','json','text') DEFAULT 'string',
+  `category` varchar(50) DEFAULT 'general',
+  `is_editable` tinyint(1) DEFAULT 1,
+  `description` text DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `settings`
+--
+
+INSERT INTO `settings` (`id`, `setting_key`, `setting_value`, `setting_type`, `category`, `is_editable`, `description`, `created_at`, `updated_at`) VALUES
+(1, 'library_name', 'Digital Library System', 'string', 'general', 1, 'Name of the library', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(2, 'library_email', 'librarian@library.com', 'string', 'general', 1, 'Library email address', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(3, 'library_phone', '09123456789', 'string', 'general', 1, 'Library phone number', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(4, 'library_address', 'Library Room, Technological University.', 'text', 'general', 1, 'Library physical address', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(5, 'fine_per_day', '1000', 'string', 'general', 1, 'Fine amount per day for overdue books', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(6, 'max_borrow_days', '3', 'integer', 'general', 1, 'Maximum days allowed for borrowing', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(7, 'max_borrow_limit', '5', 'integer', 'general', 1, 'Maximum books a member can borrow', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(8, 'grace_period_days', '3', 'integer', 'general', 1, 'Grace period days before fine applies', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(9, 'max_renewal_count', '2', 'integer', 'general', 1, 'Maximum number of times a book can be renewed', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(10, 'smtp_host', 'smtp.gmail.com', 'string', 'general', 1, 'SMTP server host', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(11, 'smtp_port', '587', 'integer', 'general', 1, 'SMTP server port', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(12, 'smtp_username', '', 'string', 'general', 1, 'SMTP username', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(13, 'smtp_password', '', 'string', 'general', 1, 'SMTP password', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(14, 'smtp_encryption', 'tls', 'string', 'general', 1, 'SMTP encryption type', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(15, 'notification_email', 'notifications@library.com', 'string', 'general', 1, 'Notification email address', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(16, 'site_logo', 'DLMS', 'string', 'general', 1, 'Path to site logo', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(17, 'site_favicon', '', 'string', 'general', 1, 'Path to site favicon', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(18, 'dark_mode_enabled', 'false', 'boolean', 'general', 1, 'Enable dark mode by default', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(19, 'maintenance_mode', 'false', 'boolean', 'general', 1, 'Put system in maintenance mode', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(20, 'debug_mode', 'false', 'boolean', 'general', 1, 'Enable debug mode', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(21, 'session_timeout', '3600', 'integer', 'general', 1, 'Session timeout in seconds', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(22, 'max_login_attempts', '10', 'integer', 'general', 1, 'Maximum login attempts before lockout', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(23, 'block_duration_minutes', '30', 'integer', 'general', 1, 'Block duration after failed attempts', '2026-07-28 13:13:51', '2026-11-28 17:40:52'),
+(141, 'maintenance_message', 'System is under maintenance. Please try again later.', 'text', 'general', 1, 'Message shown during maintenance', '2026-09-26 09:37:34', '2026-11-28 17:40:52'),
+(142, 'max_fine_amount', '50000', 'integer', 'borrow', 1, NULL, '2026-11-28 17:39:30', '2026-11-28 17:40:52');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `shelves`
+--
+
+CREATE TABLE `shelves` (
+  `id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `location` varchar(255) DEFAULT NULL,
+  `rack_number` varchar(50) DEFAULT NULL,
+  `capacity` int(11) DEFAULT 100,
+  `current_count` int(11) DEFAULT 0,
+  `status` enum('active','inactive','full') DEFAULT 'active',
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `shelves`
+--
+
+INSERT INTO `shelves` (`id`, `name`, `location`, `rack_number`, `capacity`, `current_count`, `status`, `created_at`, `updated_at`) VALUES
+(1, 'Fiction A', 'Floor 1, Section A', 'A-001', 100, 0, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(2, 'Fiction B', 'Floor 1, Section B', 'A-002', 100, 0, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(3, 'Non-Fiction A', 'Floor 2, Section A', 'B-001', 100, 0, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(4, 'Science & Tech', 'Floor 3, Section A', 'C-001', 100, 0, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(5, 'Mathematics', 'Floor 3, Section B', 'C-002', 100, 0, 'active', '2026-07-29 18:18:20', '2026-07-29 18:18:20'),
+(7, 'Fiction B', 'Floor 1, Section B', 'A-002', 100, 0, 'active', '2026-07-29 18:19:29', '2026-07-29 18:19:29'),
+(14, 'Reference', 'Floor 3 - Section A', 'A - 03', 100, 0, 'active', '2026-09-24 08:44:48', '2026-09-25 02:57:34'),
+(15, 'Fiction C', 'Floor 1 - Fiction C', 'C-01', 100, 0, 'active', '2026-09-25 02:57:07', '2026-09-25 02:57:07');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `users`
+--
+
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
+  `username` varchar(50) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password_hash` varchar(255) NOT NULL,
+  `full_name` varchar(100) NOT NULL,
+  `role` enum('super_admin','admin','librarian','teacher','student','guest') NOT NULL DEFAULT 'student',
+  `department` varchar(100) DEFAULT NULL,
+  `major` varchar(100) DEFAULT NULL,
+  `course` varchar(50) DEFAULT NULL,
+  `year_level` int(11) DEFAULT NULL,
+  `student_id` varchar(20) DEFAULT NULL,
+  `phone` varchar(20) DEFAULT NULL,
+  `address` text DEFAULT NULL,
+  `profile_image` varchar(255) DEFAULT NULL,
+  `rfid_uid` varchar(50) DEFAULT NULL,
+  `is_active` tinyint(1) DEFAULT 1,
+  `last_login` datetime DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `academic_year` varchar(20) DEFAULT NULL,
+  `class_year` varchar(50) DEFAULT NULL,
+  `roll_number` varchar(50) DEFAULT NULL,
+  `position` varchar(50) DEFAULT NULL,
+  `staff_id` varchar(20) DEFAULT NULL,
+  `started_date` date DEFAULT NULL,
+  `gender` varchar(10) DEFAULT NULL,
+  `dob` date DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_general_ci;
+
+--
+-- Dumping data for table `users`
+--
+
+INSERT INTO `users` (`id`, `username`, `email`, `password_hash`, `full_name`, `role`, `department`, `major`, `course`, `year_level`, `student_id`, `phone`, `address`, `profile_image`, `rfid_uid`, `is_active`, `last_login`, `created_at`, `updated_at`, `academic_year`, `class_year`, `roll_number`, `position`, `staff_id`, `started_date`, `gender`, `dob`) VALUES
+(1, 'superadmin', 'admin@smartlibrary.com', '$2y$10$1GR6vkUo9UP6/bC4TRVNoORGISZvQp4owvmnb/JK4QkleqKEvpmcS', 'System Administrator', 'super_admin', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2026-11-29 21:14:55', '2026-07-28 13:13:51', '2026-11-29 14:44:55', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(2, 'admin', 'admin@library.com', '$2y$10$1GR6vkUo9UP6/bC4TRVNoORGISZvQp4owvmnb/JK4QkleqKEvpmcS', 'Admin User', 'admin', 'Administration', NULL, NULL, NULL, NULL, '09789545625', 'sdfsdf', NULL, NULL, 1, '2026-11-29 20:55:14', '2026-07-28 13:16:11', '2026-11-29 14:25:14', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(3, 'librarian', 'librarian@library.com', '$2y$10$HAkNIfuJip0dWPPmEVZbIOys0AKRysVVex5QFtEg/o/bxVFHMLdTO', 'Librarian User', 'librarian', 'Library', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 1, '2026-11-30 11:00:01', '2026-07-28 13:16:11', '2026-11-30 04:30:01', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(21, 'teacher1', 'teacher1@library.com', '$2y$10$lcM2s8NVpfL0xLOEP4b0O.q1qtNWMTrgotQddHumw6VzGERD3aYLK', 'ဆရာမ မမ', 'teacher', 'CEIT', NULL, NULL, NULL, NULL, '097777777777', 'street one, two, three, four, five', 'uploads/profiles/profile_6a8d282fab643.jpg', NULL, 1, '2026-11-03 11:06:25', '2026-08-23 19:27:42', '2026-11-03 04:36:25', NULL, NULL, NULL, 'Associate Professor', '0122225', '2007-06-12', 'Female', '2002-02-21'),
+(56, 'teacher2', 'teacher2@library.com', '$2y$10$lcM2s8NVpfL0xLOEP4b0O.q1qtNWMTrgotQddHumw6VzGERD3aYLK', 'teacher2', 'teacher', 'CEIT', NULL, NULL, NULL, NULL, '097777757778', 'fdfs', NULL, 'RFID3174476114', 1, '2026-11-28 14:07:43', '2026-09-23 18:38:20', '2026-11-28 07:37:43', NULL, NULL, NULL, 'Associate Professor', '0122223', '2023-02-23', 'Male', '2004-07-15'),
+(57, 'staff1', 'mingalarnsp@gmail.com', '$2y$10$UZ77rpJM7wRodNLeU069r.scevQqK28.DlMR3mfkLRhV4ch1N.mFq', 'staff1', 'teacher', 'Academic Affair', NULL, NULL, NULL, NULL, '091236589652', 'dsfsdfsd', NULL, 'RFID1128688764', 1, '2026-11-02 14:36:02', '2026-09-25 02:40:43', '2026-11-02 08:06:02', NULL, NULL, NULL, 'Manager', '0122555', '2000-06-06', 'Male', '1995-03-01'),
+(59, 'student3', 'royalmntt@gmail.com', '$2y$10$CDiDvpY76vQ62ojf9CoOouyXTi8oWxtlAj3Eef48pHwS2DN9l5FmC', 'student3', 'student', 'CEIT', NULL, NULL, NULL, 'STU0111', '098888888888', 'dsfsdf', NULL, 'RFID8015070054', 1, '2026-11-28 13:55:28', '2026-09-26 11:14:07', '2026-11-28 07:25:28', '2025-2026', 'V-Mech', 'V-Mech-15', NULL, NULL, NULL, 'Male', '2004-02-03'),
+(61, 'student5', 'student5@gmail.com', '$2y$10$iaBvyBpIN05EjR4XhLzY9OVwxt6N/NoYs3wMi0vqNIa5S1igfrZwm', 'student5', 'student', 'Civil', NULL, NULL, NULL, '0214587', '094562545856', 'bdfgvgsdv', NULL, 'RFID6465928348', 1, '2026-11-29 00:53:13', '2026-11-28 07:51:07', '2026-11-28 18:23:13', '2026-2027', 'V-Civil', 'V-Civil-15', NULL, NULL, NULL, 'Male', '2010-06-15');
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `v_book_popularity`
+-- (See below for the actual view)
+--
+CREATE TABLE `v_book_popularity` (
+`book_id` int(11)
+,`title` varchar(255)
+,`isbn` varchar(20)
+,`total_borrow_count` bigint(21)
+,`current_borrow_count` decimal(22,0)
+,`total_copies` int(11)
+,`available_copies` int(11)
+,`views_count` int(11)
+,`rating_avg` decimal(3,2)
+,`borrow_rate` decimal(26,5)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `v_current_borrowings`
+-- (See below for the actual view)
+--
+CREATE TABLE `v_current_borrowings` (
+`borrow_id` int(11)
+,`borrow_date` date
+,`due_date` date
+,`status` enum('borrowed','returned','overdue','lost','damaged','renewed')
+,`membership_number` varchar(50)
+,`member_name` varchar(100)
+,`member_email` varchar(100)
+,`book_title` varchar(255)
+,`isbn` varchar(20)
+,`copy_barcode` varchar(50)
+,`fine_amount` decimal(10,2)
+,`days_overdue` int(8)
+,`is_overdue` int(1)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `v_daily_activity`
+-- (See below for the actual view)
+--
+CREATE TABLE `v_daily_activity` (
+`activity_date` date
+,`total_activities` bigint(21)
+,`borrow_actions` decimal(22,0)
+,`return_actions` decimal(22,0)
+,`add_actions` decimal(22,0)
+,`update_actions` decimal(22,0)
+,`delete_actions` decimal(22,0)
+);
+
+-- --------------------------------------------------------
+
+--
+-- Stand-in structure for view `v_member_summary`
+-- (See below for the actual view)
+--
+CREATE TABLE `v_member_summary` (
+`member_id` int(11)
+,`full_name` varchar(100)
+,`email` varchar(100)
+,`membership_number` varchar(50)
+,`total_borrowings` bigint(21)
+,`active_borrowings` decimal(22,0)
+,`overdue_count` decimal(22,0)
+,`total_fines` decimal(32,2)
+,`pending_fines` decimal(32,2)
+,`last_borrow_date` date
+);
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_book_popularity`
+--
+DROP TABLE IF EXISTS `v_book_popularity`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_book_popularity`  AS SELECT `bk`.`id` AS `book_id`, `bk`.`title` AS `title`, `bk`.`isbn` AS `isbn`, count(`b`.`id`) AS `total_borrow_count`, sum(case when `b`.`status` in ('borrowed','overdue') then 1 else 0 end) AS `current_borrow_count`, `bk`.`total_copies` AS `total_copies`, `bk`.`available_copies` AS `available_copies`, `bk`.`views_count` AS `views_count`, `bk`.`rating_avg` AS `rating_avg`, count(`b`.`id`) * 1.0 / nullif(`bk`.`total_copies`,0) AS `borrow_rate` FROM (`books` `bk` left join `borrowings` `b` on(`bk`.`id` = `b`.`book_id`)) GROUP BY `bk`.`id`, `bk`.`title`, `bk`.`isbn`, `bk`.`total_copies`, `bk`.`available_copies`, `bk`.`views_count`, `bk`.`rating_avg` ORDER BY count(`b`.`id`) DESC ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_current_borrowings`
+--
+DROP TABLE IF EXISTS `v_current_borrowings`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_current_borrowings`  AS SELECT `b`.`id` AS `borrow_id`, `b`.`borrow_date` AS `borrow_date`, `b`.`due_date` AS `due_date`, `b`.`status` AS `status`, `m`.`membership_number` AS `membership_number`, `u`.`full_name` AS `member_name`, `u`.`email` AS `member_email`, `bk`.`title` AS `book_title`, `bk`.`isbn` AS `isbn`, `bc`.`barcode` AS `copy_barcode`, `b`.`fine_amount` AS `fine_amount`, to_days(curdate()) - to_days(`b`.`due_date`) AS `days_overdue`, CASE WHEN `b`.`due_date` < curdate() AND `b`.`status` <> 'returned' THEN 1 ELSE 0 END AS `is_overdue` FROM ((((`borrowings` `b` join `members` `m` on(`b`.`member_id` = `m`.`id`)) join `users` `u` on(`m`.`user_id` = `u`.`id`)) join `books` `bk` on(`b`.`book_id` = `bk`.`id`)) join `book_copies` `bc` on(`b`.`book_copy_id` = `bc`.`id`)) WHERE `b`.`status` in ('borrowed','overdue') ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_daily_activity`
+--
+DROP TABLE IF EXISTS `v_daily_activity`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_daily_activity`  AS SELECT cast(`activity_logs`.`created_at` as date) AS `activity_date`, count(0) AS `total_activities`, sum(case when `activity_logs`.`action` like '%borrow%' then 1 else 0 end) AS `borrow_actions`, sum(case when `activity_logs`.`action` like '%return%' then 1 else 0 end) AS `return_actions`, sum(case when `activity_logs`.`action` like '%add%' then 1 else 0 end) AS `add_actions`, sum(case when `activity_logs`.`action` like '%update%' then 1 else 0 end) AS `update_actions`, sum(case when `activity_logs`.`action` like '%delete%' then 1 else 0 end) AS `delete_actions` FROM `activity_logs` GROUP BY cast(`activity_logs`.`created_at` as date) ORDER BY cast(`activity_logs`.`created_at` as date) DESC ;
+
+-- --------------------------------------------------------
+
+--
+-- Structure for view `v_member_summary`
+--
+DROP TABLE IF EXISTS `v_member_summary`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `v_member_summary`  AS SELECT `m`.`id` AS `member_id`, `u`.`full_name` AS `full_name`, `u`.`email` AS `email`, `m`.`membership_number` AS `membership_number`, count(distinct `b`.`id`) AS `total_borrowings`, sum(case when `b`.`status` in ('borrowed','overdue') then 1 else 0 end) AS `active_borrowings`, sum(case when `b`.`status` = 'overdue' then 1 else 0 end) AS `overdue_count`, sum(`f`.`amount`) AS `total_fines`, sum(case when `f`.`status` = 'pending' then `f`.`amount` else 0 end) AS `pending_fines`, max(`b`.`borrow_date`) AS `last_borrow_date` FROM (((`members` `m` join `users` `u` on(`m`.`user_id` = `u`.`id`)) left join `borrowings` `b` on(`m`.`id` = `b`.`member_id`)) left join `fines` `f` on(`m`.`id` = `f`.`member_id`)) GROUP BY `m`.`id`, `u`.`full_name`, `u`.`email`, `m`.`membership_number` ;
+
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `academic_years`
+--
+ALTER TABLE `academic_years`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `year_label` (`year_label`);
+
+--
+-- Indexes for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_user` (`user_id`),
+  ADD KEY `idx_action` (`action`),
+  ADD KEY `idx_created` (`created_at`),
+  ADD KEY `idx_severity` (`severity`);
+
+--
+-- Indexes for table `ai_predictions`
+--
+ALTER TABLE `ai_predictions`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `book_id` (`book_id`),
+  ADD KEY `idx_member` (`member_id`),
+  ADD KEY `idx_type` (`prediction_type`);
+
+--
+-- Indexes for table `ai_recommendations`
+--
+ALTER TABLE `ai_recommendations`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `book_id` (`book_id`),
+  ADD KEY `idx_member` (`member_id`),
+  ADD KEY `idx_type` (`recommendation_type`),
+  ADD KEY `idx_generated` (`generated_date`);
+
+--
+-- Indexes for table `authors`
+--
+ALTER TABLE `authors`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_name` (`name`),
+  ADD KEY `idx_name` (`name`);
+
+--
+-- Indexes for table `backup_logs`
+--
+ALTER TABLE `backup_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `created_by` (`created_by`),
+  ADD KEY `idx_type` (`backup_type`),
+  ADD KEY `idx_created` (`created_at`);
+
+--
+-- Indexes for table `books`
+--
+ALTER TABLE `books`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `isbn` (`isbn`),
+  ADD UNIQUE KEY `barcode` (`barcode`),
+  ADD UNIQUE KEY `accession_number` (`accession_number`),
+  ADD KEY `publisher_id` (`publisher_id`),
+  ADD KEY `shelf_id` (`shelf_id`),
+  ADD KEY `idx_title` (`title`),
+  ADD KEY `idx_isbn` (`isbn`),
+  ADD KEY `idx_barcode` (`barcode`),
+  ADD KEY `idx_status` (`status`),
+  ADD KEY `idx_category` (`category_id`),
+  ADD KEY `idx_author` (`author_id`),
+  ADD KEY `idx_books_status_available` (`status`,`available_copies`),
+  ADD KEY `idx_books_category_status` (`category_id`,`status`);
+ALTER TABLE `books` ADD FULLTEXT KEY `idx_search` (`title`,`subtitle`,`description`,`keywords`);
+
+--
+-- Indexes for table `book_copies`
+--
+ALTER TABLE `book_copies`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `barcode` (`barcode`),
+  ADD UNIQUE KEY `rfid_tag` (`rfid_tag`),
+  ADD KEY `idx_book` (`book_id`),
+  ADD KEY `idx_barcode` (`barcode`),
+  ADD KEY `idx_rfid` (`rfid_tag`),
+  ADD KEY `idx_status` (`status`);
+
+--
+-- Indexes for table `borrowings`
+--
+ALTER TABLE `borrowings`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `borrow_number` (`borrow_number`),
+  ADD KEY `book_copy_id` (`book_copy_id`),
+  ADD KEY `issued_by` (`issued_by`),
+  ADD KEY `returned_by` (`returned_by`),
+  ADD KEY `idx_member` (`member_id`),
+  ADD KEY `idx_book` (`book_id`),
+  ADD KEY `idx_status` (`status`),
+  ADD KEY `idx_due_date` (`due_date`),
+  ADD KEY `idx_borrow_date` (`borrow_date`),
+  ADD KEY `idx_borrowings_member_status` (`member_id`,`status`),
+  ADD KEY `idx_borrowings_due_status` (`due_date`,`status`);
+
+--
+-- Indexes for table `categories`
+--
+ALTER TABLE `categories`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`),
+  ADD UNIQUE KEY `unique_name` (`name`),
+  ADD KEY `parent_id` (`parent_id`),
+  ADD KEY `idx_name` (`name`);
+
+--
+-- Indexes for table `departments`
+--
+ALTER TABLE `departments`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `name` (`name`),
+  ADD UNIQUE KEY `unique_name` (`name`);
+
+--
+-- Indexes for table `fines`
+--
+ALTER TABLE `fines`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `borrowing_id` (`borrowing_id`),
+  ADD KEY `paid_by` (`paid_by`),
+  ADD KEY `idx_member` (`member_id`),
+  ADD KEY `idx_status` (`status`),
+  ADD KEY `idx_fines_member_status` (`member_id`,`status`);
+
+--
+-- Indexes for table `login_attempts`
+--
+ALTER TABLE `login_attempts`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_username` (`username`),
+  ADD KEY `idx_ip` (`ip_address`);
+
+--
+-- Indexes for table `members`
+--
+ALTER TABLE `members`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `membership_number` (`membership_number`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `idx_membership` (`membership_number`),
+  ADD KEY `idx_rfid` (`rfid_card_number`),
+  ADD KEY `idx_expiry` (`expiry_date`),
+  ADD KEY `idx_members_status` (`is_verified`,`membership_type`);
+
+--
+-- Indexes for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `member_id` (`member_id`),
+  ADD KEY `idx_user` (`user_id`),
+  ADD KEY `idx_read` (`is_read`),
+  ADD KEY `idx_created` (`created_at`);
+
+--
+-- Indexes for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `token` (`token`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `idx_token` (`token`);
+
+--
+-- Indexes for table `positions`
+--
+ALTER TABLE `positions`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_name` (`name`);
+
+--
+-- Indexes for table `publishers`
+--
+ALTER TABLE `publishers`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `unique_name` (`name`),
+  ADD KEY `idx_name` (`name`);
+
+--
+-- Indexes for table `remember_tokens`
+--
+ALTER TABLE `remember_tokens`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `token` (`token`),
+  ADD KEY `user_id` (`user_id`),
+  ADD KEY `idx_token` (`token`);
+
+--
+-- Indexes for table `reservations`
+--
+ALTER TABLE `reservations`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `book_id` (`book_id`),
+  ADD KEY `idx_member_book` (`member_id`,`book_id`),
+  ADD KEY `idx_status` (`status`),
+  ADD KEY `idx_expiry` (`expiry_date`);
+
+--
+-- Indexes for table `rfid_logs`
+--
+ALTER TABLE `rfid_logs`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `member_id` (`member_id`),
+  ADD KEY `book_id` (`book_id`),
+  ADD KEY `idx_uid` (`uid`),
+  ADD KEY `idx_action` (`action`),
+  ADD KEY `idx_created` (`created_at`);
+
+--
+-- Indexes for table `settings`
+--
+ALTER TABLE `settings`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `setting_key` (`setting_key`),
+  ADD KEY `idx_key` (`setting_key`),
+  ADD KEY `idx_category` (`category`);
+
+--
+-- Indexes for table `shelves`
+--
+ALTER TABLE `shelves`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_location` (`location`);
+
+--
+-- Indexes for table `users`
+--
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `username` (`username`),
+  ADD UNIQUE KEY `email` (`email`),
+  ADD UNIQUE KEY `rfid_uid` (`rfid_uid`),
+  ADD KEY `idx_email` (`email`),
+  ADD KEY `idx_username` (`username`),
+  ADD KEY `idx_rfid` (`rfid_uid`),
+  ADD KEY `idx_role` (`role`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `academic_years`
+--
+ALTER TABLE `academic_years`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=695;
+
+--
+-- AUTO_INCREMENT for table `ai_predictions`
+--
+ALTER TABLE `ai_predictions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `ai_recommendations`
+--
+ALTER TABLE `ai_recommendations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `authors`
+--
+ALTER TABLE `authors`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
+-- AUTO_INCREMENT for table `backup_logs`
+--
+ALTER TABLE `backup_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `books`
+--
+ALTER TABLE `books`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+
+--
+-- AUTO_INCREMENT for table `book_copies`
+--
+ALTER TABLE `book_copies`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=57;
+
+--
+-- AUTO_INCREMENT for table `borrowings`
+--
+ALTER TABLE `borrowings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=160;
+
+--
+-- AUTO_INCREMENT for table `categories`
+--
+ALTER TABLE `categories`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+
+--
+-- AUTO_INCREMENT for table `departments`
+--
+ALTER TABLE `departments`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=29;
+
+--
+-- AUTO_INCREMENT for table `fines`
+--
+ALTER TABLE `fines`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT for table `login_attempts`
+--
+ALTER TABLE `login_attempts`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=55;
+
+--
+-- AUTO_INCREMENT for table `members`
+--
+ALTER TABLE `members`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=49;
+
+--
+-- AUTO_INCREMENT for table `notifications`
+--
+ALTER TABLE `notifications`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=96;
+
+--
+-- AUTO_INCREMENT for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `positions`
+--
+ALTER TABLE `positions`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=60;
+
+--
+-- AUTO_INCREMENT for table `publishers`
+--
+ALTER TABLE `publishers`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `remember_tokens`
+--
+ALTER TABLE `remember_tokens`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT for table `reservations`
+--
+ALTER TABLE `reservations`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `rfid_logs`
+--
+ALTER TABLE `rfid_logs`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `settings`
+--
+ALTER TABLE `settings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=143;
+
+--
+-- AUTO_INCREMENT for table `shelves`
+--
+ALTER TABLE `shelves`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=62;
+
+--
+-- Constraints for dumped tables
+--
+
+--
+-- Constraints for table `activity_logs`
+--
+ALTER TABLE `activity_logs`
+  ADD CONSTRAINT `activity_logs_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `ai_predictions`
+--
+ALTER TABLE `ai_predictions`
+  ADD CONSTRAINT `ai_predictions_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `ai_predictions_ibfk_2` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `ai_recommendations`
+--
+ALTER TABLE `ai_recommendations`
+  ADD CONSTRAINT `ai_recommendations_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `ai_recommendations_ibfk_2` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `backup_logs`
+--
+ALTER TABLE `backup_logs`
+  ADD CONSTRAINT `backup_logs_ibfk_1` FOREIGN KEY (`created_by`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `books`
+--
+ALTER TABLE `books`
+  ADD CONSTRAINT `books_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `books_ibfk_2` FOREIGN KEY (`author_id`) REFERENCES `authors` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `books_ibfk_3` FOREIGN KEY (`publisher_id`) REFERENCES `publishers` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `books_ibfk_4` FOREIGN KEY (`shelf_id`) REFERENCES `shelves` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `book_copies`
+--
+ALTER TABLE `book_copies`
+  ADD CONSTRAINT `book_copies_ibfk_1` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `borrowings`
+--
+ALTER TABLE `borrowings`
+  ADD CONSTRAINT `borrowings_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `borrowings_ibfk_2` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `borrowings_ibfk_3` FOREIGN KEY (`book_copy_id`) REFERENCES `book_copies` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `borrowings_ibfk_4` FOREIGN KEY (`issued_by`) REFERENCES `users` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `borrowings_ibfk_5` FOREIGN KEY (`returned_by`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `categories`
+--
+ALTER TABLE `categories`
+  ADD CONSTRAINT `categories_ibfk_1` FOREIGN KEY (`parent_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `fines`
+--
+ALTER TABLE `fines`
+  ADD CONSTRAINT `fines_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fines_ibfk_2` FOREIGN KEY (`borrowing_id`) REFERENCES `borrowings` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `fines_ibfk_3` FOREIGN KEY (`paid_by`) REFERENCES `users` (`id`) ON DELETE SET NULL;
+
+--
+-- Constraints for table `members`
+--
+ALTER TABLE `members`
+  ADD CONSTRAINT `members_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `notifications`
+--
+ALTER TABLE `notifications`
+  ADD CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `notifications_ibfk_2` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `password_resets`
+--
+ALTER TABLE `password_resets`
+  ADD CONSTRAINT `password_resets_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `remember_tokens`
+--
+ALTER TABLE `remember_tokens`
+  ADD CONSTRAINT `remember_tokens_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `reservations`
+--
+ALTER TABLE `reservations`
+  ADD CONSTRAINT `reservations_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `reservations_ibfk_2` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `rfid_logs`
+--
+ALTER TABLE `rfid_logs`
+  ADD CONSTRAINT `rfid_logs_ibfk_1` FOREIGN KEY (`member_id`) REFERENCES `members` (`id`) ON DELETE SET NULL,
+  ADD CONSTRAINT `rfid_logs_ibfk_2` FOREIGN KEY (`book_id`) REFERENCES `books` (`id`) ON DELETE SET NULL;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
