@@ -241,6 +241,7 @@ class BookAPI
                     // Skip or generate unique
                     continue;
                 }
+                // copy data
 
                 $copyData = [
                     'book_id' => $bookId,
