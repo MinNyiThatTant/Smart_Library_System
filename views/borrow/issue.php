@@ -952,7 +952,7 @@ document.addEventListener('keydown', function(e) {
     }
 });
 
-console.log('✅ Barcode scanners ready — F2: Member, F3: Book');
+console.log('Barcode scanners ready — F2: Member, F3: Book');
 
 </script>
 

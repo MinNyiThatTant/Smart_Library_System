@@ -42,7 +42,7 @@ $(document).ready(function() {
     // Auto-hide alerts after 5 seconds
     setTimeout(function() {
         $('.alert').fadeOut('slow');
-    }, 5000);
+    }, 180000);
 
     // DataTables initialization
     if ($.fn.DataTable) {
