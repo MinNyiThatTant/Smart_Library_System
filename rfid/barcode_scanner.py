@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Barcode Scanner - USB HID Keyboard
-SC-TBH01 အတွက်
+SC-TBH01 
 """
 
 import sys
@@ -11,12 +11,12 @@ from datetime import datetime
 API_URL = "http://localhost/smart-library-system/api"
 
 def read_barcode():
-    """Barcode ဖတ်ပါ (keyboard input ကနေ)"""
+    """Scan Barcode (keyboard input)"""
     print(f"\n{'='*50}")
     print("📷 Barcode Scanner: SC-TBH01")
     print(f"{'='*50}")
-    print("🔍 Barcode ကို scan ဖတ်ပါ...")
-    print("   (Ctrl+C နှိပ်ပြီး ရပ်နိုင်တယ်)\n")
+    print("Scan Barcode here.....")
+    print("   (Ctrl+C to exit)\n")
     
     while True:
         try:
@@ -24,21 +24,21 @@ def read_barcode():
             
             if barcode:
                 timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                print(f"✅ [{timestamp}] Barcode: {barcode}")
+                print(f"[{timestamp}] Barcode: {barcode}")
                 
-                # API ကို ခေါ်
+                # API
                 process_barcode(barcode)
                 
         except KeyboardInterrupt:
-            print("\n\n👋 ရပ်လိုက်ပါပြီ")
+            print("\n\n It is stop.")
             break
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"Error: {e}")
 
 def process_barcode(barcode):
-    """Barcode ကို API ဆီ ပို့ပါ"""
+    """Send Barcode to API """
     try:
-        # စာအုပ် ရှာဖွေ
+        # Search books
         response = requests.get(
             f"{API_URL}/books/barcode.php",
             params={'barcode': barcode},
@@ -49,17 +49,17 @@ def process_barcode(barcode):
             data = response.json()
             if data.get('success'):
                 book = data.get('data', {})
-                print(f"📖 {book.get('title', 'N/A')}")
+                print(f"{book.get('title', 'N/A')}")
                 return book
             else:
-                print(f"❌ {data.get('message', 'Not found')}")
+                print(f"{data.get('message', 'Not found')}")
         else:
-            print(f"❌ API Error: {response.status_code}")
+            print(f"API Error: {response.status_code}")
             
     except requests.exceptions.ConnectionError:
-        print("❌ Server နဲ့ ချိတ်ဆက်လို့ မရပါ")
+        print("Not connect with Server")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Error: {e}")
 
 if __name__ == "__main__":
     read_barcode()
