@@ -227,7 +227,17 @@ $(document).ready(function() {
             },
             { data: 'return_date', render: d => d ? formatDate(d) : '<span class="text-muted">-</span>' },
             { data: 'status', render: (d,t,r) => getBorrowStatusBadge(d, r) },
-            { data: 'fine_amount', render: d => d > 0 ? `<span class="text-danger">${formatCurrency(d)}</span>` : '<span class="text-muted">-</span>' },
+                        { 
+                data: 'calculated_fine', // take fine from API (calculated dynamically)
+                render: (d, t, r) => {
+                    let fine = parseFloat(d || 0);
+                    if (fine > 0) {
+                        // show red color if Overdue 
+                        return `<span class="text-danger fw-bold">${formatCurrency(fine)}</span>`;
+                    }
+                    return '<span class="text-muted">-</span>';
+                }
+            },
             { 
                 data: null, 
                 orderable: false, 
@@ -330,7 +340,9 @@ $(document).ready(function() {
     
     function getBorrowStatusBadge(status, row) {
         let displayStatus = status;
-        if (status === 'borrowed' && row.is_overdue == 1) displayStatus = 'overdue';
+        if ((status === 'borrowed' || status === 'renewed') && row.is_overdue == 1) {
+            displayStatus = 'overdue';
+}
         const badges = {
             'borrowed': '<span class="badge bg-warning">Borrowed</span>',
             'returned': '<span class="badge bg-success">Returned</span>',

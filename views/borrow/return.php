@@ -564,7 +564,7 @@ ob_start();
     function getStatusBadgeHtml(status, dueDate = null) {
         // Dynamic Overdue Check
         // show overdue if borrowed over
-        if (status === 'borrowed' && dueDate && isOverdue(dueDate)) {
+        if ((status === 'borrowed' || status === 'renewed') && dueDate && isOverdue(dueDate)) {
             status = 'overdue';
         }
 

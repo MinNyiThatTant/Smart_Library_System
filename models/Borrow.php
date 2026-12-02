@@ -761,7 +761,7 @@ class Borrow
         }
     }
 
-    /**
+        /**
      * DataTable Server-side: Get borrowings
      * Search box + Renewed filter
      */
@@ -769,6 +769,12 @@ class Borrow
     {
         $start  = isset($params['start']) ? (int)$params['start'] : 0;
         $length = isset($params['length']) ? (int)$params['length'] : 25;
+
+        // ✅ Settings ကို PHP ကနေ ယူမယ်
+        $finePerDay = (float)$this->getFinePerDay();
+        $gracePeriod = (int)$this->getGracePeriod();
+        $maxFine = (float)$this->getMaxFineAmount();
+
         $orderColumn = $params['order'][0]['column'] ?? 4;
         $orderDir = strtoupper($params['order'][0]['dir'] ?? 'ASC') === 'DESC' ? 'DESC' : 'ASC';
 
@@ -821,7 +827,7 @@ class Borrow
         if (!empty($params['filters']['status'])) {
             $status = $params['filters']['status'];
             if ($status === 'overdue') {
-                $whereSql .= " AND (b.status = 'overdue' OR (b.status = 'borrowed' 
+                $whereSql .= " AND (b.status = 'overdue' OR (b.status IN ('borrowed', 'renewed') 
                                AND b.due_date < CURDATE() AND b.actual_return_date IS NULL))";
             } elseif ($status === 'borrowed') {
                 $whereSql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
@@ -867,7 +873,7 @@ class Borrow
         if (!empty($params['filters']['status'])) {
             $status = $params['filters']['status'];
             if ($status === 'overdue') {
-                $countSql .= " AND (b.status = 'overdue' OR (b.status = 'borrowed' 
+                $countSql .= " AND (b.status = 'overdue' OR (b.status IN ('borrowed', 'renewed') 
                                AND b.due_date < CURDATE() AND b.actual_return_date IS NULL))";
             } elseif ($status === 'borrowed') {
                 $countSql .= " AND b.status = 'borrowed' AND b.due_date >= CURDATE()";
@@ -898,7 +904,7 @@ class Borrow
         $stmtFiltered->execute($countParams);
         $recordsFiltered = (int)$stmtFiltered->fetchColumn();
 
-        // Data query
+                // ✅ Data query (PHP variable တွေကို တိုက်ရိုက် ထည့်ပေးလိုက်တယ်)
         $sql = "SELECT b.*, 
                        u.full_name as member_name, u.email as member_email,
                        m.membership_number,
@@ -906,10 +912,20 @@ class Borrow
                        bc.copy_number,
                        DATEDIFF(CURDATE(), b.due_date) as days_overdue,
                        CASE 
-                           WHEN b.due_date < CURDATE() AND b.status IN ('borrowed', 'overdue') 
+                           WHEN b.due_date < CURDATE() AND b.status IN ('borrowed', 'overdue', 'renewed') 
                            AND b.actual_return_date IS NULL
                            THEN 1 ELSE 0 
-                       END as is_overdue
+                       END as is_overdue,
+                       CASE 
+                           WHEN b.status IN ('borrowed', 'overdue', 'renewed') 
+                           AND b.due_date < CURDATE() 
+                           AND b.actual_return_date IS NULL 
+                           THEN LEAST(
+                               GREATEST(0, DATEDIFF(CURDATE(), b.due_date) - " . $gracePeriod . ") * " . $finePerDay . ", 
+                               " . $maxFine . "
+                           )
+                           ELSE b.fine_amount
+                       END as calculated_fine
                 " . $baseFrom . $whereSql . "
                 ORDER BY $orderBy $orderDir";
 

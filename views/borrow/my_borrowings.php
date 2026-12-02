@@ -1,4 +1,5 @@
 <?php
+
 /**
  * My Borrowings - User's borrowed books with Renew feature
  */
@@ -33,13 +34,17 @@ $settingModel = new Setting();
 // Get settings
 $maxRenewals = $settingModel->getMaxRenewals();
 $borrowDays = $settingModel->getMaxBorrowDays();
+// Get fine settings
+$finePerDay = $settingModel->getFinePerDay();
+$gracePeriod = $settingModel->getGracePeriod();
+$maxFineAmount = $settingModel->getMaxFineAmount();
 
 // Get borrowings
 $borrowings = $borrowModel->getMemberBorrowings($member['id']);
-$activeBorrowings = array_filter($borrowings, function($b) {
+$activeBorrowings = array_filter($borrowings, function ($b) {
     return in_array($b['status'], ['borrowed', 'renewed']);
 });
-$historyBorrowings = array_filter($borrowings, function($b) {
+$historyBorrowings = array_filter($borrowings, function ($b) {
     return in_array($b['status'], ['returned', 'lost', 'damaged']);
 });
 
@@ -62,7 +67,8 @@ ob_start();
     <?php if (isset($_SESSION['flash_success'])): ?>
         <div class="alert alert-success alert-dismissible fade show">
             <i class="fas fa-check-circle me-2"></i>
-            <?php echo $_SESSION['flash_success']; unset($_SESSION['flash_success']); ?>
+            <?php echo $_SESSION['flash_success'];
+            unset($_SESSION['flash_success']); ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     <?php endif; ?>
@@ -70,7 +76,8 @@ ob_start();
     <?php if (isset($_SESSION['flash_error'])): ?>
         <div class="alert alert-danger alert-dismissible fade show">
             <i class="fas fa-exclamation-circle me-2"></i>
-            <?php echo $_SESSION['flash_error']; unset($_SESSION['flash_error']); ?>
+            <?php echo $_SESSION['flash_error'];
+            unset($_SESSION['flash_error']); ?>
             <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
         </div>
     <?php endif; ?>
@@ -140,12 +147,32 @@ ob_start();
                         <tbody>
                             <?php foreach ($activeBorrowings as $borrow): ?>
                                 <?php
-                                $daysLeft = daysBetween(date('Y-m-d'), $borrow['due_date']);
+                                // to calculate due date
+                                $today = new DateTime(date('Y-m-d'));
+                                $dueDate = new DateTime($borrow['due_date']);
+                                $diff = $today->diff($dueDate);
+
+                                // due date is negative int if overdue
+                                $daysLeft = $diff->invert ? -$diff->days : $diff->days;
+
                                 $isOverdue = $daysLeft < 0;
                                 $renewalCount = (int)($borrow['renewal_count'] ?? 0);
-                                $canRenew = !$isOverdue 
-    && $renewalCount < $maxRenewals 
-    && in_array($borrow['status'], ['borrowed', 'renewed']);
+                                $canRenew = !$isOverdue
+                                    && $renewalCount < $maxRenewals
+                                    && in_array($borrow['status'], ['borrowed', 'renewed']);
+
+                                    // Calculate estimated fine if overdue
+                                $estimatedFine = 0;
+                                if ($isOverdue) {
+                                    $daysOverdue = abs($daysLeft);
+                                    $chargeableDays = max(0, $daysOverdue - $gracePeriod);
+                                    $estimatedFine = $chargeableDays * $finePerDay;
+                                    
+                                    // Max Fine Limit
+                                    if ($estimatedFine > $maxFineAmount) {
+                                        $estimatedFine = $maxFineAmount;
+                                    }
+                                }
                                 ?>
                                 <tr>
                                     <td>
@@ -168,12 +195,23 @@ ob_start();
                                         <?php else: ?>
                                             <span class="badge bg-success">Borrowed</span>
                                         <?php endif; ?>
+                                        <?php if ($isOverdue && $estimatedFine > 0): ?>
+                                            <br>
+                                            <small class="text-danger fw-bold mt-1 d-inline-block">
+                                                Fine: <?php echo number_format($estimatedFine); ?> ကျပ်
+                                            </small>
+                                        <?php endif; ?>
                                     </td>
                                     <td>
                                         <?php if ($isOverdue): ?>
                                             <span class="text-danger fw-bold">
                                                 <i class="fas fa-exclamation-triangle me-1"></i>
                                                 <?php echo abs($daysLeft); ?> days overdue
+                                            </span>
+                                        <?php elseif ($daysLeft == 0): ?>
+                                            <span class="text-danger fw-bold">
+                                                <i class="fas fa-clock me-1"></i>
+                                                Due Today
                                             </span>
                                         <?php elseif ($daysLeft <= 3): ?>
                                             <span class="text-warning fw-bold">
@@ -194,21 +232,21 @@ ob_start();
                                     <td>
                                         <?php if ($canRenew): ?>
                                             <button class="btn btn-sm btn-primary renew-book-btn"
-                                                    data-id="<?php echo $borrow['id']; ?>"
-                                                    data-title="<?php echo htmlspecialchars($borrow['book_title']); ?>"
-                                                    data-renewals="<?php echo $renewalCount; ?>"
-                                                    data-max-renewals="<?php echo $maxRenewals; ?>"
-                                                    data-days="<?php echo $borrowDays; ?>">
+                                                data-id="<?php echo $borrow['id']; ?>"
+                                                data-title="<?php echo htmlspecialchars($borrow['book_title']); ?>"
+                                                data-renewals="<?php echo $renewalCount; ?>"
+                                                data-max-renewals="<?php echo $maxRenewals; ?>"
+                                                data-days="<?php echo $borrowDays; ?>">
                                                 <i class="fas fa-sync-alt me-1"></i>Renew
                                             </button>
                                         <?php elseif ($isOverdue): ?>
                                             <button class="btn btn-sm btn-secondary" disabled
-                                                    title="Please return the book first">
+                                                title="Please return the book first">
                                                 <i class="fas fa-ban me-1"></i>Overdue
                                             </button>
                                         <?php elseif ($renewalCount >= $maxRenewals): ?>
                                             <button class="btn btn-sm btn-secondary" disabled
-                                                    title="Maximum renewals reached">
+                                                title="Maximum renewals reached">
                                                 <i class="fas fa-ban me-1"></i>Max
                                             </button>
                                         <?php else: ?>
@@ -268,8 +306,8 @@ ob_start();
                                     </td>
                                     <td><?php echo date('d M Y', strtotime($borrow['borrow_date'])); ?></td>
                                     <td>
-                                        <?php echo $borrow['return_date'] 
-                                            ? date('d M Y', strtotime($borrow['return_date'])) 
+                                        <?php echo $borrow['return_date']
+                                            ? date('d M Y', strtotime($borrow['return_date']))
                                             : '-'; ?>
                                     </td>
                                     <td>
@@ -301,19 +339,19 @@ ob_start();
 </div>
 
 <script>
-$(document).ready(function() {
-    // Renew Book
-    $('.renew-book-btn').on('click', function() {
-        const $btn = $(this);
-        const borrowId = $btn.data('id');
-        const bookTitle = $btn.data('title');
-        const currentRenewals = $btn.data('renewals');
-        const maxRenewals = $btn.data('max-renewals');
-        const days = $btn.data('days');
-        
-        Swal.fire({
-            title: 'Renew Book?',
-            html: `
+    $(document).ready(function() {
+        // Renew Book
+        $('.renew-book-btn').on('click', function() {
+            const $btn = $(this);
+            const borrowId = $btn.data('id');
+            const bookTitle = $btn.data('title');
+            const currentRenewals = $btn.data('renewals');
+            const maxRenewals = $btn.data('max-renewals');
+            const days = $btn.data('days');
+
+            Swal.fire({
+                title: 'Renew Book?',
+                html: `
                 <div class="text-start">
                     <p class="mb-2"><strong>${bookTitle}</strong></p>
                     <hr>
@@ -331,40 +369,43 @@ $(document).ready(function() {
                     </p>
                 </div>
             `,
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonText: '<i class="fas fa-sync-alt"></i> Yes, renew it!',
-            cancelButtonText: 'Cancel',
-            confirmButtonColor: '#4e73df',
-            cancelButtonColor: '#858796',
-            reverseButtons: true
-        }).then((result) => {
-            if (result.isConfirmed) {
-                // Show loading
-                Swal.fire({
-                    title: 'Renewing...',
-                    text: 'Please wait',
-                    allowOutsideClick: false,
-                    didOpen: () => Swal.showLoading()
-                });
-                
-                $.ajax({
-                    url: APP_URL + '/api/borrow/renew.php?id=' + borrowId,
-                    // url: APP_URL + '/api/borrow/renew.php?id=' + borrowId + '/renew',
-                    method: 'POST',
-                    data: { _method: 'PUT', csrf_token: CSRF_TOKEN },
-                    headers: {
-                        'X-CSRF-TOKEN': CSRF_TOKEN
-                    },
-                    dataType: 'json',
-                    success: function(response) {
-                        Swal.close();
-                        
-                        if (response.success) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Renewed!',
-                                html: `
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: '<i class="fas fa-sync-alt"></i> Yes, renew it!',
+                cancelButtonText: 'Cancel',
+                confirmButtonColor: '#4e73df',
+                cancelButtonColor: '#858796',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Show loading
+                    Swal.fire({
+                        title: 'Renewing...',
+                        text: 'Please wait',
+                        allowOutsideClick: false,
+                        didOpen: () => Swal.showLoading()
+                    });
+
+                    $.ajax({
+                        url: APP_URL + '/api/borrow/renew.php?id=' + borrowId,
+                        // url: APP_URL + '/api/borrow/renew.php?id=' + borrowId + '/renew',
+                        method: 'POST',
+                        data: {
+                            _method: 'PUT',
+                            csrf_token: CSRF_TOKEN
+                        },
+                        headers: {
+                            'X-CSRF-TOKEN': CSRF_TOKEN
+                        },
+                        dataType: 'json',
+                        success: function(response) {
+                            Swal.close();
+
+                            if (response.success) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Renewed!',
+                                    html: `
                                     <p>${response.message}</p>
                                     <hr>
                                     <p class="small mb-1">
@@ -376,44 +417,44 @@ $(document).ready(function() {
                                         ${response.data.renewal_count} / ${response.data.max_renewals}
                                     </p>
                                 `,
-                                timer: 3000,
-                                showConfirmButton: true,
-                                confirmButtonText: 'OK'
-                            }).then(() => {
-                                location.reload(true);
-                            });
-                        } else {
+                                    timer: 3000,
+                                    showConfirmButton: true,
+                                    confirmButtonText: 'OK'
+                                }).then(() => {
+                                    location.reload(true);
+                                });
+                            } else {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Cannot Renew',
+                                    text: response.message
+                                });
+                            }
+                        },
+                        error: function(xhr) {
+                            Swal.close();
+
+                            let message = 'Failed to renew book';
+                            try {
+                                const response = JSON.parse(xhr.responseText);
+                                if (response.message) {
+                                    message = response.message;
+                                }
+                            } catch (e) {
+                                console.error('Parse error:', e);
+                            }
+
                             Swal.fire({
                                 icon: 'error',
-                                title: 'Cannot Renew',
-                                text: response.message
+                                title: 'Error ' + xhr.status,
+                                text: message
                             });
                         }
-                    },
-                    error: function(xhr) {
-                        Swal.close();
-                        
-                        let message = 'Failed to renew book';
-                        try {
-                            const response = JSON.parse(xhr.responseText);
-                            if (response.message) {
-                                message = response.message;
-                            }
-                        } catch (e) {
-                            console.error('Parse error:', e);
-                        }
-                        
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error ' + xhr.status,
-                            text: message
-                        });
-                    }
-                });
-            }
+                    });
+                }
+            });
         });
     });
-});
 </script>
 
 <?php
