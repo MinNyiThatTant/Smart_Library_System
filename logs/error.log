@@ -3996,3 +3996,113 @@ Stack trace:
 [28-Nov-2026 23:33:32 Asia/Yangon] PHP Warning:  Undefined variable $barcode in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 97
 [28-Nov-2026 23:33:36 Asia/Yangon] PHP Warning:  Undefined variable $barcode in C:\xampp\htdocs\smart-library-system\views\books\add.php on line 97
 [29-Nov-2026 00:12:14 Asia/Yangon] PHP Warning:  Constant BASE_PATH already defined in C:\xampp\htdocs\smart-library-system\config\config.php on line 63
+[08-Dec-2026 10:44:18 Asia/Yangon] === MEMBER CREATE START ===
+[08-Dec-2026 10:44:18 Asia/Yangon] Data: Array
+(
+    [username] => kkk
+    [email] => lucujo598@gmail.com
+    [password] => 12345
+    [full_name] => kk
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 098965623569
+    [address] => fgn
+    [gender] => Female
+    [dob] => 
+    [membership_number] => MEM931760
+    [join_date] => 2026-12-08
+    [expiry_date] => 2027-12-08
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => 
+    [academic_year] => 2026-2027
+    [class_year] => V-CEIT
+    [roll_number] => V-CEIT-1
+    [student_id] => 0123456
+)
+
+[08-Dec-2026 10:44:18 Asia/Yangon] User ID created: 62
+[08-Dec-2026 10:44:18 Asia/Yangon] Member ID created: 0
+[11-Dec-2026 08:32:13 Asia/Yangon] === MEMBER CREATE START ===
+[11-Dec-2026 08:32:13 Asia/Yangon] Data: Array
+(
+    [username] => TRP
+    [email] => eainlamin608@gmail.com
+    [password] => 12345
+    [full_name] => Tharaphi
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 0977777777
+    [address] => 
+    [gender] => Female
+    [dob] => 2004-03-05
+    [membership_number] => MEM737627
+    [join_date] => 2026-12-11
+    [expiry_date] => 2027-12-11
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => 13127702
+    [academic_year] => 2026-2027
+    [class_year] => 13127702
+    [roll_number] => V-IT-3
+    [student_id] => 5IT
+)
+
+[11-Dec-2026 08:32:13 Asia/Yangon] User ID created: 63
+[11-Dec-2026 08:32:13 Asia/Yangon] Member ID created: 0
+[11-Dec-2026 08:36:51 Asia/Yangon] === MEMBER CREATE START ===
+[11-Dec-2026 08:36:51 Asia/Yangon] Data: Array
+(
+    [username] => hua
+    [email] => huacheng331@gmail.com
+    [password] => 12345
+    [full_name] => Tharphi
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 097777777777
+    [address] => 
+    [gender] => Female
+    [dob] => 2004-03-31
+    [membership_number] => MEM639812
+    [join_date] => 2026-12-11
+    [expiry_date] => 2027-12-11
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => 13105657
+    [academic_year] => 2026-2027
+    [class_year] => V-IT
+    [roll_number] => V-IT-3
+    [student_id] => STU003
+)
+
+[11-Dec-2026 08:36:51 Asia/Yangon] User ID created: 64
+[11-Dec-2026 08:36:51 Asia/Yangon] Member ID created: 0
+[11-Dec-2026 08:40:53 Asia/Yangon] === MEMBER CREATE START ===
+[11-Dec-2026 08:40:53 Asia/Yangon] Data: Array
+(
+    [username] => THP
+    [email] => nyolaeyi046@gmail.com
+    [password] => 12345
+    [full_name] => Tharaphi
+    [membership_type] => student
+    [department] => CEIT
+    [phone] => 097777777777
+    [address] => 
+    [gender] => Female
+    [dob] => 2004-09-07
+    [membership_number] => MEM274484
+    [join_date] => 2026-12-11
+    [expiry_date] => 2027-12-11
+    [borrow_limit] => 5
+    [is_verified] => 1
+    [rfid_card_number] => 
+    [academic_year] => 2026-2027
+    [class_year] => V-CEIT
+    [roll_number] => V-IT-3
+    [student_id] => 4557788
+)
+
+[11-Dec-2026 08:40:53 Asia/Yangon] User ID created: 65
+[11-Dec-2026 08:40:53 Asia/Yangon] Member ID created: 0
+[11-Dec-2026 12:31:24 Asia/Yangon] Email error: SMTP Error: Could not connect to SMTP host. Failed to connect to server SMTP server error: Failed to connect to server Additional SMTP info: php_network_getaddresses: getaddrinfo for smtp.gmail.com failed: No such host is known. 
+[11-Dec-2026 12:38:13 Asia/Yangon] Email error: SMTP Error: Could not connect to SMTP host. Failed to connect to server SMTP server error: Failed to connect to server Additional SMTP info: php_network_getaddresses: getaddrinfo for smtp.gmail.com failed: No such host is known. 

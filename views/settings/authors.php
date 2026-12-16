@@ -62,49 +62,48 @@ ob_start();
                 </thead>
                 <tbody>
                     <?php if (!empty($authors)): ?>
-                        <?php foreach ($authors as $author): ?>
-                            <tr>
-                                <td><?php echo $author['id']; ?></td>
-                                <td><strong><?php echo htmlspecialchars($author['name']); ?></strong></td>
-                                <td><?php echo htmlspecialchars($author['nationality'] ?? '-'); ?></td>
-                                <td>
-                                    <span class="badge bg-info">
-                                        <?php echo $author['book_count'] ?? 0; ?>
-                                    </span>
-                                </td>
-                                <td><?php echo htmlspecialchars($author['email'] ?? '-'); ?></td>
-                                <td>
-                                    <div class="btn-group btn-group-sm">
-                                        <button class="btn btn-outline-primary edit-author"
-                                            data-id="<?php echo $author['id']; ?>"
-                                            data-name="<?php echo htmlspecialchars($author['name'], ENT_QUOTES); ?>"
-                                            data-biography="<?php echo htmlspecialchars($author['biography'] ?? '', ENT_QUOTES); ?>"
-                                            data-nationality="<?php echo htmlspecialchars($author['nationality'] ?? '', ENT_QUOTES); ?>"
-                                            data-birth-date="<?php echo $author['birth_date'] ?? ''; ?>"
-                                            data-death-date="<?php echo $author['death_date'] ?? ''; ?>"
-                                            data-website="<?php echo htmlspecialchars($author['website'] ?? '', ENT_QUOTES); ?>"
-                                            data-email="<?php echo htmlspecialchars($author['email'] ?? '', ENT_QUOTES); ?>"
-                                            title="Edit">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <button class="btn btn-outline-danger delete-author"
-                                            data-id="<?php echo $author['id']; ?>"
-                                            data-name="<?php echo htmlspecialchars($author['name'], ENT_QUOTES); ?>"
-                                            data-book-count="<?php echo $author['book_count'] ?? 0; ?>"
-                                            title="Delete">
-                                            <i class="fas fa-trash"></i>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
+                    <?php foreach ($authors as $author): ?>
+                    <tr>
+                        <td><?php echo $author['id']; ?></td>
+                        <td><strong><?php echo htmlspecialchars($author['name']); ?></strong></td>
+                        <td><?php echo htmlspecialchars($author['nationality'] ?? '-'); ?></td>
+                        <td>
+                            <span class="badge bg-info">
+                                <?php echo $author['book_count'] ?? 0; ?>
+                            </span>
+                        </td>
+                        <td><?php echo htmlspecialchars($author['email'] ?? '-'); ?></td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <button class="btn btn-outline-primary edit-author"
+                                    data-id="<?php echo $author['id']; ?>"
+                                    data-name="<?php echo htmlspecialchars($author['name'], ENT_QUOTES); ?>"
+                                    data-biography="<?php echo htmlspecialchars($author['biography'] ?? '', ENT_QUOTES); ?>"
+                                    data-nationality="<?php echo htmlspecialchars($author['nationality'] ?? '', ENT_QUOTES); ?>"
+                                    data-birth-date="<?php echo $author['birth_date'] ?? ''; ?>"
+                                    data-death-date="<?php echo $author['death_date'] ?? ''; ?>"
+                                    data-website="<?php echo htmlspecialchars($author['website'] ?? '', ENT_QUOTES); ?>"
+                                    data-email="<?php echo htmlspecialchars($author['email'] ?? '', ENT_QUOTES); ?>"
+                                    title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-outline-danger delete-author"
+                                    data-id="<?php echo $author['id']; ?>"
+                                    data-name="<?php echo htmlspecialchars($author['name'], ENT_QUOTES); ?>"
+                                    data-book-count="<?php echo $author['book_count'] ?? 0; ?>" title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
                     <?php else: ?>
-                        <tr>
-                            <td colspan="6" class="text-center text-muted py-4">
-                                <i class="fas fa-user-edit fa-2x d-block mb-2"></i>
-                                No authors found
-                            </td>
-                        </tr>
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            <i class="fas fa-user-edit fa-2x d-block mb-2"></i>
+                            No authors found
+                        </td>
+                    </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
@@ -124,7 +123,7 @@ ob_start();
             </div>
             <div class="modal-body">
                 <input type="hidden" id="authorId">
-                
+
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Name <span class="text-danger">*</span></label>
@@ -135,18 +134,7 @@ ob_start();
                         <input type="text" class="form-control" id="authorNationality" placeholder="e.g., British">
                     </div>
                 </div>
-                
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Birth Date</label>
-                        <input type="date" class="form-control" id="authorBirthDate">
-                    </div>
-                    <div class="col-md-6 mb-3">
-                        <label class="form-label">Death Date</label>
-                        <input type="date" class="form-control" id="authorDeathDate">
-                    </div>
-                </div>
-                
+
                 <div class="row">
                     <div class="col-md-6 mb-3">
                         <label class="form-label">Website</label>
@@ -157,10 +145,11 @@ ob_start();
                         <input type="email" class="form-control" id="authorEmail" placeholder="author@example.com">
                     </div>
                 </div>
-                
+
                 <div class="mb-3">
                     <label class="form-label">Biography</label>
-                    <textarea class="form-control" id="authorBiography" rows="3" placeholder="Short biography..."></textarea>
+                    <textarea class="form-control" id="authorBiography" rows="3"
+                        placeholder="Short biography..."></textarea>
                 </div>
             </div>
             <div class="modal-footer">
@@ -177,8 +166,13 @@ ob_start();
 $(document).ready(function() {
     $('#authorsTable').DataTable({
         pageLength: 25,
-        order: [[1, 'asc']],
-        columnDefs: [{ orderable: false, targets: [5] }],
+        order: [
+            [1, 'asc']
+        ],
+        columnDefs: [{
+            orderable: false,
+            targets: [5]
+        }],
         language: {
             search: "Search:",
             zeroRecords: "No authors found",
@@ -219,12 +213,12 @@ $(document).on('click', '.edit-author', function() {
 function saveAuthor() {
     const id = $('#authorId').val();
     const name = $('#authorName').val().trim();
-    
+
     if (!name) {
         Swal.fire('Error', 'Please enter author name.', 'error');
         return;
     }
-    
+
     const isEdit = id !== '' && id !== null;
     const formData = new FormData();
     formData.append('name', name);
@@ -235,28 +229,30 @@ function saveAuthor() {
     formData.append('email', $('#authorEmail').val().trim());
     formData.append('biography', $('#authorBiography').val().trim());
     formData.append('csrf_token', CSRF_TOKEN);
-    
+
     if (isEdit) {
         formData.append('_method', 'PUT');
     }
-    
-    const url = isEdit 
-        ? APP_URL + '/api/authors/index.php?id=' + id 
-        : APP_URL + '/api/authors/index.php';
-    
+
+    const url = isEdit ?
+        APP_URL + '/api/authors/index.php?id=' + id :
+        APP_URL + '/api/authors/index.php';
+
     Swal.fire({
         title: isEdit ? 'Updating...' : 'Adding...',
         allowOutsideClick: false,
         didOpen: () => Swal.showLoading()
     });
-    
+
     $.ajax({
         url: url,
         method: 'POST',
         data: formData,
         processData: false,
         contentType: false,
-        headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
+        headers: {
+            'X-CSRF-TOKEN': CSRF_TOKEN
+        },
         success: function(response) {
             Swal.close();
             if (response.success) {
@@ -277,7 +273,7 @@ function saveAuthor() {
             try {
                 const response = JSON.parse(xhr.responseText);
                 if (response.message) message = response.message;
-            } catch(e) {}
+            } catch (e) {}
             Swal.fire('Error (' + xhr.status + ')', message, 'error');
         }
     });
@@ -288,12 +284,13 @@ $(document).on('click', '.delete-author', function() {
     const id = $(this).data('id');
     const name = $(this).data('name');
     const bookCount = $(this).data('book-count');
-    
+
     let warningText = `Delete author "<strong>${name}</strong>"?`;
     if (bookCount > 0) {
-        warningText += `<br><br><span class="text-danger">⚠️ This author has ${bookCount} book(s).</span><br>Books will not be deleted but will become "Unknown Author".`;
+        warningText +=
+            `<br><br><span class="text-danger">⚠️ This author has ${bookCount} book(s).</span><br>Books will not be deleted but will become "Unknown Author".`;
     }
-    
+
     Swal.fire({
         title: 'Are you sure?',
         html: warningText,
@@ -307,14 +304,16 @@ $(document).on('click', '.delete-author', function() {
             const formData = new FormData();
             formData.append('_method', 'DELETE');
             formData.append('csrf_token', CSRF_TOKEN);
-            
+
             $.ajax({
                 url: APP_URL + '/api/authors/index.php?id=' + id,
                 method: 'POST',
                 data: formData,
                 processData: false,
                 contentType: false,
-                headers: { 'X-CSRF-TOKEN': CSRF_TOKEN },
+                headers: {
+                    'X-CSRF-TOKEN': CSRF_TOKEN
+                },
                 success: function(response) {
                     if (response.success) {
                         Swal.fire({
@@ -333,7 +332,7 @@ $(document).on('click', '.delete-author', function() {
                     try {
                         const response = JSON.parse(xhr.responseText);
                         if (response.message) message = response.message;
-                    } catch(e) {}
+                    } catch (e) {}
                     Swal.fire('Error (' + xhr.status + ')', message, 'error');
                 }
             });
